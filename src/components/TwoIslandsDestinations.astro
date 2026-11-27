@@ -1,0 +1,667 @@
+---
+// TwoIslandsDestinations.astro - SECTION 2: TWO ISLANDS. TWO DISTINCT EXPERIENCES.
+// Crystal-clear unobstructed 16:9 Golden-Framed Panoramic Stage (public/frames/Destination)
+// Paired with two sleek symmetrical luxury destination cards cleanly positioned below the panorama
+// Palette: Champagne Gold (#D6C7B2), Luminous Gold (#DDD5C7), Midnight Black (#182018), Soft Ivory (#EFECE6)
+import { cldList } from '../data/cloudinary';
+
+const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp$/i).map((e) => e.url);
+---
+
+<section id="destinations-section" class="relative w-full bg-[#E7E1D6] md:h-[220vh] py-12 md:py-0" data-frames={JSON.stringify(destFrameUrls)}>
+
+  <!-- Sticky Viewport Stage on Desktop; Natural Card Flow on Mobile -->
+  <div class="relative md:sticky md:top-0 md:h-[100svh] w-full overflow-hidden flex flex-col justify-center items-center md:py-6 px-4 sm:px-6 lg:px-8">
+
+    <!-- SECTION HEADER -->
+    <header class="relative z-30 w-full max-w-[1200px] text-center mb-4 select-none">
+      <div class="flex items-center justify-center gap-3 sm:gap-5">
+        <span class="w-10 sm:w-20 lg:w-28 h-[1px] bg-[#354839]"></span>
+        <span class="text-[11px] sm:text-xs tracking-[0.28em] uppercase font-sans font-semibold text-[#354839]">
+          TWO ISLANDS. TWO DISTINCT EXPERIENCES.
+        </span>
+        <span class="w-10 sm:w-20 lg:w-28 h-[1px] bg-[#354839]"></span>
+      </div>
+
+      <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-4xl font-normal text-[#1E261E] mt-1.5">
+        From the Capital Harbor to Emerald Island Shores
+      </h2>
+
+      <!-- Center Ferry Cruise Status Badge -->
+      <div class="mt-2.5 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-[#1E261E] animate-pulse"></span>
+        <span id="ferry-status-text" class="text-[9.5px] sm:text-[10.5px] tracking-[0.18em] uppercase font-sans font-semibold text-[#333B32]">
+          Departing Port Blair Harbor · Boarding Sea Hills Ferry
+        </span>
+      </div>
+    </header>
+
+    <!-- UNOBSTRUCTED CRYSTAL-CLEAR 16:9 PANORAMIC STAGE -->
+    <div
+      id="dest-stage-frame"
+      class="relative z-20 w-full max-w-[1160px] aspect-[16/9] max-h-[44vh] rounded-2xl sm:rounded-[24px] overflow-hidden border border-[#C4BAA8] shadow-[0_20px_50px_rgba(23,43,66,0.12)] bg-[#D6CFC2]"
+    >
+      <!-- High-DPI Canvas for Crisp 60fps Frame Scrubbing -->
+      <canvas
+        id="dest-canvas"
+        class="absolute inset-0 w-full h-full z-0 block"
+        aria-hidden="true"
+      ></canvas>
+
+      <!-- First-Frame Immediate Fallback -->
+      <img
+        id="dest-fallback"
+        src={destFrameUrls[0] || 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774688/sea-hills-andaman/frames/Destination/frame_0001.webp'}
+        alt="Aerial view of Andaman Islands connecting Port Blair and Havelock Island"
+        class="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none transition-opacity duration-300"
+        loading="eager"
+        fetchpriority="high"
+        decoding="sync"
+      />
+
+      <!-- Subtle Luxury Hairline Inset Frame -->
+      <div class="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-xl sm:rounded-2xl border border-[#FFFFFF]/45 z-10"></div>
+
+      <!-- Minimal Bottom Vignette for Progress Track Legibility Only -->
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#1E261E]/80 to-transparent pointer-events-none z-10"></div>
+
+      <!-- LEFT ISLAND LOCATION PIN: SEA HILLS PORT BLAIR HOTEL -->
+      <a
+        href="#card-port-blair"
+        id="pin-port-blair"
+        class="absolute top-[14%] sm:top-[20%] left-[4%] sm:left-[12%] z-20 flex flex-col items-center group/pin-pb select-none"
+      >
+        <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] group-hover/pin-pb:border-[#1E261E] shadow-md transition-all duration-300 group-hover/pin-pb:-translate-y-0.5">
+          <span class="relative flex items-center justify-center flex-shrink-0">
+            <span class="absolute -inset-1 rounded-full bg-[#1E261E]/25 animate-ping"></span>
+            <svg class="relative w-3.5 h-3.5 text-[#1E261E]" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+            </svg>
+          </span>
+          <span class="flex flex-col text-left leading-tight">
+            <span class="text-[9.5px] sm:text-[11px] font-sans font-bold tracking-[0.08em] uppercase text-[#1E261E]">
+              Sea Hills Hotels
+            </span>
+            <span class="text-[8.5px] sm:text-[9.5px] font-sans font-medium tracking-[0.06em] text-[#333B32]">
+              Port Blair <span class="hidden lg:inline">· Sri Vijaya Puram</span>
+            </span>
+          </span>
+        </div>
+        <div class="w-[1.5px] h-3 sm:h-5 bg-gradient-to-b from-[#354839] to-transparent"></div>
+        <span class="w-2 h-2 rounded-full bg-[#354839] ring-4 ring-[#FFFFFF]/70 shadow-sm"></span>
+      </a>
+
+      <!-- RIGHT ISLAND LOCATION PIN: SEA HILLS HAVELOCK RESORT -->
+      <a
+        href="#card-havelock"
+        id="pin-havelock"
+        class="absolute top-[14%] sm:top-[18%] right-[4%] sm:right-[12%] z-20 flex flex-col items-center group/pin-hl select-none"
+      >
+        <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] group-hover/pin-hl:border-[#1E261E] shadow-md transition-all duration-300 group-hover/pin-hl:-translate-y-0.5">
+          <span class="relative flex items-center justify-center flex-shrink-0">
+            <span class="absolute -inset-1 rounded-full bg-[#1E261E]/25 animate-ping"></span>
+            <svg class="relative w-3.5 h-3.5 text-[#354839]" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+            </svg>
+          </span>
+          <span class="flex flex-col text-left leading-tight">
+            <span class="text-[9.5px] sm:text-[11px] font-sans font-bold tracking-[0.08em] uppercase text-[#1E261E]">
+              Sea Hills Resort
+            </span>
+            <span class="text-[8.5px] sm:text-[9.5px] font-sans font-medium tracking-[0.06em] text-[#333B32]">
+              Havelock <span class="hidden lg:inline">· Swaraj Dweep</span>
+            </span>
+          </span>
+        </div>
+        <div class="w-[1.5px] h-3 sm:h-5 bg-gradient-to-b from-[#354839] to-transparent"></div>
+        <span class="w-2 h-2 rounded-full bg-[#354839] ring-4 ring-[#FFFFFF]/70 shadow-sm"></span>
+      </a>
+
+      <!-- Subtle Progress Track Inside Bottom Edge -->
+      <div class="absolute inset-x-4 sm:inset-x-7 bottom-2.5 sm:bottom-3.5 z-20 flex items-center justify-between gap-4 text-[#FFFFFF] text-[9.5px] sm:text-[10px] tracking-[0.2em] uppercase select-none">
+        <span class="flex items-center gap-1.5 font-semibold text-[#E7E1D6] whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
+          <span>Port Blair</span>
+        </span>
+
+        <div class="flex-1 max-w-md h-[3px] bg-[#FFFFFF]/25 rounded-full overflow-hidden">
+          <div id="dest-progress-bar" class="h-full bg-[#354839] rounded-full" style="width: 5%;"></div>
+        </div>
+
+        <span class="flex items-center gap-1.5 font-semibold text-[#E7E1D6] whitespace-nowrap">
+          <span>Havelock</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
+        </span>
+      </div>
+    </div>
+
+    <!-- TWO COASTAL PHOTO SANCTUARY CARDS (COMPACT HORIZONTAL SPLIT) -->
+    <div class="relative z-30 w-full max-w-[1160px] grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mt-4">
+
+      <!-- CARD 1: SEA HILLS PORT BLAIR HOTEL -->
+      <article
+        id="card-port-blair"
+        data-href="/port-blair"
+        class="group/port relative overflow-hidden rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] shadow-[0_10px_30px_rgba(23,43,66,0.08)] hover:shadow-[0_22px_50px_rgba(165,138,97,0.28)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col sm:flex-row items-stretch cursor-pointer"
+      >
+        <!-- Hover Sheen Sweep -->
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 z-20 bg-gradient-to-r from-transparent via-[#354839]/25 to-transparent skew-x-[-20deg] translate-x-[-140%] group-hover/port:translate-x-[460%] transition-transform duration-700 ease-out"
+        ></span>
+        <!-- Property Photo Left -->
+        <div class="relative w-full sm:w-44 lg:w-48 h-40 sm:h-auto shrink-0 overflow-hidden bg-[#1E261E]">
+          <img
+            src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774717/sea-hills-andaman/images/about-port-blair.jpg"
+            alt="Sea Hills Hotel Port Blair Sri Vijaya Puram"
+            loading="lazy"
+            class="w-full h-full object-cover object-center group-hover/port:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/85 via-[#1E261E]/20 to-transparent"></div>
+          <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/90 backdrop-blur-sm border border-[#354839]/60 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
+            21 Suites
+          </span>
+          <span class="absolute bottom-2.5 left-3 right-3 text-[10px] uppercase tracking-[0.16em] text-[#D6CFC2] font-semibold">
+            3.9 km · Airport
+          </span>
+        </div>
+
+        <!-- Editorial Content Right -->
+        <div class="p-4 sm:p-5 flex flex-col justify-between gap-2.5 flex-1 min-w-0">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
+                Sri Vijaya Puram &bull; Harbor
+              </span>
+              <span class="text-[10px] text-[#6D756A] font-medium">269–452 sq. ft.</span>
+            </div>
+
+            <h3 class="font-cormorant font-semibold text-2xl text-[#1E261E] group-hover/port:text-[#354839] leading-tight transition-colors">
+              Sea Hills Hotel Port Blair
+            </h3>
+
+            <p class="text-xs text-[#333B32] leading-relaxed line-clamp-2">
+              Bathtub rooms &amp; VIP sea-view suites with Cleopatra dining, Anubis Rooftop Bar &amp; pool—minutes from Cellular Jail &amp; Jetty.
+            </p>
+          </div>
+
+          <div class="pt-2 border-t border-[#C4BAA8]/80 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#1E261E] group-hover/port:text-[#354839] transition-colors">
+              Explore Port Blair &rarr;
+            </span>
+            <a
+              href="#book-now"
+              class="inline-flex items-center gap-1.5 bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] text-[10px] font-semibold tracking-[0.14em] uppercase px-4 py-1.5 rounded-full transition-colors no-underline shrink-0"
+            >
+              <span>Book Now</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: SEA HILLS HAVELOCK RESORT -->
+      <article
+        id="card-havelock"
+        data-href="/havelock"
+        class="group/havelock relative overflow-hidden rounded-2xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 hover:border-[#354839] shadow-[0_12px_34px_rgba(23,43,66,0.18)] hover:shadow-[0_24px_54px_rgba(165,138,97,0.34)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col sm:flex-row items-stretch cursor-pointer"
+      >
+        <!-- Hover Sheen Sweep -->
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 z-20 bg-gradient-to-r from-transparent via-[#354839]/30 to-transparent skew-x-[-20deg] translate-x-[-140%] group-hover/havelock:translate-x-[460%] transition-transform duration-700 ease-out"
+        ></span>
+        <!-- Property Photo Left -->
+        <div class="relative w-full sm:w-44 lg:w-48 h-40 sm:h-auto shrink-0 overflow-hidden bg-[#141A14]">
+          <img
+            src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
+            alt="Sea Hills Resort Havelock Swaraj Dweep"
+            loading="lazy"
+            class="w-full h-full object-cover object-center group-hover/havelock:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/85 via-[#1E261E]/20 to-transparent"></div>
+          <span class="absolute top-3 left-3 rounded-full bg-[#354839] px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
+            40 Rooms
+          </span>
+          <span class="absolute bottom-2.5 left-3 right-3 text-[10px] uppercase tracking-[0.16em] text-[#D6CFC2] font-semibold">
+            1.5 hr · Ferry
+          </span>
+        </div>
+
+        <!-- Editorial Content Right -->
+        <div class="p-4 sm:p-5 flex flex-col justify-between gap-2.5 flex-1 min-w-0">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-[#EDE4D8] font-semibold">
+                Swaraj Dweep &bull; Rainforest
+              </span>
+              <span class="text-[10px] text-[#D6CFC2]/80 font-medium">All 410 sq. ft.</span>
+            </div>
+
+            <h3 class="font-cormorant font-semibold text-2xl text-[#FFFFFF] group-hover/havelock:text-[#EDE4D8] leading-tight transition-colors">
+              Sea Hills Resort Havelock
+            </h3>
+
+            <p class="text-xs text-[#D6CFC2] leading-relaxed line-clamp-2">
+              Bamboo Saa &amp; La Bougainvillea bathtub rooms, Kramuka Forest dining, Zriya hall &amp; pool near Radhanagar &amp; Elephant Beach.
+            </p>
+          </div>
+
+          <div class="pt-2 border-t border-[#FFFFFF]/15 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D6CFC2] group-hover/havelock:text-[#EDE4D8] transition-colors">
+              Explore Havelock &rarr;
+            </span>
+            <a
+              href="#book-now"
+              class="inline-flex items-center gap-1.5 bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] text-[10px] font-semibold tracking-[0.14em] uppercase px-4 py-1.5 rounded-full transition-colors no-underline shrink-0"
+            >
+              <span>Book Now</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  function initDestinationScrolly() {
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    const section = document.getElementById('destinations-section');
+    const canvas = document.getElementById('dest-canvas') as HTMLCanvasElement | null;
+    const fallbackImg = document.getElementById('dest-fallback') as HTMLImageElement | null;
+    const progressBar = document.getElementById('dest-progress-bar');
+    const statusText = document.getElementById('ferry-status-text');
+    const portCard = document.getElementById('card-port-blair');
+    const havelockCard = document.getElementById('card-havelock');
+    const pinPortBlair = document.getElementById('pin-port-blair');
+    const pinHavelock = document.getElementById('pin-havelock');
+    const stageFrame = document.getElementById('dest-stage-frame');
+    const headerEl = section?.querySelector('header');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!section) return;
+
+    // Staggered Luxury Entrance Reveal (Desktop & Mobile)
+    if (!reducedMotion) {
+      const revealTargets = [headerEl, stageFrame, portCard, havelockCard].filter(Boolean);
+      if (revealTargets.length) {
+        gsap.fromTo(
+          revealTargets,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.12,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 80%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      // Staggered Inner Content Reveal for Easy Scanning on Each Card
+      [portCard, havelockCard].forEach((card, idx) => {
+        if (!card) return;
+        const innerItems = card.querySelectorAll('h3, p, a, span');
+        gsap.fromTo(
+          innerItems,
+          { opacity: 0, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.035,
+            delay: 0.18 + idx * 0.12,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 78%',
+              once: true,
+            },
+          }
+        );
+      });
+
+      // Gentle Floating Motion on Island Map Pins
+      if (pinPortBlair) {
+        gsap.to(pinPortBlair, {
+          y: -5,
+          duration: 2.4,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      }
+      if (pinHavelock) {
+        gsap.to(pinHavelock, {
+          y: -5,
+          duration: 2.6,
+          delay: 0.6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      }
+
+      // Guided Card Spotlight & Interactive Hover Elevation (helps customers focus on one card at a time)
+      const spotlightClasses = ['ring-2', 'ring-[#354839]', 'border-[#1E261E]', 'shadow-[0_18px_42px_rgba(23,43,66,0.14)]'];
+      let cardHoverPaused = false;
+      let currentFocus: 'portblair' | 'havelock' = 'portblair';
+
+      const applyCardFocus = (target: 'portblair' | 'havelock') => {
+        currentFocus = target;
+        const activeEl = target === 'portblair' ? portCard : havelockCard;
+        const idleEl = target === 'portblair' ? havelockCard : portCard;
+
+        if (activeEl) {
+          activeEl.classList.add(...spotlightClasses);
+          gsap.to(activeEl, { y: -4, scale: 1.015, opacity: 1, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
+        }
+        if (idleEl) {
+          idleEl.classList.remove(...spotlightClasses);
+          gsap.to(idleEl, { y: 0, scale: 1, opacity: 0.94, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
+        }
+      };
+
+      const bindCardInteraction = (card: HTMLElement | null, key: 'portblair' | 'havelock') => {
+        if (!card) return;
+        card.addEventListener('mouseenter', () => {
+          cardHoverPaused = true;
+          applyCardFocus(key);
+          gsap.to(card, { y: -6, scale: 1.02, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+        });
+        card.addEventListener('mouseleave', () => {
+          cardHoverPaused = false;
+          gsap.to(card, { y: -4, scale: 1.015, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+        });
+      };
+
+      bindCardInteraction(portCard, 'portblair');
+      bindCardInteraction(havelockCard, 'havelock');
+
+      [portCard, havelockCard].forEach((card) => {
+        card?.addEventListener('click', (e) => {
+          const target = e.target as HTMLElement | null;
+          if (target?.closest('a')) return;
+          const href = card.getAttribute('data-href');
+          if (href) window.location.href = href;
+        });
+      });
+
+      pinPortBlair?.addEventListener('click', () => applyCardFocus('portblair'));
+      pinHavelock?.addEventListener('click', () => applyCardFocus('havelock'));
+
+      applyCardFocus('portblair');
+      window.setInterval(() => {
+        if (cardHoverPaused || document.hidden) return;
+        applyCardFocus(currentFocus === 'portblair' ? 'havelock' : 'portblair');
+      }, 3800);
+    }
+
+    // Mobile (< 768px): skip heavy frame preloading
+    if (window.innerWidth < 768) {
+      return;
+    }
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) return;
+
+    let FRAME_URLS: string[] = [];
+    try {
+      FRAME_URLS = JSON.parse(section.dataset.frames || '[]');
+    } catch {
+      FRAME_URLS = [];
+    }
+    const TOTAL_FRAMES = FRAME_URLS.length || 61;
+    const frameUrl = (i: number) =>
+      FRAME_URLS[i] || `/frames/Destination/frame_${String(i + 1).padStart(4, '0')}.webp`;
+
+    const frames: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
+    let lastDrawn = -1;
+    let initialDrawComplete = false;
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || 1160;
+      const h = canvas.clientHeight || 652;
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      if (lastDrawn >= 0) draw(lastDrawn);
+    }
+
+    function draw(idx: number) {
+      if (!ctx || !canvas) return;
+      let img = frames[idx];
+      if (!img || !img.complete || img.naturalWidth === 0) {
+        for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+          if (idx - offset >= 0 && frames[idx - offset]?.complete) {
+            img = frames[idx - offset];
+            break;
+          }
+          if (idx + offset < TOTAL_FRAMES && frames[idx + offset]?.complete) {
+            img = frames[idx + offset];
+            break;
+          }
+        }
+      }
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+
+      const scale = Math.max(cw / iw, ch / ih);
+      const nw = iw * scale;
+      const nh = ih * scale;
+      const x = (cw - nw) / 2;
+      const y = (ch - nh) / 2;
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, x, y, nw, nh);
+      lastDrawn = idx;
+
+      if (!initialDrawComplete) {
+        initialDrawComplete = true;
+        if (fallbackImg) fallbackImg.style.opacity = '0';
+      }
+    }
+
+    function loadFrame(i: number): Promise<void> {
+      return new Promise((resolve) => {
+        if (frames[i]) return resolve();
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = frameUrl(i);
+        img.onload = () => {
+          frames[i] = img;
+          const current = Math.round(frameTracker.frame);
+          if (Math.abs(i - current) <= 1) {
+            draw(current);
+          }
+          resolve();
+        };
+        img.onerror = () => resolve();
+      });
+    }
+
+    async function preloadFrames() {
+      await loadFrame(0);
+      draw(0);
+
+      const milestones = [
+        0,
+        Math.round((TOTAL_FRAMES - 1) * 0.25),
+        Math.round((TOTAL_FRAMES - 1) * 0.5),
+        Math.round((TOTAL_FRAMES - 1) * 0.75),
+        TOTAL_FRAMES - 1
+      ];
+      milestones.forEach((idx) => loadFrame(idx));
+
+      for (let i = 1; i <= Math.min(12, TOTAL_FRAMES - 1); i++) {
+        loadFrame(i);
+      }
+
+      const remaining: number[] = [];
+      for (let i = 13; i < TOTAL_FRAMES; i++) {
+        if (!frames[i] && !milestones.includes(i)) remaining.push(i);
+      }
+      for (let i = 0; i < remaining.length; i += 8) {
+        const batch = remaining.slice(i, i + 8);
+        await Promise.all(batch.map((idx) => loadFrame(idx)));
+      }
+      ScrollTrigger.refresh();
+    }
+
+    const frameTracker = { frame: 0 };
+
+    // Left-to-right & right-to-left card entrance on scroll
+    if (portCard && havelockCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(
+        portCard,
+        { x: -64, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 78%',
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        havelockCard,
+        { x: 64, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 78%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    // Butter-smooth 1:1 scrub (eliminates double-smoothing sticking with Lenis)
+    gsap.to(frameTracker, {
+      frame: TOTAL_FRAMES - 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: true,
+        onUpdate: (self) => {
+          const current = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(frameTracker.frame)));
+          if (current !== lastDrawn) {
+            draw(current);
+          }
+
+          const progress = self.progress;
+
+          if (progressBar) {
+            progressBar.style.width = `${Math.max(5, progress * 100)}%`;
+          }
+
+          if (statusText) {
+            const activeCardClasses = [
+              'ring-2',
+              'ring-[#354839]',
+              'border-[#354839]',
+              'shadow-[0_0_32px_rgba(165,138,97,0.45)]',
+              '-translate-y-1',
+            ];
+            if (progress < 0.35) {
+              statusText.textContent = 'Departing Port Blair Harbor · Boarding Sea Hills Ferry';
+              portCard?.classList.add(...activeCardClasses);
+              portCard?.classList.remove('opacity-80');
+              havelockCard?.classList.remove(...activeCardClasses);
+              havelockCard?.classList.add('opacity-80');
+              if (pinPortBlair && pinHavelock) {
+                gsap.to(pinPortBlair, { scale: 1.08, duration: 0.3, overwrite: 'auto' });
+                gsap.to(pinHavelock, { scale: 0.96, duration: 0.3, overwrite: 'auto' });
+              }
+            } else if (progress < 0.7) {
+              statusText.textContent = 'Cruising Across Emerald Andaman Waters · 90 Min Scenic Voyage';
+              portCard?.classList.remove(...activeCardClasses, 'opacity-80');
+              havelockCard?.classList.remove(...activeCardClasses, 'opacity-80');
+              if (pinPortBlair && pinHavelock) {
+                gsap.to([pinPortBlair, pinHavelock], { scale: 1, duration: 0.3, overwrite: 'auto' });
+              }
+            } else {
+              statusText.textContent = 'Arriving at Havelock Island · Pristine Beachside Cove';
+              portCard?.classList.remove(...activeCardClasses);
+              portCard?.classList.add('opacity-80');
+              havelockCard?.classList.add(...activeCardClasses);
+              havelockCard?.classList.remove('opacity-80');
+              if (pinPortBlair && pinHavelock) {
+                gsap.to(pinPortBlair, { scale: 0.96, duration: 0.3, overwrite: 'auto' });
+                gsap.to(pinHavelock, { scale: 1.08, duration: 0.3, overwrite: 'auto' });
+              }
+            }
+          }
+        }
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    resizeCanvas();
+
+    // Load frame 0 immediately; defer remaining frames until approaching Section 2 so Hero stays 60fps
+    loadFrame(0).then(() => draw(0));
+    let preloaded = false;
+    const startPreload = () => {
+      if (preloaded) return;
+      preloaded = true;
+      preloadFrames();
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            startPreload();
+            io.disconnect();
+          }
+        },
+        { rootMargin: '1200px 0px' }
+      );
+      io.observe(section);
+    } else {
+      startPreload();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDestinationScrolly);
+  } else {
+    initDestinationScrolly();
+  }
+</script>

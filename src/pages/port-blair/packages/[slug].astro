@@ -1,0 +1,509 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import {
+  portBlairPackages,
+  type PortBlairHolidayPackage,
+} from '../../../data/portBlairExperiences';
+import { portBlairBookingUrl } from '../../../data/portBlairRooms';
+
+export function getStaticPaths() {
+  return portBlairPackages.map((pkg) => ({
+    params: { slug: pkg.slug },
+    props: { pkg },
+  }));
+}
+
+interface Props {
+  pkg: PortBlairHolidayPackage;
+}
+
+const { pkg } = Astro.props;
+const otherPackages = portBlairPackages.filter((p) => p.slug !== pkg.slug).slice(0, 3);
+const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
+---
+
+<Layout
+  title={`${pkg.title} (${pkg.duration}) | Sea Hills Port Blair Packages`}
+  description={`${pkg.title} (${pkg.nightsBreakdown}) at Sea Hills Hotels, Sri Vijaya Puram (Port Blair) — ${pkg.priceTwoAdults} for 2 adults including GST.`}
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen">
+    <!-- Full-Bleed Cinematic Panorama Hero -->
+    <section class="relative w-full h-[360px] sm:h-[440px] lg:h-[480px] overflow-hidden bg-[#1E261E]">
+      <img
+        src={pkg.image}
+        alt={pkg.title}
+        class="w-full h-full object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0"
+        style="background: linear-gradient(180deg, rgba(20, 26, 20, 0.56) 0%, rgba(20, 26, 20, 0.18) 48%, rgba(20, 26, 20, 0.60) 100%);"
+      ></div>
+    </section>
+
+    <!-- Floating Editorial Dock Card Bridging Hero & Body -->
+    <section class="relative z-20 -mt-28 sm:-mt-32 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-xl p-6 sm:p-8 lg:p-10 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+          <div class="space-y-3.5 max-w-3xl">
+            <nav aria-label="Breadcrumb" class="text-xs text-[#6D756A] flex flex-wrap items-center gap-2">
+              <a href="/" class="hover:text-[#354839] transition-colors no-underline">Home</a>
+              <span>/</span>
+              <a href="/port-blair" class="hover:text-[#354839] transition-colors no-underline">Port Blair</a>
+              <span>/</span>
+              <a href="/port-blair/packages" class="hover:text-[#354839] transition-colors no-underline">Packages</a>
+              <span>/</span>
+              <span class="text-[#1E261E] font-semibold">{pkg.title}</span>
+            </nav>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#354839] text-[#FFFFFF] text-[10.5px] font-semibold uppercase tracking-[0.16em] px-3.5 py-1">
+                <span>&#9733;</span>
+                <span>{pkg.badge}</span>
+              </span>
+              <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] text-[#1E261E] text-[10.5px] font-semibold uppercase tracking-[0.14em] px-3.5 py-1">
+                {pkg.category}
+              </span>
+            </div>
+
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#1E261E] leading-[1.04]">
+              {pkg.title}
+            </h1>
+
+            <p class="text-sm sm:text-base text-[#333B32] leading-relaxed">
+              {pkg.portBlairHighlights}
+            </p>
+          </div>
+
+          <!-- Top-Right Quick Action & Starting Price -->
+          <div class="lg:text-right flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-4 flex-shrink-0 rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-5 lg:min-w-[270px]">
+            <div>
+              <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
+                2 Adults &bull; CP Plan (Incl. GST)
+              </p>
+              <p class="font-cormorant text-4xl font-semibold text-[#1E261E] mt-0.5">
+                {pkg.priceTwoAdults}/-
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <a
+                href={portBlairBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+              >
+                <span>Book Now</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                href="/port-blair/packages"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#C4BAA8] bg-[#FFFFFF] hover:border-[#354839] text-[#1E261E] px-4 py-2.5 text-xs font-semibold transition-colors no-underline"
+              >
+                <span>&larr; All</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Route & Key Metrics Strip inside Dock -->
+        <div class="pt-5 border-t border-[#C4BAA8] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10.5px] uppercase tracking-[0.18em] text-[#6D756A] font-semibold mr-1">
+              Route:
+            </span>
+            {routeStops.map((stop, idx) => (
+              <Fragment>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-xs font-semibold text-[#1E261E]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
+                  {stop}
+                </span>
+                {idx < routeStops.length - 1 && (
+                  <span class="text-[#354839] text-xs font-bold">&rarr;</span>
+                )}
+              </Fragment>
+            ))}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#1E261E]">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
+              {pkg.duration}
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
+              {pkg.portBlairNights}
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
+              AC Private Ferry
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Details Grid: Itinerary Left + Pricing & Inclusions Right -->
+    <section id="itinerary-start" class="py-8 sm:py-12 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Animated Ferry Day-by-Day Itinerary -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-10 shadow-sm space-y-7">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#C4BAA8] pb-5">
+              <div>
+                <p class="text-xs uppercase tracking-[0.26em] text-[#354839] font-semibold">
+                  Day-by-Day Schedule
+                </p>
+                <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">
+                  Package Itinerary
+                </h2>
+              </div>
+              <span class="inline-flex items-center gap-2 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3.5 py-1.5 text-xs font-semibold text-[#1E261E] self-start sm:self-auto">
+                <span class="w-2 h-2 rounded-full bg-[#354839] animate-pulse"></span>
+                Scroll to sail day-by-day
+              </span>
+            </div>
+
+            <!-- Sea-Route Ferry Timeline -->
+            <div class="relative pl-12 sm:pl-16" data-itinerary-timeline>
+              <!-- Base Sea-Route Rail -->
+              <div
+                aria-hidden="true"
+                class="absolute left-[21px] sm:left-[25px] top-4 bottom-4 w-[2px] border-l-2 border-dashed border-[#C4BAA8]"
+              ></div>
+
+              <!-- Animated Progress Fill -->
+              <div
+                aria-hidden="true"
+                data-itinerary-fill
+                class="absolute left-[21px] sm:left-[25px] top-4 w-[3px] -ml-[0.5px] rounded-full bg-gradient-to-b from-[#354839] to-[#1E261E] transition-[height] duration-150 ease-out"
+                style="height: 0px;"
+              ></div>
+
+              <!-- Moving Ferry Marker -->
+              <div
+                aria-hidden="true"
+                data-ferry-marker
+                class="absolute left-0 sm:left-[4px] top-2 z-20 w-11 h-11 rounded-full bg-[#1E261E] border-2 border-[#354839] shadow-lg flex items-center justify-center text-[#E7E1D6] will-change-transform"
+                style="transform: translateY(0px);"
+              >
+                <svg class="w-5 h-5 ferry-bob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                  <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76" />
+                  <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
+                  <path d="M12 10v4" />
+                  <path d="M12 2v3" />
+                </svg>
+              </div>
+
+              <!-- Day Steps -->
+              <div class="space-y-6">
+                {pkg.itinerary.map((step, index) => (
+                  <article
+                    data-itinerary-step
+                    data-step-index={index}
+                    class="itinerary-step relative rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-5 sm:p-6 space-y-3 transition-all duration-500"
+                  >
+                    <!-- Milestone Dot on Rail -->
+                    <span
+                      aria-hidden="true"
+                      data-step-dot
+                      class="absolute -left-[35px] sm:-left-[47px] top-6 w-4 h-4 rounded-full bg-[#FFFFFF] border-2 border-[#C4BAA8] transition-all duration-300"
+                    ></span>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E261E] text-[#FFFFFF] text-[11px] font-mono font-semibold uppercase tracking-widest">
+                        {step.day}
+                      </span>
+                      {step.routeTag && (
+                        <span class="text-xs font-semibold text-[#354839] tracking-wide">
+                          {step.routeTag}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 class="font-cormorant text-2xl sm:text-[27px] font-semibold text-[#1E261E] leading-snug">
+                      {step.title}
+                    </h3>
+
+                    {step.timings && step.timings.length > 0 && (
+                      <div class="flex flex-wrap gap-2 pt-0.5">
+                        {step.timings.map((time) => (
+                          <span class="inline-flex items-center gap-1.5 rounded-md bg-[#FFFFFF] border border-[#C4BAA8] px-3 py-1 text-xs font-medium text-[#1E261E]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
+                            {time}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+                      {step.detail}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotels Where This Deal Applies -->
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+                Accommodation Included
+              </p>
+              <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] mt-0.5">
+                Hotels &amp; Room Categories
+              </h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {pkg.hotels.map((hotel) => (
+                <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
+                  <p class="text-xs font-semibold text-[#1E261E]">{hotel.name}</p>
+                  <p class="text-xs text-[#354839] font-medium">{hotel.room}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Exclusions & Booking Terms -->
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="space-y-2.5">
+              <h2 class="font-cormorant text-2xl font-semibold text-[#1E261E]">
+                Package Exclusions
+              </h2>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                {pkg.exclusions.map((exc) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#354839] font-bold mt-0.5">&times;</span>
+                    <span>{exc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-[#C4BAA8] space-y-2.5">
+              <h2 class="font-cormorant text-2xl font-semibold text-[#1E261E]">
+                Booking, Peak Season &amp; Ferry Terms
+              </h2>
+              <ul class="space-y-2 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                <li>• <strong>Payment Terms:</strong> 50% advance payment to confirm; remaining 50% balance cleared on arrival (UPI, Debit/Credit Cards, Bank Transfer).</li>
+                <li>• <strong>Peak Season:</strong> Compulsory peak season charges from <strong>15th Dec to 15th Jan</strong> and compulsory Christmas Eve / New Year’s Eve dinner supplements apply directly at the hotel.</li>
+                <li>• <strong>Private Ferry Policy:</strong> Package rates cover base-category AC private ferry seats (higher category upgrade payable on arrival if base is sold out; Govt ferry fallback if private ferry is non-operational).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Pricing Card + Inclusions -->
+        <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="rounded-xl bg-[#1E261E] text-[#FFFFFF] p-5 flex items-center justify-between">
+              <div>
+                <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#354839] font-semibold">
+                  2 Adults · CP Plan
+                </p>
+                <p class="text-xs text-[#D6CFC2]">Rates Including GST</p>
+              </div>
+              <p class="font-cormorant text-4xl font-semibold">
+                {pkg.priceTwoAdults}/-
+              </p>
+            </div>
+
+            <div class="divide-y divide-[#C4BAA8] text-xs sm:text-sm">
+              <div class="py-2.5 flex items-center justify-between">
+                <span class="text-[#6D756A]">Port Blair Stay</span>
+                <span class="font-semibold text-[#1E261E]">{pkg.portBlairNights}</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between">
+                <span class="text-[#6D756A]">Extra Adult (&gt;12 yrs)</span>
+                <span class="font-semibold text-[#1E261E]">{pkg.extraAdult}</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between">
+                <span class="text-[#6D756A]">Extra Child (6–12 yrs)</span>
+                <span class="font-semibold text-[#1E261E]">{pkg.child6to12}</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between">
+                <span class="text-[#6D756A]">Extra Child (2–5 yrs)</span>
+                <span class="font-semibold text-[#1E261E]">{pkg.child2to5}</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-[#C4BAA8]">
+              <h3 class="font-cormorant text-xl font-semibold text-[#1E261E]">
+                Package Inclusions
+              </h3>
+              <ul class="space-y-1.5">
+                {pkg.inclusions.map((inc) => (
+                  <li class="flex items-start gap-2 text-xs text-[#333B32]">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#354839] flex-shrink-0"></span>
+                    <span>{inc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <a
+              href={portBlairBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-sm"
+            >
+              <span>Book / Enquire Now</span>
+              <span>→</span>
+            </a>
+
+            <p class="text-center text-xs text-[#6D756A] leading-relaxed">
+              Reservation Desk: <strong>+91 99332 80806</strong> &bull; +91 80729 34782 &bull; +91 98401 83047
+              <span class="block mt-0.5">reservation@seahillshotels.com</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other Packages -->
+    <section class="py-12 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
+      <div class="max-w-[1220px] mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <h2 class="font-cormorant text-3xl font-semibold text-[#1E261E]">
+            Explore More Packages
+          </h2>
+          <a
+            href="/port-blair/packages"
+            class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] no-underline"
+          >
+            View All 7 Packages →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {otherPackages.map((other) => (
+            <a
+              href={`/port-blair/packages/${other.slug}`}
+              class="rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:shadow-lg transition-all flex flex-col justify-between group no-underline"
+            >
+              <div>
+                <div class="aspect-[16/10] bg-[#D6CFC2] overflow-hidden relative">
+                  <img
+                    src={other.image}
+                    alt={other.title}
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span class="absolute top-3 left-3 rounded-full bg-[#354839] text-[#FFFFFF] text-[10px] font-semibold px-2.5 py-0.5">
+                    {other.duration}
+                  </span>
+                </div>
+                <div class="p-4">
+                  <h3 class="font-cormorant text-xl font-semibold text-[#1E261E]">{other.title}</h3>
+                  <p class="text-xs text-[#6D756A] mt-0.5">{other.nightsBreakdown}</p>
+                </div>
+              </div>
+              <div class="px-4 pb-4 flex items-center justify-between">
+                <span class="font-cormorant text-xl font-semibold text-[#1E261E]">{other.priceTwoAdults}/-</span>
+                <span class="text-xs font-semibold text-[#354839] group-hover:text-[#1E261E]">View Details →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  @keyframes ferryBob {
+    0%, 100% {
+      transform: translateY(0px) rotate(-2deg);
+    }
+    50% {
+      transform: translateY(-2px) rotate(2deg);
+    }
+  }
+
+  .ferry-bob {
+    animation: ferryBob 2.4s ease-in-out infinite;
+  }
+
+  .itinerary-step {
+    opacity: 0.72;
+    transform: translateY(8px);
+  }
+
+  .itinerary-step.is-active {
+    opacity: 1;
+    transform: translateY(0px);
+    border-color: #354839;
+    box-shadow: 0 10px 26px -12px rgba(20, 26, 20, 0.16);
+  }
+
+  .itinerary-step.is-active [data-step-dot] {
+    background-color: #354839;
+    border-color: #1E261E;
+    transform: scale(1.2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ferry-bob {
+      animation: none;
+    }
+    .itinerary-step {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const timeline = document.querySelector<HTMLElement>('[data-itinerary-timeline]');
+    const fill = document.querySelector<HTMLElement>('[data-itinerary-fill]');
+    const ferry = document.querySelector<HTMLElement>('[data-ferry-marker]');
+    const steps = Array.from(document.querySelectorAll<HTMLElement>('[data-itinerary-step]'));
+
+    if (!timeline || !fill || !ferry || !steps.length) return;
+
+    // Activate Day 01 immediately so the top card is crisp on load
+    steps[0].classList.add('is-active');
+
+    let ticking = false;
+
+    const updateTimeline = () => {
+      ticking = false;
+      const rect = timeline.getBoundingClientRect();
+      const viewportTrigger = window.innerHeight * 0.48;
+
+      const totalTravel = Math.max(1, timeline.offsetHeight - 44);
+      const rawProgress = (viewportTrigger - rect.top) / Math.max(1, rect.height - 40);
+      const progress = Math.min(1, Math.max(0, rawProgress));
+
+      const ferryY = Math.round(progress * totalTravel);
+      ferry.style.transform = `translateY(${ferryY}px)`;
+      fill.style.height = `${Math.max(0, ferryY + 12)}px`;
+
+      steps.forEach((step, idx) => {
+        const stepRect = step.getBoundingClientRect();
+        const reached = idx === 0 || stepRect.top <= viewportTrigger + 80;
+        step.classList.toggle('is-active', reached);
+      });
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateTimeline);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateTimeline();
+  });
+</script>

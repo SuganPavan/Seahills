@@ -1,0 +1,193 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const bookingUrl = 'https://letsbook.me/booking/seahillsresorthavelock';
+const whatsappUrl =
+  'https://wa.me/919932088851?text=Hello%20Sea%20Hills%20Resort%20Havelock%2C%20I%20would%20like%20to%20reserve%20a%20table%20or%20candlelight%20dinner%20at%20Kramuka.';
+
+const mealTimings = [
+  { meal: 'Breakfast', time: '7:30 AM – 9:30 AM', format: 'Wholesome Buffet Spread' },
+  { meal: 'Lunch', time: '12:00 PM – 3:00 PM', format: 'À La Carte & Buffet Selections' },
+  { meal: 'Dinner', time: '7:30 PM – 10:00 PM', format: 'À La Carte & Buffet Selections' },
+  { meal: 'In-Room Dining', time: '7:30 AM – 10:00 PM', format: 'Private Balcony & Room Service' },
+];
+
+const experiences = [
+  {
+    num: '01',
+    title: 'Kramuka Forest-Themed Dining',
+    desc: 'Our signature 60-seat restaurant blends coastal island charm with refined culinary craft—serving Indian classics and Chinese favourites.',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775083/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_3.jpg'),
+    alt: 'Kramuka Forest-Themed Dining Room at Sea Hills Resort Havelock',
+  },
+  {
+    num: '02',
+    title: 'Poolside & Starlit Candlelight Dinners',
+    desc: 'Pre-book an intimate candle-lit table beside the pool or beneath Havelock’s starlit canopy for honeymoons and anniversaries.',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775032/sea-hills-andaman/images/Havelock/Candle_Light_Dinner/CLD_1.jpg'),
+    alt: 'Poolside Candlelight Dinner Setup at Sea Hills Resort Havelock',
+  },
+  {
+    num: '03',
+    title: 'Birthday & Private Celebrations',
+    desc: 'Custom celebration cakes, curated multi-course menus, and personalized table styling arranged by our hospitality team.',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775003/sea-hills-andaman/images/Havelock/birthday-celebration.jpg',
+    alt: 'Birthday and Private Celebration Table Decor at Sea Hills Havelock',
+  },
+  {
+    num: '04',
+    title: 'Upcoming Bar Lounge (Coming Soon)',
+    desc: 'An exclusive resort bar experience is coming soon to complement Kramuka’s evening dining.',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775051/sea-hills-andaman/images/Havelock/Common_Area/Bar_2.jpg'),
+    alt: 'Outdoor Bar Lounge Pavilion at Sea Hills Resort Havelock',
+  },
+];
+---
+
+<Layout
+  title="Kramuka Dining | Sea Hills Resort Swaraj Dweep (Havelock)"
+  description="Experience forest-themed multi-cuisine dining at Kramuka Restaurant (60-guest capacity), poolside candlelight dinners, and in-room dining at Sea Hills Resort, Havelock Island."
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+    <!-- Split Editorial Hero -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-16 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
+      <div class="max-w-[1320px] mx-auto">
+        <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <a href="/havelock" class="hover:text-[#EDE4D8] transition-colors no-underline">Havelock</a>
+          <span>/</span>
+          <span class="text-[#EDE4D8] font-semibold">Dining</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="rounded-full bg-[#354839] text-[#FFFFFF] text-[10.5px] font-semibold uppercase tracking-[0.16em] px-3.5 py-1">
+                Kramuka Restaurant
+              </span>
+              <span class="rounded-full border border-[#D6C7B2]/60/50 text-[#D6CFC2] text-[10.5px] font-semibold uppercase tracking-[0.14em] px-3.5 py-1">
+                60-Guest Capacity
+              </span>
+            </div>
+
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
+              Dining at Sea Hills Havelock
+            </h1>
+
+            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
+              Step into <strong class="text-[#FFFFFF]">Kramuka</strong>—our forest-themed restaurant in Shyam Nagar—for comforting Indian and Chinese cuisine, wholesome breakfast buffets, and romantic poolside candlelight dinners.
+            </p>
+
+            <div class="pt-1 flex flex-wrap gap-3">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+              >
+                <span>Reserve a Table</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                href="/havelock"
+                class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                <span>&larr; Back to Havelock</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden border-2 border-[#D6C7B2]/60/50 shadow-2xl aspect-[16/10] bg-[#141A14]">
+              <img
+                src={encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775082/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_1.jpg')}
+                alt="Kramuka Restaurant at Sea Hills Resort Havelock"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meal Timings Strip -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto space-y-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {mealTimings.map((m) => (
+            <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 shadow-sm space-y-1">
+              <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">{m.meal}</p>
+              <p class="font-cormorant text-2xl font-semibold text-[#1E261E]">{m.time}</p>
+              <p class="text-xs text-[#6D756A]">{m.format}</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Culinary Highlights -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {experiences.map((exp) => (
+            <div class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm flex flex-col">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#1E261E]">
+                <img
+                  src={exp.image}
+                  alt={exp.alt}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute top-3.5 left-3.5 rounded-full bg-[#1E261E]/90 backdrop-blur-sm border border-[#354839]/60 px-3 py-1 font-cormorant text-lg font-semibold text-[#FFFFFF]">
+                  {exp.num}
+                </span>
+              </div>
+              <div class="p-6 sm:p-7 space-y-2 flex-1">
+                <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+                  {exp.title}
+                </h2>
+                <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                  {exp.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-1 text-center md:text-left">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+              Pre-Book Candlelight &amp; Celebrations
+            </p>
+            <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold">
+              Dine Under the Havelock Stars
+            </h2>
+            <p class="text-xs sm:text-sm text-[#D6CFC2]">
+              Pair your stay at Sea Hills Resort with a private poolside dinner or birthday celebration.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 flex-shrink-0">
+            <a
+              href="/havelock/meetings-events"
+              class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              Zriya Events Hall
+            </a>
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              Book Stay &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,756 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const sourceFolders = [
+  {
+    key: '01-hl-candle',
+    island: 'havelock',
+    filter: 'dining',
+    place: 'Havelock Island · Beachside & Poolside Candlelight',
+    title: 'Romantic Candlelight Dining & Evening Bonfire',
+    description:
+      'Private candlelit tables on Shyam Nagar’s tranquil shores and poolside setups with freshly caught Andaman seafood and coastal delicacies.',
+    dir: 'D:\\Sea_shell\\Havelock_CandlelightDinner',
+  },
+  {
+    key: '02-hl-rest',
+    island: 'havelock',
+    filter: 'dining',
+    place: 'Havelock Island · Kramuka Restaurant (50–80 Pax)',
+    title: 'Kramuka — Multi-Cuisine Fine Dining & Zriya Banquet',
+    description:
+      'Kramuka Multi-Cuisine Fine Dining (50–80 Pax) serving Indian, Continental, Chinese & local Andaman flavours, alongside Zriya Banquet Hall (1150 Sq. Ft., up to 80 Pax).',
+    dir: 'D:\\Sea_shell\\Havelock_restarent',
+  },
+  {
+    key: '03-pb-candle',
+    island: 'portblair',
+    filter: 'dining',
+    place: 'Port Blair · Cleopatra Restaurant (30–50 Pax)',
+    title: 'Cleopatra — Egyptian-Heritage Multi-Cuisine Dining',
+    description:
+      'Inspired by Egyptian heritage with friezes & sculpture emboss at Sea Hills Hotel Port Blair (30–50 Pax), convertible into a Conference Hall on request.',
+    dir: 'D:\\Sea_shell\\Candle_light',
+  },
+  {
+    key: '04-pb-bar',
+    island: 'portblair',
+    filter: 'bar',
+    place: 'Port Blair · Anubis Rooftop Lounge Bar',
+    title: 'Anubis Rooftop Lounge Bar — Scenic Port Blair Overview',
+    description:
+      'Rooftop Lounge Bar offering a stunning overview of Port Blair city with premium cocktails, fine spirits, and a relaxing evening ambience.',
+    dir: 'D:\\Sea_shell\\Bar',
+  },
+  {
+    key: '05-pb-rec',
+    island: 'portblair',
+    filter: 'reception',
+    place: 'Sea Hills · Grand Reception, Zriya & Conference',
+    title: '24/7 Concierge, Zriya Banquet & Conference Facilities',
+    description:
+      'Gracious 24/7 Andaman hospitality, Zriya Banquet Hall at Havelock (1150 Sq. Ft. · Theatre 70–80 Pax / Cluster 50–60 Pax), and Port Blair Conference Hall.',
+    dir: 'D:\\Sea_shell\\reception',
+  },
+];
+
+const targetDir = path.join(process.cwd(), 'public', 'images', 'dining-scroll');
+const imageExtRe = /\.(webp|jpe?g|png|avif)$/i;
+
+interface DiningSlide {
+  src: string;
+  island: 'havelock' | 'portblair';
+  filter: 'dining' | 'bar' | 'reception';
+  place: string;
+  title: string;
+  description: string;
+}
+
+let slides: DiningSlide[] = [];
+
+// Curated, interleaved non-repeating sequence across Havelock & Port Blair (excludes duplicate angles & sideways shots)
+const curatedCandidates: DiningSlide[] = [
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774888/sea-hills-andaman/images/dining-scroll/02-hl-rest-01.jpg',
+    island: 'havelock',
+    filter: 'dining',
+    place: 'Swaraj Dweep (Havelock) · Kramuka Restaurant (50–80 Pax)',
+    title: 'Kramuka — Multi-Cuisine Fine Dining & Cane Architecture',
+    description:
+      'High-ceiling island dining hall at Sea Hills Resort Havelock serving Indian, Continental, Chinese, and authentic Andaman coastal delicacies.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774901/sea-hills-andaman/images/dining-scroll/03-pb-candle-02.png',
+    island: 'portblair',
+    filter: 'dining',
+    place: 'Sri Vijaya Puram (Port Blair) · Rooftop Candlelight',
+    title: 'Starlight Canopy & Romantic Rooftop Candlelight Dinner',
+    description:
+      'Private rooftop dining beneath glowing starlight drapes and floral heart arrangements overlooking Port Blair city.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774904/sea-hills-andaman/images/dining-scroll/04-pb-bar-01.png',
+    island: 'portblair',
+    filter: 'bar',
+    place: 'Sri Vijaya Puram (Port Blair) · Anubis Rooftop Lounge Bar',
+    title: 'Anubis Rooftop Lounge Bar — Signature Island Cocktails',
+    description:
+      'Handcrafted cocktails, fine spirits, and Egyptian-inspired lounge aesthetics with a scenic nighttime overview of Port Blair.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774935/sea-hills-andaman/images/dining-scroll/05-pb-rec-03.png',
+    island: 'portblair',
+    filter: 'dining',
+    place: 'Sri Vijaya Puram (Port Blair) · Cleopatra Restaurant (30–50 Pax)',
+    title: 'Cleopatra — Egyptian-Heritage Multi-Cuisine Restaurant',
+    description:
+      'Inspired by ancient Egyptian friezes and sculpted wall reliefs at Sea Hills Hotel Port Blair (30–50 Pax), convertible into a Conference Hall.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774874/sea-hills-andaman/images/dining-scroll/01-hl-candle-05.jpg',
+    island: 'havelock',
+    filter: 'dining',
+    place: 'Swaraj Dweep (Havelock) · Poolside Candlelight',
+    title: 'Poolside Candlelight Dining Under Andaman Skies',
+    description:
+      'Intimate candlelit table setup beside the illuminated outdoor swimming pool and lush tropical palms at Sea Hills Resort Havelock.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774917/sea-hills-andaman/images/dining-scroll/04-pb-bar-04.png',
+    island: 'portblair',
+    filter: 'bar',
+    place: 'Sri Vijaya Puram (Port Blair) · Anubis Scenic Terrace',
+    title: 'Panoramic Bay-View Lounge & Open-Air Terrace',
+    description:
+      'Breezy daytime and sunset lounge seating at Sea Hills Hotel Port Blair framing lush island hills and coastal horizons.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774883/sea-hills-andaman/images/dining-scroll/02-hl-rest-02.jpg',
+    island: 'havelock',
+    filter: 'reception',
+    place: 'Swaraj Dweep (Havelock) · Kramuka & Zriya Hall (1150 Sq. Ft.)',
+    title: 'Sculpted Wicker Chandeliers & Zriya Banquet Hospitality',
+    description:
+      'Artisan woven chandeliers and spacious dining & banquet interiors accommodating up to 80 guests at Sea Hills Resort Havelock.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774902/sea-hills-andaman/images/dining-scroll/03-pb-candle-05.png',
+    island: 'portblair',
+    filter: 'dining',
+    place: 'Sri Vijaya Puram (Port Blair) · Honeymoon Special',
+    title: 'Celebrate Your Moments — Floral Heart Candlelight Alcove',
+    description:
+      'Bespoke honeymoon candlelight dinner with rose-petal hearts, sculpted towel swans, and curated multi-course dining.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774916/sea-hills-andaman/images/dining-scroll/04-pb-bar-02.png',
+    island: 'portblair',
+    filter: 'bar',
+    place: 'Sri Vijaya Puram (Port Blair) · Anubis Spirits Cellar',
+    title: 'Premium Spirits, Vintages & Evening Mixology',
+    description:
+      'Curated international spirits, chilled beverages, and warm evening hospitality at Anubis Rooftop Lounge Bar.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774940/sea-hills-andaman/images/dining-scroll/05-pb-rec-05.png',
+    island: 'portblair',
+    filter: 'reception',
+    place: 'Sea Hills Hotels & Resorts · Gracious Island Hospitality',
+    title: 'Warm Andaman Welcome, Concierge & Fine Table Service',
+    description:
+      'Attentive 24×7 hospitality, personalized dining service, and seamless travel desk assistance across Port Blair and Havelock.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774889/sea-hills-andaman/images/dining-scroll/02-hl-rest-04.jpg',
+    island: 'havelock',
+    filter: 'reception',
+    place: 'Swaraj Dweep (Havelock) · Resort Lounge & Dining',
+    title: 'Contemporary Island Lounge & Group Celebrations',
+    description:
+      'Plush lounge seating and handcrafted terracotta relief wall art designed for relaxed family gatherings and celebrations.',
+  },
+  {
+    src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774953/sea-hills-andaman/images/dining-scroll/05-pb-rec-01.png',
+    island: 'portblair',
+    filter: 'reception',
+    place: 'Sri Vijaya Puram (Port Blair) · Cleopatra & Conference',
+    title: 'Sunlit Pharaonic Dining & Convertible Conference Hall',
+    description:
+      'Expansive window-side seating overlooking Port Blair with full audio-visual conference support for 30–50 guests on request.',
+  },
+];
+
+slides = curatedCandidates.filter((item) => {
+  if (item.src.startsWith('http://') || item.src.startsWith('https://')) return true;
+  const diskPath = path.join(process.cwd(), 'public', item.src.replace(/^\//, ''));
+  return fs.existsSync(diskPath);
+});
+
+if (slides.length === 0) {
+  slides = [
+    {
+      src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774944/sea-hills-andaman/images/facilities/restaurant.jpg',
+      island: 'havelock',
+      filter: 'dining',
+      place: sourceFolders[0].place,
+      title: sourceFolders[0].title,
+      description: sourceFolders[0].description,
+    },
+    {
+      src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774940/sea-hills-andaman/images/facilities/bar.jpg',
+      island: 'portblair',
+      filter: 'bar',
+      place: sourceFolders[3].place,
+      title: sourceFolders[3].title,
+      description: sourceFolders[3].description,
+    },
+    {
+      src: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774942/sea-hills-andaman/images/facilities/pool-bright.jpg',
+      island: 'portblair',
+      filter: 'reception',
+      place: sourceFolders[4].place,
+      title: sourceFolders[4].title,
+      description: sourceFolders[4].description,
+    },
+  ];
+}
+---
+
+<section
+  id="dining-bar-banner"
+  class="relative bg-[#E7E1D6] text-[#333B32] border-t border-[#C4BAA8] py-10 sm:py-14 overflow-hidden"
+  data-slides={JSON.stringify(slides)}
+>
+  <div class="relative w-full flex flex-col justify-center px-3 sm:px-6 lg:px-8">
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto">
+
+      <!-- SECTION HEADING -->
+      <header class="text-center max-w-3xl mx-auto mb-6">
+        <div class="flex items-center justify-center gap-3 sm:gap-5 mb-2">
+          <span class="w-10 sm:w-20 h-[1px] bg-[#354839]"></span>
+          <span class="text-[10.5px] sm:text-xs tracking-[0.28em] uppercase font-sans font-semibold text-[#354839]">
+            Dining · Bar · Reception
+          </span>
+          <span class="w-10 sm:w-20 h-[1px] bg-[#354839]"></span>
+        </div>
+        <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.85rem] font-normal text-[#1E261E] leading-[1.08]">
+          Candlelight, Spirits
+          <span class="italic text-[#354839] font-light"> &amp; Island Hospitality</span>
+        </h2>
+      </header>
+
+      <!-- TOP FILTER BAR: Dining / Bar / Reception + Island Split -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            data-dining-filter="all"
+            class="dining-filter-btn px-3.5 py-1.5 rounded-full text-[10.5px] uppercase tracking-[0.16em] font-semibold border border-[#1E261E] bg-[#1E261E] text-[#FFFFFF] transition-all"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-dining-filter="dining"
+            class="dining-filter-btn px-3.5 py-1.5 rounded-full text-[10.5px] uppercase tracking-[0.16em] font-medium border border-[#C4BAA8] bg-[#FFFFFF] text-[#1E261E] hover:border-[#1E261E] transition-all"
+          >
+            Dining
+          </button>
+          <button
+            type="button"
+            data-dining-filter="bar"
+            class="dining-filter-btn px-3.5 py-1.5 rounded-full text-[10.5px] uppercase tracking-[0.16em] font-medium border border-[#C4BAA8] bg-[#FFFFFF] text-[#1E261E] hover:border-[#1E261E] transition-all"
+          >
+            Bar
+          </button>
+          <button
+            type="button"
+            data-dining-filter="reception"
+            class="dining-filter-btn px-3.5 py-1.5 rounded-full text-[10.5px] uppercase tracking-[0.16em] font-medium border border-[#C4BAA8] bg-[#FFFFFF] text-[#1E261E] hover:border-[#1E261E] transition-all"
+          >
+            Reception
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            data-dining-island="all"
+            class="dining-island-pill px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-semibold border border-[#1E261E] bg-[#1E261E] text-[#FFFFFF] transition-all"
+          >
+            Both Islands
+          </button>
+          <button
+            type="button"
+            data-dining-island="havelock"
+            class="dining-island-pill px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-medium border border-[#C4BAA8] bg-[#D6CFC2] text-[#1E261E] hover:border-[#1E261E] transition-all"
+          >
+            Havelock
+          </button>
+          <button
+            type="button"
+            data-dining-island="portblair"
+            class="dining-island-pill px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-medium border border-[#C4BAA8] bg-[#D6CFC2] text-[#1E261E] hover:border-[#1E261E] transition-all"
+          >
+            Port Blair
+          </button>
+        </div>
+      </div>
+
+      <!-- STAGE BANNER -->
+      <div
+        id="dining-stage-banner"
+        class="relative w-full h-[360px] sm:h-[480px] lg:h-[550px] rounded-[24px] overflow-hidden border border-[#C4BAA8] bg-[#FFFFFF] shadow-md"
+      >
+        <!-- RIGHT Editorial Text Panel -->
+        <div
+          id="dining-right-text"
+          class="hidden lg:flex absolute top-0 right-0 bottom-0 w-[32%] z-10 flex-col justify-between p-6 xl:p-8 bg-[#FFFFFF] border-l border-[#C4BAA8] transition-opacity duration-500"
+        >
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="inline-block w-7 h-[1px] bg-[#354839]"></span>
+              <span class="text-[10.5px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+                Dining · Bar · Reception
+              </span>
+            </div>
+
+            <h2 class="font-cormorant text-3xl xl:text-[2.4rem] leading-[1.1] text-[#1E261E] mb-3">
+              Candlelight, Spirits
+              <span class="block text-[#354839] italic font-normal">&amp; Island Hospitality</span>
+            </h2>
+
+            <p class="text-[13px] leading-relaxed text-[#333B32] max-w-sm">
+              Experience <strong class="text-[#1E261E] font-semibold">Kramuka Restaurant</strong> (50–80 Pax) &amp; <strong class="text-[#1E261E] font-semibold">Zriya Banquet Hall</strong> (1150 Sq. Ft.) in Havelock, and Egyptian-themed <strong class="text-[#1E261E] font-semibold">Cleopatra Restaurant</strong> (30–50 Pax) &amp; <strong class="text-[#1E261E] font-semibold">Anubis Rooftop Lounge Bar</strong> in Port Blair.
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-4 border-t border-[#C4BAA8]">
+            <div class="grid grid-cols-2 gap-2.5 text-left">
+              <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-2">
+                <p class="text-[9.5px] uppercase tracking-[0.18em] text-[#354839] font-semibold">Havelock Resort</p>
+                <p class="text-xs font-medium text-[#1E261E] mt-0.5">Kramuka (50–80 Pax) &amp; Zriya Hall</p>
+              </div>
+              <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-2">
+                <p class="text-[9.5px] uppercase tracking-[0.18em] text-[#354839] font-semibold">Port Blair Hotel</p>
+                <p class="text-xs font-medium text-[#1E261E] mt-0.5">Cleopatra (30–50 Pax) &amp; Anubis Bar</p>
+              </div>
+            </div>
+            <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#6D756A]">
+              Scroll or use carousel arrows →
+            </p>
+          </div>
+        </div>
+
+        <!-- LEFT Image Carousel Panel (Starts 68% Left on Desktop, expands to 100% Full Card on first scroll) -->
+        <div
+          id="dining-image-panel"
+          class="relative lg:absolute lg:top-0 lg:left-0 lg:bottom-0 w-full lg:w-[68%] h-full z-20 overflow-hidden bg-[#1E261E]"
+        >
+          <!-- Soft Ambient Blurred Backdrop (Blends any non-16:9 margins seamlessly without cropping) -->
+          <img
+            id="dining-bg-a"
+            src={slides[0]?.src}
+            alt=""
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-35 pointer-events-none"
+            style="transition: opacity 0.65s ease;"
+          />
+          <img
+            id="dining-bg-b"
+            src={slides[1]?.src || slides[0]?.src}
+            alt=""
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-0 pointer-events-none"
+            style="transition: opacity 0.65s ease;"
+          />
+
+          <!-- Crisp Full-Width Foreground Images (Synchronized Dual-Layer Crossfade) -->
+          <img
+            id="dining-slide-a"
+            src={slides[0]?.src}
+            alt={slides[0]?.title || 'Sea Hills Dining'}
+            class="absolute inset-0 z-10 w-full h-full object-cover object-center opacity-100"
+            style="transition: opacity 0.45s ease;"
+            decoding="async"
+          />
+          <img
+            id="dining-slide-b"
+            src={slides[1]?.src || slides[0]?.src}
+            alt={slides[1]?.title || 'Sea Hills Dining'}
+            class="absolute inset-0 z-10 w-full h-full object-cover object-center opacity-0"
+            style="transition: opacity 0.45s ease;"
+            decoding="async"
+          />
+
+          <!-- Carousel Prev / Next Arrows -->
+          <button
+            type="button"
+            id="dining-prev-btn"
+            aria-label="Previous image"
+            class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1E261E]/80 hover:bg-[#354839] text-[#FFFFFF] border border-[#C4BAA8]/60 flex items-center justify-center backdrop-blur-md transition-all shadow-lg"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="dining-next-btn"
+            aria-label="Next image"
+            class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1E261E]/80 hover:bg-[#354839] text-[#FFFFFF] border border-[#C4BAA8]/60 flex items-center justify-center backdrop-blur-md transition-all shadow-lg"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <!-- Subtle Bottom Scrim for Inside-Image Caption -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#1E261E]/92 via-[#1E261E]/50 to-transparent z-20"></div>
+
+          <!-- EACH IMAGE CAPTION INSIDE THE IMAGE (Place + Title + Description + Counter) -->
+          <div class="absolute inset-x-0 bottom-0 z-30 px-4 sm:px-7 pb-4 sm:pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+            <div class="min-w-0 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
+                <span id="dining-caption-place" class="text-[10px] uppercase tracking-[0.22em] text-[#354839] font-semibold drop-shadow">
+                  {slides[0]?.place}
+                </span>
+              </div>
+              <h3 id="dining-caption-title" class="font-cormorant text-xl sm:text-3xl text-[#FFFFFF] leading-snug drop-shadow">
+                {slides[0]?.title}
+              </h3>
+              <p id="dining-caption-desc" class="hidden sm:block text-xs sm:text-[13px] text-[#D6CFC2] font-light mt-1 line-clamp-2 drop-shadow">
+                {slides[0]?.description}
+              </p>
+            </div>
+
+            <div class="flex-shrink-0 self-start sm:self-end">
+              <span id="dining-photo-counter" class="inline-block px-3.5 py-1 rounded-full bg-[#1E261E]/85 backdrop-blur-md border border-[#354839]/60 text-[11px] font-mono tracking-widest text-[#FFFFFF]">
+                01 / {String(slides.length).padStart(2, '0')}
+              </span>
+            </div>
+          </div>
+
+          <!-- Thin Progress Line -->
+          <div class="absolute inset-x-0 bottom-0 h-[3px] bg-white/10 z-30">
+            <div id="dining-progress-bar" class="h-full bg-[#354839]" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  function initDiningSection() {
+    const section = document.getElementById('dining-bar-banner');
+    const imagePanel = document.getElementById('dining-image-panel') as HTMLElement | null;
+    const rightText = document.getElementById('dining-right-text') as HTMLElement | null;
+    const imgA = document.getElementById('dining-slide-a') as HTMLImageElement | null;
+    const imgB = document.getElementById('dining-slide-b') as HTMLImageElement | null;
+    const bgA = document.getElementById('dining-bg-a') as HTMLImageElement | null;
+    const bgB = document.getElementById('dining-bg-b') as HTMLImageElement | null;
+    const prevBtn = document.getElementById('dining-prev-btn');
+    const nextBtn = document.getElementById('dining-next-btn');
+    const progressBar = document.getElementById('dining-progress-bar');
+    const placeEl = document.getElementById('dining-caption-place');
+    const titleEl = document.getElementById('dining-caption-title');
+    const descEl = document.getElementById('dining-caption-desc');
+    const counterEl = document.getElementById('dining-photo-counter');
+    const thumbStrip = document.getElementById('dining-thumb-strip');
+    const filterBtns = Array.from(document.querySelectorAll('.dining-filter-btn')) as HTMLElement[];
+    const islandPills = Array.from(document.querySelectorAll('.dining-island-pill')) as HTMLElement[];
+    const thumbBtns = Array.from(document.querySelectorAll('.dining-thumb-btn')) as HTMLElement[];
+
+    if (!section || !imagePanel || !imgA || !imgB) return;
+
+    const slides: Array<{
+      src: string;
+      island: 'havelock' | 'portblair';
+      filter: 'dining' | 'bar' | 'reception';
+      place: string;
+      title: string;
+      description: string;
+    }> = JSON.parse(section.dataset.slides || '[]');
+
+    if (slides.length === 0) return;
+
+    let activeFilter: 'all' | 'dining' | 'bar' | 'reception' = 'all';
+    let activeIsland: 'all' | 'havelock' | 'portblair' = 'all';
+    let filteredIndices: number[] = slides.map((_, i) => i);
+    let currentPos = 0;
+    let currentIdx = 0;
+    let showingA = true;
+    let isPaused = false;
+    let isVisible = false;
+    let hasExpanded = false;
+    const AUTO_MS = 3200;
+    let autoStart = performance.now();
+
+    function updateCaptionAndThumbs(slideIdx: number) {
+      const slide = slides[slideIdx];
+      if (!slide) return;
+      const displayPos = Math.max(1, filteredIndices.indexOf(slideIdx) + 1);
+
+      if (placeEl) placeEl.textContent = slide.place;
+      if (titleEl) titleEl.textContent = slide.title;
+      if (descEl) descEl.textContent = slide.description;
+      if (counterEl) {
+        counterEl.textContent = `${String(displayPos).padStart(2, '0')} / ${String(filteredIndices.length).padStart(2, '0')}`;
+      }
+
+      thumbBtns.forEach((btn, i) => {
+        const inFilter = filteredIndices.includes(i);
+        btn.classList.toggle('hidden', !inFilter);
+        const active = i === slideIdx;
+        btn.classList.toggle('border-[#D6C7B2]', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-[#D6C7B2]/60', active);
+        btn.classList.toggle('opacity-100', active);
+        btn.classList.toggle('scale-[1.03]', active);
+        btn.classList.toggle('border-white/15', !active);
+        btn.classList.toggle('opacity-55', !active);
+      });
+
+      const activeThumb = thumbBtns[slideIdx];
+      if (activeThumb && thumbStrip) {
+        const left = activeThumb.offsetLeft - thumbStrip.clientWidth / 2 + activeThumb.clientWidth / 2;
+        thumbStrip.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+    }
+
+    // Preload all curated slide images into cache so clicking/auto-advancing is instant
+    const imageCache = new Map<string, Promise<void>>();
+    function preloadSlideSrc(src: string): Promise<void> {
+      const existing = imageCache.get(src);
+      if (existing) return existing;
+      const p = new Promise<void>((resolve) => {
+        const loader = new Image();
+        loader.onload = () => {
+          if (typeof loader.decode === 'function') {
+            loader.decode().then(resolve, resolve);
+          } else {
+            resolve();
+          }
+        };
+        loader.onerror = () => resolve();
+        loader.src = src;
+      });
+      imageCache.set(src, p);
+      return p;
+    }
+    slides.forEach((s) => preloadSlideSrc(s.src));
+
+    let transitionToken = 0;
+
+    function showSlide(nextSlideIdx: number, force = false) {
+      const slide = slides[nextSlideIdx];
+      if (!slide) return;
+
+      if (!force && nextSlideIdx === currentIdx) {
+        const pos = filteredIndices.indexOf(currentIdx);
+        currentPos = pos >= 0 ? pos : 0;
+        autoStart = performance.now();
+        updateCaptionAndThumbs(currentIdx);
+        return;
+      }
+
+      const token = ++transitionToken;
+      currentIdx = nextSlideIdx;
+      const pos = filteredIndices.indexOf(currentIdx);
+      currentPos = pos >= 0 ? pos : 0;
+      autoStart = performance.now();
+      updateCaptionAndThumbs(currentIdx);
+
+      const activeImg = showingA ? imgA : imgB;
+      const hiddenImg = showingA ? imgB : imgA;
+      const activeBg = showingA ? bgA : bgB;
+      const hiddenBg = showingA ? bgB : bgA;
+
+      preloadSlideSrc(slide.src).then(() => {
+        if (token !== transitionToken) return;
+
+        hiddenImg.src = slide.src;
+        hiddenImg.alt = `${slide.place} — ${slide.title}`;
+        hiddenImg.style.opacity = '1';
+        activeImg.style.opacity = '0';
+
+        if (activeBg && hiddenBg) {
+          hiddenBg.src = slide.src;
+          hiddenBg.style.opacity = '0.35';
+          activeBg.style.opacity = '0';
+        }
+
+        showingA = !showingA;
+        autoStart = performance.now();
+      });
+    }
+
+    function stepCarousel(delta: number) {
+      if (filteredIndices.length === 0) return;
+      currentPos = (currentPos + delta + filteredIndices.length) % filteredIndices.length;
+      showSlide(filteredIndices[currentPos]);
+    }
+
+    function applyFilters() {
+      filteredIndices = slides
+        .map((s, i) => ({ s, i }))
+        .filter(
+          ({ s }) =>
+            (activeFilter === 'all' || s.filter === activeFilter) &&
+            (activeIsland === 'all' || s.island === activeIsland)
+        )
+        .map(({ i }) => i);
+
+      // Fallback if e.g. Havelock + Bar has 0 items, reset island to all for that category
+      if (filteredIndices.length === 0) {
+        filteredIndices = slides
+          .map((s, i) => ({ s, i }))
+          .filter(({ s }) => activeFilter === 'all' || s.filter === activeFilter)
+          .map(({ i }) => i);
+      }
+      if (filteredIndices.length === 0) {
+        filteredIndices = slides.map((_, i) => i);
+      }
+
+      filterBtns.forEach((btn) => {
+        const active = btn.dataset.diningFilter === activeFilter;
+        btn.classList.toggle('bg-[#1E261E]', active);
+        btn.classList.toggle('text-[#FFFFFF]', active);
+        btn.classList.toggle('border-[#1E261E]', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('bg-[#FFFFFF]', !active);
+        btn.classList.toggle('text-[#1E261E]', !active);
+        btn.classList.toggle('border-[#C4BAA8]', !active);
+      });
+
+      islandPills.forEach((pill) => {
+        const active = pill.dataset.diningIsland === activeIsland;
+        pill.classList.toggle('border-[#1E261E]', active);
+        pill.classList.toggle('bg-[#1E261E]', active);
+        pill.classList.toggle('text-[#FFFFFF]', active);
+        pill.classList.toggle('font-semibold', active);
+        pill.classList.toggle('border-[#C4BAA8]', !active);
+        pill.classList.toggle('bg-[#D6CFC2]', !active);
+        pill.classList.toggle('text-[#1E261E]', !active);
+      });
+
+      currentPos = 0;
+      showSlide(filteredIndices[0], true);
+    }
+
+    // When reaching Dining section: image starts on Left (68%), then smoothly moves to 100% Full Card on first scroll (no pinning/sticking)
+    function updateInitialExpand(p: number) {
+      if (hasExpanded) return;
+      if (window.innerWidth >= 1024) {
+        const clamped = Math.min(1, Math.max(0, p));
+        imagePanel!.style.width = `${68 + clamped * 32}%`;
+        if (rightText) {
+          rightText.style.opacity = String(Math.max(0, 1 - clamped * 2));
+        }
+        if (clamped >= 1) {
+          hasExpanded = true;
+        }
+      } else {
+        imagePanel!.style.width = '100%';
+        hasExpanded = true;
+      }
+    }
+
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top 55%',
+      end: 'top 15%',
+      scrub: true,
+      onUpdate: (self) => updateInitialExpand(self.progress),
+    });
+
+    // Normal smooth carousel playback across all filtered images
+    function tick(now: number) {
+      if (isVisible && !isPaused && filteredIndices.length > 1) {
+        if (now - autoStart >= AUTO_MS) {
+          stepCarousel(1);
+        }
+        if (progressBar) {
+          progressBar.style.width = `${Math.min(100, ((now - autoStart) / AUTO_MS) * 100)}%`;
+        }
+      } else {
+        autoStart = now;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    prevBtn?.addEventListener('click', () => stepCarousel(-1));
+    nextBtn?.addEventListener('click', () => stepCarousel(1));
+
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.thumbIdx || '0');
+        showSlide(idx);
+      });
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = (btn.dataset.diningFilter as typeof activeFilter) || 'all';
+        applyFilters();
+      });
+    });
+
+    islandPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeIsland = (pill.dataset.diningIsland as typeof activeIsland) || 'all';
+        applyFilters();
+      });
+    });
+
+    imagePanel.addEventListener('mouseenter', () => { isPaused = true; });
+    imagePanel.addEventListener('mouseleave', () => { isPaused = false; });
+
+    let touchStartX = 0;
+    imagePanel.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      isPaused = true;
+    }, { passive: true });
+    imagePanel.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) stepCarousel(dx < 0 ? 1 : -1);
+      isPaused = false;
+    }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries.some((e) => e.isIntersecting);
+          if (isVisible) {
+            autoStart = performance.now();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(section);
+    } else {
+      isVisible = true;
+    }
+
+    updateCaptionAndThumbs(0);
+    requestAnimationFrame(tick);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDiningSection);
+  } else {
+    initDiningSection();
+  }
+</script>

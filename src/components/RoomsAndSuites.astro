@@ -1,0 +1,402 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import StayCollectionShowcase, { type RoomCategoryItem } from './motion/StayCollectionShowcase';
+import { cldList } from '../data/cloudinary';
+
+const targetDir = path.join(process.cwd(), 'public', 'images', 'rooms-collection');
+const imageExtRe = /\.(webp|jpe?g|png|avif)$/i;
+const cldRoomsCollection = cldList('/images/rooms-collection', imageExtRe);
+
+function pickFirstUniqueImage(
+  candidateDirs: string[],
+  outKey: string,
+  fallbackUrl: string
+): string {
+  const cldHit = cldRoomsCollection.find((e) => e.name.startsWith(`${outKey}.`));
+  if (cldHit) return cldHit.url;
+
+  const existingDir = candidateDirs.find((d) => fs.existsSync(d));
+  if (existingDir) {
+    fs.mkdirSync(targetDir, { recursive: true });
+    const files = fs
+      .readdirSync(existingDir)
+      .filter((f) => imageExtRe.test(f))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+
+    if (files.length > 0) {
+      const srcPath = path.join(existingDir, files[0]);
+      const buf = fs.readFileSync(srcPath);
+      const ext = path.extname(files[0]).toLowerCase();
+      const outName = `${outKey}${ext}`;
+      // Remove older extension variants of same key
+      for (const old of fs.readdirSync(targetDir)) {
+        if (old.startsWith(`${outKey}.`) && old !== outName) {
+          fs.unlinkSync(path.join(targetDir, old));
+        }
+      }
+      fs.writeFileSync(path.join(targetDir, outName), buf);
+      return `/images/rooms-collection/${outName}`;
+    }
+  }
+
+  // Fallback on remote builds: check if already synced in public/images/rooms-collection
+  if (fs.existsSync(targetDir)) {
+    const synced = fs
+      .readdirSync(targetDir)
+      .find((f) => f.startsWith(`${outKey}.`) && imageExtRe.test(f));
+    if (synced) return `/images/rooms-collection/${synced}`;
+  }
+
+  return fallbackUrl;
+}
+
+function syncUploadedImage(
+  candidatePaths: string[],
+  outKey: string,
+  fallbackUrl: string
+): string {
+  const cldHit = cldRoomsCollection.find((e) => e.name.startsWith(`${outKey}.`));
+  if (cldHit) return cldHit.url;
+
+  const existingPath = candidatePaths.find((p) => fs.existsSync(p));
+  if (existingPath) {
+    fs.mkdirSync(targetDir, { recursive: true });
+    const ext = path.extname(existingPath).toLowerCase() || '.jpg';
+    const outName = `${outKey}${ext}`;
+    for (const old of fs.readdirSync(targetDir)) {
+      if (old.startsWith(`${outKey}.`) && old !== outName) {
+        fs.unlinkSync(path.join(targetDir, old));
+      }
+    }
+    fs.writeFileSync(path.join(targetDir, outName), fs.readFileSync(existingPath));
+    return `/images/rooms-collection/${outName}`;
+  }
+
+  if (fs.existsSync(targetDir)) {
+    const synced = fs
+      .readdirSync(targetDir)
+      .find((f) => f.startsWith(`${outKey}.`) && imageExtRe.test(f));
+    if (synced) return `/images/rooms-collection/${synced}`;
+  }
+
+  return fallbackUrl;
+}
+
+const uploadedDir =
+  'C:\\Users\\sugan\\.gemini\\antigravity\\brain\\93857b95-74ba-4984-b01e-a2ff534fa52e\\.user_uploaded';
+
+const bambooImg1 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794653654581_5f4f15c8.jpg')],
+  'hl-bamboo-saa-1',
+  pickFirstUniqueImage(
+    ['D:\\Sea_shell\\Havelock_Bamboo Saa Rooms'],
+    'hl-bamboo-saa',
+    '/frames/rooms/frame_0065.webp'
+  )
+);
+
+const bambooImg2 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794653691948_2e19e341.jpg')],
+  'hl-bamboo-saa-2',
+  bambooImg1
+);
+
+const bougainvilleaImg1 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794653750953_8ecb1a38.jpg')],
+  'hl-bougainvillea-1',
+  pickFirstUniqueImage(
+    ['D:\\Sea_shell\\Havelock_La Bougainvillea Rooms with Bathtub'],
+    'hl-bougainvillea',
+    '/frames/rooms/frame_0088.webp'
+  )
+);
+
+const bougainvilleaImg2 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794653799996_d9895648.jpg')],
+  'hl-bougainvillea-2',
+  bougainvilleaImg1
+);
+
+const havelockRooms: RoomCategoryItem[] = [
+  {
+    id: 'hl-bamboo-saa',
+    name: 'Bamboo Saa Rooms',
+    size: '410 sq. ft.',
+    guests: 'Up to 4 guests · King Bed · Private Balcony',
+    price: '25 Rooms · Forest / Pool View*',
+    description:
+      'Eco-luxury 410 sq. ft. island retreat crafted with warm bamboo interiors, noiseless duct AC, 40" Smart TV, and a private balcony.',
+    image: bambooImg1,
+    images: [bambooImg1, bambooImg2],
+  },
+  {
+    id: 'hl-bougainvillea',
+    name: 'La Bougainvillea with Bathtub',
+    size: '410 sq. ft.',
+    guests: 'Up to 4 guests · King Bed · Bathtub & Balcony',
+    price: '15 Rooms · Bathtub in Room',
+    description:
+      'Spacious 410 sq. ft. sanctuary featuring an indulgent in-room bathtub, private balcony, mini bar, and serene forest or pool views.',
+    image: bougainvilleaImg1,
+    images: [bougainvilleaImg1, bougainvilleaImg2],
+  },
+];
+
+const pbStd1 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794829158411_c10811fd.jpg')],
+  'pb-standard-1',
+  pickFirstUniqueImage(
+    ['D:\\Sea_shell\\Standard_room'],
+    'pb-standard',
+    '/frames/rooms/frame_0010.webp'
+  )
+);
+
+const pbStd2 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794653987359_bc25b2ff.jpg')],
+  'pb-standard-2',
+  pbStd1
+);
+
+const pbPool1 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794829392882_779ae082.jpg')],
+  'pb-pool-view-1',
+  pickFirstUniqueImage(
+    ['D:\\Sea_shell\\pool_views'],
+    'pb-pool-view',
+    '/frames/rooms/frame_0035.webp'
+  )
+);
+
+const pbPool2 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794654038786_14f4e5e9.jpg')],
+  'pb-pool-view-2',
+  pbPool1
+);
+
+const pbSea1 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794829477059_90a4f439.jpg')],
+  'pb-sea-view-1',
+  pickFirstUniqueImage(
+    ['D:\\Sea_shell\\sea_view'],
+    'pb-sea-view',
+    '/frames/rooms/frame_0042.webp'
+  )
+);
+
+const pbSea2 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794654085717_fe1f3f2e.jpg')],
+  'pb-sea-view-2',
+  pbSea1
+);
+
+const pbVip1 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794654473317_dace69e9.jpg')],
+  'pb-vip-lounge-1',
+  pickFirstUniqueImage(
+    ['D:\\Sea_shell\\VIP_Lounge', 'D:\\Sea_shell\\VIP_lounge', 'D:\\Sea_shell\\vip_lounge', 'D:\\Sea_shell\\vip'],
+    'pb-vip-lounge',
+    '/frames/rooms/frame_0049.webp'
+  )
+);
+
+const pbVip2 = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794654497482_e75038f7.jpg')],
+  'pb-vip-lounge-2',
+  pbVip1
+);
+
+const portBlairRooms: RoomCategoryItem[] = [
+  {
+    id: 'pb-standard',
+    name: 'Standard Room',
+    size: '269 sq. ft.',
+    guests: 'Up to 3 guests (2A + 1C) · King Bed',
+    price: '₹5,309 / night (EP) · ₹5,579 (CP)',
+    description:
+      'Cosily designed 269 sq. ft. retreat featuring charming wooden furniture, a luxurious king size bed, work desk, mini fridge, and complimentary snacks basket.',
+    image: pbStd1,
+    images: [pbStd1, pbStd2],
+  },
+  {
+    id: 'pb-deluxe',
+    name: 'Premium Deluxe with Bathtub',
+    size: '323 sq. ft.',
+    guests: 'Up to 4 guests (3A + 2C) · Balcony & Bathtub',
+    price: '₹6,659 / night (EP) · ₹6,839 (CP)',
+    description:
+      'Delightful 323 sq. ft. room offering a private balcony, king size bed for up to 4 guests, seating area with sofa, pillow menu, and a soothing bathtub.',
+    image: pickFirstUniqueImage(
+      ['D:\\Sea_shell\\Deluxe_room'],
+      'pb-deluxe',
+      '/frames/rooms/frame_0025.webp'
+    ),
+  },
+  {
+    id: 'pb-pool-view',
+    name: 'Premium Suite with Bathtub - Pool View',
+    size: '366 sq. ft.',
+    guests: 'Up to 4 guests (3A + 2C) · Pool View Balcony',
+    price: '₹8,009 / night (EP) · ₹8,369 (CP)',
+    description:
+      'Spacious 366 sq. ft. suite with a private balcony overlooking the sparkling pool, king size bed, minibar, sofa seating, and a relaxing bathtub.',
+    image: pbPool1,
+    images: [pbPool1, pbPool2],
+  },
+  {
+    id: 'pb-sea-view',
+    name: 'Premium Suite with Bathtub - Sea View',
+    size: '366 sq. ft.',
+    guests: 'Up to 4 guests (3A + 2C) · Sea View Balcony',
+    price: '₹8,369 / night (EP / CP)',
+    description:
+      'Exquisite 366 sq. ft. coastal suite where expansive glass doors and a private balcony frame stunning sea views, paired with a plush king bed and bathtub.',
+    image: pbSea1,
+    images: [pbSea1, pbSea2],
+  },
+  {
+    id: 'pb-vip-lounge',
+    name: 'VIP Lounge with Bathtub - Sea View',
+    size: '450 sq. ft.',
+    guests: 'Up to 4 guests (3A + 2C) · Lounge & Sea View',
+    price: '₹10,619 / night (EP) · ₹10,799 (CP)',
+    description:
+      'Expansive 450 sq. ft. flagship suite with captivating sea views, private balcony, separate lounge & dining area, king size bed, shower cubicle, and bathtub.',
+    image: pbVip1,
+    images: [pbVip1, pbVip2],
+  },
+];
+
+const specialImage = syncUploadedImage(
+  [path.join(uploadedDir, 'media_1794654615610_92d007fa.jpg')],
+  'special-flower-decor',
+  pickFirstUniqueImage(
+    [
+      'D:\\Sea_shell\\flower_decoration',
+      'D:\\Sea_shell\\Flower_Decoration',
+      'D:\\Sea_shell\\Romantic_Flower_Decoration',
+      'D:\\Sea_shell\\decoration',
+      'D:\\Sea_shell\\special',
+    ],
+    'special-flower-decor',
+    '/frames/rooms/frame_0112.webp'
+  )
+);
+---
+
+<section
+  id="rooms-suites-banner"
+  class="relative w-full overflow-hidden bg-[#D6CFC2] text-[#333B32] pt-16 sm:pt-20 pb-16 sm:pb-20 px-4 sm:px-8 lg:px-12 z-20"
+>
+  <div id="stay-ambient-glow" class="hidden pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-[1320px] mx-auto">
+    <!-- 1. SECTION IDENTITY -->
+    <header class="stay-header text-center max-w-3xl mx-auto mb-7 sm:mb-9">
+      <div class="flex items-center justify-center gap-3 sm:gap-5 mb-2.5">
+        <span class="w-10 sm:w-20 h-[1px] bg-[#354839]"></span>
+        <span class="text-[10.5px] sm:text-xs tracking-[0.32em] uppercase font-sans font-semibold text-[#354839]">
+          OUR PROPERTIES
+        </span>
+        <span class="w-10 sm:w-20 h-[1px] bg-[#354839]"></span>
+      </div>
+
+      <h2 class="font-cormorant italic text-3xl sm:text-5xl lg:text-[3.35rem] font-normal text-[#1E261E] leading-[1.08] tracking-tight">
+        Experience the Best Stays in <span class="text-[#354839]">Andaman</span>
+      </h2>
+    </header>
+
+    <!-- 3, 4, 5. INTERACTIVE DUAL-PROPERTY SHOWCASE + SPECIAL STAY EXPERIENCE -->
+    <div class="stay-showcase-wrap">
+      <StayCollectionShowcase
+        client:visible={{ rootMargin: '350px' }}
+        havelockRooms={havelockRooms}
+        portBlairRooms={portBlairRooms}
+        specialImage={specialImage}
+      />
+    </div>
+  </div>
+
+  <!-- BOTTOM FLOWING ACCENT WAVE DIVIDER -->
+  <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-10">
+    <svg viewBox="0 0 1440 56" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+      <path d="M0 32 Q 360 6 720 30 T 1440 24" stroke="url(#rooms-gold-wave)" stroke-width="2" fill="none" />
+      <defs>
+        <linearGradient id="rooms-gold-wave" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#354839" stop-opacity="0.15" />
+          <stop offset="50%" stop-color="#354839" stop-opacity="0.75" />
+          <stop offset="100%" stop-color="#354839" stop-opacity="0.15" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  function initStayCollectionScrollAnimations() {
+    const section = document.getElementById('rooms-suites-banner');
+    if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const header = section.querySelector('.stay-header');
+    const showcaseWrap = section.querySelector('.stay-showcase-wrap');
+
+    if (header) {
+      gsap.fromTo(
+        header.children,
+        { opacity: 0, y: 22 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 82%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+    }
+
+    if (showcaseWrap) {
+      gsap.fromTo(
+        showcaseWrap,
+        {
+          opacity: 0,
+          y: 0,
+          scale: 0.74,
+          clipPath: 'inset(10% 16% 10% 16% round 26px)',
+          transformOrigin: 'center center',
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          clipPath: 'inset(0% 0% 0% 0% round 26px)',
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: showcaseWrap,
+            start: 'top 85%',
+            end: 'top 35%',
+            scrub: 0.6,
+          },
+        }
+      );
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStayCollectionScrollAnimations);
+  } else {
+    initStayCollectionScrollAnimations();
+  }
+</script>

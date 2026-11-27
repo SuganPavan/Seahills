@@ -1,0 +1,356 @@
+---
+// Hero.astro - SECTION 1: FULL-SCREEN HERO BANNER (No scroll-scrub animation)
+---
+
+<section id="hero-scrolly" class="relative w-full min-h-[100svh] bg-[#1E261E] overflow-hidden flex flex-col justify-between">
+  <!-- PRIMARY HD HERO VIDEO -->
+  <video
+    id="hero-primary-video"
+    src="https://cdn1.simplotel.com/generic_uploads/production/EL91KOL8/partenal_hero_video_1.mp4"
+    poster="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
+    autoplay
+    muted
+    playsinline
+    loop
+    preload="auto"
+    aria-hidden="true"
+    class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+  ></video>
+
+  <!-- REFINED SCENE LIGHTING (Soft bottom & top scrims for crisp legibility) -->
+  <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#141A14]/45 to-transparent pointer-events-none z-10"></div>
+  <div class="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#141A14]/85 via-[#141A14]/45 to-transparent pointer-events-none z-10"></div>
+
+  <!-- RIGHT CORNER VIDEO CTA: EXPLORE HOTEL WITH VIDEO -->
+  <div class="absolute right-4 sm:right-6 lg:right-10 top-20 sm:top-24 z-30">
+    <a
+      href="https://youtu.be/BNjJoiCPeHQ"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Explore Hotel with Video on YouTube"
+      class="group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#F5F0E6]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#D6C7B2] pl-2 pr-4 sm:pr-5 py-1.5 sm:py-2 shadow-md transition-all duration-300 no-underline"
+    >
+      <span class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1E261E] text-[#FFFFFF] group-hover:bg-[#354839] transition-colors duration-300 flex-shrink-0">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v14l11-7-11-7z" />
+        </svg>
+      </span>
+      <span class="flex flex-col text-left leading-tight">
+        <span class="text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.22em] text-[#1E261E] font-semibold">
+          Watch Official Tour
+        </span>
+        <span class="font-cormorant text-sm sm:text-base font-semibold text-[#1E261E] whitespace-nowrap">
+          Explore Hotel with Video ↗
+        </span>
+      </span>
+    </a>
+  </div>
+
+  <!-- CENTERED EDITORIAL HERO CONTENT -->
+  <div class="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full pt-36 sm:pt-44 pb-8 flex-1 flex flex-col justify-end">
+    <div id="scene-0" class="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-y-3 [text-shadow:0_1px_14px_rgba(20,26,20,0.6)]">
+      <!-- Editorial Kicker with Hairline Rules -->
+      <div class="flex items-center gap-3 mb-1">
+        <span class="w-8 h-[1px] bg-[#EDE4D8]/70"></span>
+        <span class="text-[10.5px] sm:text-xs tracking-[0.28em] uppercase font-sans font-semibold text-[#EDE4D8]">
+          Welcome to Sea Hills &bull; Andaman
+        </span>
+        <span class="w-8 h-[1px] bg-[#EDE4D8]/70"></span>
+      </div>
+
+      <!-- Heading: Playfair Display + Cormorant Italic Pairing -->
+      <h1 class="font-serif text-[40px] sm:text-6xl lg:text-[80px] font-medium text-[#EFECE6] leading-[0.98] tracking-[-0.02em] drop-shadow-[0_2px_12px_rgba(20,26,20,0.45)]">
+        Experience
+        <span class="font-cormorant italic font-normal text-[#EDE4D8] text-[36px] sm:text-5xl lg:text-[62px] tracking-[0.01em] mt-1 block">
+          Andaman in Style
+        </span>
+      </h1>
+
+      <!-- Description -->
+      <p class="hidden sm:block text-sm sm:text-[15.5px] text-[#EDE4D8]/90 font-light leading-relaxed tracking-[0.02em] mb-3 max-w-xl text-center">
+        Luxury island sanctuaries in Port Blair &amp; Havelock—crafted for breathtaking views, serene stays, and unforgettable moments.
+      </p>
+
+      <!-- Action Buttons (Matching Wild Unknown Forest Pine & Warm Linen Palette) -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-1 [text-shadow:none]">
+        <a
+          href="#rooms-suites-banner"
+          class="hero-action-btn inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#C4A574] via-[#D6B98A] to-[#B5925E] hover:from-[#EDE4D8] hover:via-[#EDE4D8] hover:to-[#EDE4D8] border border-[#EDE4D8]/60 text-[#1E261E] font-semibold px-6 py-2.5 sm:px-7 sm:py-3 text-[11px] sm:text-xs tracking-[0.16em] uppercase shadow-[0_10px_28px_-6px_rgba(196,165,116,0.5)] transition-all no-underline"
+        >
+          <span>Explore Our Resorts</span>
+          <span>→</span>
+        </a>
+        <a
+          href="#destinations-section"
+          class="hero-action-btn hidden sm:inline-flex items-center justify-center gap-2 rounded-full border border-[#EDE4D8]/60 bg-[#141A14]/40 hover:bg-[#EDE4D8] text-[#EFECE6] hover:text-[#1E261E] backdrop-blur-sm font-semibold px-6 py-2.5 sm:px-7 sm:py-3 text-[11px] sm:text-xs tracking-[0.16em] uppercase transition-all no-underline"
+        >
+          <span>Discover Andaman</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM FLOATING AREA: PLAN YOUR STAY CARD + WAVE DIVIDER -->
+  <div class="relative z-30 w-full flex flex-col items-center">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-4 sm:pb-6">
+      <form
+        id="hero-plan-stay-form"
+        class="plan-stay-floating-card relative overflow-hidden rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] px-3.5 py-2.5 sm:px-6 sm:py-3.5 grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-center lg:justify-between gap-2.5 sm:gap-3 lg:gap-4 shadow-md transition-all duration-300"
+      >
+        <span
+          aria-hidden="true"
+          class="plan-stay-beam-top pointer-events-none absolute top-0 left-0 h-[2px] w-28 bg-gradient-to-r from-transparent via-[#354839] to-transparent z-20"
+        ></span>
+
+        <!-- Title -->
+        <div class="relative z-10 col-span-2 sm:col-span-4 lg:w-auto flex items-center gap-2.5 lg:border-r lg:border-[#C4BAA8] lg:pr-4 flex-shrink-0">
+          <div class="plan-stay-icon-float relative w-9 h-9 rounded-xl bg-[#D6CFC2] border border-[#C4BAA8] flex items-center justify-center flex-shrink-0 text-[#1E261E]">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-cormorant text-lg sm:text-xl font-semibold text-[#1E261E] leading-tight whitespace-nowrap">
+              Plan Your Stay
+            </p>
+            <p class="flex items-center gap-1.5 text-[10px] text-[#6D756A] leading-tight whitespace-nowrap font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#354839] animate-pulse"></span>
+              <span>Check availability instantly</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Destination -->
+        <label class="relative z-10 col-span-1 lg:flex-1 lg:min-w-[140px] flex items-center gap-2 lg:border-r lg:border-[#C4BAA8] lg:pr-3 cursor-pointer">
+          <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-11a6 6 0 1112 0c0 5.314-6 11-6 11z" />
+            <circle cx="12" cy="10" r="2.2" />
+          </svg>
+          <div class="min-w-0 flex-1">
+            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Destination</span>
+            <select
+              id="hero-destination"
+              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none cursor-pointer [&>option]:bg-[#FFFFFF] [&>option]:text-[#333B32]"
+            >
+              <option value="Havelock Island">Swaraj Dweep (Havelock)</option>
+              <option value="Port Blair">Sri Vijaya Puram (Port Blair)</option>
+            </select>
+          </div>
+        </label>
+
+        <!-- Check-in Date -->
+        <label class="relative z-10 col-span-1 lg:flex-1 lg:min-w-[130px] flex items-center gap-2 lg:border-r lg:border-[#C4BAA8] lg:pr-3 cursor-pointer">
+          <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <div class="min-w-0 flex-1">
+            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Check-in</span>
+            <input
+              id="hero-checkin"
+              type="date"
+              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none"
+            />
+          </div>
+        </label>
+
+        <!-- Check-out Date -->
+        <label class="relative z-10 col-span-1 lg:flex-1 lg:min-w-[130px] flex items-center gap-2 lg:border-r lg:border-[#C4BAA8] lg:pr-3 cursor-pointer">
+          <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <div class="min-w-0 flex-1">
+            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Check-out</span>
+            <input
+              id="hero-checkout"
+              type="date"
+              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none"
+            />
+          </div>
+        </label>
+
+        <!-- Guests -->
+        <label class="relative z-10 col-span-1 lg:w-[115px] flex items-center gap-2 cursor-pointer flex-shrink-0">
+          <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
+            <circle cx="9" cy="7" r="3.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a3.5 3.5 0 010 6.74" />
+          </svg>
+          <div class="min-w-0 flex-1">
+            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Guests</span>
+            <select
+              id="hero-guests"
+              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none cursor-pointer [&>option]:bg-[#FFFFFF] [&>option]:text-[#333B32]"
+            >
+              <option value="1">1 Adult</option>
+              <option value="2" selected>2 Adults</option>
+              <option value="3">3 Adults</option>
+              <option value="4">4 Adults</option>
+            </select>
+          </div>
+        </label>
+
+        <!-- Check Availability CTA -->
+        <div class="relative z-10 col-span-2 sm:col-span-4 lg:w-auto flex justify-end flex-shrink-0">
+          <button
+            type="submit"
+            class="plan-stay-cta-btn relative overflow-hidden w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] font-semibold text-xs sm:text-[13px] px-5 py-2.5 shadow-sm transition-all cursor-pointer whitespace-nowrap [text-shadow:none]"
+          >
+            <span>Check Availability</span>
+            <span class="plan-stay-arrow inline-block">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Smooth Wave Divider -->
+    <div class="w-full overflow-hidden leading-none pointer-events-none -mb-1">
+      <svg class="block w-full text-[#FFFFFF]" viewBox="0 0 1440 60" preserveAspectRatio="none" style="width: 100%; height: 32px;">
+        <path d="M0,0 C240,40 480,55 720,30 C960,5 1200,45 1440,25 L1440,60 L0,60 Z" fill="currentColor"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initHeroControls() {
+    const heroDestination = document.getElementById('hero-destination') as HTMLSelectElement | null;
+    const heroCheckin = document.getElementById('hero-checkin') as HTMLInputElement | null;
+    const heroCheckout = document.getElementById('hero-checkout') as HTMLInputElement | null;
+    const heroGuests = document.getElementById('hero-guests') as HTMLSelectElement | null;
+    const heroPlanForm = document.getElementById('hero-plan-stay-form');
+
+    if (heroCheckin && heroCheckout) {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      const dayAfter = new Date(today);
+      dayAfter.setDate(today.getDate() + 2);
+      const fmt = (d: Date) => d.toISOString().split('T')[0];
+      heroCheckin.min = fmt(today);
+      heroCheckout.min = fmt(tomorrow);
+      if (!heroCheckin.value) heroCheckin.value = fmt(tomorrow);
+      if (!heroCheckout.value) heroCheckout.value = fmt(dayAfter);
+    }
+
+    heroPlanForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dest = heroDestination?.value || 'Havelock Island';
+      const checkin = heroCheckin?.value || '2026-11-15';
+      const checkout = heroCheckout?.value || '2026-11-16';
+      const adults = heroGuests?.value || '2';
+      const params = new URLSearchParams({
+        checkin,
+        checkout,
+        adults,
+        children: '0',
+      }).toString();
+
+      const url =
+        dest === 'Port Blair'
+          ? `https://letsbook.me/booking/seahillshotelportblair?${params}`
+          : `https://www.seahillshotels.com/resort-swaraj-dweep/rooms?${params}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    document.querySelectorAll<HTMLAnchorElement>('.hero-action-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const href = btn.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const targetEl = document.querySelector<HTMLElement>(href);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeroControls);
+  } else {
+    initHeroControls();
+  }
+</script>
+
+<style>
+  @keyframes planStayGlow {
+    0%, 100% {
+      box-shadow: 0 14px 36px -8px rgba(20, 26, 20, 0.16), 0 0 18px rgba(165, 138, 97, 0.16);
+      border-color: rgba(217, 210, 198, 0.85);
+    }
+    50% {
+      box-shadow: 0 18px 44px -8px rgba(20, 26, 20, 0.22), 0 0 28px rgba(165, 138, 97, 0.30);
+      border-color: rgba(165, 138, 97, 0.75);
+    }
+  }
+
+  @keyframes planStayBeamTop {
+    0% { transform: translateX(-110%); opacity: 0; }
+    25% { opacity: 1; }
+    75% { opacity: 1; }
+    100% { transform: translateX(850%); opacity: 0; }
+  }
+
+  @keyframes planStayIconFloat {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(-4deg); }
+  }
+
+  @keyframes planStayArrowNudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+
+  @keyframes planStayBtnSheen {
+    0% { transform: translateX(-140%) skewX(-22deg); }
+    40%, 100% { transform: translateX(260%) skewX(-22deg); }
+  }
+
+  .plan-stay-floating-card {
+    animation: planStayGlow 3.6s ease-in-out infinite;
+    will-change: box-shadow, border-color;
+  }
+
+  .plan-stay-beam-top {
+    animation: planStayBeamTop 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .plan-stay-icon-float {
+    animation: planStayIconFloat 2.8s ease-in-out infinite;
+  }
+
+  .plan-stay-arrow {
+    animation: planStayArrowNudge 1.8s ease-in-out infinite;
+  }
+
+  .plan-stay-cta-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 42%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    animation: planStayBtnSheen 3.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .plan-stay-floating-card:hover,
+  .plan-stay-floating-card:focus-within {
+    box-shadow: 0 20px 48px -8px rgba(20, 26, 20, 0.24), 0 0 32px rgba(165, 138, 97, 0.35);
+    border-color: rgba(165, 138, 97, 0.9);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plan-stay-floating-card,
+    .plan-stay-beam-top,
+    .plan-stay-icon-float,
+    .plan-stay-arrow,
+    .plan-stay-cta-btn::after {
+      animation: none;
+    }
+  }
+</style>

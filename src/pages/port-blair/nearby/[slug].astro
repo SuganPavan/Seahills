@@ -1,0 +1,396 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { portBlairNearbyPlaces, type PortBlairNearbyPlace } from '../../../data/portBlairExperiences';
+import { portBlairBookingUrl } from '../../../data/portBlairRooms';
+import { resolveNearbyImage } from '../../../utils/nearbyImages';
+
+export function getStaticPaths() {
+  return portBlairNearbyPlaces.map((place) => ({
+    params: { slug: place.slug },
+    props: { place },
+  }));
+}
+
+interface Props {
+  place: PortBlairNearbyPlace;
+}
+
+const { place } = Astro.props;
+const heroImg = resolveNearbyImage(place.title, place.image || 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp');
+
+const siblingPlaces = portBlairNearbyPlaces
+  .filter((p) => p.slug !== place.slug)
+  .sort((a, b) => (a.zone === place.zone ? -1 : b.zone === place.zone ? 1 : 0))
+  .slice(0, 3)
+  .map((p) => ({
+    ...p,
+    resolvedImage: resolveNearbyImage(p.title, p.image || 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'),
+  }));
+
+const zoneTips: Record<PortBlairNearbyPlace['zone'], string[]> = {
+  'In & Around City': [
+    'Easily reachable by private AC cab or auto-rickshaw arranged by Sea Hills 24-Hour Reception.',
+    'Carry sun protection, drinking water, and a light change of clothes if planning coastal water sports.',
+    'Late afternoon visits offer softer light and cooler coastal breezes—especially at Chidiya Tapu and Corbyn’s Cove.',
+  ],
+  'Museums & Heritage': [
+    'Most museums in Sri Vijaya Puram are closed on Mondays and public holidays—check timings before departing.',
+    'Carry a valid government photo ID for entry checkpoints and evening Light & Sound Show bookings.',
+    'Our Travel Desk can bundle nearby heritage spots into a comfortable half-day city circuit.',
+  ],
+  'Islands & Day Trips': [
+    'Morning boat departures from Rajiv Gandhi Water Sports Complex or Wandoor Jetty require early check-in and valid photo ID.',
+    'Permits and ferry tickets are weather-dependent; pre-book at least 1–2 days ahead through our Travel Desk.',
+    'Eco-preserved marine zones like Jolly Buoy & Red Skin strictly prohibit single-use plastics.',
+  ],
+};
+
+const tips = zoneTips[place.zone];
+const whatsappText =
+  'Hello Sea Hills Port Blair, I would like assistance planning a visit to ' +
+  place.title +
+  ' (' +
+  place.distanceOrAccess +
+  ').';
+const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(whatsappText);
+---
+
+<Layout
+  title={`${place.title} | Nearby Port Blair Guide | Sea Hills`}
+  description={`${place.title} (${place.distanceOrAccess}). ${place.description}`}
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+    <!-- Split Destination Guide Header -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-14 sm:pb-18 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 80% 25%, rgba(165, 138, 97, 0.45) 0%, transparent 55%), radial-gradient(circle at 12% 85%, rgba(165, 138, 97, 0.22) 0%, transparent 50%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1320px] mx-auto">
+        <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <a href="/port-blair" class="hover:text-[#EDE4D8] transition-colors no-underline">Port Blair</a>
+          <span>/</span>
+          <a href="/port-blair/nearby" class="hover:text-[#EDE4D8] transition-colors no-underline">Nearby Locations</a>
+          <span>/</span>
+          <span class="text-[#EDE4D8] font-semibold">{place.title}</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#354839] text-[#FFFFFF] text-[10.5px] font-semibold uppercase tracking-[0.16em]">
+                {place.zone}
+              </span>
+              <span class="rounded-full border border-[#D6C7B2]/60/50 bg-[#FFFFFF]/5 text-[#D6CFC2] text-[10.5px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1">
+                {place.distanceOrAccess}
+              </span>
+            </div>
+
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
+              {place.title}
+            </h1>
+
+            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
+              {place.description}
+            </p>
+
+            <div class="rounded-2xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 p-4 text-xs sm:text-sm text-[#FFFFFF]">
+              <span class="block text-[10px] uppercase tracking-[0.18em] text-[#EDE4D8] font-semibold mb-0.5">
+                Timings &amp; Entry Notes
+              </span>
+              <span>{place.timings}</span>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+              >
+                <span>Arrange Transfer via WhatsApp</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                href="/port-blair/nearby"
+                class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#FFFFFF]/5 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                <span>&larr; All 18 Places</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Framed Photo Showcase -->
+          <div class="lg:col-span-6">
+            <div class="relative w-full rounded-3xl overflow-hidden border-2 border-[#D6C7B2]/60/50 shadow-2xl aspect-[16/10] bg-[#141A14]">
+              <img
+                src={heroImg}
+                alt={place.title}
+                class="w-full h-full object-cover object-center"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/75 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-[#E7E1D6]/95 backdrop-blur-md border border-[#C4BAA8] px-4 py-3 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#EDE4D8] font-semibold">From Sea Hills Hotel</p>
+                  <p class="text-xs font-semibold text-[#1E261E] mt-0.5">{place.distanceOrAccess}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destination Details & Concierge Guide -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Guide -->
+        <div class="lg:col-span-7 space-y-6">
+          <div data-nearby-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-3">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+              Destination Overview
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+              Visiting {place.title}
+            </h2>
+            <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+              {place.description} Staying at Sea Hills Hotels, Subhash Nagar (Shadipur) places you within easy reach of Sri Vijaya Puram’s harbour jetties, beaches, and colonial landmarks.
+            </p>
+          </div>
+
+          <div data-nearby-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+                Helpful Advice
+              </p>
+              <h2 class="font-cormorant text-3xl font-semibold text-[#1E261E] mt-0.5">
+                Visitor Tips &amp; Planning Notes
+              </h2>
+            </div>
+
+            <div class="space-y-3">
+              {tips.map((tip, idx) => (
+                <div
+                  data-nearby-stagger
+                  style={`--stagger-delay: ${idx * 85}ms;`}
+                  class="nearby-stagger-item rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 flex items-start gap-3"
+                >
+                  <span class="w-7 h-7 rounded-full bg-[#1E261E] text-[#354839] text-xs font-semibold flex items-center justify-center flex-shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <p class="text-xs sm:text-sm text-[#1E261E] font-medium leading-relaxed">
+                    {tip}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Essential Info & Concierge -->
+        <aside class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+          <div data-nearby-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-4">
+            <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+              Quick Destination Facts
+            </h3>
+            <dl class="divide-y divide-[#C4BAA8] text-xs sm:text-sm">
+              <div class="py-3 flex flex-col gap-0.5">
+                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Explorer Zone</dt>
+                <dd class="font-semibold text-[#1E261E]">{place.zone}</dd>
+              </div>
+              <div class="py-3 flex flex-col gap-0.5">
+                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Distance / Access</dt>
+                <dd class="font-semibold text-[#1E261E]">{place.distanceOrAccess}</dd>
+              </div>
+              <div class="py-3 flex flex-col gap-0.5">
+                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Timings &amp; Permits</dt>
+                <dd class="font-semibold text-[#1E261E]">{place.timings}</dd>
+              </div>
+              <div class="py-3 flex flex-col gap-0.5">
+                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Hotel Anchor</dt>
+                <dd class="font-semibold text-[#1E261E]">Sea Hills Sri Vijaya Puram (Port Blair)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div data-nearby-reveal class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-6 sm:p-7 shadow-md space-y-4">
+            <div>
+              <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+                24-Hour Travel Desk
+              </p>
+              <h3 class="font-cormorant text-2xl font-semibold mt-0.5">
+                Seamless Sightseeing from Sea Hills
+              </h3>
+              <p class="text-xs text-[#D6CFC2] mt-1 leading-relaxed">
+                Let our team arrange private AC cabs, ferry boarding transfers, or bundled island itineraries.
+              </p>
+            </div>
+            <div class="space-y-2.5 pt-1">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                Plan Visit on WhatsApp &rarr;
+              </a>
+              <a
+                href={portBlairBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                Book Stay at Sea Hills
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- More Nearby Places -->
+    <section data-nearby-reveal class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+              Continue Exploring
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">
+              More Places Around Port Blair
+            </h2>
+          </div>
+          <a
+            href="/port-blair/nearby"
+            class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
+          >
+            View All 18 Places &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {siblingPlaces.map((other, idx) => (
+            <a
+              href={`/port-blair/nearby/${other.slug}`}
+              data-nearby-stagger
+              style={`--stagger-delay: ${idx * 90}ms;`}
+              class="nearby-stagger-item group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-md hover:border-[#354839] transition-all duration-300 flex flex-col no-underline"
+            >
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#D6CFC2]">
+                <img
+                  src={other.resolvedImage}
+                  alt={other.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[10.5px] font-semibold border border-[#C4BAA8]">
+                  {other.zone}
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div class="space-y-1">
+                  <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#354839] font-semibold">
+                    {other.distanceOrAccess}
+                  </p>
+                  <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors">
+                    {other.title}
+                  </h3>
+                  <p class="text-xs text-[#333B32] line-clamp-2">
+                    {other.description}
+                  </p>
+                </div>
+                <span class="text-xs font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors">
+                  Explore Place &rarr;
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  [data-nearby-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-nearby-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .nearby-stagger-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.55s ease-out var(--stagger-delay, 0ms),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+  }
+
+  .nearby-stagger-item.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-nearby-reveal],
+    .nearby-stagger-item {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-nearby-reveal]'));
+    const activate = (sec: HTMLElement) => {
+      sec.classList.add('is-revealed');
+      sec.querySelectorAll<HTMLElement>('[data-nearby-stagger]').forEach((el) => {
+        el.classList.add('is-revealed');
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              activate(entry.target as HTMLElement);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.94) {
+          activate(sec);
+        } else {
+          obs.observe(sec);
+        }
+      });
+    } else {
+      sections.forEach(activate);
+    }
+  });
+</script>

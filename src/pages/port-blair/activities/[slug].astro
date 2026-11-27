@@ -1,0 +1,396 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { portBlairActivities, type PortBlairActivity } from '../../../data/portBlairExperiences';
+import { portBlairBookingUrl } from '../../../data/portBlairRooms';
+import { resolveActivityImage } from '../../../utils/activityImages';
+
+export function getStaticPaths() {
+  return portBlairActivities.map((activity) => ({
+    params: { slug: activity.slug },
+    props: { activity },
+  }));
+}
+
+interface Props {
+  activity: PortBlairActivity;
+}
+
+const { activity } = Astro.props;
+const heroImg = resolveActivityImage(activity.slug, activity.image);
+const siblingActivities = portBlairActivities
+  .filter((a) => a.slug !== activity.slug)
+  .slice(0, 3)
+  .map((a) => ({ ...a, resolvedImage: resolveActivityImage(a.slug, a.image) }));
+
+const whatsappText =
+  'Hello Sea Hills Port Blair, I would like to book/enquire about ' +
+  activity.title +
+  ' (' +
+  activity.location +
+  ').';
+const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(whatsappText);
+---
+
+<Layout
+  title={`${activity.title} in Port Blair | Sea Hills Sri Vijaya Puram`}
+  description={`${activity.title} at ${activity.location}. ${activity.description}`}
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+    <!-- Asymmetric Split Adventure Dossier Header -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-14 sm:pb-18 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 82% 20%, rgba(165, 138, 97, 0.45) 0%, transparent 55%), radial-gradient(circle at 12% 85%, rgba(165, 138, 97, 0.22) 0%, transparent 50%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1320px] mx-auto">
+        <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <a href="/port-blair" class="hover:text-[#EDE4D8] transition-colors no-underline">Port Blair</a>
+          <span>/</span>
+          <a href="/port-blair/activities" class="hover:text-[#EDE4D8] transition-colors no-underline">Activities</a>
+          <span>/</span>
+          <span class="text-[#EDE4D8] font-semibold">{activity.title}</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left Editorial Info -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#354839] text-[#FFFFFF] text-[10.5px] font-semibold uppercase tracking-[0.16em]">
+                {activity.category}
+              </span>
+              <span class="rounded-full border border-[#D6C7B2]/60/50 bg-[#FFFFFF]/5 text-[#D6CFC2] text-[10.5px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1">
+                {activity.location}
+              </span>
+            </div>
+
+            <div class="space-y-1.5">
+              <p class="text-xs uppercase tracking-[0.24em] text-[#EDE4D8] font-semibold">
+                {activity.tagline}
+              </p>
+              <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
+                {activity.title}
+              </h1>
+            </div>
+
+            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
+              {activity.description}
+            </p>
+
+            <!-- 3-Stat Quick-Glance Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div class="rounded-2xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 px-4 py-3">
+                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#EDE4D8] font-semibold">Duration</span>
+                <span class="text-xs font-semibold text-[#FFFFFF] mt-0.5 block">{activity.duration}</span>
+              </div>
+              <div class="rounded-2xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 px-4 py-3">
+                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#EDE4D8] font-semibold">Best Time</span>
+                <span class="text-xs font-semibold text-[#FFFFFF] mt-0.5 block">{activity.bestTime}</span>
+              </div>
+              <div class="rounded-2xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 px-4 py-3">
+                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#EDE4D8] font-semibold">Access</span>
+                <span class="text-xs font-semibold text-[#FFFFFF] mt-0.5 block">{activity.distanceFromHotel}</span>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+              >
+                <span>Enquire on WhatsApp</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                href="/port-blair/activities"
+                class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#FFFFFF]/5 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                <span>&larr; All Activities</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Framed Activity Showcase (constrained width to stay sharp) -->
+          <div class="lg:col-span-6">
+            <div class="relative max-w-[440px] mx-auto lg:ml-auto rounded-3xl overflow-hidden border-2 border-[#D6C7B2]/60/50 shadow-2xl aspect-[16/10] bg-[#141A14]">
+              <img
+                src={heroImg}
+                alt={activity.title}
+                class="w-full h-full object-cover object-center"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-[#E7E1D6]/95 backdrop-blur-md border border-[#C4BAA8] px-4 py-3 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#EDE4D8] font-semibold">Suitability</p>
+                  <p class="text-xs font-semibold text-[#1E261E] mt-0.5">{activity.suitability}</p>
+                </div>
+                <span class="hidden sm:inline-flex rounded-full bg-[#1E261E] text-[#FFFFFF] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider flex-shrink-0">
+                  {activity.badge}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dossier Content Bento -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Overview + Numbered Highlights -->
+        <div class="lg:col-span-7 space-y-6">
+          <div data-act-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-3">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+              Experience Overview
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+              About {activity.title} in Port Blair
+            </h2>
+            <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+              {activity.overview}
+            </p>
+          </div>
+
+          <div data-act-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-5">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+                Why Guests Love It
+              </p>
+              <h2 class="font-cormorant text-3xl font-semibold text-[#1E261E] mt-0.5">
+                Experience Highlights
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {activity.highlights.map((item, idx) => (
+                <div
+                  data-act-stagger
+                  style={`--stagger-delay: ${idx * 80}ms;`}
+                  class="act-stagger-item rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 flex items-start gap-3"
+                >
+                  <span class="w-8 h-8 rounded-full bg-[#1E261E] text-[#354839] text-xs font-semibold flex items-center justify-center flex-shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <p class="text-xs sm:text-sm text-[#1E261E] font-medium leading-relaxed">
+                    {item}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Inclusions + Tips + Travel Desk -->
+        <aside class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+          <div data-act-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-4">
+            <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+              What’s Included
+            </h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-[#333B32]">
+              {activity.included.map((inc) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-[#E7E1D6] border border-[#354839]/50 text-[#354839] flex items-center justify-center text-[11px] font-bold flex-shrink-0 mt-0.5">
+                    &#10003;
+                  </span>
+                  <span>{inc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div data-act-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-4">
+            <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+              Good to Know &amp; Tips
+            </h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-[#333B32]">
+              {activity.tips.map((tip) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-[#354839] flex-shrink-0 mt-1.5"></span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div data-act-reveal class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-6 sm:p-7 shadow-md space-y-4">
+            <div>
+              <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+                24-Hour Travel Desk
+              </p>
+              <h3 class="font-cormorant text-2xl font-semibold mt-0.5">
+                Reserve Your Slot with Sea Hills
+              </h3>
+              <p class="text-xs text-[#D6CFC2] mt-1 leading-relaxed">
+                Our concierge team handles boat tickets, certified operator slots, and hotel transfers.
+              </p>
+            </div>
+            <div class="space-y-2.5 pt-1">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                Enquire on WhatsApp &rarr;
+              </a>
+              <a
+                href={portBlairBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                Book Stay at Sea Hills
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Explore More Activities -->
+    <section data-act-reveal class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+              Continue Exploring
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">
+              More Activities in Port Blair
+            </h2>
+          </div>
+          <a
+            href="/port-blair/activities"
+            class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
+          >
+            View All 11 Activities &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {siblingActivities.map((other, idx) => (
+            <a
+              href={`/port-blair/activities/${other.slug}`}
+              data-act-stagger
+              style={`--stagger-delay: ${idx * 90}ms;`}
+              class="act-stagger-item group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-md hover:border-[#354839] transition-all duration-300 flex flex-col no-underline"
+            >
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#D6CFC2]">
+                <img
+                  src={other.resolvedImage}
+                  alt={other.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[10.5px] font-semibold border border-[#C4BAA8]">
+                  {other.badge}
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-3 text-center">
+                <div class="space-y-1">
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#354839] font-semibold">
+                    {other.tagline}
+                  </p>
+                  <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors">
+                    {other.title}
+                  </h3>
+                  <p class="text-xs text-[#333B32] line-clamp-2">
+                    {other.description}
+                  </p>
+                </div>
+                <span class="inline-block text-xs font-semibold text-[#1E261E] border-b border-[#354839] self-center pb-0.5 group-hover:text-[#354839] transition-colors">
+                  Know More &rarr;
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  [data-act-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-act-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .act-stagger-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.55s ease-out var(--stagger-delay, 0ms),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+  }
+
+  .act-stagger-item.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-act-reveal],
+    .act-stagger-item {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-act-reveal]'));
+    const activate = (sec: HTMLElement) => {
+      sec.classList.add('is-revealed');
+      sec.querySelectorAll<HTMLElement>('[data-act-stagger]').forEach((el) => {
+        el.classList.add('is-revealed');
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              activate(entry.target as HTMLElement);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.94) {
+          activate(sec);
+        } else {
+          obs.observe(sec);
+        }
+      });
+    } else {
+      sections.forEach(activate);
+    }
+  });
+</script>

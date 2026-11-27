@@ -1,0 +1,319 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { portBlairRooms, portBlairBookingUrl } from '../../../data/portBlairRooms';
+---
+
+<Layout
+  title="Rooms & Suites in Port Blair | Sea Hills Sri Vijaya Puram"
+  description="Explore all 5 room and suite categories at Sea Hills Hotels, Sri Vijaya Puram (Port Blair): Standard Rooms, Premium Deluxe, Pool View Suite, Sea View Suite & VIP Suite."
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+    <!-- Architectural Navy Header -->
+    <section class="bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-12 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
+      <div class="max-w-[1320px] mx-auto space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+              <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+              <span>/</span>
+              <a href="/port-blair" class="hover:text-[#EDE4D8] transition-colors no-underline">Port Blair</a>
+              <span>/</span>
+              <span class="text-[#EDE4D8] font-semibold">Rooms &amp; Suites</span>
+            </nav>
+
+            <p class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
+              Accommodations &bull; Sea Hills Sri Vijaya Puram
+            </p>
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
+              Rooms &amp; Suites in Port Blair
+            </h1>
+            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
+              Thoughtfully crafted island sanctuaries across 5 categories—from 269 sq. ft. Standard Rooms to our expansive 452 sq. ft. VIP Lounge Suite with Bathtub &amp; Sea View.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 flex-shrink-0">
+            <a
+              href={portBlairBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+            >
+              <span>Check Availability</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href="/port-blair"
+              class="inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/60 bg-[#FFFFFF]/5 hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>&larr; Port Blair</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick-Jump Room Category Pills -->
+        <div class="pt-4 border-t border-[#FFFFFF]/15 flex flex-wrap items-center gap-2.5">
+          {portBlairRooms.map((room) => (
+            <a
+              href={`#${room.slug}`}
+              class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#FFFFFF]/10 hover:bg-[#354839] text-[#D6CFC2] hover:text-[#FFFFFF] border border-[#FFFFFF]/20 transition-colors no-underline"
+            >
+              {room.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- All 5 Rooms Alternating Editorial Showcase -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto space-y-8 sm:space-y-10 overflow-x-hidden">
+        {portBlairRooms.map((room, idx) => {
+          const isReversed = idx % 2 === 1;
+          return (
+            <article
+              id={room.slug}
+              data-room-card
+              data-slide={isReversed ? 'right' : 'left'}
+              class="room-slide-card group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#354839] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24"
+            >
+              <!-- Photo Frame -->
+              <div
+                class={`relative lg:col-span-5 min-h-[250px] sm:min-h-[320px] bg-[#D6CFC2] overflow-hidden ${
+                  isReversed ? 'lg:order-2' : ''
+                }`}
+              >
+                <img
+                  src={room.heroImage}
+                  alt={room.name}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/75 via-[#1E261E]/15 to-transparent"></div>
+
+                <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[11px] font-semibold px-3.5 py-1.5 border border-[#C4BAA8] shadow-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
+                  <span>{room.roomCount}</span>
+                </span>
+
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-[#FFFFFF]">
+                  <span class="rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#354839]/50 px-3.5 py-1 text-[11px] font-semibold tracking-wide">
+                    {room.size} &bull; {room.occupancy}
+                  </span>
+                  <span class="font-cormorant text-4xl font-semibold text-[#FFFFFF]/85 leading-none">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Editorial Details Column -->
+              <div
+                class={`lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-5 ${
+                  isReversed ? 'lg:order-1' : ''
+                }`}
+              >
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+                      {room.balcony}
+                    </span>
+                    <span class="text-xs font-semibold text-[#1E261E] bg-[#E7E1D6] border border-[#C4BAA8] rounded-full px-3 py-1">
+                      Check-in 2 PM &bull; Check-out 11 AM
+                    </span>
+                  </div>
+
+                  <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-[1.08] group-hover:text-[#354839] transition-colors">
+                    {room.name}
+                  </h2>
+
+                  <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                    {room.shortDescription}
+                  </p>
+
+                  <!-- 3-Column Specs Strip -->
+                  <div class="grid grid-cols-3 gap-3 rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-3.5 text-center sm:text-left">
+                    <div>
+                      <span class="block text-[10px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Room Size</span>
+                      <span class="text-xs sm:text-sm font-semibold text-[#1E261E]">{room.size}</span>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Bed Type</span>
+                      <span class="text-xs sm:text-sm font-semibold text-[#1E261E]">{room.bedType}</span>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Occupancy</span>
+                      <span class="text-xs sm:text-sm font-semibold text-[#1E261E]">{room.occupancy}</span>
+                    </div>
+                  </div>
+
+                  <!-- Highlights -->
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    {room.highlights.slice(0, 4).map((hl) => (
+                      <li class="flex items-start gap-2 text-xs text-[#333B32]">
+                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#354839] flex-shrink-0"></span>
+                        <span>{hl}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <!-- Action Row -->
+                <div class="pt-4 border-t border-[#C4BAA8] flex flex-wrap items-center justify-between gap-3">
+                  <span class="text-xs text-[#6D756A] font-medium">
+                    {room.amenities.length} In-Room Amenities
+                  </span>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={portBlairBookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#C4BAA8] bg-[#E7E1D6] hover:border-[#354839] text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                    >
+                      <span>Book Stay</span>
+                    </a>
+                    <a
+                      href={`/port-blair/rooms/${room.slug}`}
+                      class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+                    >
+                      <span>View Room Details</span>
+                      <span>&rarr;</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- At-a-Glance Room Comparison Table -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto space-y-6">
+        <div class="text-center">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            Quick Comparison
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+            Compare All 5 Room Categories
+          </h2>
+        </div>
+
+        <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-x-auto shadow-sm">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-[#1E261E] text-[#FFFFFF] text-[11px] uppercase tracking-[0.16em]">
+                <th class="py-4 px-5 font-semibold">Room Category</th>
+                <th class="py-4 px-4 font-semibold">Size</th>
+                <th class="py-4 px-4 font-semibold">Inventory</th>
+                <th class="py-4 px-4 font-semibold">Balcony / View</th>
+                <th class="py-4 px-4 font-semibold">Max Guests</th>
+                <th class="py-4 px-5 font-semibold text-right">Details</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#C4BAA8] text-xs sm:text-sm">
+              {portBlairRooms.map((room) => (
+                <tr class="hover:bg-[#E7E1D6]/70 transition-colors">
+                  <td class="py-4 px-5 font-cormorant text-xl font-semibold text-[#1E261E]">
+                    {room.name}
+                  </td>
+                  <td class="py-4 px-4 font-medium text-[#333B32]">{room.size}</td>
+                  <td class="py-4 px-4 font-medium text-[#333B32]">{room.roomCount}</td>
+                  <td class="py-4 px-4 text-[#333B32]">{room.balcony}</td>
+                  <td class="py-4 px-4 font-medium text-[#1E261E]">{room.occupancy}</td>
+                  <td class="py-4 px-5 text-right">
+                    <a
+                      href={`/port-blair/rooms/${room.slug}`}
+                      class="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#354839] hover:text-[#1E261E] no-underline"
+                    >
+                      <span>Explore</span>
+                      <span>&rarr;</span>
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .room-slide-card {
+    will-change: transform, opacity;
+    transition:
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.65s ease-out,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .room-slide-card[data-slide='left']:not(.is-visible) {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+
+  .room-slide-card[data-slide='right']:not(.is-visible) {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+
+  .room-slide-card.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .room-slide-card,
+    .room-slide-card[data-slide='left']:not(.is-visible),
+    .room-slide-card[data-slide='right']:not(.is-visible) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-room-card]'));
+    if (!cards.length) return;
+
+    const revealCard = (card: HTMLElement) => {
+      card.classList.add('is-visible');
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              revealCard(entry.target as HTMLElement);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      cards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        if (idx === 0 || rect.top < window.innerHeight * 0.92) {
+          revealCard(card);
+        } else {
+          observer.observe(card);
+        }
+      });
+    } else {
+      cards.forEach(revealCard);
+    }
+  });
+</script>

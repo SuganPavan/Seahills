@@ -1,0 +1,811 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { havelockActivities, havelockNearbyPlaces } from '../data/havelockExperiences';
+import { havelockRooms, havelockBookingUrl } from '../data/havelockRooms';
+
+const bookingUrl = havelockBookingUrl;
+const rooms = havelockRooms;
+const whatsappUrl =
+  'https://wa.me/919932088851?text=Hello%20Sea%20Hills%20Resort%20Havelock%2C%20I%20would%20like%20to%20enquire%20about%20a%20stay.';
+
+const arrivalSpaces = [
+  {
+    title: 'Resort Entrance & Archway',
+    badge: 'Arrival',
+    caption: 'Hillside stone archway welcoming guests into Sea Hills Resort, Shyam Nagar',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775060/sea-hills-andaman/images/Havelock/Common_Area/Entrance_1.jpg'),
+  },
+  {
+    title: '24-Hour Reception & Front Desk',
+    badge: 'Front Desk',
+    caption: 'Check-in 2:00 PM · Check-out 11:00 AM · Ferry & island travel assistance',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775070/sea-hills-andaman/images/Havelock/Common_Area/Recpetion_1.jpg'),
+  },
+  {
+    title: 'Tropical Courtyard Garden',
+    badge: 'Garden',
+    caption: 'Illuminated stone water feature framed by ferns, palms, and warm timber cladding',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775081/sea-hills-andaman/images/Havelock/courtyard-garden.jpg',
+  },
+  {
+    title: 'Hillside Resort Architecture',
+    badge: 'Architecture',
+    caption: 'Terraced red-roofed wings surrounded by Swaraj Dweep’s lush rainforest hills',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774976/sea-hills-andaman/images/Havelock/architecture-aerial.jpg',
+  },
+];
+
+const resortGallery = [
+  {
+    title: 'Aerial Twilight Sanctuary',
+    category: 'Resort Overview',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg',
+  },
+  {
+    title: 'Swimming Pool & Sun Deck',
+    category: 'Poolside',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775074/sea-hills-andaman/images/Havelock/Common_Area/Swimming_Pool_1.jpg'),
+  },
+  {
+    title: 'Kramuka Forest-Themed Dining',
+    category: 'Restaurant',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775082/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_1.jpg'),
+  },
+  {
+    title: 'Evening Courtyard & Lawns',
+    category: 'Courtyard',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775048/sea-hills-andaman/images/Havelock/Common_Area/Bar_1.jpg'),
+  },
+  {
+    title: 'Outdoor Bar Pavilion',
+    category: 'Lounge (Coming Soon)',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775051/sea-hills-andaman/images/Havelock/Common_Area/Bar_2.jpg'),
+  },
+  {
+    title: 'Poolside Candlelight Setup',
+    category: 'Celebrations',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775032/sea-hills-andaman/images/Havelock/Candle_Light_Dinner/CLD_1.jpg'),
+  },
+];
+
+const officialFacilities = [
+  { label: 'Swimming Pool', sub: 'Outdoor Pool & Loungers' },
+  { label: 'Kramuka Dining', sub: '60-Seat Multi-Cuisine' },
+  { label: 'Zriya Event Space', sub: '1,150 Sq. Ft. · 70 Pax' },
+  { label: 'Travel Desk', sub: 'Tours, Ferries & Scuba' },
+  { label: '24/7 Front Desk', sub: 'Concierge & Assistance' },
+  { label: 'Car Parking', sub: 'Free On-Site Parking' },
+  { label: 'Wheelchair Access', sub: 'Accessible Pathways' },
+  { label: 'Candlelight Dinner', sub: 'Poolside & Starlit' },
+  { label: 'Flower Bed Decor', sub: 'Honeymoon Special' },
+  { label: 'Birthday Setups', sub: 'Custom Celebrations' },
+  { label: 'Bar (Coming Soon)', sub: 'Upcoming Lounge' },
+  { label: 'Free Wi-Fi', sub: 'Resort-Wide Access' },
+];
+
+const featuredNearby = havelockNearbyPlaces.slice(0, 4);
+const featuredActivities = havelockActivities.slice(0, 4);
+
+const offers = [
+  { title: '2 Nights Andaman Stay', detail: 'Complimentary airport or ferry point transfers on booking 2 nights.' },
+  { title: 'Romantic Andaman Retreat', detail: '10% off flower bed decor, cake & candlelight dinner on stays over 2 nights.' },
+  { title: 'Stay Longer & Save More', detail: '15% discount on 3rd night after a 2-night stay.' },
+  { title: 'Deals on Stay & Dining', detail: '25% off 4th night + flat 15% off one meal (lunch or dinner) on 3+ nights.' },
+  { title: 'Complimentary Night Stay', detail: 'Stay 4 nights and get 1 night complimentary.' },
+  { title: 'Save on Island Hopping', detail: '10%–15% off room tariffs when booking 2N Port Blair + 2N Havelock.' },
+  { title: 'Island Explorer Package', detail: '10% off private ferry & water sports on combined 2N Port Blair + 2N Havelock.' },
+];
+---
+
+<Layout
+  title="Sea Hills Resort, Swaraj Dweep (Havelock Island) | Andaman & Nicobar"
+  description="Sea Hills Resort, Swaraj Dweep (Havelock) in Shyam Nagar—410 sq. ft. Bamboo Saa & La Bougainvillea Bathtub rooms, Kramuka forest-themed dining, Zriya Banquet Hall (70 pax), and outdoor pool."
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+    <!-- =====================================================================
+         1. FULL-WIDTH HERO BANNER WITH CURVED WAVE BOTTOM DIVIDER
+         ===================================================================== -->
+    <section class="relative w-full min-h-[540px] sm:min-h-[600px] flex items-center pt-28 pb-24 overflow-hidden bg-[#1E261E]">
+      <img
+        src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
+        alt="Sea Hills Resort Swaraj Dweep Havelock Island Aerial View"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(90deg, rgba(20, 26, 20, 0.70) 0%, rgba(20, 26, 20, 0.38) 48%, rgba(20, 26, 20, 0.10) 100%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 lg:px-12">
+        <div class="max-w-2xl space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-[1px] bg-[#C4A574]"></span>
+            <span class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
+              SEA HILLS RESORT &bull; SHYAM NAGAR, SWARAJ DWEEP
+            </span>
+          </div>
+
+          <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold text-[#FFFFFF] leading-[1.05]">
+            Sea Hills Resort
+            <span class="block font-normal text-[#E7E1D6]">Havelock Island (Swaraj Dweep)</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
+            Calm sophistication and barefoot elegance amidst verdant forests—featuring 410 sq. ft. Bamboo Saa &amp; La Bougainvillea Bathtub rooms, forest-themed Kramuka dining, Zriya Banquet Hall, and an outdoor tropical pool.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
+            >
+              <span>Book Havelock</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href="#hl-rooms"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Rooms</span>
+            </a>
+            <a
+              href="#hl-dining"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Dining</span>
+            </a>
+            <a
+              href="#hl-events"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Meetings &amp; Events</span>
+            </a>
+            <a
+              href="#hl-facilities"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Facilities</span>
+            </a>
+            <a
+              href="#hl-gallery"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Gallery</span>
+            </a>
+            <a
+              href="#hl-explore"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Explore Island</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Organic Curved Wave Bottom Divider -->
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+        <svg viewBox="0 0 1440 70" fill="none" class="w-full h-10 sm:h-14" preserveAspectRatio="none">
+          <path d="M0 32 Q 360 72 720 34 T 1440 28 L 1440 70 L 0 70 Z" fill="#E7E1D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. OUR ROOMS SECTION (410 sq. ft. Collections)
+         ===================================================================== -->
+    <section id="hl-rooms" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-hl-reveal>
+      <div class="max-w-[1320px] mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            Eco-Conscious Island Stays
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#1E261E] mt-1">
+            Our Rooms in Swaraj Dweep
+          </h2>
+          <p class="text-sm text-[#6D756A] mt-1">
+            Spacious 410 sq. ft. forest &amp; pool-view accommodations &bull; Up to 4 Guests &bull; Check-in 2:00 PM &bull; Check-out 11:00 AM
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+          {rooms.map((room, idx) => (
+            <article
+              data-hl-stagger
+              style={`--stagger-delay: ${idx * 100}ms;`}
+              class="hl-stagger-item group rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-[#354839] transition-all duration-500 flex flex-col justify-between"
+            >
+              <div>
+                <div class="px-6 py-4 bg-[#FFFFFF] border-b border-[#C4BAA8] flex items-center justify-between gap-3">
+                  <a href={`/havelock/rooms/${room.slug}`} class="no-underline group">
+                    <h3 class="font-cormorant text-2xl sm:text-[1.65rem] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight">
+                      {room.name}
+                    </h3>
+                  </a>
+                  <a
+                    href={`/havelock/rooms/${room.slug}`}
+                    class="text-[11px] font-mono font-semibold text-[#354839] hover:text-[#FFFFFF] hover:bg-[#354839] border border-[#354839]/40 rounded-full px-3 py-1 uppercase tracking-[0.12em] flex-shrink-0 transition-colors no-underline"
+                  >
+                    {room.roomCount}
+                  </a>
+                </div>
+                <a href={`/havelock/rooms/${room.slug}`} class="block aspect-[16/10] bg-[#D6CFC2] overflow-hidden relative group">
+                  <img
+                    src={room.heroImage}
+                    alt={room.name}
+                    loading="lazy"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span class="absolute top-3 left-3 text-[11px] font-mono font-semibold text-[#FFFFFF] bg-[#1E261E]/85 backdrop-blur-sm px-3 py-1 rounded-full border border-[#354839]/40">
+                    {room.size}
+                  </span>
+                </a>
+                <div class="p-6 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-[#354839]">{room.guests}</span>
+                    <span class="text-[11px] text-[#6D756A]">{room.subtitle}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                    {room.description}
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    {room.highlights.map((h) => (
+                      <span class="text-[10.5px] px-2.5 py-0.5 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] text-[#333B32]">
+                        {h}
+                      </span>
+                    ))}
+                  </div>
+
+                  <details class="pt-2">
+                    <summary class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] cursor-pointer select-none list-none inline-flex items-center gap-1.5">
+                      <span>View All {room.amenities.length} Room Amenities</span>
+                      <span>+</span>
+                    </summary>
+                    <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {room.amenities.map((a) => (
+                        <div class="flex items-center gap-2 rounded-lg bg-[#E7E1D6] border border-[#C4BAA8] px-2.5 py-1.5 text-[11px] text-[#1E261E]">
+                          <span class="w-1.5 h-1.5 rounded-full bg-[#354839] flex-shrink-0"></span>
+                          <span>{a}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              <div class="px-6 py-4 bg-[#FFFFFF] border-t border-[#C4BAA8] flex flex-wrap items-center justify-between gap-3">
+                <p class="text-xs text-[#6D756A]">Room Service: 7:30 AM – 10:00 PM</p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <a
+                    href={`/havelock/rooms/${room.slug}`}
+                    class="inline-flex items-center gap-1.5 rounded-full border border-[#C4BAA8] bg-[#E7E1D6] hover:border-[#354839] text-[#1E261E] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                  >
+                    <span>View Photos</span>
+                    <span>&rarr;</span>
+                  </a>
+                  <a
+                    href={bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Book ${room.name}`}
+                    class="inline-flex items-center gap-2 rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] flex-shrink-0 transition-colors no-underline shadow-sm"
+                  >
+                    <span>Book Now</span>
+                    <span>&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3A. KRAMUKA RESTAURANT · DINING SECTION
+         ===================================================================== -->
+    <section id="hl-dining" class="relative bg-[#FFFFFF] border-y border-[#C4BAA8]" data-hl-reveal>
+      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center space-y-5">
+          <div>
+            <p class="text-[10.5px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+              Kramuka Forest-Themed Restaurant &bull; 60 Guests
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-[#1E261E] leading-tight mt-1">
+              Dining at Sea Hills
+            </h2>
+            <p class="text-sm text-[#333B32] leading-relaxed mt-3">
+              Savour Indian and Chinese classics at <strong class="text-[#1E261E]">Kramuka</strong>—featuring a wholesome breakfast buffet, à la carte &amp; buffet lunch and dinner, plus pre-bookable poolside candlelight dinners under the stars.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3.5">
+              <p class="font-semibold text-[#1E261E]">Breakfast &amp; Lunch</p>
+              <p class="text-[#6D756A] mt-1">Breakfast: 7:30 – 9:30 AM</p>
+              <p class="text-[#6D756A]">Lunch: 12:00 PM – 3:00 PM</p>
+            </div>
+            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3.5">
+              <p class="font-semibold text-[#1E261E]">Dinner &amp; Room Service</p>
+              <p class="text-[#6D756A] mt-1">Dinner: 7:30 PM – 10:00 PM</p>
+              <p class="text-[#6D756A]">In-Room: 7:30 AM – 10:00 PM</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="/havelock/dining"
+              class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Explore Dining</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8] bg-[#E7E1D6] hover:border-[#354839] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Reserve Table</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 min-h-[280px] sm:min-h-[400px] bg-[#D6CFC2]">
+          <img
+            src={encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775082/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_1.jpg')}
+            alt="Kramuka Restaurant at Sea Hills Resort Havelock"
+            loading="lazy"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3B. ZRIYA BANQUET HALL · MEETINGS & EVENTS SECTION
+         ===================================================================== -->
+    <section id="hl-events" class="relative bg-[#1E261E] text-[#FFFFFF] border-b border-[#354839]/40" data-hl-reveal>
+      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div class="lg:col-span-7 min-h-[280px] sm:min-h-[400px] bg-[#141A14]">
+          <img
+            src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774942/sea-hills-andaman/images/facilities/events.jpg"
+            alt="Zriya Banquet Hall and Resort Events at Sea Hills Havelock"
+            loading="lazy"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+
+        <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center space-y-5">
+          <div>
+            <p class="text-[10.5px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+              Zriya Banquet Hall &bull; 1,150 Sq. Ft. Pillarless
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-[#FFFFFF] leading-tight mt-1">
+              Meetings &amp; Events
+            </h2>
+            <p class="text-sm text-[#D6CFC2] leading-relaxed mt-3">
+              Host corporate retreats, conferences, boardroom sessions, or intimate island weddings at <strong class="text-[#FFFFFF]">Zriya</strong>—designed for up to <strong class="text-[#FFFFFF]">70 guests</strong> with flexible seating, air-conditioning, high-speed Wi-Fi, and projector systems.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="rounded-xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 p-3.5">
+              <p class="font-semibold text-[#354839]">Capacity &amp; Space</p>
+              <p class="text-[#D6CFC2] mt-1">1,150 sq. ft. Pillarless</p>
+              <p class="text-[#D6CFC2]">Up to 70 Guests</p>
+            </div>
+            <div class="rounded-xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 p-3.5">
+              <p class="font-semibold text-[#354839]">Tech &amp; Setup</p>
+              <p class="text-[#D6CFC2] mt-1">Projector &amp; High-Speed Wi-Fi</p>
+              <p class="text-[#D6CFC2]">Boardroom &amp; Banquet Layouts</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="/havelock/meetings-events"
+              class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Explore Meetings &amp; Events</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Event Enquiry</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3C. ENTRANCE & RECEPTION
+         ===================================================================== -->
+    <section id="hl-arrival" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6] border-b border-[#C4BAA8]" data-hl-reveal>
+      <div class="max-w-[1320px] mx-auto space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            First Impressions &amp; Arrival
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+            Entrance &amp; Reception
+          </h2>
+          <p class="text-sm text-[#6D756A] mt-1">
+            Warm island hospitality from the moment you arrive in Shyam Nagar &bull; Check-in 2:00 PM &bull; Check-out 11:00 AM
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {arrivalSpaces.map((space, idx) => (
+            <div
+              data-hl-stagger
+              style={`--stagger-delay: ${idx * 100}ms;`}
+              class="hl-stagger-item rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:shadow-lg transition-all duration-300 group"
+            >
+              <div class="aspect-[16/10] bg-[#D6CFC2] overflow-hidden relative">
+                <img
+                  src={space.image}
+                  alt={space.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute top-3 right-3 text-[10px] uppercase tracking-[0.14em] font-semibold text-[#FFFFFF] bg-[#1E261E]/85 backdrop-blur-sm px-3 py-1 rounded-full border border-[#354839]/40">
+                  {space.badge}
+                </span>
+              </div>
+              <div class="p-5">
+                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight">
+                  {space.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-[#333B32] mt-1">{space.caption}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. RESORT FACILITIES (ALL 11 OFFICIAL FACILITIES + WI-FI)
+         ===================================================================== -->
+    <section id="hl-facilities" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-hl-reveal>
+      <div class="max-w-[1240px] mx-auto text-center">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+          Comfort &amp; Celebrations
+        </p>
+        <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+          Resort Facilities
+        </h2>
+        <p class="text-sm text-[#6D756A] mt-1 mb-10">
+          Everything you need for a tranquil island escape in Shyam Nagar
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+          {officialFacilities.map((fac, idx) => (
+            <div
+              data-hl-stagger
+              style={`--stagger-delay: ${(idx % 6) * 60}ms;`}
+              class="hl-stagger-item rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 flex flex-col items-center gap-2.5 shadow-sm"
+            >
+              <div class="w-12 h-12 rounded-full bg-[#1E261E] text-[#FFFFFF] flex items-center justify-center shadow-sm border border-[#354839]/50">
+                <svg class="w-5 h-5 text-[#354839]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-[#1E261E]">{fac.label}</p>
+                <p class="text-[11px] text-[#6D756A] mt-0.5">{fac.sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4B. HAVELOCK RESORT GALLERY
+         ===================================================================== -->
+    <section id="hl-gallery" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#C4BAA8]" data-hl-reveal>
+      <div class="max-w-[1320px] mx-auto space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+              Inside Sea Hills Swaraj Dweep
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+              Resort Gallery
+            </h2>
+            <p class="text-sm text-[#6D756A] mt-1">
+              Twilight hillside views, poolside decks, Kramuka dining, and courtyard celebrations
+            </p>
+          </div>
+          <a
+            href="/gallery?island=havelock"
+            class="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0"
+          >
+            View All Gallery &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {resortGallery.map((item, idx) => (
+            <div
+              data-hl-stagger
+              style={`--stagger-delay: ${(idx % 3) * 85}ms;`}
+              class="hl-stagger-item group relative rounded-2xl overflow-hidden aspect-[4/3] border border-[#C4BAA8] bg-[#1E261E] shadow-sm"
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                loading="lazy"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/85 via-[#1E261E]/15 to-transparent"></div>
+              <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#354839]/50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
+                {item.category}
+              </span>
+              <div class="absolute bottom-3.5 left-4 right-4 text-[#FFFFFF]">
+                <p class="font-cormorant text-xl font-semibold leading-tight">{item.title}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. EXPLORE HAVELOCK ATTRACTIONS, ACTIVITIES & OFFERS
+         ===================================================================== -->
+    <section id="hl-explore" class="py-14 px-4 sm:px-8 lg:px-12 bg-[#D6CFC2] border-t border-[#C4BAA8]" data-hl-reveal>
+      <div class="max-w-[1320px] mx-auto space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+              Swaraj Dweep Sightseeing
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+              Explore Havelock Attractions
+            </h2>
+            <p class="text-sm text-[#333B32] mt-1">
+              Havelock Jetty ~5 km &bull; Helicopter Terminal ~5 km &bull; Havelock Market ~3 km
+            </p>
+          </div>
+          <a
+            href="/havelock/nearby"
+            class="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0"
+          >
+            View All {havelockNearbyPlaces.length} Nearby Places &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {featuredNearby.map((place, idx) => (
+            <a
+              href={`/havelock/nearby/${place.slug}`}
+              data-hl-stagger
+              style={`--stagger-delay: ${idx * 85}ms;`}
+              class="hl-stagger-item relative rounded-2xl overflow-hidden aspect-[4/3] border border-[#C4BAA8] shadow-sm group block no-underline"
+            >
+              <img
+                src={place.image}
+                alt={place.title}
+                loading="lazy"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/92 via-[#1E261E]/30 to-transparent"></div>
+              <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#354839]/50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
+                {place.zone}
+              </span>
+              <div class="absolute bottom-3.5 left-4 right-4 text-[#FFFFFF]">
+                <p class="font-cormorant text-xl font-semibold leading-tight">{place.title}</p>
+                <p class="text-[11px] text-[#D6CFC2] mt-0.5">{place.distanceOrAccess}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <!-- Havelock Featured Activities (4 Important + View All 13) -->
+        <div id="hl-activities" class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+                Curated by Our Resort Travel Desk
+              </p>
+              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] mt-0.5">
+                Signature Activities in Havelock
+              </h3>
+              <p class="text-xs text-[#6D756A] mt-1">
+                Featured reefs, sea walks &amp; water sports — view all {havelockActivities.length} island adventures in our passbook
+              </p>
+            </div>
+            <a
+              href="/havelock/activities"
+              class="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0"
+            >
+              View All {havelockActivities.length} Activities &rarr;
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {featuredActivities.map((act) => (
+              <a
+                href={`/havelock/activities/${act.slug}`}
+                class="group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#354839] transition-colors no-underline"
+              >
+                <div>
+                  <div class="relative aspect-[16/10] overflow-hidden bg-[#1E261E]">
+                    <img
+                      src={act.image}
+                      alt={act.title}
+                      loading="lazy"
+                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-2.5 left-2.5 rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#354839]/50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
+                      {act.badge}
+                    </span>
+                  </div>
+                  <div class="p-4 space-y-1.5">
+                    <h4 class="font-cormorant text-xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight">
+                      {act.title}
+                    </h4>
+                    <p class="text-[11px] text-[#6D756A] font-medium">{act.location}</p>
+                    <p class="text-xs text-[#333B32] line-clamp-2">{act.description}</p>
+                  </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-[#C4BAA8]/60 flex items-center justify-between text-[11px] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors">
+                  <span>{act.duration}</span>
+                  <span>Know More &rarr;</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Additional Nearby Places, Policies & Offers -->
+        <div id="hl-location" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E]">Location, Policies &amp; Contact</h3>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Sea+Hills+Resort+Shyam+Nagar+Havelock+Island+Andaman"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[10.5px] font-semibold uppercase tracking-wider text-[#354839] hover:text-[#1E261E] no-underline shrink-0"
+                >
+                  Open Map &rarr;
+                </a>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-[#C4BAA8] h-44 bg-[#D6CFC2]">
+                <iframe
+                  title="Sea Hills Resort Havelock Location Map"
+                  src="https://www.google.com/maps?q=Sea+Hills+Resort+Shyam+Nagar+Havelock+Island+Andaman&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  class="w-full h-full border-0"
+                ></iframe>
+              </div>
+              <p class="text-xs text-[#333B32]">
+                <strong>Address:</strong> Shyam Nagar, Havelock, Andaman and Nicobar Islands – 744211
+              </p>
+              <p class="text-xs text-[#333B32]">
+                <strong>Check-in / Check-out:</strong> Check-in 2:00 PM &bull; Check-out 11:00 AM
+              </p>
+              <p class="text-xs text-[#333B32]">
+                <strong>Cancellation Policy:</strong> 7+ days prior: Full refund &bull; 5–7 days: 50% charge &bull; Within 5 days / No show: 100% charge
+              </p>
+              <p class="text-xs text-[#333B32]">
+                <strong>Phone / WhatsApp:</strong> +91 99 3328 0806 &bull; <strong>Email:</strong> reservation@seahillshotels.com
+              </p>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+                Book Havelock &rarr;
+              </a>
+              <a href="/port-blair" class="rounded-full bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+                View Port Blair &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6">
+            <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] mb-3">Special Resort Offers</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {offers.map((o) => (
+                <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
+                  <p class="text-xs font-bold text-[#1E261E]">{o.title}</p>
+                  <p class="text-[11px] text-[#333B32] mt-0.5 leading-relaxed">{o.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  [data-hl-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-hl-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hl-stagger-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.55s ease-out var(--stagger-delay, 0ms),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+  }
+
+  .hl-stagger-item.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-hl-reveal],
+    .hl-stagger-item {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-hl-reveal]'));
+    const activate = (sec: HTMLElement) => {
+      sec.classList.add('is-revealed');
+      sec.querySelectorAll<HTMLElement>('[data-hl-stagger]').forEach((el) => {
+        el.classList.add('is-revealed');
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              activate(entry.target as HTMLElement);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+      );
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.94) {
+          activate(sec);
+        } else {
+          obs.observe(sec);
+        }
+      });
+    } else {
+      sections.forEach(activate);
+    }
+  });
+</script>

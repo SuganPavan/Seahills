@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-gold: #354839;
+    --brand-gold-light: #D6CFC2;
+    --ocean-dark: #1E261E;
+    --ocean-deep: #1E261E;
+    --sand-light: #E7E1D6;
+    --seafoam-mist: #D6CFC2;
+    --charcoal: #1E261E;
+    --body-text: #333B32;
+    --warm-grey: #6D756A;
+    --accent-text: #354839;
+    --text-on-dark: #FFFFFF;
+    --border-beige: #C4BAA8;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #333B32;
+    background-color: #E7E1D6;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-cormorant {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  }
+
+  .font-cinzel {
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* Lenis Smooth Scrolling Core Styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}

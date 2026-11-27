@@ -1,0 +1,575 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { portBlairBookingUrl } from '../data/portBlairRooms';
+
+const aboutHeroImg =
+  'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774717/sea-hills-andaman/images/about-hero.jpg';
+const portBlairCardImg =
+  'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774717/sea-hills-andaman/images/about-port-blair.jpg';
+const havelockCardImg =
+  'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774716/sea-hills-andaman/images/about-havelock.jpg';
+
+const pillars = [
+  {
+    num: '01',
+    title: 'Personalized Island Service',
+    desc: 'From warm airport welcomes to 24-hour Travel Desk coordination, every itinerary, ferry ticket, and celebration is tailored around you.',
+  },
+  {
+    num: '02',
+    title: 'Environmental Stewardship',
+    desc: 'We operate with deep respect for Andaman’s coral reefs, tropical forests, and coastal ecosystems—blending modern luxury with sustainability.',
+  },
+  {
+    num: '03',
+    title: 'Signature Culinary & Lounge Craft',
+    desc: 'Savour multi-cuisine dining at Egyptian-themed Cleopatra Restaurant and sunset cocktails overlooking the city at Anubis Rooftop Lounge Bar.',
+  },
+  {
+    num: '04',
+    title: 'Seamless Two-Island Sanctuary',
+    desc: 'Anchor your Andaman journey across our Port Blair city hotel and our serene Havelock Island resort with end-to-end private transfers.',
+  },
+];
+
+const stats = [
+  { value: '02', label: 'Andaman Island Sanctuaries', sub: 'Port Blair & Havelock' },
+  { value: '21', label: 'Port Blair Rooms & Suites', sub: 'Standard to VIP Lounge' },
+  { value: '24/7', label: 'Concierge & Travel Desk', sub: 'Ferries, Cabs & Permits' },
+  { value: '3.9 km', label: 'From Port Blair Airport', sub: 'Subhash Nagar, Shadipur' },
+];
+---
+
+<Layout
+  title="About Us | Sea Hills Hotels & Resorts Andaman"
+  description="Discover the story, mission, and vision of Sea Hills Hotels & Resorts—blending world-class luxury with environmental sustainability across Port Blair and Havelock Island."
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+    <!-- =====================================================================
+         1. ASYMMETRIC LUXURY EDITORIAL HERO
+         ===================================================================== -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 80% 25%, rgba(165, 138, 97, 0.45) 0%, transparent 55%), radial-gradient(circle at 12% 85%, rgba(165, 138, 97, 0.25) 0%, transparent 50%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1320px] mx-auto">
+        <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <span class="text-[#EDE4D8] font-semibold">About Us</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-[1px] bg-[#C4A574]"></span>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
+                Our Story &amp; Philosophy
+              </span>
+            </div>
+
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.03]">
+              Where Sustainable Luxury
+              <span class="block italic font-normal text-[#E7E1D6]">Meets the Andaman Sea</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed max-w-2xl">
+              <strong>Sea Hills Hotels &amp; Resorts</strong> is a boutique island hospitality brand crafted for travellers seeking refined comfort, authentic warmth, and deep respect for the Andaman &amp; Nicobar Islands—spanning <strong>Sri Vijaya Puram (Port Blair)</strong> and <strong>Swaraj Dweep (Havelock Island)</strong>.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3.5">
+              <a
+                href="/port-blair"
+                class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+              >
+                <span>Explore Port Blair</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                href="/havelock"
+                class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#FFFFFF]/5 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                <span>Explore Havelock</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden border-2 border-[#D6C7B2]/60/50 shadow-2xl aspect-[4/3] bg-[#141A14]">
+              <img
+                src={aboutHeroImg}
+                alt="Sea Hills Hotels and Resorts Exterior Night View"
+                class="w-full h-full object-cover object-center"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-[#E7E1D6]/95 backdrop-blur-md border border-[#C4BAA8] px-4 py-3 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#EDE4D8] font-semibold">Andaman Islands</p>
+                  <p class="text-xs font-semibold text-[#1E261E] mt-0.5">Port Blair &bull; Havelock Island</p>
+                </div>
+                <span class="rounded-full bg-[#1E261E] text-[#FFFFFF] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider">
+                  Est. Hospitality
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. SIGNATURE METRICS STRIP
+         ===================================================================== -->
+    <section class="py-8 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4" data-about-reveal>
+        {stats.map((s, idx) => (
+          <div
+            data-about-stagger
+            style={`--stagger-delay: ${idx * 80}ms;`}
+            class="about-stagger-item rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 shadow-sm text-center sm:text-left"
+          >
+            <p class="font-cormorant text-4xl font-semibold text-[#354839] leading-none">{s.value}</p>
+            <p class="text-xs sm:text-sm font-semibold text-[#1E261E] mt-2">{s.label}</p>
+            <p class="text-[11px] text-[#6D756A] mt-0.5">{s.sub}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MISSION & VISION — ARCHITECTURAL DOSSIER (Opposing Top/Bottom Scroll & Hover)
+         ===================================================================== -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mission-vision-group" data-about-reveal>
+        <!-- Mission Card (Enters from Top) -->
+        <article
+          data-about-stagger
+          data-mv-dir="top"
+          style="--stagger-delay: 0ms;"
+          class="about-stagger-item mv-card mv-from-top rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] border-t-4 border-t-[#354839] p-7 sm:p-10 shadow-sm space-y-4"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+              Our Mission
+            </span>
+            <span class="font-mono text-xs text-[#6D756A]">01</span>
+          </div>
+
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
+            Elevating Hospitality, Embracing Sustainability
+          </h2>
+
+          <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+            At Sea Hills Hotels &amp; Resorts, our mission is to provide every guest with a world-class hospitality experience while maintaining a steadfast commitment to environmental sustainability.
+          </p>
+          <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+            We blend luxury with responsibility—ensuring our operations respect and preserve the natural beauty of the Andaman Islands, while delivering personalized service, lasting memories, and continuous dedication to excellence.
+          </p>
+        </article>
+
+        <!-- Vision Card (Enters from Bottom) -->
+        <article
+          data-about-stagger
+          data-mv-dir="bottom"
+          style="--stagger-delay: 120ms;"
+          class="about-stagger-item mv-card mv-from-bottom rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/60 p-7 sm:p-10 shadow-md space-y-4"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] uppercase tracking-[0.26em] text-[#C4A574] font-semibold">
+              Our Vision
+            </span>
+            <span class="font-mono text-xs text-[#EDE4D8]">02</span>
+          </div>
+
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] leading-tight">
+            A Future of Sustainable Luxury &amp; Unmatched Service
+          </h2>
+
+          <p class="text-sm sm:text-[15px] text-[#D6CFC2] leading-relaxed">
+            We aspire to be a recognized leader in island hospitality by offering unparalleled guest experiences within a nature-respecting setting across the Andaman archipelago.
+          </p>
+          <p class="text-sm sm:text-[15px] text-[#D6CFC2] leading-relaxed">
+            We envision properties that serve as tranquil sanctuaries for both relaxation and coastal adventure—allowing travellers to indulge in modern comfort while actively contributing to ecological preservation.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. OUR TWO ISLAND SANCTUARIES (ALTERNATING SHOWCASE)
+         ===================================================================== -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-y border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto space-y-10">
+        <div class="text-center max-w-2xl mx-auto space-y-2" data-about-reveal>
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            Two Distinct Island Addresses
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#1E261E]">
+            Our Properties in the Andamans
+          </h2>
+          <p class="text-xs sm:text-sm text-[#333B32]">
+            Experience seamless island-hopping hospitality between the capital city of Port Blair and the serene shores of Havelock Island.
+          </p>
+        </div>
+
+        <!-- Sanctuary 01: Port Blair -->
+        <article
+          data-about-reveal
+          class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch"
+        >
+          <div class="lg:col-span-5 min-h-[260px] sm:min-h-[320px] relative bg-[#D6CFC2] overflow-hidden">
+            <img
+              src={portBlairCardImg}
+              alt="Sea Hills Hotels and Resorts Port Blair Entrance"
+              loading="lazy"
+              class="w-full h-full object-cover object-center"
+            />
+            <span class="absolute top-4 left-4 rounded-full bg-[#1E261E]/90 text-[#354839] text-[10.5px] font-semibold uppercase tracking-[0.14em] px-3.5 py-1">
+              Sri Vijaya Puram
+            </span>
+          </div>
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+                Subhash Nagar, Shadipur &bull; 3.9 km from Airport
+              </p>
+              <h3 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+                Sea Hills Hotels, Port Blair
+              </h3>
+              <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                Located close to the city centre, Cellular Jail (2.7 km), and Corbyn’s Cove Beach (4 km), featuring 21 rooms &amp; suites with pool and sea views, Egyptian-themed Cleopatra Restaurant, Anubis Rooftop Lounge Bar, and an outdoor tropical pool.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-[#C4BAA8]">
+              <a
+                href="/port-blair"
+                class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                <span>Explore Port Blair</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                href="/port-blair/rooms"
+                class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8] hover:border-[#354839] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+              >
+                View 5 Room Categories
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sanctuary 02: Havelock -->
+        <article
+          data-about-reveal
+          class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch"
+        >
+          <div class="lg:col-span-5 lg:order-2 min-h-[260px] sm:min-h-[320px] relative bg-[#D6CFC2] overflow-hidden">
+            <img
+              src={havelockCardImg}
+              alt="Sea Hills Resort Havelock Island Poolside Night View"
+              loading="lazy"
+              class="w-full h-full object-cover object-center"
+            />
+            <span class="absolute top-4 left-4 rounded-full bg-[#1E261E]/90 text-[#354839] text-[10.5px] font-semibold uppercase tracking-[0.14em] px-3.5 py-1">
+              Swaraj Dweep
+            </span>
+          </div>
+          <div class="lg:col-span-7 lg:order-1 p-6 sm:p-10 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+                Shyam Nagar &bull; Forest &amp; Pool Retreat
+              </p>
+              <h3 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+                Sea Hills Resort, Havelock Island
+              </h3>
+              <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                Nestled amidst lush tropical greenery near Havelock’s iconic Radhanagar and Elephant Beaches, offering Bamboo Saa AC Rooms, tranquil forest-and-pool views, and curated island excursions.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-[#C4BAA8]">
+              <a
+                href="/havelock"
+                class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                <span>Explore Havelock</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                href="/port-blair/packages"
+                class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8] hover:border-[#354839] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+              >
+                View Multi-Island Packages
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. THE FOUR PILLARS OF SEA HILLS HOSPITALITY
+         ===================================================================== -->
+    <section class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto space-y-9" data-about-reveal>
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            The Sea Hills Promise
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+            Crafted Around Your Island Journey
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {pillars.map((p, idx) => (
+            <div
+              data-about-stagger
+              style={`--stagger-delay: ${idx * 85}ms;`}
+              class="about-stagger-item rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 space-y-3 shadow-sm"
+            >
+              <span class="inline-block font-cormorant text-3xl font-semibold text-[#354839]">
+                {p.num}
+              </span>
+              <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight">
+                {p.title}
+              </h3>
+              <p class="text-xs sm:text-[13px] text-[#333B32] leading-relaxed">
+                {p.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CORPORATE & RESERVATION CONTACT STRIP
+         ===================================================================== -->
+    <section class="pb-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto rounded-3xl bg-[#1E261E] border border-[#354839]/50 p-7 sm:p-10 text-[#FFFFFF] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-2.5">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#C4A574] font-semibold">
+            Corporate &amp; Reservation Office
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold">
+            Plan Your Andaman Stay with Us
+          </h2>
+          <p class="text-xs sm:text-sm text-[#D6CFC2] leading-relaxed">
+            <strong>Corporate / Port Blair Office:</strong> Middle Point, Junglighat, Port Blair, South Andaman – 744103<br />
+            <strong>Port Blair Hotel:</strong> Subhash Nagar, Shadipur, Sri Vijaya Puram – 744106 &bull; <strong>Havelock Resort:</strong> Shyam Nagar, Swaraj Dweep – 744211<br />
+            <strong>Reservation Desk:</strong> +91 99332 80806 &bull; +91 80729 34782 &bull; +91 98401 83047 &bull; reservation@seahillshotels.com
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
+          <a
+            href={portBlairBookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
+          >
+            <span>Book Port Blair</span>
+            <span>&rarr;</span>
+          </a>
+          <a
+            href="https://letsbook.me/booking/seahillsresorthavelock"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-[#EDE4D8] hover:bg-[#FFFFFF] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
+          >
+            <span>Book Havelock</span>
+            <span>&rarr;</span>
+          </a>
+          <a
+            href="/packages"
+            class="inline-flex items-center gap-2 rounded-full border border-[#EDE4D8]/50 hover:bg-[#EDE4D8] text-[#EDE4D8] hover:text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+          >
+            Holiday Packages
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Island Location Maps -->
+    <section id="about-locations" class="py-12 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6] border-t border-[#C4BAA8]" data-about-reveal>
+      <div class="max-w-[1320px] mx-auto space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            Find Us Across Andaman
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+            Our Island Locations
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">Sri Vijaya Puram</p>
+                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E]">Sea Hills Hotel · Port Blair</h3>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-semibold text-[#1E261E] hover:text-[#354839] no-underline"
+              >
+                Open Map &rarr;
+              </a>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-[#C4BAA8] h-52 bg-[#D6CFC2]">
+              <iframe
+                title="Sea Hills Hotel Port Blair Map"
+                src="https://www.google.com/maps?q=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="w-full h-full border-0"
+              ></iframe>
+            </div>
+            <p class="text-xs text-[#333B32]">Subhash Nagar, Shadipur, Port Blair – 744106 &bull; 3.9 km from Airport</p>
+          </div>
+
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">Swaraj Dweep</p>
+                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E]">Sea Hills Resort · Havelock</h3>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Sea+Hills+Resort+Shyam+Nagar+Havelock+Island+Andaman"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-semibold text-[#1E261E] hover:text-[#354839] no-underline"
+              >
+                Open Map &rarr;
+              </a>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-[#C4BAA8] h-52 bg-[#D6CFC2]">
+              <iframe
+                title="Sea Hills Resort Havelock Map"
+                src="https://www.google.com/maps?q=Sea+Hills+Resort+Shyam+Nagar+Havelock+Island+Andaman&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="w-full h-full border-0"
+              ></iframe>
+            </div>
+            <p class="text-xs text-[#333B32]">Shyam Nagar, Havelock Island – 744211 &bull; ~5 km from Havelock Jetty</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  [data-about-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-about-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .about-stagger-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.55s ease-out var(--stagger-delay, 0ms),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+  }
+
+  .about-stagger-item.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Opposing Top / Bottom Scroll Entrance (runs once) + Smooth Non-Blocking Hover */
+  .mv-from-top {
+    transform: translateY(-36px);
+  }
+
+  .mv-from-bottom {
+    transform: translateY(36px);
+  }
+
+  .mv-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.55s ease-out,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease-out,
+      border-color 0.25s ease-out;
+    will-change: transform;
+  }
+
+  @media (min-width: 1024px) {
+    .mv-card.is-revealed:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -12px rgba(20, 26, 20, 0.2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-about-reveal],
+    .about-stagger-item,
+    .mv-from-top,
+    .mv-from-bottom {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-about-reveal]'));
+    const activate = (sec: HTMLElement) => {
+      sec.classList.add('is-revealed');
+      sec.querySelectorAll<HTMLElement>('[data-about-stagger]').forEach((el) => {
+        el.classList.add('is-revealed');
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              activate(entry.target as HTMLElement);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.94) {
+          activate(sec);
+        } else {
+          obs.observe(sec);
+        }
+      });
+    } else {
+      sections.forEach(activate);
+    }
+  });
+</script>

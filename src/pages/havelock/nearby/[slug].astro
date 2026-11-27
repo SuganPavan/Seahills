@@ -1,0 +1,136 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { havelockNearbyPlaces, type HavelockNearbyPlace } from '../../../data/havelockExperiences';
+
+export function getStaticPaths() {
+  return havelockNearbyPlaces.map((place) => ({
+    params: { slug: place.slug },
+    props: { place },
+  }));
+}
+
+interface Props {
+  place: HavelockNearbyPlace;
+}
+
+const { place } = Astro.props;
+const bookingUrl = 'https://letsbook.me/booking/seahillsresorthavelock';
+const siblingPlaces = havelockNearbyPlaces
+  .filter((p) => p.slug !== place.slug)
+  .sort((a, b) => (a.zone === place.zone ? -1 : b.zone === place.zone ? 1 : 0))
+  .slice(0, 3);
+
+const whatsappText = 'Hello Sea Hills Resort Havelock, I would like help planning a visit to ' + place.title + ' (' + place.distanceOrAccess + ').';
+const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(whatsappText);
+---
+
+<Layout
+  title={`${place.title} | Havelock Island Guide | Sea Hills Resort`}
+  description={`${place.title} (${place.distanceOrAccess}). ${place.description}`}
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-14 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
+      <div class="max-w-[1320px] mx-auto">
+        <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <a href="/havelock" class="hover:text-[#EDE4D8] transition-colors no-underline">Havelock</a>
+          <span>/</span>
+          <a href="/havelock/nearby" class="hover:text-[#EDE4D8] transition-colors no-underline">Nearby Locations</a>
+          <span>/</span>
+          <span class="text-[#EDE4D8] font-semibold">{place.title}</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3.5 py-1 rounded-full bg-[#354839] text-[#FFFFFF] text-[10.5px] font-semibold uppercase tracking-[0.16em]">{place.zone}</span>
+              <span class="rounded-full border border-[#D6C7B2]/60/50 text-[#D6CFC2] text-[10.5px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1">{place.distanceOrAccess}</span>
+            </div>
+
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">{place.title}</h1>
+            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">{place.description}</p>
+
+            <div class="rounded-2xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 p-4 text-xs sm:text-sm text-[#FFFFFF]">
+              <span class="block text-[10px] uppercase tracking-[0.18em] text-[#EDE4D8] font-semibold mb-0.5">Timings &amp; Notes</span>
+              <span>{place.timings}</span>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline">
+                <span>Arrange Transfer via WhatsApp &rarr;</span>
+              </a>
+              <a href="/havelock/nearby" class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline">
+                <span>&larr; All 13 Places</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative w-full rounded-3xl overflow-hidden border-2 border-[#D6C7B2]/60/50 shadow-2xl aspect-[16/10] bg-[#141A14]">
+              <img src={place.image} alt={place.title} class="w-full h-full object-cover object-center" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">Swaraj Dweep Destination</p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">Visiting {place.title}</h2>
+          <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+            {place.description} Staying at Sea Hills Resort in Shyam Nagar puts you within easy reach of Havelock’s beaches, coral reefs, and boat departure jetties.
+          </p>
+        </div>
+
+        <aside class="lg:col-span-5 space-y-5">
+          <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 shadow-sm space-y-3">
+            <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E]">Quick Destination Facts</h3>
+            <p class="text-xs text-[#333B32]"><strong>Zone:</strong> {place.zone}</p>
+            <p class="text-xs text-[#333B32]"><strong>Distance / Access:</strong> {place.distanceOrAccess}</p>
+            <p class="text-xs text-[#333B32]"><strong>Timings:</strong> {place.timings}</p>
+          </div>
+          <div class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-6 space-y-3">
+            <h3 class="font-cormorant text-2xl font-semibold">Stay at Sea Hills Havelock</h3>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline">
+              Book Stay &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 class="font-cormorant text-3xl font-semibold text-[#1E261E]">More Places Around Havelock</h2>
+          <a href="/havelock/nearby" class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline">
+            View All 13 Places &rarr;
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {siblingPlaces.map((other) => (
+            <a href={`/havelock/nearby/${other.slug}`} class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:border-[#354839] transition-all flex flex-col no-underline">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-[#D6CFC2]">
+                <img src={other.image} alt={other.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-5 space-y-1.5">
+                <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#354839] font-semibold">{other.distanceOrAccess}</p>
+                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] group-hover:text-[#354839]">{other.title}</h3>
+                <p class="text-xs text-[#333B32] line-clamp-2">{other.description}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

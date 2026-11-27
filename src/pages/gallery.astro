@@ -1,0 +1,620 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface GalleryItem {
+  island: 'havelock' | 'port-blair';
+  islandLabel: string;
+  title: string;
+  category: 'Resorts & Suites' | 'Dining & Bar' | 'Swimming Pools' | 'Arrival & Moments';
+  location: string;
+  image: string;
+}
+
+const galleryItems: GalleryItem[] = [
+  // ================= HAVELOCK (SWARAJ DWEEP) =================
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Aerial Twilight Resort Sanctuary',
+    category: 'Arrival & Moments',
+    location: 'Sea Hills Resort · Shyam Nagar, Havelock',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg',
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Bamboo Saa Luxury Room · View 1',
+    category: 'Resorts & Suites',
+    location: 'Sea Hills Resort Havelock (410 sq. ft.)',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775257/sea-hills-andaman/images/rooms-collection/hl-bamboo-saa-1.jpg',
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Bamboo Saa Luxury Room · View 2',
+    category: 'Resorts & Suites',
+    location: 'Sea Hills Resort Havelock (410 sq. ft.)',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775318/sea-hills-andaman/images/rooms-collection/hl-bamboo-saa-2.jpg',
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'La Bougainvillea Bathtub Room · View 1',
+    category: 'Resorts & Suites',
+    location: 'Sea Hills Resort Havelock (410 sq. ft.)',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775270/sea-hills-andaman/images/rooms-collection/hl-bougainvillea-1.jpg',
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'La Bougainvillea Bathtub Room · View 2',
+    category: 'Resorts & Suites',
+    location: 'Sea Hills Resort Havelock (410 sq. ft.)',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775270/sea-hills-andaman/images/rooms-collection/hl-bougainvillea-2.jpg',
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Kramuka Forest-Themed Restaurant',
+    category: 'Dining & Bar',
+    location: 'Sea Hills Resort Havelock (60 Guests)',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775082/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_1.jpg'),
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Kramuka Warm Timber Dining Seating',
+    category: 'Dining & Bar',
+    location: 'Sea Hills Resort Havelock',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775083/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_3.jpg'),
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Outdoor Bar Pavilion (Coming Soon)',
+    category: 'Dining & Bar',
+    location: 'Sea Hills Resort Havelock',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775051/sea-hills-andaman/images/Havelock/Common_Area/Bar_2.jpg'),
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Swimming Pool & Sun Deck',
+    category: 'Swimming Pools',
+    location: 'Sea Hills Resort Havelock',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775074/sea-hills-andaman/images/Havelock/Common_Area/Swimming_Pool_1.jpg'),
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Twilight Pool & Courtyard View',
+    category: 'Swimming Pools',
+    location: 'Sea Hills Resort Havelock',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775048/sea-hills-andaman/images/Havelock/Common_Area/Bar_1.jpg'),
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Resort Entrance & Stone Archway',
+    category: 'Arrival & Moments',
+    location: 'Shyam Nagar, Havelock Island',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775060/sea-hills-andaman/images/Havelock/Common_Area/Entrance_1.jpg'),
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: '24-Hour Reception & Front Desk',
+    category: 'Arrival & Moments',
+    location: 'Sea Hills Resort Havelock',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775070/sea-hills-andaman/images/Havelock/Common_Area/Recpetion_1.jpg'),
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Tropical Courtyard Garden',
+    category: 'Arrival & Moments',
+    location: 'Sea Hills Resort Havelock',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775081/sea-hills-andaman/images/Havelock/courtyard-garden.jpg',
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Hillside Rainforest Architecture',
+    category: 'Arrival & Moments',
+    location: 'Sea Hills Resort Havelock',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774976/sea-hills-andaman/images/Havelock/architecture-aerial.jpg',
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Illuminated Hillside Room Wings',
+    category: 'Arrival & Moments',
+    location: 'Sea Hills Resort Havelock',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775048/sea-hills-andaman/images/Havelock/Common_Area/Facade_1.jpg'),
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Poolside Candlelight Dinner Setup',
+    category: 'Dining & Bar',
+    location: 'Sea Hills Resort Havelock',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775032/sea-hills-andaman/images/Havelock/Candle_Light_Dinner/CLD_1.jpg'),
+  },
+  {
+    island: 'havelock',
+    islandLabel: 'Havelock',
+    title: 'Birthday & Private Celebration Setup',
+    category: 'Arrival & Moments',
+    location: 'Sea Hills Resort Havelock',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775003/sea-hills-andaman/images/Havelock/birthday-celebration.jpg',
+  },
+
+  // ================= PORT BLAIR (SRI VIJAYA PURAM) =================
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'VIP Lounge Sea View Suite · View 1',
+    category: 'Resorts & Suites',
+    location: 'Sea Hills Hotel Port Blair (452 sq. ft.)',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775285/sea-hills-andaman/images/rooms-collection/pb-vip-lounge-1.jpg',
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'VIP Lounge Sea View Suite · View 2',
+    category: 'Resorts & Suites',
+    location: 'Sea Hills Hotel Port Blair (452 sq. ft.)',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775287/sea-hills-andaman/images/rooms-collection/pb-vip-lounge-2.jpg',
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Premium Sea View Suite',
+    category: 'Resorts & Suites',
+    location: 'Sea Hills Hotel Port Blair',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775280/sea-hills-andaman/images/rooms-collection/pb-sea-view-1.jpg',
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Premium Pool View Suite',
+    category: 'Resorts & Suites',
+    location: 'Sea Hills Hotel Port Blair',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775276/sea-hills-andaman/images/rooms-collection/pb-pool-view-1.jpg',
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Standard Room · Port Blair',
+    category: 'Resorts & Suites',
+    location: 'Sea Hills Hotel Port Blair (269 sq. ft.)',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775283/sea-hills-andaman/images/rooms-collection/pb-standard-1.jpg',
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Cleopatra Egyptian-Themed Dining',
+    category: 'Dining & Bar',
+    location: 'Sea Hills Hotel Port Blair (60 Guests)',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775245/sea-hills-andaman/images/Restaurant/REST_1.png'),
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Cleopatra Main Dining Hall',
+    category: 'Dining & Bar',
+    location: 'Sea Hills Hotel Port Blair',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775251/sea-hills-andaman/images/Restaurant/REST_2.png'),
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Anubis Rooftop Lounge Bar',
+    category: 'Dining & Bar',
+    location: 'Sea Hills Hotel Port Blair (30 Guests)',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774726/sea-hills-andaman/images/Bar/BAR_1.png'),
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Anubis Open-Air Balcony Sea View',
+    category: 'Dining & Bar',
+    location: 'Sea Hills Hotel Port Blair',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774750/sea-hills-andaman/images/Bar/BAR_7.png'),
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Outdoor Swimming Pool & Palms',
+    category: 'Swimming Pools',
+    location: 'Sea Hills Hotel Port Blair',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775330/sea-hills-andaman/images/Swimming_Pool/Swimming_Pool_6.png'),
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Poolside Dining & Tropical Terrace',
+    category: 'Swimming Pools',
+    location: 'Sea Hills Hotel Port Blair',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775333/sea-hills-andaman/images/Swimming_Pool/Swimming_Pool_7.png'),
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Hotel Entrance & Lobby Lounge',
+    category: 'Arrival & Moments',
+    location: 'Subhash Nagar, Port Blair',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774801/sea-hills-andaman/images/Common_Area/LB_1.jpg'),
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: '24-Hour Front Desk & Reception',
+    category: 'Arrival & Moments',
+    location: 'Sea Hills Hotel Port Blair',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774824/sea-hills-andaman/images/Common_Area/Recp_1.jpg'),
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Rooftop Candlelight Dinner',
+    category: 'Dining & Bar',
+    location: 'Sea Hills Hotel Port Blair',
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774751/sea-hills-andaman/images/Candle_Light_Dinner/CLD_1.png'),
+  },
+  {
+    island: 'port-blair',
+    islandLabel: 'Port Blair',
+    title: 'Celebration & Flower Bed Decor',
+    category: 'Arrival & Moments',
+    location: 'Sea Hills Hotel Port Blair',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775289/sea-hills-andaman/images/rooms-collection/special-flower-decor.jpg',
+  },
+];
+
+const havelockCount = galleryItems.filter((i) => i.island === 'havelock').length;
+const portBlairCount = galleryItems.filter((i) => i.island === 'port-blair').length;
+const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools', 'Arrival & Moments'];
+---
+
+<Layout
+  title="Full Gallery | Sea Hills Hotels & Resorts Andaman"
+  description="Browse high-resolution photographs of Sea Hills Port Blair & Havelock suites, Kramuka & Cleopatra dining, Anubis Bar, outdoor pools, and resort arrival spaces."
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+    <!-- Hero Banner -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-20 px-4 sm:px-8 lg:px-10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 85% 20%, rgba(165, 138, 97, 0.5) 0%, transparent 55%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1320px] mx-auto space-y-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <span id="gallery-breadcrumb-label" class="text-[#EDE4D8] font-semibold">Gallery</span>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-[1px] bg-[#C4A574]"></span>
+              <span id="gallery-eyebrow" class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
+                Visual Chronicle &bull; Port Blair &amp; Havelock
+              </span>
+            </div>
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05]">
+              <span id="gallery-heading-text">Full Resort</span>
+              <span class="italic font-normal text-[#E7E1D6]"> Gallery</span>
+            </h1>
+          </div>
+
+          <p id="gallery-subtitle" class="text-sm sm:text-[15px] text-[#D6CFC2] leading-relaxed max-w-xl">
+            Explore every corner of Sea Hills Hotels &amp; Resorts across Havelock Island and Port Blair—filter by island or space, and click any photograph to enlarge.
+          </p>
+        </div>
+      </div>
+
+      <!-- Curved Wave Bottom Divider -->
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+        <svg viewBox="0 0 1440 64" fill="none" class="w-full h-9 sm:h-12" preserveAspectRatio="none">
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Sticky Dual Filter Bar (Island + Category) -->
+    <section class="sticky top-[68px] sm:top-[76px] z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#C4BAA8] px-4 sm:px-8 lg:px-10 py-3.5 shadow-sm">
+      <div class="max-w-[1320px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Island Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter gallery by island">
+          <button
+            type="button"
+            data-island-filter="all"
+            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#1E261E] text-[#FFFFFF] border border-[#1E261E] transition-colors cursor-pointer"
+          >
+            All Islands ({galleryItems.length})
+          </button>
+          <button
+            type="button"
+            data-island-filter="havelock"
+            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#E7E1D6] text-[#1E261E] border border-[#C4BAA8] hover:border-[#354839] transition-colors cursor-pointer"
+          >
+            Havelock ({havelockCount})
+          </button>
+          <button
+            type="button"
+            data-island-filter="port-blair"
+            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#E7E1D6] text-[#1E261E] border border-[#C4BAA8] hover:border-[#354839] transition-colors cursor-pointer"
+          >
+            Port Blair ({portBlairCount})
+          </button>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter gallery by category">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-gallery-filter={cat}
+              class={`gallery-filter-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+                idx === 0
+                  ? 'bg-[#354839] text-[#FFFFFF] border-[#354839]'
+                  : 'bg-[#E7E1D6] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#6D756A] font-semibold">
+            Showing <span id="gallery-visible-count" class="text-[#1E261E]">{galleryItems.length}</span> Photographs
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="/havelock" class="text-xs font-semibold text-[#1E261E] hover:text-[#354839] no-underline">
+              Havelock Resort &rarr;
+            </a>
+            <span class="text-[#C4BAA8]">|</span>
+            <a href="/port-blair" class="text-xs font-semibold text-[#1E261E] hover:text-[#354839] no-underline">
+              Port Blair Hotel &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="gallery-page-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {galleryItems.map((item) => (
+            <button
+              type="button"
+              data-gallery-card
+              data-gallery-island={item.island}
+              data-gallery-category={item.category}
+              data-src={item.image}
+              data-title={item.title}
+              data-location={item.location}
+              class="gallery-item-card group relative text-left rounded-2xl overflow-hidden border border-[#C4BAA8] hover:border-[#354839] bg-[#1E261E] aspect-[4/3] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                loading="lazy"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/92 via-[#1E261E]/20 to-transparent"></div>
+
+              <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span
+                  class={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF] ${
+                    item.island === 'havelock'
+                      ? 'bg-[#354839]'
+                      : 'bg-[#1E261E]/90 border border-[#354839]/50'
+                  }`}
+                >
+                  {item.islandLabel}
+                </span>
+                <span class="rounded-full bg-[#1E261E]/80 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-medium text-[#D6CFC2]">
+                  {item.category}
+                </span>
+              </div>
+
+              <div class="pointer-events-none absolute bottom-3.5 left-4 right-4">
+                <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#D6CFC2] font-medium">
+                  {item.location}
+                </p>
+                <h2 class="font-cormorant text-xl sm:text-2xl text-[#FFFFFF] font-semibold leading-tight mt-0.5">
+                  {item.title}
+                </h2>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Booking CTA -->
+    <section class="pb-12 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="space-y-1 text-center md:text-left">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">Reserve Your Island Sanctuary</p>
+          <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold">Stay at Sea Hills Port Blair &amp; Havelock</h2>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 shrink-0">
+          <a
+            href="https://letsbook.me/booking/seahillsresorthavelock"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+          >
+            Book Havelock &rarr;
+          </a>
+          <a
+            href="https://letsbook.me/booking/seahillshotelsportblair"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+          >
+            Book Port Blair &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div
+      id="gallery-lightbox"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0A0D0F]/92 backdrop-blur-xl p-4 sm:p-8"
+    >
+      <button
+        type="button"
+        id="lightbox-close"
+        aria-label="Close Lightbox"
+        class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-[#354839] text-[#FFFFFF] flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="max-w-5xl w-full">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="w-full max-h-[75vh] object-contain rounded-2xl border border-[#354839]/40 shadow-2xl"
+        />
+        <div class="mt-4 flex items-center justify-between text-[#FFFFFF]">
+          <div>
+            <p id="lightbox-location" class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold"></p>
+            <h3 id="lightbox-title" class="font-cormorant text-2xl sm:text-3xl mt-0.5"></h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const islandBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-island-btn'));
+  const catBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-filter-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.gallery-item-card'));
+  const visibleCountEl = document.getElementById('gallery-visible-count');
+  const headingTextEl = document.getElementById('gallery-heading-text');
+  const eyebrowEl = document.getElementById('gallery-eyebrow');
+  const breadcrumbEl = document.getElementById('gallery-breadcrumb-label');
+
+  const params = new URLSearchParams(window.location.search);
+  const initialIsland = params.get('island');
+  let activeIsland = initialIsland === 'havelock' || initialIsland === 'port-blair' ? initialIsland : 'all';
+  let activeCat = 'All';
+
+  function applyGalleryFilters() {
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const cardIsland = card.dataset.galleryIsland || '';
+      const cardCat = card.dataset.galleryCategory || '';
+      const islandMatch = activeIsland === 'all' || cardIsland === activeIsland;
+      const catMatch = activeCat === 'All' || cardCat === activeCat;
+      const show = islandMatch && catMatch;
+      card.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+
+    if (visibleCountEl) visibleCountEl.textContent = String(visible);
+
+    if (headingTextEl && eyebrowEl && breadcrumbEl) {
+      if (activeIsland === 'havelock') {
+        headingTextEl.textContent = 'Havelock Resort';
+        eyebrowEl.textContent = 'Visual Chronicle · Swaraj Dweep (Havelock Island)';
+        breadcrumbEl.textContent = 'Havelock Gallery';
+      } else if (activeIsland === 'port-blair') {
+        headingTextEl.textContent = 'Port Blair Hotel';
+        eyebrowEl.textContent = 'Visual Chronicle · Sri Vijaya Puram (Port Blair)';
+        breadcrumbEl.textContent = 'Port Blair Gallery';
+      } else {
+        headingTextEl.textContent = 'Full Resort';
+        eyebrowEl.textContent = 'Visual Chronicle · Port Blair & Havelock';
+        breadcrumbEl.textContent = 'Gallery';
+      }
+    }
+
+    islandBtns.forEach((b) => {
+      const isActive = b.dataset.islandFilter === activeIsland;
+      b.classList.toggle('bg-[#1E261E]', isActive);
+      b.classList.toggle('text-[#FFFFFF]', isActive);
+      b.classList.toggle('border-[#1E261E]', isActive);
+      b.classList.toggle('bg-[#E7E1D6]', !isActive);
+      b.classList.toggle('text-[#1E261E]', !isActive);
+      b.classList.toggle('border-[#C4BAA8]', !isActive);
+    });
+
+    catBtns.forEach((b) => {
+      const isActive = b.dataset.galleryFilter === activeCat;
+      b.classList.toggle('bg-[#354839]', isActive);
+      b.classList.toggle('text-[#FFFFFF]', isActive);
+      b.classList.toggle('border-[#354839]', isActive);
+      b.classList.toggle('bg-[#E7E1D6]', !isActive);
+      b.classList.toggle('text-[#1E261E]', !isActive);
+      b.classList.toggle('border-[#C4BAA8]', !isActive);
+    });
+  }
+
+  islandBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeIsland = btn.dataset.islandFilter || 'all';
+      applyGalleryFilters();
+    });
+  });
+
+  catBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.galleryFilter || 'All';
+      applyGalleryFilters();
+    });
+  });
+
+  applyGalleryFilters();
+
+  const lightbox = document.getElementById('gallery-lightbox');
+  const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lbTitle = document.getElementById('lightbox-title');
+  const lbLocation = document.getElementById('lightbox-location');
+  const lbClose = document.getElementById('lightbox-close');
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      if (!lightbox || !lbImg) return;
+      lbImg.src = card.dataset.src || '';
+      lbImg.alt = card.dataset.title || '';
+      if (lbTitle) lbTitle.textContent = card.dataset.title || '';
+      if (lbLocation) lbLocation.textContent = card.dataset.location || '';
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    });
+  });
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+  }
+
+  lbClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+</script>

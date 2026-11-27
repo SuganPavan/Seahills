@@ -1,0 +1,523 @@
+---
+import { cldList } from '../data/cloudinary';
+
+const videoReviews = cldList('/images/Havelock/Guest_Review', /\.(mp4|webm|mov)$/i).map((entry, idx) => ({
+  id: idx + 1,
+  title: entry.name.replace(/\.(mp4|webm|mov)$/i, ''),
+  src: entry.url,
+  location: 'Havelock Island · Swaraj Dweep',
+}));
+
+const googleReviews = {
+  portblair: [
+    {
+      name: 'Priya & Arjun',
+      stay: 'Verified Stay · Google',
+      rating: '4.8',
+      quote:
+        'Our stay at Sea Hills, Port Blair was amazing! Spacious rooms with bathtubs, scenic Ross Island views from the rooftop dining, and outstanding hospitality.',
+      location: 'Port Blair',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png',
+      initials: 'PA',
+    },
+    {
+      name: 'Vikram Nair',
+      stay: 'Google Review',
+      rating: '5.0',
+      quote:
+        'Clean, well-maintained rooms near Cellular Jail and the airport. The staff helped us with ferry tickets and early check-in.',
+      location: 'Port Blair',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774944/sea-hills-andaman/images/facilities/restaurant.jpg',
+      initials: 'VN',
+    },
+    {
+      name: 'Meera Krishnan',
+      stay: 'Google Review',
+      rating: '4.7',
+      quote:
+        'Loved the Egyptian-themed Cleopatra restaurant and evening cocktails at Anubis Bar. Great city comfort!',
+      location: 'Port Blair',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774940/sea-hills-andaman/images/facilities/bar.jpg',
+      initials: 'MK',
+    },
+  ],
+  havelock: [
+    {
+      name: 'Anita Sharma',
+      stay: 'Verified Stay · Google',
+      rating: '4.9',
+      quote:
+        'Peaceful retreat in Shyam Nagar amidst lush tropical greenery. Our Bamboo Saa room was spotless, the outdoor pool was crystal clear, and the staff were wonderfully attentive.',
+      location: 'Havelock Island',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774942/sea-hills-andaman/images/facilities/pool-bright.jpg',
+      initials: 'AS',
+    },
+    {
+      name: 'Rohit Mehta',
+      stay: 'Google Review',
+      rating: '4.8',
+      quote:
+        'La Bougainvillea room with private bathtub was perfect after Radhanagar Beach. Tranquil ambiance and great service!',
+      location: 'Havelock Island',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775088/sea-hills-andaman/images/Havelock/La_Bougainvillea_with_Bathtub_Rooms/1.jpg',
+      initials: 'RM',
+    },
+    {
+      name: 'Sneha & Karan',
+      stay: 'Google Review',
+      rating: '5.0',
+      quote:
+        'Unforgettable candlelight dinner under the stars! Easy access to Elephant Beach and Radhanagar.',
+      location: 'Havelock Island',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774937/sea-hills-andaman/images/facilities/dining.jpg',
+      initials: 'SK',
+    },
+  ],
+};
+---
+
+<section
+  id="reviews"
+  class="relative bg-[#E7E1D6] text-[#1E261E] py-10 sm:py-12 px-4 sm:px-8 lg:px-12 overflow-hidden"
+  data-reviews={JSON.stringify(googleReviews)}
+  data-videos={JSON.stringify(videoReviews)}
+>
+  <!-- Top Champagne Gold Wave Divider -->
+  <div class="pointer-events-none absolute top-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+    <svg viewBox="0 0 1440 36" fill="none" class="w-full h-7 sm:h-8" preserveAspectRatio="none">
+      <path d="M0 18 Q 360 36 720 14 T 1440 18" stroke="url(#reviews-wave-top)" stroke-width="1.5" fill="none" />
+      <defs>
+        <linearGradient id="reviews-wave-top" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#D6C7B2" stop-opacity="0.15" />
+          <stop offset="50%" stop-color="#DDD5C7" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#D6C7B2" stop-opacity="0.15" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Subtle Coastal Backdrop -->
+  <div class="pointer-events-none absolute inset-0 z-0">
+    <img
+      src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774708/sea-hills-andaman/frames/Destination/frame_0045.webp"
+      alt="Andaman Ocean Sunset Backdrop"
+      class="w-full h-full object-cover opacity-15"
+    />
+    <div class="absolute inset-0 bg-[#E7E1D6]/90"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1320px] mx-auto">
+    <!-- Compact Header & Island Switcher -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
+      <div class="text-left">
+        <div class="flex items-center gap-2.5 mb-1">
+          <span class="inline-block w-6 h-[1px] bg-[#354839]"></span>
+          <span class="text-[9.5px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            Real Stories, Unforgettable Stays
+          </span>
+        </div>
+
+        <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-[2.15rem] text-[#1E261E] font-normal leading-tight">
+          Every Island Has a Story.
+          <span class="text-[#354839] italic ml-1">Every Guest Has a Memory.</span>
+        </h2>
+      </div>
+
+      <!-- Port Blair / Havelock Toggle Switcher -->
+      <div class="self-start md:self-auto inline-flex items-center rounded-full bg-[#D6CFC2] border border-[#C4BAA8] p-1 shadow-sm">
+        <button
+          type="button"
+          data-review-island="portblair"
+          class="review-island-tab inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-wide bg-[#1E261E] text-[#FFFFFF] transition-all"
+        >
+          <svg class="w-3 h-3 text-[#354839]" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+          </svg>
+          <span>Port Blair</span>
+        </button>
+        <button
+          type="button"
+          data-review-island="havelock"
+          class="review-island-tab inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-wide bg-[#D6CFC2] text-[#1E261E] transition-all"
+        >
+          <svg class="w-3 h-3 text-[#1E261E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2.483 0 4.345-1.5 6-1.5s3.517 1.5 6 1.5 3.517-1.5 6-1.5M3 19c2.483 0 4.345-1.5 6-1.5s3.517 1.5 6 1.5 3.517-1.5 6-1.5" />
+          </svg>
+          <span>Havelock Island</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Guest Stories Layout: Google Reviews (7 Cols) + Single Video Carousel (5 Cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- LEFT: Google Reviews (7 Cols) -->
+      <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+        <div class="relative">
+          <button
+            type="button"
+            id="review-prev-btn"
+            aria-label="Previous Review"
+            class="hidden sm:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] text-[#1E261E] hover:bg-[#1E261E] hover:text-[#FFFFFF] items-center justify-center transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <article
+            id="featured-review-card"
+            class="relative rounded-2xl overflow-hidden border border-[#C4BAA8] bg-[#FFFFFF] min-h-[210px] p-5 sm:p-6 shadow-md flex flex-col justify-between"
+          >
+            <img
+              id="featured-review-bg"
+              src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png"
+              alt="Sea Hills Resort Review Backdrop"
+              class="absolute inset-0 w-full h-full object-cover opacity-10 transition-opacity duration-500"
+            />
+            <div class="absolute inset-0 bg-[#FFFFFF]/90"></div>
+
+            <div class="relative z-10 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div
+                  id="featured-review-avatar"
+                  class="w-11 h-11 rounded-full bg-[#1E261E] text-[#FFFFFF] font-serif font-bold text-base flex items-center justify-center border-2 border-[#354839]"
+                >
+                  PA
+                </div>
+                <div>
+                  <h3 id="featured-review-name" class="font-semibold text-base text-[#1E261E]">Priya &amp; Arjun</h3>
+                  <p id="featured-review-stay" class="text-xs text-[#354839] flex items-center gap-1 font-medium">
+                    <span>✓</span> Verified Stay · Google
+                  </p>
+                </div>
+              </div>
+              <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-[11px] font-semibold text-[#1E261E]">
+                <span class="text-[#354839]">★★★★★</span>
+                <span>Google</span>
+              </span>
+            </div>
+
+            <p
+              id="featured-review-quote"
+              class="relative z-10 text-sm sm:text-[15.5px] leading-relaxed text-[#333B32] my-4 max-w-2xl font-normal"
+            >
+              “Our stay at Sea Hills, Port Blair was amazing! Spacious rooms with bathtubs, scenic Ross Island views from the rooftop dining, and outstanding hospitality.”
+            </p>
+
+            <div class="relative z-10 flex items-center justify-between gap-4 pt-3 border-t border-[#C4BAA8]">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#1E261E] text-[11px] font-bold text-[#FFFFFF]">G</span>
+                <span class="text-sm font-medium text-[#1E261E]">Google Reviews</span>
+                <span id="featured-review-rating" class="text-xs text-[#354839] font-semibold ml-1">★ 4.8</span>
+              </div>
+
+              <span id="featured-review-loc" class="text-xs text-[#1E261E] flex items-center gap-1 font-medium">
+                <span class="text-[#354839]">📍</span> Port Blair
+              </span>
+            </div>
+          </article>
+
+          <button
+            type="button"
+            id="review-next-btn"
+            aria-label="Next Review"
+            class="hidden sm:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] text-[#1E261E] hover:bg-[#1E261E] hover:text-[#FFFFFF] items-center justify-center transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Two Compact Side Google Review Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="side-reviews-stack">
+          {googleReviews.havelock.slice(0, 2).map((rev) => (
+            <article class="side-review-card relative rounded-2xl overflow-hidden border border-[#C4BAA8] bg-[#FFFFFF] p-4 shadow-sm">
+              <img
+                src={rev.bgImage}
+                alt={rev.location}
+                class="side-review-bg absolute inset-0 w-full h-full object-cover opacity-5"
+              />
+
+              <div class="relative z-10 flex items-center gap-3 mb-2">
+                <div class="side-review-avatar w-9 h-9 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] text-[#1E261E] font-serif font-semibold text-xs flex items-center justify-center">
+                  {rev.initials}
+                </div>
+                <div>
+                  <h4 class="side-review-name text-sm font-semibold text-[#1E261E]">{rev.name}</h4>
+                  <div class="text-[11px] text-[#354839] tracking-widest">★★★★★</div>
+                </div>
+              </div>
+
+              <p class="side-review-quote relative z-10 text-xs text-[#333B32] leading-relaxed line-clamp-2 mb-3">
+                “{rev.quote}”
+              </p>
+
+              <div class="relative z-10 flex items-center justify-between text-[11px] text-[#6D756A]">
+                <span class="flex items-center gap-1.5">
+                  <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#1E261E] text-[9px] font-bold text-[#FFFFFF]">G</span>
+                  <span>Google</span>
+                </span>
+                <span class="side-review-loc text-[#1E261E] font-medium">📍 {rev.location}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Google Reviews CTA -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-2 text-xs text-[#6D756A]">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] text-[10px] font-bold text-[#1E261E]">G</span>
+            <span>Rated <strong class="text-[#1E261E]">4.8 / 5</strong> across Port Blair &amp; Havelock</span>
+          </div>
+          <a
+            href="https://www.google.com/search?q=Sea+Hills+Hotels+and+Resorts+Andaman+reviews"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2 text-xs font-semibold tracking-wide transition-colors duration-300 shadow-sm no-underline"
+          >
+            <span>Read More Google Reviews</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Single Featured Video Guest Review Auto-Carousel (5 Cols) -->
+      {videoReviews.length > 0 && (
+        <div
+          id="video-review-carousel"
+          class="lg:col-span-5 rounded-2xl overflow-hidden border border-[#C4BAA8] bg-[#FFFFFF] shadow-md flex flex-col justify-between"
+        >
+          <!-- Top Bar -->
+          <div class="px-5 py-3.5 border-b border-[#C4BAA8] flex items-center justify-between gap-2 bg-[#FFFFFF]">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E261E]">
+                Video Guest Story
+              </span>
+            </div>
+            <span
+              id="video-review-counter"
+              class="text-[11px] font-mono font-semibold text-[#354839] bg-[#E7E1D6] border border-[#C4BAA8] rounded-full px-2.5 py-0.5"
+            >
+              01 / {String(videoReviews.length).padStart(2, '0')}
+            </span>
+          </div>
+
+          <!-- Single Active Video Stage -->
+          <div class="relative aspect-video bg-[#1E261E] flex-1 flex items-center justify-center overflow-hidden">
+            <video
+              id="guest-video-player"
+              src={videoReviews[0].src}
+              controls
+              playsinline
+              preload="metadata"
+              class="w-full h-full object-contain"
+            >
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <!-- Bottom Carousel Controls & Dots -->
+          <div class="px-5 py-3.5 border-t border-[#C4BAA8] bg-[#FFFFFF] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h4 id="video-review-title" class="text-sm font-semibold text-[#1E261E] truncate">
+                {videoReviews[0].title}
+              </h4>
+              <p id="video-review-loc" class="text-[11px] text-[#6D756A] truncate">
+                {videoReviews[0].location} &bull; <span class="text-[#354839]">★★★★★</span>
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <div class="flex items-center gap-1.5 mr-1">
+                {videoReviews.map((vid, idx) => (
+                  <button
+                    type="button"
+                    data-video-idx={idx}
+                    aria-label={`Play ${vid.title}`}
+                    class:list={[
+                      'video-dot-btn h-2 rounded-full transition-all',
+                      idx === 0 ? 'w-5 bg-[#1E261E]' : 'w-2 bg-[#C4BAA8] hover:bg-[#354839]',
+                    ]}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                id="video-prev-btn"
+                aria-label="Previous Video Review"
+                class="w-8 h-8 rounded-full border border-[#C4BAA8] bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] flex items-center justify-center transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="video-next-btn"
+                aria-label="Next Video Review"
+                class="w-8 h-8 rounded-full border border-[#C4BAA8] bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] flex items-center justify-center transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById('reviews');
+  const reviewsData = section ? JSON.parse(section.dataset.reviews || '{}') : {};
+  const tabs = Array.from(document.querySelectorAll('.review-island-tab')) as HTMLElement[];
+
+  let activeIsland: 'portblair' | 'havelock' = 'portblair';
+  let activeIdx = 0;
+
+  function renderReviews() {
+    const list = reviewsData[activeIsland] || [];
+    if (!list.length) return;
+    const featured = list[activeIdx % list.length];
+    const sideTwo = [list[(activeIdx + 1) % list.length], list[(activeIdx + 2) % list.length]];
+
+    const fName = document.getElementById('featured-review-name');
+    const fStay = document.getElementById('featured-review-stay');
+    const fQuote = document.getElementById('featured-review-quote');
+    const fRating = document.getElementById('featured-review-rating');
+    const fLoc = document.getElementById('featured-review-loc');
+    const fAvatar = document.getElementById('featured-review-avatar');
+    const fBg = document.getElementById('featured-review-bg') as HTMLImageElement | null;
+
+    if (fName) fName.textContent = featured.name;
+    if (fStay) fStay.textContent = `✓ ${featured.stay}`;
+    if (fQuote) fQuote.textContent = `“${featured.quote}”`;
+    if (fRating) fRating.textContent = `★ ${featured.rating}`;
+    if (fLoc) fLoc.innerHTML = `<span class="text-[#D6C7B2]">📍</span> ${featured.location}`;
+    if (fAvatar) fAvatar.textContent = featured.initials;
+    if (fBg) fBg.src = featured.bgImage;
+
+    const sideCards = Array.from(document.querySelectorAll('.side-review-card'));
+    sideCards.forEach((card, i) => {
+      const item = sideTwo[i];
+      if (!item) return;
+      const nm = card.querySelector('.side-review-name');
+      const qt = card.querySelector('.side-review-quote');
+      const lc = card.querySelector('.side-review-loc');
+      const av = card.querySelector('.side-review-avatar');
+      const bg = card.querySelector('.side-review-bg') as HTMLImageElement | null;
+      if (nm) nm.textContent = item.name;
+      if (qt) qt.textContent = `“${item.quote}”`;
+      if (lc) lc.textContent = `📍 ${item.location}`;
+      if (av) av.textContent = item.initials;
+      if (bg) bg.src = item.bgImage;
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeIsland = (tab.dataset.reviewIsland as 'portblair' | 'havelock') || 'portblair';
+      activeIdx = 0;
+
+      tabs.forEach((t) => {
+        const isSelected = t === tab;
+        t.classList.toggle('bg-[#1E261E]', isSelected);
+        t.classList.toggle('text-[#FFFFFF]', isSelected);
+        t.classList.toggle('bg-[#D6CFC2]', !isSelected);
+        t.classList.toggle('text-[#1E261E]', !isSelected);
+      });
+
+      renderReviews();
+    });
+  });
+
+  document.getElementById('review-prev-btn')?.addEventListener('click', () => {
+    const len = (reviewsData[activeIsland] || []).length || 1;
+    activeIdx = (activeIdx - 1 + len) % len;
+    renderReviews();
+  });
+
+  document.getElementById('review-next-btn')?.addEventListener('click', () => {
+    const len = (reviewsData[activeIsland] || []).length || 1;
+    activeIdx = (activeIdx + 1) % len;
+    renderReviews();
+  });
+
+  renderReviews();
+
+  // Single Video Guest Review Auto-Carousel
+  const videosData = section ? JSON.parse(section.dataset.videos || '[]') : [];
+  const videoCarousel = document.getElementById('video-review-carousel');
+  const videoPlayer = document.getElementById('guest-video-player') as HTMLVideoElement | null;
+  const videoTitle = document.getElementById('video-review-title');
+  const videoLoc = document.getElementById('video-review-loc');
+  const videoCounter = document.getElementById('video-review-counter');
+  const videoDots = Array.from(document.querySelectorAll('.video-dot-btn')) as HTMLElement[];
+
+  let activeVideoIdx = 0;
+  let isVideoHovered = false;
+
+  function renderVideo(idx: number) {
+    if (!videosData.length || !videoPlayer) return;
+    activeVideoIdx = (idx + videosData.length) % videosData.length;
+    const item = videosData[activeVideoIdx];
+
+    if (videoPlayer.getAttribute('src') !== item.src) {
+      videoPlayer.pause();
+      videoPlayer.src = item.src;
+      videoPlayer.load();
+    }
+    if (videoTitle) videoTitle.textContent = item.title;
+    if (videoLoc) videoLoc.innerHTML = `${item.location} &bull; <span class="text-[#354839]">★★★★★</span>`;
+    if (videoCounter) {
+      videoCounter.textContent = `${String(activeVideoIdx + 1).padStart(2, '0')} / ${String(videosData.length).padStart(2, '0')}`;
+    }
+
+    videoDots.forEach((dot, i) => {
+      const active = i === activeVideoIdx;
+      dot.classList.toggle('w-5', active);
+      dot.classList.toggle('bg-[#1E261E]', active);
+      dot.classList.toggle('w-2', !active);
+      dot.classList.toggle('bg-[#C4BAA8]', !active);
+    });
+  }
+
+  document.getElementById('video-prev-btn')?.addEventListener('click', () => {
+    renderVideo(activeVideoIdx - 1);
+  });
+
+  document.getElementById('video-next-btn')?.addEventListener('click', () => {
+    renderVideo(activeVideoIdx + 1);
+  });
+
+  videoDots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.dataset.videoIdx || 0);
+      renderVideo(idx);
+    });
+  });
+
+  videoCarousel?.addEventListener('mouseenter', () => {
+    isVideoHovered = true;
+  });
+  videoCarousel?.addEventListener('mouseleave', () => {
+    isVideoHovered = false;
+  });
+
+  videoPlayer?.addEventListener('ended', () => {
+    renderVideo(activeVideoIdx + 1);
+  });
+
+  if (videosData.length > 1) {
+    window.setInterval(() => {
+      if (isVideoHovered || (videoPlayer && !videoPlayer.paused)) return;
+      renderVideo(activeVideoIdx + 1);
+    }, 6000);
+  }
+</script>

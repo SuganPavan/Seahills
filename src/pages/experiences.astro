@@ -1,0 +1,981 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { havelockActivities, havelockNearbyPlaces } from '../data/havelockExperiences';
+import { portBlairActivities, portBlairNearbyPlaces } from '../data/portBlairExperiences';
+import { resolveActivityImage } from '../utils/activityImages';
+import { resolveNearbyImage } from '../utils/nearbyImages';
+
+interface UnifiedActivity {
+  island: 'havelock' | 'port-blair';
+  islandLabel: string;
+  slug: string;
+  href: string;
+  title: string;
+  badge: string;
+  location: string;
+  duration: string;
+  description: string;
+  image: string;
+}
+
+interface UnifiedNearby {
+  island: 'havelock' | 'port-blair';
+  islandLabel: string;
+  slug: string;
+  href: string;
+  title: string;
+  zone: string;
+  distanceOrAccess: string;
+  description: string;
+  image: string;
+}
+
+// Curated featured subset (4 per island) — full directories live on /havelock/* & /port-blair/*
+const featuredActivities: UnifiedActivity[] = [
+  ...havelockActivities.slice(0, 4).map((act) => ({
+    island: 'havelock' as const,
+    islandLabel: 'Havelock',
+    slug: act.slug,
+    href: `/havelock/activities/${act.slug}`,
+    title: act.title,
+    badge: act.badge,
+    location: act.location,
+    duration: act.duration,
+    description: act.description,
+    image: act.image,
+  })),
+  ...portBlairActivities.slice(0, 4).map((act) => ({
+    island: 'port-blair' as const,
+    islandLabel: 'Port Blair',
+    slug: act.slug,
+    href: `/port-blair/activities/${act.slug}`,
+    title: act.title,
+    badge: act.badge,
+    location: act.location,
+    duration: act.duration,
+    description: act.description,
+    image: resolveActivityImage(act.slug, act.image),
+  })),
+];
+
+const featuredNearby: UnifiedNearby[] = [
+  ...havelockNearbyPlaces.slice(0, 4).map((place) => ({
+    island: 'havelock' as const,
+    islandLabel: 'Havelock',
+    slug: place.slug,
+    href: `/havelock/nearby/${place.slug}`,
+    title: place.title,
+    zone: place.zone,
+    distanceOrAccess: place.distanceOrAccess,
+    description: place.description,
+    image: place.image,
+  })),
+  ...portBlairNearbyPlaces.slice(0, 4).map((place) => ({
+    island: 'port-blair' as const,
+    islandLabel: 'Port Blair',
+    slug: place.slug,
+    href: `/port-blair/nearby/${place.slug}`,
+    title: place.title,
+    zone: place.zone,
+    distanceOrAccess: place.distanceOrAccess,
+    description: place.description,
+    image: resolveNearbyImage(place.slug, place.image ?? 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'),
+  })),
+];
+
+const spotlightCards = [
+  {
+    eyebrow: 'Havelock Signature Dive',
+    title: 'Scuba Diving at Nemo Reef & Johnny’s Gorge',
+    meta: 'Havelock · 45–60 Mins · PADI Guided',
+    href: '/havelock/activities/scuba-diving',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774719/sea-hills-andaman/images/Activity/scuba_Diving.webp',
+    islandLabel: 'Havelock',
+  },
+  {
+    eyebrow: 'Asia’s Iconic Sunset Coast',
+    title: 'Radhanagar Beach (Beach No. 7)',
+    meta: 'Havelock · ~6 km from Sea Hills',
+    href: '/havelock/nearby/radhanagar-beach',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774942/sea-hills-andaman/images/facilities/pool-bright.jpg',
+    islandLabel: 'Havelock',
+  },
+  {
+    eyebrow: 'Port Blair Heritage Landmark',
+    title: 'Cellular Jail & Light & Sound Show',
+    meta: 'Port Blair · ~3 km · Historic National Memorial',
+    href: '/port-blair/nearby/cellular-jail',
+    image: resolveNearbyImage('cellular-jail', 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'),
+    islandLabel: 'Port Blair',
+  },
+  {
+    eyebrow: 'Port Blair Reef Experience',
+    title: 'Sea Walking at North Bay & Ross Island',
+    meta: 'Port Blair · 20–25 Mins Underwater',
+    href: '/port-blair/activities/sea-walking',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774720/sea-hills-andaman/images/Activity/Sea_walking.webp',
+    islandLabel: 'Port Blair',
+  },
+];
+
+const totalFeaturedAll = featuredActivities.length + featuredNearby.length; // 16
+const totalFeaturedHavelock = 8;
+const totalFeaturedPortBlair = 8;
+---
+
+<Layout
+  title="Experiences Atlas | Havelock vs Port Blair | Sea Hills Hotels & Resorts"
+  description="Compare Havelock Island and Port Blair experiences, explore signature Andaman spotlights, and browse curated activities and nearby destinations."
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+    <!-- =====================================================================
+         1. SPLIT ASYMMETRIC EDITORIAL HERO WITH ISLAND PORTAL CARDS
+         ===================================================================== -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-16 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 80% 15%, rgba(165, 138, 97, 0.5) 0%, transparent 55%), radial-gradient(circle at 10% 85%, rgba(165, 138, 97, 0.25) 0%, transparent 50%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1320px] mx-auto space-y-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <span class="text-[#EDE4D8] font-semibold">Experiences Atlas</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-[1px] bg-[#C4A574]"></span>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
+                Andaman Concierge &bull; Havelock &amp; Port Blair
+              </span>
+            </div>
+
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.03]">
+              Two Islands.
+              <span class="block italic font-normal text-[#E7E1D6]">Distinct Andaman Worlds.</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed max-w-2xl">
+              Explore signature highlights across <strong class="text-[#FFFFFF]">Swaraj Dweep (Havelock Island)</strong> and <strong class="text-[#FFFFFF]">Sri Vijaya Puram (Port Blair)</strong>, compare how the two islands differ, or jump directly to the full island directories.
+            </p>
+
+            <!-- Live Search Input -->
+            <div class="max-w-lg pt-1">
+              <label for="exp-search" class="sr-only">Search featured activities or nearby places</label>
+              <div class="relative">
+                <svg class="w-4 h-4 text-[#EDE4D8] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                </svg>
+                <input
+                  id="exp-search"
+                  type="search"
+                  placeholder="Search scuba, snorkelling, Radhanagar, Cellular Jail..."
+                  class="w-full rounded-full bg-[#FFFFFF]/10 border border-[#D6C7B2]/60/50 focus:border-[#D6C7B2]/60 focus:bg-[#FFFFFF]/15 text-sm text-[#FFFFFF] placeholder-[#D6CFC2]/70 pl-11 pr-4 py-3 outline-none transition-colors"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 2 Interactive Island Portal Cards -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <button
+              type="button"
+              data-island-shortcut="havelock"
+              class="group relative rounded-2xl overflow-hidden border border-[#D6C7B2]/60/50 bg-[#141A14] p-5 text-left flex items-center gap-4 hover:border-[#FFFFFF] transition-all cursor-pointer shadow-lg"
+            >
+              <img
+                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
+                alt="Havelock Island Experiences"
+                class="w-20 h-20 rounded-xl object-cover shrink-0 border border-[#D6C7B2]/60/40 group-hover:scale-105 transition-transform duration-300"
+              />
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-[#EDE4D8] font-semibold">Swaraj Dweep</span>
+                <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] leading-tight">Havelock Island</p>
+                <p class="text-xs text-[#D6CFC2] mt-0.5">{havelockActivities.length} Activities &bull; {havelockNearbyPlaces.length} Nearby Places</p>
+              </div>
+              <span class="text-[#EDE4D8] group-hover:translate-x-1 transition-transform text-lg">&rarr;</span>
+            </button>
+
+            <button
+              type="button"
+              data-island-shortcut="port-blair"
+              class="group relative rounded-2xl overflow-hidden border border-[#D6C7B2]/60/50 bg-[#141A14] p-5 text-left flex items-center gap-4 hover:border-[#FFFFFF] transition-all cursor-pointer shadow-lg"
+            >
+              <img
+                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png"
+                alt="Port Blair Experiences"
+                class="w-20 h-20 rounded-xl object-cover shrink-0 border border-[#D6C7B2]/60/40 group-hover:scale-105 transition-transform duration-300"
+              />
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-[#EDE4D8] font-semibold">Sri Vijaya Puram</span>
+                <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] leading-tight">Port Blair</p>
+                <p class="text-xs text-[#D6CFC2] mt-0.5">{portBlairActivities.length} Activities &bull; {portBlairNearbyPlaces.length} Nearby Places</p>
+              </div>
+              <span class="text-[#EDE4D8] group-hover:translate-x-1 transition-transform text-lg">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. SIGNATURE BENTO SPOTLIGHT (4 ICONIC HIGHLIGHTS)
+         ===================================================================== -->
+    <section class="py-10 sm:py-12 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-b border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+              Editor’s Picks Across Both Islands
+            </p>
+            <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+              Signature Andaman Spotlights
+            </h2>
+          </div>
+          <span class="text-xs text-[#333B32]">Click any highlight to open its full guide</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          {spotlightCards.map((sp, idx) => (
+            <a
+              href={sp.href}
+              class={`group relative rounded-2xl overflow-hidden border border-[#C4BAA8] bg-[#1E261E] shadow-sm hover:border-[#354839] transition-all no-underline ${
+                idx === 0 || idx === 3 ? 'md:col-span-7 aspect-[16/9] md:aspect-[16/8]' : 'md:col-span-5 aspect-[16/9] md:aspect-auto md:min-h-[240px]'
+              }`}
+            >
+              <img
+                src={sp.image}
+                alt={sp.title}
+                loading="lazy"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/95 via-[#1E261E]/35 to-transparent"></div>
+              <span
+                class={`absolute top-3.5 left-3.5 rounded-full px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF] ${
+                  sp.islandLabel === 'Havelock' ? 'bg-[#354839]' : 'bg-[#1E261E]/90 border border-[#354839]/60'
+                }`}
+              >
+                {sp.islandLabel}
+              </span>
+              <div class="absolute bottom-4 left-5 right-5 text-[#FFFFFF] space-y-1">
+                <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">{sp.eyebrow}</p>
+                <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold leading-tight group-hover:text-[#E7E1D6]">
+                  {sp.title}
+                </h3>
+                <p class="text-xs text-[#D6CFC2]">{sp.meta} &bull; Open Guide &rarr;</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. HAVELOCK VS PORT BLAIR: COMPACT TWO-ISLAND COMPARISON MATRIX
+         ===================================================================== -->
+    <section id="exp-compare" class="py-10 px-4 sm:px-8 lg:px-10 bg-[#FFFFFF] border-b border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3" data-exp-reveal="up">
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-[1px] bg-[#354839]"></span>
+              <span class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+                Plan Your Two-Island Stay
+              </span>
+            </div>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+              Havelock vs Port Blair: How They Differ
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[#333B32] max-w-md">
+            Most Andaman itineraries pair both islands—compare their vibe, access, and stays at a glance.
+          </p>
+        </div>
+
+        <div
+          data-exp-reveal="up"
+          class="rounded-3xl bg-[#E7E1D6] border border-[#C4BAA8] overflow-hidden shadow-sm"
+        >
+          <!-- Matrix Header Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 bg-[#1E261E] text-[#FFFFFF] border-b border-[#354839]/40">
+            <div class="lg:col-span-3 p-4 sm:p-5 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#FFFFFF]/15">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+                Side-by-Side Guide
+              </span>
+              <p class="font-cormorant text-2xl font-semibold mt-0.5">Two Island Worlds</p>
+            </div>
+
+            <div class="lg:col-span-4 p-4 sm:p-5 flex items-center gap-3.5 border-b lg:border-b-0 lg:border-r border-[#FFFFFF]/15">
+              <img
+                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
+                alt="Sea Hills Resort Havelock"
+                class="w-16 h-12 rounded-xl object-cover shrink-0 border border-[#354839]/60"
+              />
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] uppercase tracking-[0.18em] text-[#354839] font-semibold block">Swaraj Dweep</span>
+                <p class="font-cormorant text-xl font-semibold leading-tight truncate">Havelock Island</p>
+              </div>
+              <a href="/havelock" class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0">
+                Explore &rarr;
+              </a>
+            </div>
+
+            <div class="lg:col-span-5 p-4 sm:p-5 flex items-center gap-3.5">
+              <img
+                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774717/sea-hills-andaman/images/about-port-blair.jpg"
+                alt="Sea Hills Hotel Port Blair"
+                class="w-16 h-12 rounded-xl object-cover shrink-0 border border-[#354839]/60"
+              />
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] uppercase tracking-[0.18em] text-[#354839] font-semibold block">Sri Vijaya Puram</span>
+                <p class="font-cormorant text-xl font-semibold leading-tight truncate">Port Blair</p>
+              </div>
+              <a href="/port-blair" class="rounded-full bg-[#FFFFFF]/15 hover:bg-[#354839] text-[#FFFFFF] border border-[#FFFFFF]/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0">
+                Explore &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 5 Compact Comparison Rows -->
+          <div class="divide-y divide-[#C4BAA8]">
+            {[
+              {
+                aspect: 'Atmosphere & Vibe',
+                hl: 'Laid-back rainforest & white-sand beach sanctuary.',
+                pb: 'Vibrant capital gateway with colonial heritage & harbour views.',
+              },
+              {
+                aspect: 'Arrival & Transit',
+                hl: '1.5-hr high-speed private ferry from Port Blair (~5 km to Jetty).',
+                pb: 'Direct flights to Veer Savarkar Airport (3.9 km from hotel).',
+              },
+              {
+                aspect: 'Signature Experiences',
+                hl: 'Radhanagar sunset, Elephant Beach sea walk, Nemo Reef scuba & night kayaking.',
+                pb: 'Cellular Jail Light Show, Ross & North Bay islands, Jolly Buoy & Dinner Cruise.',
+              },
+              {
+                aspect: 'Sea Hills Stay',
+                hl: '40 luxury rooms (410 sq. ft.) · Bamboo Saa & La Bougainvillea Bathtub.',
+                pb: '21 boutique rooms & suites (269–452 sq. ft.) · VIP Lounge Sea View.',
+              },
+              {
+                aspect: 'Dining & Events',
+                hl: 'Kramuka Forest Dining (60 pax) & Zriya Banquet Hall (70 pax).',
+                pb: 'Cleopatra Egyptian Dining (60 pax) & Anubis Rooftop Bar (30 pax).',
+              },
+            ].map((row, idx) => (
+              <div
+                data-exp-reveal="up"
+                style={`--exp-delay: ${idx * 60}ms;`}
+                class="grid grid-cols-1 lg:grid-cols-12 bg-[#FFFFFF]/80 hover:bg-[#FFFFFF] transition-colors"
+              >
+                <div class="lg:col-span-3 px-4 sm:px-5 py-3 flex items-center bg-[#E7E1D6]/70 lg:border-r border-[#C4BAA8]">
+                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E261E]">
+                    {row.aspect}
+                  </span>
+                </div>
+                <div class="lg:col-span-4 px-4 sm:px-5 py-3 text-xs sm:text-[13px] text-[#333B32] lg:border-r border-[#C4BAA8]">
+                  <span class="lg:hidden font-semibold text-[#354839] mr-1">Havelock:</span>
+                  {row.hl}
+                </div>
+                <div class="lg:col-span-5 px-4 sm:px-5 py-3 text-xs sm:text-[13px] text-[#333B32]">
+                  <span class="lg:hidden font-semibold text-[#1E261E] mr-1">Port Blair:</span>
+                  {row.pb}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Footer Action Links -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 bg-[#D6CFC2]/70 border-t border-[#C4BAA8]">
+            <div class="lg:col-span-3 px-4 sm:px-5 py-3 hidden lg:flex items-center text-[11px] uppercase tracking-[0.18em] text-[#6D756A] font-semibold">
+              Full Directories
+            </div>
+            <div class="lg:col-span-4 px-4 sm:px-5 py-3 flex flex-wrap gap-2 lg:border-r border-[#C4BAA8]">
+              <a href="/havelock/activities" class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-wider transition-colors no-underline">
+                {havelockActivities.length} Activities &rarr;
+              </a>
+              <a href="/havelock/nearby" class="rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-wider transition-colors no-underline">
+                {havelockNearbyPlaces.length} Nearby &rarr;
+              </a>
+            </div>
+            <div class="lg:col-span-5 px-4 sm:px-5 py-3 flex flex-wrap gap-2">
+              <a href="/port-blair/activities" class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-wider transition-colors no-underline">
+                {portBlairActivities.length} Activities &rarr;
+              </a>
+              <a href="/port-blair/nearby" class="rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-wider transition-colors no-underline">
+                {portBlairNearbyPlaces.length} Nearby &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SLEEK SEGMENTED STICKY FILTER RIBBON
+         ===================================================================== -->
+    <section id="exp-directory" class="sticky top-[68px] sm:top-[76px] z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#C4BAA8] px-4 sm:px-8 lg:px-10 py-3 shadow-sm">
+      <div class="max-w-[1320px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Segmented Island Switcher -->
+        <div class="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] p-1 self-start lg:self-auto" role="group" aria-label="Filter by Island">
+          <span class="hidden sm:inline-block pl-3 pr-1.5 text-[10px] uppercase tracking-[0.2em] text-[#6D756A] font-semibold">
+            Island
+          </span>
+          <button
+            type="button"
+            data-island-filter="all"
+            class="exp-island-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-wide bg-[#1E261E] text-[#FFFFFF] transition-all cursor-pointer"
+          >
+            All ({totalFeaturedAll})
+          </button>
+          <button
+            type="button"
+            data-island-filter="havelock"
+            class="exp-island-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#333B32] hover:text-[#1E261E] transition-all cursor-pointer"
+          >
+            Havelock ({totalFeaturedHavelock})
+          </button>
+          <button
+            type="button"
+            data-island-filter="port-blair"
+            class="exp-island-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#333B32] hover:text-[#1E261E] transition-all cursor-pointer"
+          >
+            Port Blair ({totalFeaturedPortBlair})
+          </button>
+        </div>
+
+        <!-- Segmented Experience Type Switcher -->
+        <div class="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] p-1 self-start lg:self-auto" role="group" aria-label="Filter by Experience Type">
+          <span class="hidden sm:inline-block pl-3 pr-1.5 text-[10px] uppercase tracking-[0.2em] text-[#6D756A] font-semibold">
+            Show
+          </span>
+          <button
+            type="button"
+            data-type-filter="all"
+            class="exp-type-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-wide bg-[#354839] text-[#FFFFFF] transition-all cursor-pointer"
+          >
+            All Featured
+          </button>
+          <button
+            type="button"
+            data-type-filter="activities"
+            class="exp-type-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#333B32] hover:text-[#1E261E] transition-all cursor-pointer"
+          >
+            Activities ({featuredActivities.length})
+          </button>
+          <button
+            type="button"
+            data-type-filter="nearby"
+            class="exp-type-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#333B32] hover:text-[#1E261E] transition-all cursor-pointer"
+          >
+            Nearby ({featuredNearby.length})
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CHAPTER 01 · FEATURED ACTIVITIES (4 HAVELOCK + 4 PORT BLAIR)
+         ===================================================================== -->
+    <section id="exp-activities" data-exp-section="activities" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6]">
+      <div class="max-w-[1320px] mx-auto space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#C4BAA8] pb-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+              Chapter 01 &bull; Featured Water Sports &amp; Adventures
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+              Featured Island Activities <span id="activities-count-label" class="text-[#354839]">({featuredActivities.length})</span>
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a
+              href="/havelock/activities"
+              class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
+            >
+              View All {havelockActivities.length} Havelock Activities &rarr;
+            </a>
+            <a
+              href="/port-blair/activities"
+              class="rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
+            >
+              View All {portBlairActivities.length} Port Blair Activities &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {featuredActivities.map((act) => (
+            <a
+              href={act.href}
+              data-exp-card
+              data-island={act.island}
+              data-type="activities"
+              data-search={`${act.title} ${act.islandLabel} ${act.location} ${act.badge} ${act.description}`.toLowerCase()}
+              class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row no-underline"
+            >
+              <div class="relative w-full sm:w-48 aspect-[16/10] sm:aspect-auto sm:min-h-[152px] shrink-0 overflow-hidden bg-[#1E261E]">
+                <img
+                  src={act.image}
+                  alt={`${act.title} in ${act.islandLabel}`}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <span
+                  class={`absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF] ${
+                    act.island === 'havelock'
+                      ? 'bg-[#354839]'
+                      : 'bg-[#1E261E]/90 border border-[#354839]/50'
+                  }`}
+                >
+                  {act.islandLabel}
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5 flex flex-col justify-between gap-2 flex-1 min-w-0">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] uppercase tracking-[0.18em] text-[#354839] font-semibold">
+                      {act.badge}
+                    </span>
+                    <span class="text-[11px] text-[#6D756A] truncate">{act.duration}</span>
+                  </div>
+                  <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight">
+                    {act.title}
+                  </h3>
+                  <p class="text-[11.5px] text-[#6D756A] font-medium truncate">{act.location}</p>
+                  <p class="text-xs text-[#333B32] line-clamp-2">{act.description}</p>
+                </div>
+
+                <div class="pt-1 flex items-center justify-end text-[11px] font-semibold uppercase tracking-wider text-[#1E261E] group-hover:text-[#354839]">
+                  <span>Open Activity Guide &rarr;</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CHAPTER 02 · FEATURED NEARBY LOCATIONS (4 HAVELOCK + 4 PORT BLAIR)
+         ===================================================================== -->
+    <section id="exp-nearby" data-exp-section="nearby" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#1E261E] text-[#FFFFFF] border-t-4 border-[#354839]">
+      <div class="max-w-[1320px] mx-auto space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#FFFFFF]/15 pb-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+              Chapter 02 &bull; Featured Beaches, Heritage &amp; Day Trips
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] mt-1">
+              Featured Nearby Locations <span id="nearby-count-label" class="text-[#354839]">({featuredNearby.length})</span>
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a
+              href="/havelock/nearby"
+              class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
+            >
+              View All {havelockNearbyPlaces.length} Havelock Nearby &rarr;
+            </a>
+            <a
+              href="/port-blair/nearby"
+              class="rounded-full bg-[#FFFFFF]/10 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] border border-[#FFFFFF]/25 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
+            >
+              View All {portBlairNearbyPlaces.length} Port Blair Nearby &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Split-Stage Coastal Atlas (Active Preview Left + Interactive List Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Active Nearby Spotlight Stage (6 cols) -->
+          {featuredNearby[0] && (
+            <div id="nearby-stage-card" class="lg:col-span-6 lg:sticky lg:top-[156px] rounded-3xl overflow-hidden bg-[#141A14] border border-[#354839]/50 shadow-2xl flex flex-col justify-between">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#0B1726]">
+                <img
+                  id="nearby-stage-img"
+                  src={featuredNearby[0].image}
+                  alt={featuredNearby[0].title}
+                  class="w-full h-full object-cover object-center transition-opacity duration-300"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#141A14] via-[#141A14]/20 to-transparent"></div>
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <span
+                    id="nearby-stage-island"
+                    class="rounded-full bg-[#354839] text-[#FFFFFF] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider"
+                  >
+                    {featuredNearby[0].islandLabel}
+                  </span>
+                  <span
+                    id="nearby-stage-zone"
+                    class="rounded-full bg-[#1E261E]/90 backdrop-blur-sm border border-[#354839]/40 px-3 py-1 text-[10.5px] font-medium text-[#D6CFC2]"
+                  >
+                    {featuredNearby[0].zone}
+                  </span>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
+                <div class="space-y-2">
+                  <p id="nearby-stage-dist" class="text-xs uppercase tracking-[0.2em] text-[#354839] font-semibold">
+                    {featuredNearby[0].distanceOrAccess}
+                  </p>
+                  <h3 id="nearby-stage-title" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] leading-tight">
+                    {featuredNearby[0].title}
+                  </h3>
+                  <p id="nearby-stage-desc" class="text-sm text-[#D6CFC2] leading-relaxed">
+                    {featuredNearby[0].description}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t border-[#FFFFFF]/15 flex flex-wrap items-center justify-between gap-3">
+                  <span class="text-xs text-[#D6CFC2]/80">Select any destination on the right to preview</span>
+                  <a
+                    id="nearby-stage-link"
+                    href={featuredNearby[0].href}
+                    class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shrink-0"
+                  >
+                    <span>Open Sightseeing Guide</span>
+                    <span>&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <!-- Right: Interactive Location Selector Rows (6 cols) -->
+          <div class="lg:col-span-6 space-y-2.5" role="list" aria-label="Featured nearby locations">
+            {featuredNearby.map((place, idx) => (
+              <div
+                data-exp-card
+                data-nearby-row
+                data-island={place.island}
+                data-type="nearby"
+                data-search={`${place.title} ${place.islandLabel} ${place.zone} ${place.distanceOrAccess} ${place.description}`.toLowerCase()}
+                data-title={place.title}
+                data-island-label={place.islandLabel}
+                data-zone={place.zone}
+                data-dist={place.distanceOrAccess}
+                data-desc={place.description}
+                data-img={place.image}
+                data-href={place.href}
+                role="button"
+                tabindex="0"
+                class={`nearby-row group rounded-2xl border p-3.5 sm:p-4 transition-all cursor-pointer flex items-center gap-4 ${
+                  idx === 0
+                    ? 'bg-[#FFFFFF] text-[#1E261E] border-[#354839] shadow-md'
+                    : 'bg-[#FFFFFF]/8 text-[#FFFFFF] border-[#FFFFFF]/15 hover:bg-[#FFFFFF]/15 hover:border-[#354839]/60'
+                }`}
+              >
+                <img
+                  src={place.image}
+                  alt={place.title}
+                  class="w-16 h-14 sm:w-20 sm:h-14 rounded-xl object-cover shrink-0 border border-[#354839]/40"
+                />
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-full bg-[#354839] text-[#FFFFFF] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider">
+                      {place.islandLabel}
+                    </span>
+                    <span class="nearby-row-meta text-[11px] opacity-80 truncate">{place.distanceOrAccess}</span>
+                  </div>
+                  <h4 class="font-cormorant text-xl font-semibold leading-tight mt-0.5 truncate">
+                    {place.title}
+                  </h4>
+                </div>
+                <a
+                  href={place.href}
+                  aria-label={`Open ${place.title} guide`}
+                  class="nearby-row-link rounded-full border border-[#354839]/60 px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-wider shrink-0 transition-colors no-underline hover:bg-[#354839] hover:text-[#FFFFFF]"
+                >
+                  Guide &rarr;
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Booking CTA Strip -->
+    <section class="py-10 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6] border-t border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 shadow-sm">
+        <div class="space-y-1 text-center md:text-left">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+            Ready to Explore Andaman?
+          </p>
+          <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+            Book Your Stay at Sea Hills Hotels &amp; Resorts
+          </h2>
+          <p class="text-xs sm:text-sm text-[#333B32]">
+            Our travel desk coordinates private ferries, scuba slots, and guided sightseeing across both islands.
+          </p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 shrink-0">
+          <a
+            href="https://letsbook.me/booking/seahillsresorthavelock"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+          >
+            Book Havelock &rarr;
+          </a>
+          <a
+            href="https://letsbook.me/booking/seahillshotelsportblair"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+          >
+            Book Port Blair &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script is:inline>
+  (function () {
+    var activeIsland = 'all';
+    var activeType = 'all';
+    var searchQuery = '';
+
+    var islandButtons = Array.prototype.slice.call(document.querySelectorAll('[data-island-filter]'));
+    var islandShortcuts = Array.prototype.slice.call(document.querySelectorAll('[data-island-shortcut]'));
+    var typeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-type-filter]'));
+    var searchInput = document.getElementById('exp-search');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-exp-card]'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('[data-exp-section]'));
+    var activitiesCountLabel = document.getElementById('activities-count-label');
+    var nearbyCountLabel = document.getElementById('nearby-count-label');
+
+    var nearbyRows = Array.prototype.slice.call(document.querySelectorAll('[data-nearby-row]'));
+    var stageImg = document.getElementById('nearby-stage-img');
+    var stageIsland = document.getElementById('nearby-stage-island');
+    var stageZone = document.getElementById('nearby-stage-zone');
+    var stageDist = document.getElementById('nearby-stage-dist');
+    var stageTitle = document.getElementById('nearby-stage-title');
+    var stageDesc = document.getElementById('nearby-stage-desc');
+    var stageLink = document.getElementById('nearby-stage-link');
+
+    function setActiveNearbyRow(targetRow) {
+      if (!targetRow) return;
+      var img = targetRow.getAttribute('data-img');
+      var title = targetRow.getAttribute('data-title') || '';
+      var islandLabel = targetRow.getAttribute('data-island-label') || '';
+      var zone = targetRow.getAttribute('data-zone') || '';
+      var dist = targetRow.getAttribute('data-dist') || '';
+      var desc = targetRow.getAttribute('data-desc') || '';
+      var href = targetRow.getAttribute('data-href');
+
+      if (stageImg && img) {
+        stageImg.src = img;
+        stageImg.alt = title;
+      }
+      if (stageIsland) stageIsland.textContent = islandLabel;
+      if (stageZone) stageZone.textContent = zone;
+      if (stageDist) stageDist.textContent = dist;
+      if (stageTitle) stageTitle.textContent = title;
+      if (stageDesc) stageDesc.textContent = desc;
+      if (stageLink && href) stageLink.href = href;
+
+      nearbyRows.forEach(function (row) {
+        var isSelected = row === targetRow;
+        row.classList.toggle('bg-[#FFFFFF]', isSelected);
+        row.classList.toggle('text-[#1E261E]', isSelected);
+        row.classList.toggle('border-[#354839]', isSelected);
+        row.classList.toggle('shadow-md', isSelected);
+        row.classList.toggle('bg-[#FFFFFF]/8', !isSelected);
+        row.classList.toggle('text-[#FFFFFF]', !isSelected);
+        row.classList.toggle('border-[#FFFFFF]/15', !isSelected);
+      });
+    }
+
+    nearbyRows.forEach(function (row) {
+      row.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('a')) return;
+        setActiveNearbyRow(row);
+        if (window.innerWidth < 1024) {
+          var stageCard = document.getElementById('nearby-stage-card');
+          if (stageCard) stageCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+      row.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setActiveNearbyRow(row);
+        }
+      });
+    });
+
+    function applyFilters() {
+      var visibleActivities = 0;
+      var visibleNearby = 0;
+      var firstVisibleNearby = null;
+
+      cards.forEach(function (card) {
+        var cardIsland = card.getAttribute('data-island') || 'all';
+        var cardType = card.getAttribute('data-type') || 'all';
+        var hay = card.getAttribute('data-search') || '';
+        var islandMatch = activeIsland === 'all' || cardIsland === activeIsland;
+        var typeMatch = activeType === 'all' || cardType === activeType;
+        var searchMatch = !searchQuery || hay.indexOf(searchQuery) !== -1;
+        var show = islandMatch && typeMatch && searchMatch;
+        card.classList.toggle('hidden', !show);
+        if (show) {
+          if (cardType === 'activities') visibleActivities += 1;
+          if (cardType === 'nearby') {
+            visibleNearby += 1;
+            if (!firstVisibleNearby) firstVisibleNearby = card;
+          }
+        }
+      });
+
+      if (firstVisibleNearby) setActiveNearbyRow(firstVisibleNearby);
+
+      sections.forEach(function (sec) {
+        var secType = sec.getAttribute('data-exp-section') || '';
+        var showSec = activeType === 'all' || activeType === secType;
+        sec.classList.toggle('hidden', !showSec);
+      });
+
+      if (activitiesCountLabel) activitiesCountLabel.textContent = '(' + visibleActivities + ')';
+      if (nearbyCountLabel) nearbyCountLabel.textContent = '(' + visibleNearby + ')';
+
+      islandButtons.forEach(function (btn) {
+        var isSelected = btn.getAttribute('data-island-filter') === activeIsland;
+        btn.classList.toggle('bg-[#1E261E]', isSelected);
+        btn.classList.toggle('text-[#FFFFFF]', isSelected);
+        btn.classList.toggle('shadow-sm', isSelected);
+        btn.classList.toggle('text-[#333B32]', !isSelected);
+      });
+
+      typeButtons.forEach(function (btn) {
+        var isSelected = btn.getAttribute('data-type-filter') === activeType;
+        btn.classList.toggle('bg-[#354839]', isSelected);
+        btn.classList.toggle('text-[#FFFFFF]', isSelected);
+        btn.classList.toggle('shadow-sm', isSelected);
+        btn.classList.toggle('text-[#333B32]', !isSelected);
+      });
+    }
+
+    islandButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeIsland = btn.getAttribute('data-island-filter') || 'all';
+        applyFilters();
+      });
+    });
+
+    islandShortcuts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeIsland = btn.getAttribute('data-island-shortcut') || 'all';
+        applyFilters();
+        var dir = document.getElementById('exp-directory');
+        if (dir) dir.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    typeButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeType = btn.getAttribute('data-type-filter') || 'all';
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value.trim().toLowerCase();
+        applyFilters();
+      });
+    }
+
+    // Scroll Reveal Observer for Havelock vs Port Blair Comparison
+    function initExpReveal() {
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-exp-reveal]'));
+      if (!revealEls.length) return;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+
+      revealEls.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.95) {
+          el.classList.add('is-visible');
+        } else {
+          revealObs.observe(el);
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initExpReveal);
+    } else {
+      initExpReveal();
+    }
+  })();
+</script>
+
+<style is:inline>
+  [data-exp-reveal] {
+    opacity: 0;
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--exp-delay, 0ms),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--exp-delay, 0ms),
+      scale 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--exp-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  [data-exp-reveal='up'] {
+    transform: translate3d(0, 22px, 0);
+  }
+
+  [data-exp-reveal='left'] {
+    transform: translate3d(-26px, 16px, 0);
+  }
+
+  [data-exp-reveal='right'] {
+    transform: translate3d(26px, 16px, 0);
+  }
+
+  [data-exp-reveal='pop'] {
+    scale: 0.75;
+  }
+
+  [data-exp-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    scale: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-exp-reveal] {
+      opacity: 1;
+      transform: none;
+      scale: 1;
+      transition: none;
+    }
+  }
+</style>
