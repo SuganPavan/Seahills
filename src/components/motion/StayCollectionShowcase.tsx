@@ -11,6 +11,20 @@ export interface RoomCategoryItem {
   images?: string[];
 }
 
+const ROOM_DETAIL_URLS: Record<string, string> = {
+  'hl-bamboo-saa': '/havelock/rooms/bamboo-saa-rooms',
+  'hl-bougainvillea': '/havelock/rooms/la-bougainvillea-bathtub',
+  'pb-standard': '/port-blair/rooms/standard-rooms',
+  'pb-deluxe': '/port-blair/rooms/premium-deluxe-rooms',
+  'pb-pool-view': '/port-blair/rooms/premium-pool-view-suites',
+  'pb-sea-view': '/port-blair/rooms/premium-sea-view-suites',
+  'pb-vip-lounge': '/port-blair/rooms/vip-lounge-room',
+};
+
+function getRoomDetailUrl(roomId: string, isHavelock: boolean): string {
+  return ROOM_DETAIL_URLS[roomId] || (isHavelock ? '/havelock#hl-rooms' : '/sri-vijaya-puram-port-blair#pb-rooms');
+}
+
 interface StayCollectionShowcaseProps {
   havelockRooms: RoomCategoryItem[];
   portBlairRooms: RoomCategoryItem[];
@@ -109,6 +123,7 @@ export default function StayCollectionShowcase({
   const bookingHref = isHavelock
     ? 'https://letsbook.me/booking/seahillsresorthavelock'
     : 'https://letsbook.me/booking/seahillshotelportblair?checkin=2026-11-15&checkout=2026-11-16&adults=2&children=0';
+  const activeRoomDetailUrl = getRoomDetailUrl(activeRoom.id, isHavelock);
 
   return (
     <div className="space-y-6">
@@ -179,13 +194,13 @@ export default function StayCollectionShowcase({
         <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar">
           {currentRooms.map((room, idx) => {
             const thumb = room.images?.[0] || room.image;
-            const detailHref = isHavelock ? '/havelock#hl-rooms' : '/sri-vijaya-puram-port-blair#pb-rooms';
+            const detailHref = getRoomDetailUrl(room.id, isHavelock);
             return (
               <article
                 key={room.id}
                 className="snap-center shrink-0 w-[86%] rounded-[22px] overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-[0_12px_30px_rgba(30,38,30,0.09)] flex flex-col justify-between"
               >
-                <div>
+                <a href={detailHref} className="block no-underline">
                   <div className="relative aspect-[4/3] bg-[#D6CFC2] overflow-hidden">
                     <img width="900" height="600"
                       src={thumb}
@@ -224,7 +239,7 @@ export default function StayCollectionShowcase({
                           : 'Boutique coastal comfort in the heart of Port Blair, minutes from the airport and jetty.')}
                     </p>
                   </div>
-                </div>
+                </a>
 
                 <div className="px-4 pb-4 pt-2 flex items-center gap-2">
                   <a
@@ -330,44 +345,64 @@ export default function StayCollectionShowcase({
                       <span className="text-[10px] uppercase tracking-[0.2em] text-[#6D756A] font-semibold">
                         Tariff
                       </span>
-                      <span className="inline-flex items-center rounded-full bg-[#D6CFC2] border border-[#C4BAA8] px-3.5 py-1 text-xs sm:text-sm font-bold text-[#1E261E]">
-                        {activeRoom.price}
-                      </span>
+                      {activeRoom.price.includes('Live Rates') ? (
+                        <a
+                          href={bookingHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center rounded-full bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-3.5 py-1 text-xs sm:text-sm font-bold transition-colors no-underline"
+                        >
+                          {activeRoom.price}
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center rounded-full bg-[#D6CFC2] border border-[#C4BAA8] px-3.5 py-1 text-xs sm:text-sm font-bold text-[#1E261E]">
+                          {activeRoom.price}
+                        </span>
+                      )}
                     </div>
                   )}
               </div>
             </div>
 
             {/* Luxury CTA Row */}
-            <div className="mt-5 sm:mt-6 pt-4 border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
+            <div className="mt-5 sm:mt-6 pt-4 border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
+              <a
+                href={activeRoomDetailUrl}
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] active:scale-[0.98] text-[#FFFFFF] px-5 py-2.5 text-xs sm:text-[13px] font-semibold tracking-wide shadow-sm transition-all no-underline whitespace-nowrap"
+              >
+                <span>View Room</span>
+                <span>→</span>
+              </a>
+
               <a
                 href={bookingHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1E261E] hover:bg-[#354839] active:scale-[0.98] text-[#FFFFFF] px-6 py-3 sm:py-2.5 text-xs sm:text-[13px] font-semibold tracking-wide shadow-sm transition-all no-underline"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-4 py-2.5 text-xs font-semibold tracking-wide transition-all no-underline whitespace-nowrap"
               >
-                <span>Explore &amp; Book</span>
-                <span>→</span>
+                <span>Book Direct</span>
               </a>
-
-              <span className="text-[11px] font-medium text-[#354839] tracking-wide text-center sm:text-left">
-                ★ Best Direct Rate
-              </span>
             </div>
           </div>
 
-          {/* Right Column on Desktop: 100% Unobstructed Room Photograph */}
-          <div className="order-1 lg:order-2 lg:col-span-8 relative aspect-[4/3] lg:aspect-auto min-h-[240px] sm:min-h-[390px] lg:min-h-[470px] bg-[#D6CFC2] overflow-hidden">
-            <img
-              src={currentPhotoUrl}
-              alt={`${isHavelock ? 'Sea Hills Havelock Resort' : 'Sea Hills Port Blair Hotel'} — ${activeRoom.name}`}
-              width={1000}
-              height={667}
-              loading="eager"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-200"
-              style={{ filter: 'brightness(1.08) contrast(1.03) saturate(1.05)' }}
-            />
+          {/* Right Column on Desktop: 100% Unobstructed Room Photograph (Clickable to specific room page) */}
+          <div className="order-1 lg:order-2 lg:col-span-8 relative aspect-[4/3] lg:aspect-auto min-h-[240px] sm:min-h-[390px] lg:min-h-[470px] bg-[#D6CFC2] overflow-hidden group/photo">
+            <a
+              href={activeRoomDetailUrl}
+              aria-label={`View ${activeRoom.name} details`}
+              className="block absolute inset-0 w-full h-full cursor-pointer"
+            >
+              <img
+                src={currentPhotoUrl}
+                alt={`${isHavelock ? 'Sea Hills Havelock Resort' : 'Sea Hills Port Blair Hotel'} — ${activeRoom.name}`}
+                width={1000}
+                height={667}
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover/photo:scale-[1.02]"
+                style={{ filter: 'brightness(1.08) contrast(1.03) saturate(1.05)' }}
+              />
+            </a>
 
             {/* Subtle Luxury Hairline Inset Frame */}
             <div className="pointer-events-none absolute inset-3 sm:inset-4 rounded-2xl border border-[#FFFFFF]/35 z-10" />
