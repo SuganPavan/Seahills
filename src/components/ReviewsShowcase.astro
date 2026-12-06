@@ -17,7 +17,7 @@ const googleReviews = {
       quote:
         'Our stay at Sea Hills, Port Blair was amazing! Spacious rooms with bathtubs, scenic Ross Island views from the rooftop dining, and outstanding hospitality.',
       location: 'Port Blair',
-      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png',
       initials: 'PA',
     },
     {
@@ -27,7 +27,7 @@ const googleReviews = {
       quote:
         'Clean, well-maintained rooms near Cellular Jail and the airport. The staff helped us with ferry tickets and early check-in.',
       location: 'Port Blair',
-      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774944/sea-hills-andaman/images/facilities/restaurant.jpg',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774944/sea-hills-andaman/images/facilities/restaurant.jpg',
       initials: 'VN',
     },
     {
@@ -37,7 +37,7 @@ const googleReviews = {
       quote:
         'Loved the Egyptian-themed Cleopatra restaurant and evening cocktails at Anubis Bar. Great city comfort!',
       location: 'Port Blair',
-      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774940/sea-hills-andaman/images/facilities/bar.jpg',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774940/sea-hills-andaman/images/facilities/bar.jpg',
       initials: 'MK',
     },
   ],
@@ -49,7 +49,7 @@ const googleReviews = {
       quote:
         'Peaceful retreat in Shyam Nagar amidst lush tropical greenery. Our Bamboo Saa room was spotless, the outdoor pool was crystal clear, and the staff were wonderfully attentive.',
       location: 'Havelock Island',
-      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774942/sea-hills-andaman/images/facilities/pool-bright.jpg',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774942/sea-hills-andaman/images/facilities/pool-bright.jpg',
       initials: 'AS',
     },
     {
@@ -59,7 +59,7 @@ const googleReviews = {
       quote:
         'La Bougainvillea room with private bathtub was perfect after Radhanagar Beach. Tranquil ambiance and great service!',
       location: 'Havelock Island',
-      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775088/sea-hills-andaman/images/Havelock/La_Bougainvillea_with_Bathtub_Rooms/1.jpg',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775088/sea-hills-andaman/images/Havelock/La_Bougainvillea_with_Bathtub_Rooms/1.jpg',
       initials: 'RM',
     },
     {
@@ -69,7 +69,7 @@ const googleReviews = {
       quote:
         'Unforgettable candlelight dinner under the stars! Easy access to Elephant Beach and Radhanagar.',
       location: 'Havelock Island',
-      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774937/sea-hills-andaman/images/facilities/dining.jpg',
+      bgImage: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774937/sea-hills-andaman/images/facilities/dining.jpg',
       initials: 'SK',
     },
   ],
@@ -89,7 +89,7 @@ const googleReviews = {
       <defs>
         <linearGradient id="reviews-wave-top" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#D6C7B2" stop-opacity="0.15" />
-          <stop offset="50%" stop-color="#DDD5C7" stop-opacity="0.85" />
+          <stop offset="50%" stop-color="#D6CFC2" stop-opacity="0.85" />
           <stop offset="100%" stop-color="#D6C7B2" stop-opacity="0.15" />
         </linearGradient>
       </defs>
@@ -98,8 +98,8 @@ const googleReviews = {
 
   <!-- Subtle Coastal Backdrop -->
   <div class="pointer-events-none absolute inset-0 z-0">
-    <img
-      src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774708/sea-hills-andaman/frames/Destination/frame_0045.webp"
+    <img width="900" height="600"
+      src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774708/sea-hills-andaman/frames/Destination/frame_0045.webp"
       alt="Andaman Ocean Sunset Backdrop"
       class="w-full h-full object-cover opacity-15"
     />
@@ -117,9 +117,9 @@ const googleReviews = {
           </span>
         </div>
 
-        <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-[2.15rem] text-[#1E261E] font-normal leading-tight">
-          Every Island Has a Story.
-          <span class="text-[#354839] italic ml-1">Every Guest Has a Memory.</span>
+        <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-[2.15rem] text-[#233326] font-normal leading-tight">
+          Voices from Our Guests in
+          <span class="text-[#354839] italic ml-1">Port Blair &amp; Swaraj Dweep.</span>
         </h2>
       </div>
 
@@ -168,10 +168,13 @@ const googleReviews = {
             id="featured-review-card"
             class="relative rounded-2xl overflow-hidden border border-[#C4BAA8] bg-[#FFFFFF] min-h-[210px] p-5 sm:p-6 shadow-md flex flex-col justify-between"
           >
-            <img
+            <img width="900" height="600"
               id="featured-review-bg"
-              src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png"
-              alt="Sea Hills Resort Review Backdrop"
+              src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
               class="absolute inset-0 w-full h-full object-cover opacity-10 transition-opacity duration-500"
             />
             <div class="absolute inset-0 bg-[#FFFFFF]/90"></div>
@@ -233,9 +236,12 @@ const googleReviews = {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="side-reviews-stack">
           {googleReviews.havelock.slice(0, 2).map((rev) => (
             <article class="side-review-card relative rounded-2xl overflow-hidden border border-[#C4BAA8] bg-[#FFFFFF] p-4 shadow-sm">
-              <img
+              <img width="900" height="600"
                 src={rev.bgImage}
-                alt={rev.location}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
                 class="side-review-bg absolute inset-0 w-full h-full object-cover opacity-5"
               />
 
@@ -311,9 +317,10 @@ const googleReviews = {
             <video
               id="guest-video-player"
               src={videoReviews[0].src}
+              poster="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_800,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
               controls
               playsinline
-              preload="metadata"
+              preload="none"
               class="w-full h-full object-contain"
             >
               Your browser does not support the video tag.

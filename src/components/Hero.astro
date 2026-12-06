@@ -3,23 +3,23 @@
 ---
 
 <section id="hero-scrolly" class="relative w-full min-h-[100svh] bg-[#1E261E] overflow-hidden flex flex-col justify-between">
-  <!-- PRIMARY HD HERO VIDEO -->
+  <!-- PRIMARY HD HERO VIDEO (Deferred after first paint so poster loads instantly for <1s LCP) -->
   <video
     id="hero-primary-video"
-    src="https://cdn1.simplotel.com/generic_uploads/production/EL91KOL8/partenal_hero_video_1.mp4"
-    poster="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
+    data-src="https://res.cloudinary.com/dj3hvn4ja/video/upload/f_auto,q_auto,w_1280,c_limit/v1796476529/sea-hills-andaman/videos/homepage/hero-aerial-andaman.mp4"
+    poster="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1440,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
     autoplay
     muted
     playsinline
     loop
-    preload="auto"
+    preload="none"
     aria-hidden="true"
     class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
   ></video>
 
   <!-- REFINED SCENE LIGHTING (Soft bottom & top scrims for crisp legibility) -->
   <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#141A14]/45 to-transparent pointer-events-none z-10"></div>
-  <div class="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#141A14]/85 via-[#141A14]/45 to-transparent pointer-events-none z-10"></div>
+  <div class="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#141A14]/92 via-[#141A14]/62 to-transparent pointer-events-none z-10"></div>
 
   <!-- RIGHT CORNER VIDEO CTA: EXPLORE HOTEL WITH VIDEO -->
   <div class="absolute right-4 sm:right-6 lg:right-10 top-20 sm:top-24 z-30">
@@ -28,7 +28,7 @@
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Explore Hotel with Video on YouTube"
-      class="group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#F5F0E6]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#D6C7B2] pl-2 pr-4 sm:pr-5 py-1.5 sm:py-2 shadow-md transition-all duration-300 no-underline"
+      class="group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#E7E1D6]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#D6C7B2] pl-2 pr-4 sm:pr-5 py-1.5 sm:py-2 shadow-md transition-all duration-300 no-underline"
     >
       <span class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1E261E] text-[#FFFFFF] group-hover:bg-[#354839] transition-colors duration-300 flex-shrink-0">
         <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
@@ -46,46 +46,55 @@
     </a>
   </div>
 
-  <!-- CENTERED EDITORIAL HERO CONTENT -->
-  <div class="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full pt-36 sm:pt-44 pb-8 flex-1 flex flex-col justify-end">
-    <div id="scene-0" class="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-y-3 [text-shadow:0_1px_14px_rgba(20,26,20,0.6)]">
-      <!-- Editorial Kicker with Hairline Rules -->
-      <div class="flex items-center gap-3 mb-1">
-        <span class="w-8 h-[1px] bg-[#EDE4D8]/70"></span>
-        <span class="text-[10.5px] sm:text-xs tracking-[0.28em] uppercase font-sans font-semibold text-[#EDE4D8]">
-          Welcome to Sea Hills &bull; Andaman
-        </span>
-        <span class="w-8 h-[1px] bg-[#EDE4D8]/70"></span>
+  <!-- EDITORIAL HERO CONTENT (Starts Centered -> Splits Left & Right once video plays on desktop) -->
+  <div class="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full pt-28 sm:pt-44 pb-8 flex-1 flex flex-col justify-end">
+    <div
+      id="scene-0"
+      class="hero-stage w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-y-4 [text-shadow:0_1px_14px_rgba(30,38,30,0.6)]"
+    >
+      <!-- LEFT GROUP (Moves to Left Side once video plays on desktop) -->
+      <div id="hero-left-group" class="hero-left-group flex flex-col items-center text-center gap-y-2.5">
+        <!-- Semantic H1 (Brand-Level SEO + GEO + AEO) -->
+        <div class="flex items-center gap-3 mb-0.5">
+          <span class="w-8 h-[1px] bg-[#D6CFC2]/70" aria-hidden="true"></span>
+          <h1 class="text-[10.5px] sm:text-xs tracking-[0.24em] uppercase font-sans font-semibold text-[#D6CFC2]">
+            Discover Sea Hills Hotels &amp; Resorts in the Andaman Islands
+          </h1>
+          <span class="hero-kicker-right-line w-8 h-[1px] bg-[#D6CFC2]/70" aria-hidden="true"></span>
+        </div>
+
+        <!-- Visual Hero Tagline: Playfair Display + Cormorant Italic Pairing -->
+        <p class="font-serif text-[38px] sm:text-6xl lg:text-[72px] font-medium text-[#E7E1D6] leading-[1.0] tracking-[-0.02em] drop-shadow-[0_2px_12px_rgba(30,38,30,0.45)]">
+          Luxury Stays
+          <span class="font-cormorant italic font-normal text-[#D6CFC2] text-[34px] sm:text-5xl lg:text-[56px] tracking-[0.01em] mt-1 block">
+            in Port Blair &amp; Havelock
+          </span>
+        </p>
       </div>
 
-      <!-- Heading: Playfair Display + Cormorant Italic Pairing -->
-      <h1 class="font-serif text-[40px] sm:text-6xl lg:text-[80px] font-medium text-[#EFECE6] leading-[0.98] tracking-[-0.02em] drop-shadow-[0_2px_12px_rgba(20,26,20,0.45)]">
-        Experience
-        <span class="font-cormorant italic font-normal text-[#EDE4D8] text-[36px] sm:text-5xl lg:text-[62px] tracking-[0.01em] mt-1 block">
-          Andaman in Style
-        </span>
-      </h1>
+      <!-- RIGHT GROUP (Moves to Right Side once video plays on desktop) -->
+      <div id="hero-right-group" class="hero-right-group flex flex-col items-center text-center gap-y-4">
+        <!-- Answer-Ready SEO / GEO / AEO Description -->
+        <p class="text-[13px] sm:text-[15.5px] text-[#E7E1D6] font-normal leading-relaxed tracking-[0.015em] max-w-xl">
+          Boutique hotels and island resorts in Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock Island) featuring 61 sea-view and bathtub rooms, rooftop dining, and direct best-rate booking.
+        </p>
 
-      <!-- Description -->
-      <p class="hidden sm:block text-sm sm:text-[15.5px] text-[#EDE4D8]/90 font-light leading-relaxed tracking-[0.02em] mb-3 max-w-xl text-center">
-        Luxury island sanctuaries in Port Blair &amp; Havelock—crafted for breathtaking views, serene stays, and unforgettable moments.
-      </p>
-
-      <!-- Action Buttons (Matching Wild Unknown Forest Pine & Warm Linen Palette) -->
-      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-1 [text-shadow:none]">
-        <a
-          href="#rooms-suites-banner"
-          class="hero-action-btn inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#C4A574] via-[#D6B98A] to-[#B5925E] hover:from-[#EDE4D8] hover:via-[#EDE4D8] hover:to-[#EDE4D8] border border-[#EDE4D8]/60 text-[#1E261E] font-semibold px-6 py-2.5 sm:px-7 sm:py-3 text-[11px] sm:text-xs tracking-[0.16em] uppercase shadow-[0_10px_28px_-6px_rgba(196,165,116,0.5)] transition-all no-underline"
-        >
-          <span>Explore Our Resorts</span>
-          <span>→</span>
-        </a>
-        <a
-          href="#destinations-section"
-          class="hero-action-btn hidden sm:inline-flex items-center justify-center gap-2 rounded-full border border-[#EDE4D8]/60 bg-[#141A14]/40 hover:bg-[#EDE4D8] text-[#EFECE6] hover:text-[#1E261E] backdrop-blur-sm font-semibold px-6 py-2.5 sm:px-7 sm:py-3 text-[11px] sm:text-xs tracking-[0.16em] uppercase transition-all no-underline"
-        >
-          <span>Discover Andaman</span>
-        </a>
+        <!-- Action Buttons -->
+        <div class="hero-actions-row flex flex-wrap items-center justify-center gap-3 sm:gap-4 [text-shadow:none]">
+          <a
+            href="#rooms-suites-banner"
+            class="hero-action-btn inline-flex items-center justify-center gap-2.5 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] border border-[#D6CFC2]/60 text-[#1E261E] font-semibold px-6 py-2.5 sm:px-7 sm:py-3 text-[11px] sm:text-xs tracking-[0.16em] uppercase shadow-[0_10px_28px_-6px_rgba(214,199,178,0.45)] transition-all no-underline"
+          >
+            <span>Explore Our Resorts</span>
+            <span>→</span>
+          </a>
+          <a
+            href="#destinations-section"
+            class="hero-action-btn hidden sm:inline-flex items-center justify-center gap-2 rounded-full border border-[#D6CFC2]/60 bg-[#141A14]/40 hover:bg-[#D6CFC2] text-[#E7E1D6] hover:text-[#1E261E] backdrop-blur-sm font-semibold px-6 py-2.5 sm:px-7 sm:py-3 text-[11px] sm:text-xs tracking-[0.16em] uppercase transition-all no-underline"
+          >
+            <span>Discover Andaman</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -95,7 +104,7 @@
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-4 sm:pb-6">
       <form
         id="hero-plan-stay-form"
-        class="plan-stay-floating-card relative overflow-hidden rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] px-3.5 py-2.5 sm:px-6 sm:py-3.5 grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-center lg:justify-between gap-2.5 sm:gap-3 lg:gap-4 shadow-md transition-all duration-300"
+        class="plan-stay-floating-card relative overflow-hidden rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] px-3.5 py-2.5 sm:px-6 sm:py-3.5 grid grid-cols-2 sm:grid-cols-4 xl:flex xl:items-center xl:justify-between gap-2.5 sm:gap-3 xl:gap-4 shadow-md transition-all duration-300"
       >
         <span
           aria-hidden="true"
@@ -103,7 +112,7 @@
         ></span>
 
         <!-- Title -->
-        <div class="relative z-10 col-span-2 sm:col-span-4 lg:w-auto flex items-center gap-2.5 lg:border-r lg:border-[#C4BAA8] lg:pr-4 flex-shrink-0">
+        <div class="relative z-10 col-span-2 sm:col-span-4 xl:w-auto flex items-center gap-2.5 xl:border-r xl:border-[#C4BAA8] xl:pr-4 flex-shrink-0">
           <div class="plan-stay-icon-float relative w-9 h-9 rounded-xl bg-[#D6CFC2] border border-[#C4BAA8] flex items-center justify-center flex-shrink-0 text-[#1E261E]">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -122,8 +131,8 @@
         </div>
 
         <!-- Destination -->
-        <label class="relative z-10 col-span-1 lg:flex-1 lg:min-w-[140px] flex items-center gap-2 lg:border-r lg:border-[#C4BAA8] lg:pr-3 cursor-pointer">
-          <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+        <label class="relative z-10 col-span-2 sm:col-span-1 xl:flex-1 xl:min-w-[140px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer">
+          <svg class="w-4 h-4 text-[#354839] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-11a6 6 0 1112 0c0 5.314-6 11-6 11z" />
             <circle cx="12" cy="10" r="2.2" />
           </svg>
@@ -140,7 +149,7 @@
         </label>
 
         <!-- Check-in Date -->
-        <label class="relative z-10 col-span-1 lg:flex-1 lg:min-w-[130px] flex items-center gap-2 lg:border-r lg:border-[#C4BAA8] lg:pr-3 cursor-pointer">
+        <label class="relative z-10 col-span-1 xl:flex-1 xl:min-w-[130px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer">
           <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <rect x="3" y="4" width="18" height="18" rx="2" />
             <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
@@ -156,7 +165,7 @@
         </label>
 
         <!-- Check-out Date -->
-        <label class="relative z-10 col-span-1 lg:flex-1 lg:min-w-[130px] flex items-center gap-2 lg:border-r lg:border-[#C4BAA8] lg:pr-3 cursor-pointer">
+        <label class="relative z-10 col-span-1 xl:flex-1 xl:min-w-[130px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer">
           <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <rect x="3" y="4" width="18" height="18" rx="2" />
             <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
@@ -172,8 +181,8 @@
         </label>
 
         <!-- Guests -->
-        <label class="relative z-10 col-span-1 lg:w-[115px] flex items-center gap-2 cursor-pointer flex-shrink-0">
-          <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+        <label class="relative z-10 col-span-2 sm:col-span-1 xl:w-[115px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 cursor-pointer flex-shrink-0">
+          <svg class="w-4 h-4 text-[#354839] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
             <circle cx="9" cy="7" r="3.5" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a3.5 3.5 0 010 6.74" />
@@ -193,10 +202,10 @@
         </label>
 
         <!-- Check Availability CTA -->
-        <div class="relative z-10 col-span-2 sm:col-span-4 lg:w-auto flex justify-end flex-shrink-0">
+        <div class="relative z-10 col-span-2 sm:col-span-4 xl:w-auto flex justify-end flex-shrink-0">
           <button
             type="submit"
-            class="plan-stay-cta-btn relative overflow-hidden w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] font-semibold text-xs sm:text-[13px] px-5 py-2.5 shadow-sm transition-all cursor-pointer whitespace-nowrap [text-shadow:none]"
+            class="plan-stay-cta-btn relative overflow-hidden w-full xl:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] font-semibold text-xs sm:text-[13px] px-5 py-3 sm:py-2.5 shadow-sm transition-all cursor-pointer whitespace-nowrap [text-shadow:none]"
           >
             <span>Check Availability</span>
             <span class="plan-stay-arrow inline-block">→</span>
@@ -251,7 +260,7 @@
       const url =
         dest === 'Port Blair'
           ? `https://letsbook.me/booking/seahillshotelportblair?${params}`
-          : `https://www.seahillshotels.com/resort-swaraj-dweep/rooms?${params}`;
+          : `https://letsbook.me/booking/seahillsresorthavelock?${params}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     });
 
@@ -266,6 +275,85 @@
         }
       });
     });
+
+    // Smooth FLIP transition: Start centered, then split Left (Headline) & Right (Description + CTAs) once video plays
+    const scene = document.getElementById('scene-0');
+    const leftGroup = document.getElementById('hero-left-group');
+    const rightGroup = document.getElementById('hero-right-group');
+    const heroVideo = document.getElementById('hero-primary-video') as HTMLVideoElement | null;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Start Hero MP4 on tablet/desktop (>=768px) right after initial poster paint (skip on mobile <768px, Save-Data, or 2G to save 9.66 MB)
+    if (heroVideo && !prefersReduced && window.innerWidth >= 768) {
+      const conn = (navigator as any).connection;
+      const saveData = Boolean(conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g'));
+      const dataSrc = heroVideo.getAttribute('data-src');
+      if (!saveData && dataSrc) {
+        const loadHeroVideo = () => {
+          if (!heroVideo.getAttribute('src')) {
+            heroVideo.muted = true;
+            heroVideo.setAttribute('src', dataSrc);
+            heroVideo.load();
+            heroVideo.play().catch(() => {});
+          }
+        };
+        requestAnimationFrame(() => setTimeout(loadHeroVideo, 120));
+      }
+    }
+
+    if (scene && leftGroup && rightGroup && !prefersReduced) {
+      let hasSplit = false;
+      let splitTimer: number | undefined;
+
+      const triggerSplit = () => {
+        if (hasSplit || window.innerWidth < 1024) return;
+        hasSplit = true;
+
+        const firstL = leftGroup.getBoundingClientRect();
+        const firstR = rightGroup.getBoundingClientRect();
+
+        scene.classList.add('is-split');
+
+        const lastL = leftGroup.getBoundingClientRect();
+        const lastR = rightGroup.getBoundingClientRect();
+
+        const dxL = firstL.left - lastL.left;
+        const dyL = firstL.top - lastL.top;
+        const dxR = firstR.left - lastR.left;
+        const dyR = firstR.top - lastR.top;
+
+        leftGroup.style.transition = 'none';
+        rightGroup.style.transition = 'none';
+        leftGroup.style.transform = `translate3d(${dxL}px, ${dyL}px, 0)`;
+        rightGroup.style.transform = `translate3d(${dxR}px, ${dyR}px, 0)`;
+
+        // Force layout before playing GPU transition
+        void scene.offsetWidth;
+
+        const ease = 'transform 1.15s cubic-bezier(0.22, 1, 0.36, 1)';
+        leftGroup.style.transition = ease;
+        rightGroup.style.transition = ease;
+        leftGroup.style.transform = 'translate3d(0, 0, 0)';
+        rightGroup.style.transform = 'translate3d(0, 0, 0)';
+      };
+
+      const scheduleSplit = (delayMs: number) => {
+        if (hasSplit || splitTimer !== undefined) return;
+        splitTimer = window.setTimeout(triggerSplit, delayMs);
+      };
+
+      if (heroVideo) {
+        if (!heroVideo.paused && heroVideo.readyState >= 2) {
+          scheduleSplit(1600);
+        } else {
+          heroVideo.addEventListener('playing', () => scheduleSplit(1600), { once: true });
+          // Fallback in case autoplay is delayed or paused by browser policy
+          window.setTimeout(() => scheduleSplit(0), 3200);
+        }
+      } else {
+        scheduleSplit(1800);
+      }
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -276,14 +364,44 @@
 </script>
 
 <style>
+  @media (min-width: 1024px) {
+    .hero-stage.is-split {
+      max-width: 100%;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+
+    .hero-stage.is-split .hero-left-group {
+      align-items: flex-start;
+      text-align: left;
+      max-width: 34rem;
+    }
+
+    .hero-stage.is-split .hero-kicker-right-line {
+      display: none;
+    }
+
+    .hero-stage.is-split .hero-right-group {
+      align-items: flex-end;
+      text-align: right;
+      max-width: 28rem;
+    }
+
+    .hero-stage.is-split .hero-actions-row {
+      justify-content: flex-end;
+    }
+  }
+
   @keyframes planStayGlow {
     0%, 100% {
-      box-shadow: 0 14px 36px -8px rgba(20, 26, 20, 0.16), 0 0 18px rgba(165, 138, 97, 0.16);
-      border-color: rgba(217, 210, 198, 0.85);
+      box-shadow: 0 14px 36px -8px rgba(30, 38, 30, 0.16), 0 0 18px rgba(214, 199, 178, 0.16);
+      border-color: rgba(220, 229, 229, 0.85);
     }
     50% {
-      box-shadow: 0 18px 44px -8px rgba(20, 26, 20, 0.22), 0 0 28px rgba(165, 138, 97, 0.30);
-      border-color: rgba(165, 138, 97, 0.75);
+      box-shadow: 0 18px 44px -8px rgba(30, 38, 30, 0.22), 0 0 28px rgba(214, 199, 178, 0.30);
+      border-color: rgba(214, 199, 178, 0.75);
     }
   }
 
@@ -310,8 +428,8 @@
   }
 
   .plan-stay-floating-card {
-    animation: planStayGlow 3.6s ease-in-out infinite;
-    will-change: box-shadow, border-color;
+    box-shadow: 0 14px 36px -8px rgba(30, 38, 30, 0.16), 0 0 18px rgba(214, 199, 178, 0.16);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
 
   .plan-stay-beam-top {
@@ -340,8 +458,8 @@
 
   .plan-stay-floating-card:hover,
   .plan-stay-floating-card:focus-within {
-    box-shadow: 0 20px 48px -8px rgba(20, 26, 20, 0.24), 0 0 32px rgba(165, 138, 97, 0.35);
-    border-color: rgba(165, 138, 97, 0.9);
+    box-shadow: 0 20px 48px -8px rgba(30, 38, 30, 0.24), 0 0 32px rgba(214, 199, 178, 0.35);
+    border-color: rgba(214, 199, 178, 0.9);
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 
 export interface RoomCategoryItem {
   id: string;
@@ -77,13 +76,33 @@ export default function StayCollectionShowcase({
   };
 
   const stepPhotoOrRoom = (delta: number) => {
-    if (activePhotos.length > 1) {
-      const nextPhoto = (activePhotoIdx + delta + activePhotos.length) % activePhotos.length;
-      if (isHavelock) setHlPhotoIdx(nextPhoto);
-      else setPbPhotoIdx(nextPhoto);
+    if (delta > 0) {
+      if (activePhotoIdx + 1 < activePhotos.length) {
+        if (isHavelock) setHlPhotoIdx(activePhotoIdx + 1);
+        else setPbPhotoIdx(activePhotoIdx + 1);
+      } else {
+        const nextRoom = (activeRoomIdx + 1) % currentRooms.length;
+        selectRoom(nextRoom);
+      }
+      return;
+    }
+
+    if (activePhotoIdx > 0) {
+      if (isHavelock) setHlPhotoIdx(activePhotoIdx - 1);
+      else setPbPhotoIdx(activePhotoIdx - 1);
     } else {
-      const next = (activeRoomIdx + delta + currentRooms.length) % currentRooms.length;
-      selectRoom(next);
+      const prevRoomIdx = (activeRoomIdx - 1 + currentRooms.length) % currentRooms.length;
+      const prevRoom = currentRooms[prevRoomIdx] || currentRooms[0];
+      const prevPhotos =
+        prevRoom.images && prevRoom.images.length > 0 ? prevRoom.images : [prevRoom.image];
+      const lastPhotoIdx = Math.max(0, prevPhotos.length - 1);
+      if (isHavelock) {
+        setHlIdx(prevRoomIdx);
+        setHlPhotoIdx(lastPhotoIdx);
+      } else {
+        setPbIdx(prevRoomIdx);
+        setPbPhotoIdx(lastPhotoIdx);
+      }
     }
   };
 
@@ -147,21 +166,111 @@ export default function StayCollectionShowcase({
       </div>
 
       {/* =====================================================================
-          2. SINGLE FULL-WIDTH SHOWCASE CARD
+          2A. DEDICATED MOBILE ROOM DECK (Swipeable Boutique Cards, < lg ONLY)
           ===================================================================== */}
-      <motion.article
-        key={activeIsland}
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      <div className="lg:hidden space-y-3">
+        <div className="flex items-center justify-between px-1">
+          <span className="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
+            {isHavelock ? 'Havelock · 2 Room Categories' : 'Port Blair · 5 Room Categories'}
+          </span>
+          <span className="text-[10.5px] text-[#6D756A] font-medium">Swipe →</span>
+        </div>
+
+        <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar">
+          {currentRooms.map((room, idx) => {
+            const thumb = room.images?.[0] || room.image;
+            const detailHref = isHavelock ? '/havelock#hl-rooms' : '/sri-vijaya-puram-port-blair#pb-rooms';
+            return (
+              <article
+                key={room.id}
+                className="snap-center shrink-0 w-[86%] rounded-[22px] overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-[0_12px_30px_rgba(30,38,30,0.09)] flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative aspect-[4/3] bg-[#D6CFC2] overflow-hidden">
+                    <img width="900" height="600"
+                      src={thumb}
+                      alt={`${isHavelock ? 'Sea Hills Havelock Resort' : 'Sea Hills Port Blair Hotel'} — ${room.name}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-center"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#141A14]/80 via-[#141A14]/25 to-transparent" />
+
+                    <span className="absolute top-3 left-3 rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#D6CFC2]/30 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-[#FFFFFF]">
+                      {String(idx + 1).padStart(2, '0')} / {String(currentRooms.length).padStart(2, '0')}
+                    </span>
+
+                    <span className="absolute top-3 right-3 rounded-full bg-[#E7E1D6]/95 border border-[#C4BAA8] px-2.5 py-0.5 text-[10px] font-mono font-semibold text-[#1E261E]">
+                      {room.size}
+                    </span>
+
+                    {room.price && (
+                      <span className="absolute bottom-3 left-3 rounded-full bg-[#D6C7B2] px-3 py-1 text-[11px] font-bold text-[#1E261E] shadow-sm">
+                        {room.price}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="p-4 space-y-1.5">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
+                      {isHavelock ? 'Swaraj Dweep · Shyam Nagar' : 'Sri Vijaya Puram · Shadipur'}
+                    </p>
+                    <h3 className="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight">
+                      {room.name}
+                    </h3>
+                    <p className="text-xs text-[#333B32] leading-relaxed line-clamp-2">
+                      {room.description ||
+                        (isHavelock
+                          ? 'A serene island retreat surrounded by lush greenery and pool views.'
+                          : 'Boutique coastal comfort in the heart of Port Blair, minutes from the airport and jetty.')}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-4 pb-4 pt-2 flex items-center gap-2">
+                  <a
+                    href={bookingHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1E261E] active:bg-[#354839] text-[#FFFFFF] py-2.5 px-4 text-xs font-semibold tracking-wide no-underline shadow-sm"
+                  >
+                    <span>Book Direct</span>
+                    <span>→</span>
+                  </a>
+                  <a
+                    href={detailHref}
+                    className="inline-flex items-center justify-center rounded-full bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] py-2.5 px-4 text-xs font-semibold no-underline whitespace-nowrap"
+                  >
+                    Details
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="flex justify-center pt-1">
+          <a
+            href="/rooms"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1E261E] text-[#FFFFFF] px-5 py-2 text-xs font-semibold tracking-wide no-underline shadow-sm"
+          >
+            <span>View All 61 Rooms &amp; Suites</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      {/* =====================================================================
+          2B. DESKTOP FULL-WIDTH SHOWCASE CARD (Card enters from Left, Images from Right)
+          ===================================================================== */}
+      <article
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative w-full rounded-[26px] overflow-hidden border border-[#C4BAA8] bg-[#FFFFFF] shadow-[0_20px_50px_rgba(23,43,66,0.10)] flex flex-col"
+        className="hidden lg:flex relative w-full rounded-[26px] overflow-hidden border border-[#C4BAA8] bg-[#FFFFFF] shadow-[0_20px_50px_rgba(30, 38, 30,0.10)] flex-col"
       >
-        {/* Top Split: Left Editorial Panel + Right 100% Unobstructed Room Photo */}
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Column: High-Contrast Editorial Content */}
-          <div className="lg:col-span-4 flex flex-col justify-between px-6 sm:px-7 lg:px-8 py-7 sm:py-8 bg-[#E7E1D6] border-b lg:border-b-0 lg:border-r border-[#C4BAA8]">
+        {/* Top Split: Left Editorial Card enters from Left, Right Room Image enters from Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+          {/* Left Column on Desktop: High-Contrast Editorial Card */}
+          <div className="order-2 lg:order-1 lg:col-span-4 flex flex-col justify-between px-4 py-5 sm:px-7 lg:px-8 sm:py-8 bg-[#E7E1D6] border-t lg:border-t-0 lg:border-r border-[#C4BAA8]">
             <div>
               {/* Top Kicker + Luxury Room Index */}
               <div className="flex items-center justify-between gap-3 mb-3">
@@ -194,16 +303,11 @@ export default function StayCollectionShowcase({
                   : 'Sri Vijaya Puram – Andaman Islands'}
               </p>
 
-              {/* Animated Active Room Name, Size & Description */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeRoom.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-5 pt-4 border-t border-[#C4BAA8] space-y-2.5"
-                >
+              {/* Active Room Name, Size & Description */}
+              <div
+                key={activeRoom.id}
+                className="mt-5 pt-4 border-t border-[#C4BAA8] space-y-2.5"
+              >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-base sm:text-lg font-cormorant font-bold text-[#1E261E] tracking-wide">
                       {activeRoom.name}
@@ -231,45 +335,39 @@ export default function StayCollectionShowcase({
                       </span>
                     </div>
                   )}
-                </motion.div>
-              </AnimatePresence>
+              </div>
             </div>
 
             {/* Luxury CTA Row */}
-            <div className="mt-6 pt-4 border-t border-[#C4BAA8] flex flex-wrap items-center justify-between gap-3">
-              <motion.a
+            <div className="mt-5 sm:mt-6 pt-4 border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
+              <a
                 href={bookingHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs sm:text-[13px] font-semibold tracking-wide shadow-sm transition-colors no-underline"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1E261E] hover:bg-[#354839] active:scale-[0.98] text-[#FFFFFF] px-6 py-3 sm:py-2.5 text-xs sm:text-[13px] font-semibold tracking-wide shadow-sm transition-all no-underline"
               >
                 <span>Explore &amp; Book</span>
                 <span>→</span>
-              </motion.a>
+              </a>
 
-              <span className="text-[11px] font-medium text-[#354839] tracking-wide">
+              <span className="text-[11px] font-medium text-[#354839] tracking-wide text-center sm:text-left">
                 ★ Best Direct Rate
               </span>
             </div>
           </div>
 
-          {/* Right Column: 100% Unobstructed Bright Room Photograph with Ken Burns Motion */}
-          <div className="lg:col-span-8 relative min-h-[290px] sm:min-h-[390px] lg:min-h-[470px] bg-[#D6CFC2] overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={`${activeRoom.id}-${activePhotoIdx}`}
-                src={currentPhotoUrl}
-                alt={`${isHavelock ? 'Sea Hills Havelock Resort' : 'Sea Hills Port Blair Hotel'} — ${activeRoom.name}`}
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 w-full h-full object-cover object-center"
-                style={{ filter: 'brightness(1.08) contrast(1.03) saturate(1.05)' }}
-              />
-            </AnimatePresence>
+          {/* Right Column on Desktop: 100% Unobstructed Room Photograph */}
+          <div className="order-1 lg:order-2 lg:col-span-8 relative aspect-[4/3] lg:aspect-auto min-h-[240px] sm:min-h-[390px] lg:min-h-[470px] bg-[#D6CFC2] overflow-hidden">
+            <img
+              src={currentPhotoUrl}
+              alt={`${isHavelock ? 'Sea Hills Havelock Resort' : 'Sea Hills Port Blair Hotel'} — ${activeRoom.name}`}
+              width={1000}
+              height={667}
+              loading="eager"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-200"
+              style={{ filter: 'brightness(1.08) contrast(1.03) saturate(1.05)' }}
+            />
 
             {/* Subtle Luxury Hairline Inset Frame */}
             <div className="pointer-events-none absolute inset-3 sm:inset-4 rounded-2xl border border-[#FFFFFF]/35 z-10" />
@@ -296,39 +394,33 @@ export default function StayCollectionShowcase({
 
             {/* Bottom-Right Subtle Prev / Next Controls */}
             <div className="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 z-20 flex items-center gap-2">
-              <motion.button
+              <button
                 type="button"
-                whileTap={{ scale: 0.92 }}
                 onClick={() => stepPhotoOrRoom(-1)}
                 aria-label="Previous room photo"
-                className="w-9 h-9 rounded-full bg-[#E7E1D6]/95 hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#E7E1D6]/95 hover:bg-[#1E261E] active:scale-90 text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center shadow-sm transition-all cursor-pointer"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
                 </svg>
-              </motion.button>
-              <motion.button
+              </button>
+              <button
                 type="button"
-                whileTap={{ scale: 0.92 }}
                 onClick={() => stepPhotoOrRoom(1)}
                 aria-label="Next room photo"
-                className="w-9 h-9 rounded-full bg-[#E7E1D6]/95 hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#E7E1D6]/95 hover:bg-[#1E261E] active:scale-90 text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center shadow-sm transition-all cursor-pointer"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
                 </svg>
-              </motion.button>
+              </button>
             </div>
 
-            {/* Auto-Advance Progress Bar */}
+            {/* Auto-Advance Indicator */}
             {!isPaused && (
-              <motion.div
+              <div
                 key={`progress-${activeIsland}-${activeRoom.id}-${activePhotoIdx}`}
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 3.6, ease: 'linear' }}
-                style={{ transformOrigin: 'left' }}
-                className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#354839] z-20"
+                className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#354839]/70 z-20"
               />
             )}
           </div>
@@ -347,15 +439,13 @@ export default function StayCollectionShowcase({
               </span>
             </div>
 
-            <motion.a
+            <a
               href="/rooms"
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2 text-xs font-semibold tracking-wide transition-colors no-underline whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] active:scale-[0.98] text-[#FFFFFF] px-5 py-2 text-xs font-semibold tracking-wide transition-all no-underline whitespace-nowrap"
             >
               <span>View All Rooms</span>
               <span>→</span>
-            </motion.a>
+            </a>
           </div>
 
           {/* Spacious Room Selector Grid (Full Names Visible, Zero Truncation Cramping) */}
@@ -380,7 +470,7 @@ export default function StayCollectionShowcase({
                   }`}
                 >
                   <div className="relative w-24 h-16 sm:w-full sm:h-24 rounded-xl overflow-hidden flex-shrink-0 border border-[#C4BAA8]/40 bg-[#141A14]">
-                    <img
+                    <img width="900" height="600"
                       src={room.image || room.images?.[0]}
                       alt={room.name}
                       loading="lazy"
@@ -420,66 +510,7 @@ export default function StayCollectionShowcase({
             })}
           </div>
         </div>
-      </motion.article>
-
-      {/* =====================================================================
-          3. BOTTOM 3-PILLAR TRUST BAR
-          ===================================================================== */}
-      <div className="max-w-4xl mx-auto pt-2 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 items-center sm:divide-x sm:divide-[#C4BAA8] text-center">
-        <div className="flex items-center justify-center gap-3 px-4">
-          <svg
-            className="w-6 h-6 text-[#354839] flex-shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 21V11m0 0c-2.5-4-7-4.5-8-2 2.5 0 5.5 1 8 2zm0 0c2.5-4 7-4.5 8-2-2.5 0-5.5 1-8 2zm0 0c-1.5-4.5-5-7-7-6 2 1.5 4.5 3.5 7 6zm0 0c1.5-4.5 5-7 7-6-2 1.5-4.5 3.5-7 6z"
-            />
-          </svg>
-          <span className="text-xs sm:text-sm font-medium text-[#1E261E] tracking-wide">
-            {isHavelock ? 'Prime Location in Havelock' : 'Prime Location in Port Blair'}
-          </span>
-        </div>
-
-        <div className="flex items-center justify-center gap-3 px-4">
-          <svg
-            className="w-6 h-6 text-[#354839] flex-shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z" />
-            <path strokeLinecap="round" strokeLinejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z" />
-          </svg>
-          <span className="text-xs sm:text-sm font-medium text-[#1E261E] tracking-wide">
-            Premium Comfort
-          </span>
-        </div>
-
-        <div className="flex items-center justify-center gap-3 px-4">
-          <svg
-            className="w-6 h-6 text-[#354839] flex-shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M3 16c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2M3 20c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2M14 7a3 3 0 116 0"
-            />
-          </svg>
-          <span className="text-xs sm:text-sm font-medium text-[#1E261E] tracking-wide">
-            Unforgettable Experience
-          </span>
-        </div>
-      </div>
+      </article>
     </div>
   );
 }

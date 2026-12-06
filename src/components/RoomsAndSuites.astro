@@ -303,91 +303,50 @@ const specialImage = syncUploadedImage(
         <span class="w-10 sm:w-20 h-[1px] bg-[#354839]"></span>
       </div>
 
-      <h2 class="font-cormorant italic text-3xl sm:text-5xl lg:text-[3.35rem] font-normal text-[#1E261E] leading-[1.08] tracking-tight">
-        Experience the Best Stays in <span class="text-[#354839]">Andaman</span>
+      <h2 class="font-cormorant italic text-3xl sm:text-5xl lg:text-[3.35rem] font-normal text-[#233326] leading-[1.08] tracking-tight">
+        61 Island Sanctuaries Across <span class="text-[#354839]">Sri Vijaya Puram &amp; Swaraj Dweep</span>
       </h2>
     </header>
 
     <!-- 3, 4, 5. INTERACTIVE DUAL-PROPERTY SHOWCASE + SPECIAL STAY EXPERIENCE -->
     <div class="stay-showcase-wrap">
       <StayCollectionShowcase
-        client:visible={{ rootMargin: '350px' }}
+        client:idle
         havelockRooms={havelockRooms}
         portBlairRooms={portBlairRooms}
         specialImage={specialImage}
       />
     </div>
   </div>
-
-  <!-- BOTTOM FLOWING ACCENT WAVE DIVIDER -->
-  <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-10">
-    <svg viewBox="0 0 1440 56" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
-      <path d="M0 32 Q 360 6 720 30 T 1440 24" stroke="url(#rooms-gold-wave)" stroke-width="2" fill="none" />
-      <defs>
-        <linearGradient id="rooms-gold-wave" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#354839" stop-opacity="0.15" />
-          <stop offset="50%" stop-color="#354839" stop-opacity="0.75" />
-          <stop offset="100%" stop-color="#354839" stop-opacity="0.15" />
-        </linearGradient>
-      </defs>
-    </svg>
-  </div>
 </section>
 
 <script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { loadGsap, onAfterFirstPaint } from '../utils/loadGsap';
 
-  gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.config({ ignoreMobileResize: true });
+  onAfterFirstPaint(async () => {
+    const { gsap, ScrollTrigger } = await loadGsap();
 
   function initStayCollectionScrollAnimations() {
     const section = document.getElementById('rooms-suites-banner');
     if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const header = section.querySelector('.stay-header');
-    const showcaseWrap = section.querySelector('.stay-showcase-wrap');
 
     if (header) {
       gsap.fromTo(
         header.children,
-        { opacity: 0, y: 22 },
+        { opacity: 0, y: 16 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.7,
-          stagger: 0.12,
-          ease: 'power3.out',
+          duration: 0.48,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: section,
-            start: 'top 82%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
-    }
-
-    if (showcaseWrap) {
-      gsap.fromTo(
-        showcaseWrap,
-        {
-          opacity: 0,
-          y: 0,
-          scale: 0.74,
-          clipPath: 'inset(10% 16% 10% 16% round 26px)',
-          transformOrigin: 'center center',
-        },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          clipPath: 'inset(0% 0% 0% 0% round 26px)',
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: showcaseWrap,
-            start: 'top 85%',
-            end: 'top 35%',
-            scrub: 0.6,
+            start: 'top 92%',
+            once: true,
           },
         }
       );
@@ -395,8 +354,10 @@ const specialImage = syncUploadedImage(
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initStayCollectionScrollAnimations);
+    initStayCollectionScrollAnimations();
   } else {
     initStayCollectionScrollAnimations();
   }
+
+  });
 </script>

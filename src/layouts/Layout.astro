@@ -1,15 +1,63 @@
 ---
 import '../styles/global.css';
+import FloatingContactButtons from '../components/FloatingContactButtons.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  robots?: string;
+  preloadHeroImage?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
+const SITE_URL = (Astro.site ? Astro.site.toString() : Astro.url.origin).replace(/\/+$/, '');
+const DEFAULT_OG_IMAGE =
+  'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg';
+
 const {
-  title = "Sea Hills Hotels & Resorts | Discover the Magic of Andaman",
-  description = "Experience the breathtaking beauty of turquoise waters, pristine beaches, tropical islands and unforgettable adventures in the Andaman Islands with Sea Hills."
+  title = 'Sea Hills Hotels & Resorts in Andaman | Port Blair & Havelock',
+  description = 'Discover Sea Hills Hotels & Resorts in Port Blair and Havelock Island, Andaman. Explore luxury rooms, bathtub suites, dining, holiday packages and direct booking options.',
+  canonical,
+  ogImage = DEFAULT_OG_IMAGE,
+  ogType = 'website',
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  preloadHeroImage,
+  schema,
 } = Astro.props;
+
+const pathname = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+const canonicalUrl = canonical || (pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname}`);
+
+// Auto-generate BreadcrumbList JSON-LD on internal pages
+const breadcrumbSchema =
+  pathname !== '/'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${SITE_URL}/`,
+          },
+          ...pathname
+            .split('/')
+            .filter(Boolean)
+            .map((seg, i, arr) => ({
+              '@type': 'ListItem',
+              position: i + 2,
+              name: seg
+                .replace(/-/g, ' ')
+                .replace(/\b\w/g, (c) => c.toUpperCase()),
+              item: `${SITE_URL}/${arr.slice(0, i + 1).join('/')}`,
+            })),
+        ],
+      }
+    : null;
 ---
 
 <!doctype html>
@@ -19,31 +67,61 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+
     <title>{title}</title>
     <meta name="description" content={description} />
-    
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Sea Hills Hotels & Resorts" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {preloadHeroImage && (
+      <link rel="preload" as="image" href={preloadHeroImage} fetchpriority="high" />
+    )}
+
     <!-- Google Fonts: Non-blocking load with swap -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
+
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+    {breadcrumbSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    )}
   </head>
   <body class="min-h-screen flex flex-col antialiased selection:bg-[#354839]/20 selection:text-[#141A14]">
     <slot />
+    <FloatingContactButtons />
   </body>
 </html>

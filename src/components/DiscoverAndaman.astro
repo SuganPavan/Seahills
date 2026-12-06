@@ -3,7 +3,7 @@
 // Top & Bottom flowing champagne-gold SVG waves framing a symmetrical 5-card wave layout:
 //   01 Underwater World (Image) | 02 Island Escapes (Image) | 03 Sea Shell Resort Tour (Video - Peak Most Popular)
 //   04 Jet Ski · Elephant Beach (Video) | 05 Island Dinner Cruise (Video)
-// Palette: Champagne Gold (#D6C7B2), Luminous Gold (#DDD5C7), Midnight Black (#182018), Soft Ivory (#EFECE6)
+// Palette: Champagne Gold (#D6C7B2), Luminous Gold (#D6CFC2), Midnight Black (#141A14), Soft Ivory (#E7E1D6)
 import { cldList } from '../data/cloudinary';
 
 const uploadedVideos: { file: string; src: string }[] = cldList('/video', /\.(mp4|webm|mov|m4v)$/i)
@@ -18,7 +18,7 @@ const EXPERIENCE_SLOTS = [
     num: '01',
     title: 'Underwater World',
     desc: 'Explore vibrant coral reefs and marine life.',
-    poster: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774941/sea-hills-andaman/images/facilities/experiences.jpg',
+    poster: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774941/sea-hills-andaman/images/facilities/experiences.jpg',
     keywords: ['underwater', 'scuba', 'dive', 'reef'],
     featured: false,
     waveClass: 'lg:-translate-y-1',
@@ -28,7 +28,7 @@ const EXPERIENCE_SLOTS = [
     num: '02',
     title: 'Sea Walk',
     desc: 'Walk along the ocean floor surrounded by tropical coral reefs.',
-    poster: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774942/sea-hills-andaman/images/facilities/pool-bright.jpg',
+    poster: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774942/sea-hills-andaman/images/facilities/pool-bright.jpg',
     keywords: ['sea_walk', 'seawalk', 'sea-walk', 'walk'],
     featured: false,
     waveClass: 'lg:translate-y-5',
@@ -38,7 +38,7 @@ const EXPERIENCE_SLOTS = [
     num: '03',
     title: 'Parasailing',
     desc: 'Soar high above turquoise Andaman waters with breathtaking island views.',
-    poster: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774714/sea-hills-andaman/frames/Destination/frame_0061.webp',
+    poster: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774714/sea-hills-andaman/frames/Destination/frame_0061.webp',
     keywords: ['paradising', 'parasailing', 'parasail', 'para'],
     featured: true,
     waveClass: 'lg:-translate-y-5',
@@ -48,7 +48,7 @@ const EXPERIENCE_SLOTS = [
     num: '04',
     title: 'Jet Ski · Elephant Beach',
     desc: 'Experience thrilling jet skiing and water sports across turquoise lagoons.',
-    poster: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774937/sea-hills-andaman/images/facilities/dining.jpg',
+    poster: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774937/sea-hills-andaman/images/facilities/dining.jpg',
     keywords: ['jet', 'ski', 'elephenta', 'elephanta'],
     featured: false,
     waveClass: 'lg:translate-y-5',
@@ -58,7 +58,7 @@ const EXPERIENCE_SLOTS = [
     num: '05',
     title: 'Island Dinner Cruise',
     desc: 'Sail into golden twilight with an unforgettable Andaman dinner cruise.',
-    poster: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774942/sea-hills-andaman/images/facilities/events.jpg',
+    poster: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774942/sea-hills-andaman/images/facilities/events.jpg',
     keywords: ['dinner', 'cruise'],
     featured: false,
     waveClass: 'lg:-translate-y-1',
@@ -84,7 +84,7 @@ const cards = EXPERIENCE_SLOTS.map((slot, idx) => ({
 }));
 ---
 
-<section id="island-experiences-banner" class="relative w-full lg:min-h-[88vh] flex flex-col justify-center bg-[#182018] py-14 sm:py-18 overflow-hidden z-20">
+<section id="island-experiences-banner" class="relative w-full lg:min-h-[88vh] flex flex-col justify-center bg-[#141A14] py-14 sm:py-18 overflow-hidden z-20">
 
   <!-- Ambient Champagne Gold Radial Glow -->
   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[860px] h-[540px] bg-gradient-radial from-[#D6C7B2]/12 via-[#D6C7B2]/4 to-transparent rounded-full blur-3xl pointer-events-none"></div>
@@ -117,7 +117,7 @@ const cards = EXPERIENCE_SLOTS.map((slot, idx) => ({
         </span>
         <span class="w-8 sm:w-14 h-[1px] bg-gradient-to-l from-transparent to-[#D6C7B2]"></span>
       </div>
-      <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[44px] font-normal text-[#EFECE6] leading-[1.12] tracking-[0.015em] drop-shadow-sm">
+      <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[44px] font-normal text-[#E7E1D6] leading-[1.12] tracking-[0.015em] drop-shadow-sm">
         An Archipelago of Extraordinary Experiences
       </h2>
     </div>
@@ -126,17 +126,17 @@ const cards = EXPERIENCE_SLOTS.map((slot, idx) => ({
     <div id="discover-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 items-center pt-4 pb-8">
       {cards.map((card, idx) => (
         <article
-          class={`discover-exp-card group relative rounded-2xl overflow-hidden bg-[#182018] transition-all duration-500 ease-out cursor-pointer ${card.waveClass} ${
+          class={`discover-exp-card group relative rounded-2xl overflow-hidden bg-[#141A14] transition-all duration-500 ease-out cursor-pointer ${card.waveClass} ${
             card.featured
-              ? 'h-[360px] sm:h-[380px] lg:h-[405px] border-2 border-[#D6C7B2] shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_32px_rgba(214,182,108,0.3)] z-20'
-              : 'h-[330px] sm:h-[350px] lg:h-[370px] border border-[#D6C7B2]/40 hover:border-[#D6C7B2] shadow-[0_16px_42px_rgba(0,0,0,0.7)] hover:shadow-[0_22px_52px_rgba(214,182,108,0.28)] hover:-translate-y-2 z-10'
+              ? 'h-[360px] sm:h-[380px] lg:h-[405px] border-2 border-[#D6C7B2] shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_32px_rgba(214, 199, 178,0.3)] z-20'
+              : 'h-[330px] sm:h-[350px] lg:h-[370px] border border-[#D6C7B2]/40 hover:border-[#D6C7B2] shadow-[0_16px_42px_rgba(0,0,0,0.7)] hover:shadow-[0_22px_52px_rgba(214, 199, 178,0.28)] hover:-translate-y-2 z-10'
           }`}
           data-card-index={idx}
           data-has-video={card.videoSrc ? 'true' : 'false'}
         >
           <!-- Center Featured Pill -->
           {card.featured && (
-            <div class="absolute top-3 left-1/2 -translate-x-1/2 z-30 px-3 py-0.5 rounded-full bg-gradient-to-r from-[#D6C7B2] via-[#DDD5C7] to-[#D6C7B2] text-[#182018] text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] shadow-md whitespace-nowrap">
+            <div class="absolute top-3 left-1/2 -translate-x-1/2 z-30 px-3 py-0.5 rounded-full bg-gradient-to-r from-[#D6C7B2] via-[#D6CFC2] to-[#D6C7B2] text-[#141A14] text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] shadow-md whitespace-nowrap">
               Most Popular
             </div>
           )}
@@ -167,9 +167,9 @@ const cards = EXPERIENCE_SLOTS.map((slot, idx) => ({
 
           <!-- Top-Right Live Video Indicator Badge (Non-featured cards only) -->
           {card.videoSrc && !card.featured && (
-            <div class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#182018]/75 backdrop-blur-md border border-[#D6C7B2]/45">
+            <div class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#141A14]/75 backdrop-blur-md border border-[#D6C7B2]/45">
               <span class="w-1.5 h-1.5 rounded-full bg-[#D6C7B2] animate-pulse"></span>
-              <span class="text-[9px] uppercase tracking-[0.16em] text-[#EFECE6] font-sans font-medium">Video</span>
+              <span class="text-[9px] uppercase tracking-[0.16em] text-[#E7E1D6] font-sans font-medium">Video</span>
             </div>
           )}
 
@@ -179,7 +179,7 @@ const cards = EXPERIENCE_SLOTS.map((slot, idx) => ({
               <span class="block text-xs font-mono font-semibold tracking-[0.18em] text-[#D6C7B2] mb-1">
                 {card.num}
               </span>
-              <h3 class="font-cormorant text-xl sm:text-[22px] font-medium text-[#EFECE6] leading-tight mb-1 group-hover:text-[#DDD5C7] transition-colors">
+              <h3 class="font-cormorant text-xl sm:text-[22px] font-medium text-[#E7E1D6] leading-tight mb-1 group-hover:text-[#D6CFC2] transition-colors">
                 {card.title}
               </h3>
               <p class="text-[11px] sm:text-[11.5px] text-[#C4BAA8] font-light leading-snug line-clamp-2">
@@ -191,7 +191,7 @@ const cards = EXPERIENCE_SLOTS.map((slot, idx) => ({
             <a
               href="#experiences"
               aria-label={`Explore ${card.title}`}
-              class="flex-shrink-0 w-8 h-8 rounded-full border border-[#D6C7B2]/60 bg-[#182018]/70 text-[#D6C7B2] group-hover:bg-[#D6C7B2] group-hover:text-[#182018] flex items-center justify-center transition-all duration-300 shadow-md"
+              class="flex-shrink-0 w-8 h-8 rounded-full border border-[#D6C7B2]/60 bg-[#141A14]/70 text-[#D6C7B2] group-hover:bg-[#D6C7B2] group-hover:text-[#141A14] flex items-center justify-center transition-all duration-300 shadow-md"
             >
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -207,7 +207,7 @@ const cards = EXPERIENCE_SLOTS.map((slot, idx) => ({
       <a
         href="#experiences"
         id="discover-view-all-btn"
-        class="inline-flex items-center gap-2.5 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full border border-[#D6C7B2]/60 bg-[#182018]/85 text-[#D6C7B2] hover:bg-[#D6C7B2] hover:text-[#182018] transition-all duration-300 text-[11px] sm:text-xs uppercase tracking-[0.18em] font-sans font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_6px_22px_rgba(214,182,108,0.4)] group/all"
+        class="inline-flex items-center gap-2.5 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full border border-[#D6C7B2]/60 bg-[#141A14]/85 text-[#D6C7B2] hover:bg-[#D6C7B2] hover:text-[#141A14] transition-all duration-300 text-[11px] sm:text-xs uppercase tracking-[0.18em] font-sans font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_6px_22px_rgba(214, 199, 178,0.4)] group/all"
       >
         <span>View All Activities</span>
         <svg class="w-4 h-4 transition-transform duration-300 group-hover/all:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">

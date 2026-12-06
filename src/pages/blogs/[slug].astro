@@ -1,0 +1,582 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { BLOG_POSTS, type BlogPost } from '../../data/blogsData';
+import blogArticlesRaw from '../../data/blogArticles.json';
+
+interface ContentBlock {
+  type: 'heading' | 'paragraph' | 'list';
+  level?: string;
+  text?: string;
+  items?: string[];
+}
+
+interface ArticleRecord {
+  metaDescription: string;
+  blocks: ContentBlock[];
+}
+
+interface ArticleSection {
+  id: string;
+  number: string;
+  heading?: string;
+  blocks: ContentBlock[];
+}
+
+const blogArticles = blogArticlesRaw as Record<string, ArticleRecord>;
+
+export function getStaticPaths() {
+  return BLOG_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const article = blogArticles[post.slug] ?? { metaDescription: post.excerpt, blocks: [] };
+const blocks = article.blocks;
+
+const SITE_URL = 'https://www.seahillshotels.com';
+const CANONICAL_URL = `${SITE_URL}/blogs/${post.slug}`;
+const metaDescription = (article.metaDescription || post.excerpt).slice(0, 160);
+
+// Compute real reading time from actual word count
+const totalWords = blocks.reduce((acc, b) => {
+  if (b.text) acc += b.text.split(/\s+/).length;
+  if (b.items) acc += b.items.join(' ').split(/\s+/).length;
+  return acc;
+}, 0);
+const computedReadMinutes = Math.max(2, Math.round(totalWords / 210));
+const readTimeLabel = `${computedReadMinutes} min read`;
+
+// Extract opening highlight list if the first block is a bullet list
+let quickHighlights: string[] = [];
+let bodyBlocks = blocks;
+if (blocks.length > 0 && blocks[0].type === 'list' && blocks[0].items && blocks[0].items.length > 0) {
+  quickHighlights = blocks[0].items.slice(0, 5);
+  bodyBlocks = blocks.slice(1);
+}
+
+// Group remaining blocks into clean editorial sections split on H2 headings
+const sections: ArticleSection[] = [];
+let current: ArticleSection = { id: 'overview', number: '', blocks: [] };
+let sectionNum = 0;
+
+for (const block of bodyBlocks) {
+  if (block.type === 'heading' && block.level === 'h2' && block.text) {
+    if (current.heading || current.blocks.length > 0) {
+      sections.push(current);
+    }
+    sectionNum += 1;
+    current = {
+      id: `section-${sectionNum}`,
+      number: String(sectionNum).padStart(2, '0'),
+      heading: block.text,
+      blocks: [],
+    };
+  } else {
+    current.blocks.push(block);
+  }
+}
+if (current.heading || current.blocks.length > 0) {
+  sections.push(current);
+}
+
+const tocItems = sections
+  .filter((s) => Boolean(s.heading))
+  .map((s) => ({ id: s.id, number: s.number, text: s.heading as string }));
+
+// Helper: split "Label: Rest of sentence" when label is short & clean
+function splitLabelValue(text: string): { label: string; rest: string } | null {
+  const m = text.match(/^([A-Za-z0-9 &/()-]{3,34}):\s+(.+)$/);
+  if (!m) return null;
+  if (m[1].includes('http') || m[1].split(' ').length > 5) return null;
+  return { label: m[1], rest: m[2] };
+}
+
+// Prev / Next and Related posts
+const currentIndex = BLOG_POSTS.findIndex((p) => p.slug === post.slug);
+const prevPost = currentIndex > 0 ? BLOG_POSTS[currentIndex - 1] : null;
+const nextPost = currentIndex >= 0 && currentIndex < BLOG_POSTS.length - 1 ? BLOG_POSTS[currentIndex + 1] : null;
+
+const sameCategory = BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category === post.category);
+const otherPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category !== post.category);
+const relatedPosts = [...sameCategory, ...otherPosts].slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Sea Hills Hotels & Resorts',
+      url: SITE_URL,
+      telephone: '+91-99332-80806',
+      email: 'reservation@seahillshotels.com',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${CANONICAL_URL}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blogs', item: `${SITE_URL}/blogs` },
+        { '@type': 'ListItem', position: 3, name: post.title, item: CANONICAL_URL },
+      ],
+    },
+    {
+      '@type': 'BlogPosting',
+      '@id': `${CANONICAL_URL}#article`,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': CANONICAL_URL },
+      headline: post.title,
+      description: metaDescription,
+      image: `${SITE_URL}${post.image}`,
+      articleSection: post.category,
+      wordCount: totalWords,
+      author: { '@id': `${SITE_URL}/#organization` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+};
+---
+
+<Layout
+  title={`${post.title} | Sea Hills Hotels & Resorts`}
+  description={metaDescription}
+  canonical={CANONICAL_URL}
+  ogImage={post.image}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header />
+
+  <!-- Subtle Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
+    <div
+      id="article-scroll-progress"
+      class="h-full w-full origin-left bg-[#D6C7B2]"
+      style="transform: scaleX(0); will-change: transform;"
+    ></div>
+  </div>
+
+  <main class="bg-[#E7E1D6] text-[#273026] min-h-screen overflow-x-clip">
+    <!-- Clean Editorial Hero Header -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-24 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-8 lg:px-10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 85% 20%, rgba(214, 199, 178, 0.5) 0%, transparent 55%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1160px] mx-auto space-y-5">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-[13px] text-[#E7E1D6] flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <a href="/blogs" class="hover:text-[#D6C7B2] transition-colors no-underline">Blogs</a>
+          <span>/</span>
+          <span class="text-[#FFFFFF] font-semibold line-clamp-1">{post.title}</span>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#354839] text-[#FFFFFF] text-[10px]">
+            {post.category}
+          </span>
+          <span>•</span>
+          <span>Sea Hills Travel Desk</span>
+          <span>•</span>
+          <span>{readTimeLabel}</span>
+          {tocItems.length > 0 && (
+            <>
+              <span>•</span>
+              <span>{tocItems.length} Sections</span>
+            </>
+          )}
+        </div>
+
+        <h1 class="font-cormorant text-[2.25rem] sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] max-w-4xl">
+          {post.title}
+        </h1>
+
+        <p class="text-base sm:text-[1.08rem] text-[#E7E1D6]/90 leading-[1.7] max-w-3xl font-light">
+          {post.excerpt}
+        </p>
+      </div>
+
+      <!-- Curved Wave Bottom Divider -->
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+        <svg viewBox="0 0 1440 64" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Main Editorial Container -->
+    <section class="max-w-[1160px] mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 space-y-8 sm:space-y-10">
+      <!-- Full-Bleed Featured Banner Photo -->
+      <figure class="rounded-3xl overflow-hidden border border-[#C4BAA8] bg-[#141A14] shadow-md aspect-[16/8.2] max-h-[500px] w-full">
+        <img
+          src={post.image}
+          alt={post.title}
+          width="1200"
+          height="675"
+          loading="eager"
+          decoding="async"
+          class="w-full h-full object-cover"
+        />
+      </figure>
+
+      <!-- Mobile Quick Table of Contents (Collapsible) -->
+      {tocItems.length >= 2 && (
+        <details class="lg:hidden rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 shadow-sm">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-xs uppercase tracking-[0.2em] text-[#354839] font-semibold">
+            <span>Jump to Section ({tocItems.length})</span>
+            <span class="text-[#1E261E] text-sm">▾</span>
+          </summary>
+          <ol class="mt-4 pt-3 border-t border-[#E7E1D6] space-y-2.5 text-sm text-[#273026]">
+            {tocItems.map((h) => (
+              <li>
+                <a href={`#${h.id}`} class="flex items-baseline gap-2.5 hover:text-[#354839] no-underline">
+                  <span class="font-cormorant text-base font-semibold text-[#354839]">{h.number}</span>
+                  <span>{h.text}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Main Easy-to-Read Article Column (8 Cols) -->
+        <article class="lg:col-span-8 space-y-6">
+          <!-- Quick Highlights Box (if present) -->
+          {quickHighlights.length > 0 && (
+            <div class="rounded-3xl bg-[#FFFFFF] border-l-4 border-[#354839] border-y border-r border-y-[#C4BAA8] border-r-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-3.5">
+              <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+                <span>✦</span>
+                <span>Quick Highlights</span>
+              </div>
+              <ul class="space-y-2.5">
+                {quickHighlights.map((item) => (
+                  <li class="flex items-start gap-3 text-[15px] sm:text-base text-[#1E261E] leading-relaxed">
+                    <svg class="w-4 h-4 text-[#354839] mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <!-- Numbered Editorial Chapter Cards -->
+          {sections.map((section, sIdx) => (
+            <section
+              id={section.id}
+              data-toc-section
+              class="scroll-mt-28 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-9 lg:p-10 shadow-sm space-y-5"
+            >
+              {section.heading && (
+                <header class="space-y-2 pb-4 border-b border-[#E7E1D6]">
+                  <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+                    <span class="w-5 h-[1px] bg-[#354839]"></span>
+                    <span>Section {section.number}</span>
+                  </span>
+                  <h2 class="font-cormorant text-[1.8rem] sm:text-[2.15rem] font-semibold text-[#1E261E] leading-[1.15]">
+                    {section.heading}
+                  </h2>
+                </header>
+              )}
+
+              <div class="space-y-4 max-w-[68ch]">
+                {section.blocks.map((block, bIdx) => {
+                  if (block.type === 'heading' && block.text) {
+                    return (
+                      <h3 class="font-cormorant text-[1.4rem] sm:text-[1.6rem] font-semibold text-[#354839] leading-snug pt-3">
+                        {block.text}
+                      </h3>
+                    );
+                  }
+
+                  if (block.type === 'list' && block.items && block.items.length > 0) {
+                    return (
+                      <div class="rounded-2xl bg-[#F5F2EB] border-l-2 border-[#354839] px-5 py-4 my-2">
+                        <ul class="space-y-2.5">
+                          {block.items.map((item) => {
+                            const kv = splitLabelValue(item);
+                            return (
+                              <li class="flex items-start gap-2.5 text-[15px] sm:text-[16px] text-[#273026] leading-[1.75]">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#354839] mt-2.5 flex-shrink-0"></span>
+                                <span>
+                                  {kv ? (
+                                    <>
+                                      <strong class="font-semibold text-[#1E261E]">{kv.label}:</strong> {kv.rest}
+                                    </>
+                                  ) : (
+                                    item
+                                  )}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    );
+                  }
+
+                  if (block.type === 'paragraph' && block.text) {
+                    const kv = splitLabelValue(block.text);
+                    const isLead = sIdx === 0 && bIdx === 0 && !section.heading;
+                    return (
+                      <p
+                        class={`text-[15.5px] sm:text-[16.5px] text-[#273026] leading-[1.85] ${
+                          isLead ? 'text-[16.5px] sm:text-[17.5px] text-[#1E261E] font-normal' : ''
+                        }`}
+                      >
+                        {kv ? (
+                          <>
+                            <strong class="font-semibold text-[#1E261E]">{kv.label}:</strong> {kv.rest}
+                          </>
+                        ) : (
+                          block.text
+                        )}
+                      </p>
+                    );
+                  }
+
+                  return null;
+                })}
+              </div>
+            </section>
+          ))}
+
+          <!-- Previous / Next Guide Navigation -->
+          <nav
+            aria-label="Article navigation"
+            class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2"
+          >
+            {prevPost ? (
+              <a
+                href={`/blogs/${prevPost.slug}`}
+                class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] p-5 transition-all no-underline space-y-1.5 shadow-sm"
+              >
+                <span class="text-[10.5px] uppercase tracking-[0.18em] text-[#6D756A] font-semibold block">
+                  ← Previous Guide
+                </span>
+                <span class="font-cormorant text-xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors block leading-snug">
+                  {prevPost.title}
+                </span>
+              </a>
+            ) : (
+              <div></div>
+            )}
+
+            {nextPost && (
+              <a
+                href={`/blogs/${nextPost.slug}`}
+                class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] p-5 transition-all no-underline space-y-1.5 shadow-sm sm:text-right"
+              >
+                <span class="text-[10.5px] uppercase tracking-[0.18em] text-[#6D756A] font-semibold block">
+                  Next Guide →
+                </span>
+                <span class="font-cormorant text-xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors block leading-snug">
+                  {nextPost.title}
+                </span>
+              </a>
+            )}
+          </nav>
+
+          <!-- Back to Archive Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <a
+              href="/blogs"
+              class="inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>←</span>
+              <span>Back to All Blogs</span>
+            </a>
+            <a
+              href="/offers"
+              class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Explore Sea Hills Offers</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Sticky Desktop Sidebar (4 Cols) -->
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+          {tocItems.length >= 2 && (
+            <div class="hidden lg:block rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 space-y-4 shadow-sm">
+              <div class="flex items-center justify-between border-b border-[#E7E1D6] pb-3">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+                  In This Guide
+                </p>
+                <span class="text-[11px] text-[#6D756A] font-medium">{readTimeLabel}</span>
+              </div>
+              <ol class="space-y-2.5 text-[13px] text-[#333B32] max-h-[340px] overflow-y-auto pr-1">
+                {tocItems.map((h) => (
+                  <li>
+                    <a
+                      href={`#${h.id}`}
+                      data-toc-link={h.id}
+                      class="toc-link flex items-baseline gap-2.5 py-1 px-2 rounded-lg hover:bg-[#E7E1D6]/70 hover:text-[#1E261E] transition-colors no-underline leading-snug"
+                    >
+                      <span class="font-cormorant text-sm font-semibold text-[#354839] shrink-0">{h.number}</span>
+                      <span>{h.text}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          <!-- Stay Booking Card -->
+          <div class="rounded-2xl bg-[#1E261E] text-[#FFFFFF] p-6 space-y-4 border border-[#C4BAA8]/30 shadow-md">
+            <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+              Stay With Sea Hills
+            </p>
+            <h2 class="font-cormorant text-2xl font-semibold leading-snug">
+              Planning Your Andaman Getaway?
+            </h2>
+            <p class="text-xs sm:text-[13px] text-[#E7E1D6]/90 leading-relaxed">
+              Experience serene coastal stays in Port Blair (Sri Vijaya Puram) and Havelock Island (Swaraj Dweep) with curated dining and island transfers.
+            </p>
+            <div class="flex flex-col gap-2.5 pt-1">
+              <a
+                href="/sri-vijaya-puram-port-blair"
+                class="inline-flex items-center justify-between rounded-xl bg-[#141A14]/75 hover:bg-[#354839] border border-[#C4BAA8]/30 px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors no-underline"
+              >
+                <span>Sea Hills Hotel, Port Blair</span>
+                <span>→</span>
+              </a>
+              <a
+                href="/havelock"
+                class="inline-flex items-center justify-between rounded-xl bg-[#141A14]/75 hover:bg-[#354839] border border-[#C4BAA8]/30 px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors no-underline"
+              >
+                <span>Sea Hills Resort, Havelock</span>
+                <span>→</span>
+              </a>
+              <a
+                href="https://wa.me/919933280806?text=Hello%20Sea%20Hills%20Reservations%2C%20I%20would%20like%20help%20planning%20my%20Andaman%20stay."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#E7E1D6] text-[#1E261E] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors no-underline mt-1"
+              >
+                <span>WhatsApp Reservations</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Related Articles -->
+      <section class="pt-6 space-y-6">
+        <div class="flex items-end justify-between gap-4 border-b border-[#C4BAA8] pb-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+              Continue Reading
+            </p>
+            <h2 class="font-cormorant text-3xl font-semibold text-[#1E261E]">
+              Related Andaman Travel Guides
+            </h2>
+          </div>
+          <a href="/blogs" class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] no-underline whitespace-nowrap">
+            View All →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {relatedPosts.map((rel) => (
+            <article class="group flex flex-col rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden">
+              <a href={`/blogs/${rel.slug}`} class="block aspect-[16/10] overflow-hidden bg-[#141A14] no-underline">
+                <img
+                  src={rel.image}
+                  alt={rel.title}
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </a>
+              <div class="p-5 flex flex-col flex-1 justify-between gap-3">
+                <div class="space-y-2">
+                  <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#354839] font-semibold">
+                    {rel.category}
+                  </p>
+                  <h3 class="font-cormorant text-xl font-semibold text-[#1E261E] leading-snug group-hover:text-[#354839] transition-colors">
+                    <a href={`/blogs/${rel.slug}`} class="no-underline text-inherit">
+                      {rel.title}
+                    </a>
+                  </h3>
+                </div>
+                <a
+                  href={`/blogs/${rel.slug}`}
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] no-underline pt-2 border-t border-[#E7E1D6]"
+                >
+                  <span>Read More</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const progressBar = document.getElementById('article-scroll-progress');
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  const tocSections = Array.from(document.querySelectorAll<HTMLElement>('[data-toc-section]'));
+
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking || !progressBar) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
+      });
+    },
+    { passive: true }
+  );
+
+  // Highlight active section in desktop sidebar TOC while reading
+  if (tocLinks.length > 0 && tocSections.length > 0 && 'IntersectionObserver' in window) {
+    const setActive = (id: string) => {
+      tocLinks.forEach((link) => {
+        const active = link.getAttribute('data-toc-link') === id;
+        link.classList.toggle('bg-[#E7E1D6]', active);
+        link.classList.toggle('text-[#1E261E]', active);
+        link.classList.toggle('font-semibold', active);
+      });
+    };
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target.id) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
+    );
+
+    tocSections.forEach((sec) => {
+      if (sec.id && sec.id !== 'overview') obs.observe(sec);
+    });
+  }
+</script>

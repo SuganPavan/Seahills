@@ -5,43 +5,25 @@
 
 <footer
   id="contact"
-  class="relative bg-[#1E261E] text-[#FFFFFF] pt-14 pb-8 px-4 sm:px-8 lg:px-12 border-t border-[#C4BAA8]/30 overflow-hidden"
+  class="relative bg-[#1E261E] text-[#FFFFFF] pt-12 sm:pt-14 pb-20 sm:pb-8 px-5 sm:px-8 lg:px-12 border-t border-[#C4BAA8]/30 overflow-hidden"
 >
   <div class="hidden pointer-events-none"></div>
 
   <div class="relative z-10 max-w-[1320px] mx-auto">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-[#C4BAA8]/20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-10 pb-8 md:pb-10 border-b border-[#C4BAA8]/20">
 
       <!-- Brand & Official Overview (4 Cols) -->
       <div class="lg:col-span-4 space-y-4">
-        <a href="/" class="inline-flex items-center gap-3.5 group no-underline text-[#FFFFFF]">
-          <div class="w-11 h-11 rounded-full border border-[#354839]/70 bg-[#1E261E] flex items-center justify-center p-2 shadow-sm group-hover:border-[#354839] transition-colors">
-            <svg
-              viewBox="0 0 40 40"
-              class="w-6 h-6 text-[#EDE4D8]"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="20" cy="15" r="7" stroke-dasharray="2 2" />
-              <path d="M20 22 C20 29 18 34 16 35" stroke-width="2" />
-              <path d="M20 22 C14 18 10 20 8 23" />
-              <path d="M20 22 C16 15 13 16 11 18" />
-              <path d="M20 22 C26 18 30 20 32 23" />
-              <path d="M20 22 C24 15 27 16 29 18" />
-              <path d="M12 35 C17 34 23 34 28 35" />
-            </svg>
-          </div>
-          <div class="flex flex-col text-left">
-            <span class="font-cormorant text-2xl font-normal tracking-[0.05em] text-[#FFFFFF] leading-none group-hover:text-[#EDE4D8] transition-colors">
-              Sea Hills
-            </span>
-            <span class="text-[9px] tracking-[0.3em] font-medium text-[#EDE4D8] uppercase mt-1 font-sans">
-              Hotels &amp; Resorts · Andaman
-            </span>
-          </div>
+        <a href="/" class="inline-flex items-center group no-underline text-[#FFFFFF]">
+          <img
+            src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_360,c_limit/v1796566356/sea-hills-andaman/common/sea-hills-logo.png"
+            alt="Sea Hills Hotels & Resorts"
+            width="360"
+            height="338"
+            loading="lazy"
+            decoding="async"
+            class="h-14 sm:h-16 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity"
+          />
         </a>
 
         <p class="text-xs sm:text-[13px] text-[#D6CFC2] font-light leading-relaxed max-w-sm">
@@ -50,63 +32,114 @@
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
-            href="#book-now"
-            class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] shadow-sm transition-all no-underline"
+            href="/book-now"
+            class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] shadow-sm transition-all no-underline"
           >
             <span>Book Your Stay</span>
             <span>→</span>
           </a>
-          <a
-            href="https://www.seahillshotels.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[#C4BAA8]/60 px-4 py-2 text-[11px] text-[#FFFFFF] hover:bg-[#354839] transition-colors no-underline"
-          >
-            <span>seahillshotels.com</span>
-            <span>↗</span>
-          </a>
         </div>
+
+        <!-- Official Social Media Links (Instagram, Facebook, YouTube, WhatsApp) -->
+        <div class="pt-2 space-y-2">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+            Follow &amp; Connect
+          </p>
+          <div class="flex items-center gap-2.5">
+            <a
+              href="https://www.instagram.com/seahillshotelportblair/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Sea Hills Hotels & Resorts on Instagram"
+              class="w-9 h-9 rounded-full bg-[#141A14]/80 hover:bg-[#D6C7B2] text-[#D6C7B2] hover:text-[#1E261E] border border-[#C4BAA8]/40 flex items-center justify-center transition-colors no-underline"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/seahillshotelsandresorts/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Sea Hills Hotels & Resorts on Facebook"
+              class="w-9 h-9 rounded-full bg-[#141A14]/80 hover:bg-[#D6C7B2] text-[#D6C7B2] hover:text-[#1E261E] border border-[#C4BAA8]/40 flex items-center justify-center transition-colors no-underline"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13c-.29-.04-1.31-.13-2.49-.13-2.46 0-4.15 1.5-4.15 4.26v2.34H7.35v3.2h2.8V22h3.35z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.youtube.com/@seahillshotelsresorts9305"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Sea Hills Hotels & Resorts on YouTube"
+              class="w-9 h-9 rounded-full bg-[#141A14]/80 hover:bg-[#D6C7B2] text-[#D6C7B2] hover:text-[#1E261E] border border-[#C4BAA8]/40 flex items-center justify-center transition-colors no-underline"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3.01 3.01 0 00-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3.01 3.01 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3.01 3.01 0 002.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3.01 3.01 0 002.12-2.13A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.56V8.44L15.85 12 9.6 15.56z" />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/919933280806"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Sea Hills Hotels & Resorts on WhatsApp"
+              class="w-9 h-9 rounded-full bg-[#141A14]/80 hover:bg-[#25D366] text-[#D6C7B2] hover:text-[#FFFFFF] border border-[#C4BAA8]/40 hover:border-[#25D366] flex items-center justify-center transition-colors no-underline"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.95L0 24l6.31-1.65a11.87 11.87 0 005.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.88 9.88 0 01-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.88 9.88 0 01-1.52-5.25c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 012.9 7.01c0 5.47-4.45 9.87-9.92 9.87zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
       </div>
 
       <!-- Explore Links (2 Cols) -->
-      <div class="lg:col-span-2 space-y-3.5">
-        <h3 class="text-[11px] uppercase tracking-[0.24em] text-[#EDE4D8] font-semibold">
+      <div class="lg:col-span-2 space-y-3.5 pt-6 border-t border-[#C4BAA8]/15 md:pt-0 md:border-t-0">
+        <h3 class="text-[11px] uppercase tracking-[0.24em] text-[#D6CFC2] font-semibold">
           Explore
         </h3>
-        <ul class="space-y-2 text-xs sm:text-[13px] text-[#D6CFC2]">
-          <li><a href="#hero-scrolly" class="hover:text-[#FFFFFF] transition-colors no-underline">Home</a></li>
-          <li><a href="#destinations-section" class="hover:text-[#FFFFFF] transition-colors no-underline">Two Islands</a></li>
-          <li><a href="#rooms-suites-banner" class="hover:text-[#FFFFFF] transition-colors no-underline">Rooms &amp; Suites</a></li>
-          <li><a href="#dining-bar-banner" class="hover:text-[#FFFFFF] transition-colors no-underline">Dining &amp; Bar</a></li>
+        <ul class="grid grid-cols-2 gap-x-6 gap-y-2.5 md:block md:space-y-2 text-xs sm:text-[13px] text-[#D6CFC2]">
+          <li><a href="/" class="hover:text-[#FFFFFF] transition-colors no-underline">Home</a></li>
+          <li><a href="/#destinations-section" class="hover:text-[#FFFFFF] transition-colors no-underline">Two Islands</a></li>
+          <li><a href="/rooms" class="hover:text-[#FFFFFF] transition-colors no-underline">Rooms &amp; Suites</a></li>
+          <li><a href="/#dining-bar-banner" class="hover:text-[#FFFFFF] transition-colors no-underline">Dining &amp; Bar</a></li>
           <li><a href="/packages" class="hover:text-[#FFFFFF] transition-colors no-underline">Packages</a></li>
+          <li><a href="/offers" class="hover:text-[#FFFFFF] transition-colors no-underline">Offers</a></li>
+          <li><a href="/blogs" class="hover:text-[#FFFFFF] transition-colors no-underline">Blogs</a></li>
           <li><a href="/gallery" class="hover:text-[#FFFFFF] transition-colors no-underline">Gallery</a></li>
-          <li><a href="#reviews" class="hover:text-[#FFFFFF] transition-colors no-underline">Guest Reviews</a></li>
+          <li><a href="/#reviews" class="hover:text-[#FFFFFF] transition-colors no-underline">Guest Reviews</a></li>
+          <li><a href="/#faq" class="hover:text-[#FFFFFF] transition-colors no-underline">FAQs</a></li>
+          <li><a href="/contact-us" class="hover:text-[#FFFFFF] transition-colors no-underline">Contact Us</a></li>
         </ul>
       </div>
 
       <!-- Property 1: Sea Hills Hotel – Port Blair (3 Cols) -->
-      <div class="lg:col-span-3 space-y-3">
+      <div class="lg:col-span-3 space-y-3 pt-6 border-t border-[#C4BAA8]/15 md:pt-0 md:border-t-0">
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
-          <h3 class="text-[11px] uppercase tracking-[0.22em] text-[#EDE4D8] font-semibold">
+          <h3 class="text-[11px] uppercase tracking-[0.22em] text-[#D6CFC2] font-semibold">
             Sea Hills Hotel · Port Blair
           </h3>
         </div>
         <p class="text-xs sm:text-[13px] text-[#E7E1D6] font-light leading-relaxed">
-          Subhash Nagar, Shadipur, Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands – 744103
+          Subhash Nagar, Shadipur, Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands – 744106
         </p>
         <div class="space-y-1.5 text-xs text-[#D6CFC2] pt-1">
-          <p class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span class="text-[#EDE4D8] font-medium">Tel:</span>
-            <a href="tel:+919933280806" class="hover:text-[#FFFFFF] transition-colors no-underline">+91 99332 80806</a>
+          <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-[#D6CFC2] font-medium">Tel:</span>
+            <a href="tel:+919933280806" class="whitespace-nowrap hover:text-[#FFFFFF] transition-colors no-underline">+91 99332 80806</a>
             <span class="text-white/25">·</span>
-            <a href="tel:+918072934782" class="hover:text-[#FFFFFF] transition-colors no-underline">+91 80729 34782</a>
+            <a href="tel:+918072934782" class="whitespace-nowrap hover:text-[#FFFFFF] transition-colors no-underline">+91 80729 34782</a>
             <span class="text-white/25">·</span>
-            <a href="tel:+919840183047" class="hover:text-[#FFFFFF] transition-colors no-underline">+91 98401 83047</a>
+            <a href="tel:+919840183047" class="whitespace-nowrap hover:text-[#FFFFFF] transition-colors no-underline">+91 98401 83047</a>
           </p>
           <p>
-            <span class="text-[#EDE4D8] font-medium">Email:</span>{' '}
-            <a href="mailto:reservation@seahillshotels.com" class="hover:text-[#FFFFFF] transition-colors no-underline">
+            <span class="text-[#D6CFC2] font-medium">Email:</span>{' '}
+            <a href="mailto:reservation@seahillshotels.com" class="break-all sm:break-normal hover:text-[#FFFFFF] transition-colors no-underline">
               reservation@seahillshotels.com
             </a>
           </p>
@@ -119,23 +152,15 @@
             >
               <span>▶ Hotel Video</span>
             </a>
-            <a
-              href="https://drive.google.com/drive/folders/1Pb0JKoTf_H2h50Qe13a_2F_mtYLybePP?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF]/10 border border-[#354839]/45 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[#E7E1D6] hover:border-[#354839] transition-colors no-underline"
-            >
-              <span>↗ Drive Gallery</span>
-            </a>
           </div>
         </div>
       </div>
 
       <!-- Property 2: Sea Hills Resort – Havelock Island (3 Cols) -->
-      <div class="lg:col-span-3 space-y-3">
+      <div class="lg:col-span-3 space-y-3 pt-6 border-t border-[#C4BAA8]/15 md:pt-0 md:border-t-0">
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
-          <h3 class="text-[11px] uppercase tracking-[0.22em] text-[#EDE4D8] font-semibold">
+          <h3 class="text-[11px] uppercase tracking-[0.22em] text-[#D6CFC2] font-semibold">
             Sea Hills Resort · Havelock
           </h3>
         </div>
@@ -143,17 +168,17 @@
           Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman &amp; Nicobar Islands – 744211
         </p>
         <div class="space-y-1.5 text-xs text-[#D6CFC2] pt-1">
-          <p class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span class="text-[#EDE4D8] font-medium">Tel:</span>
-            <a href="tel:+919933280806" class="hover:text-[#FFFFFF] transition-colors no-underline">+91 99332 80806</a>
+          <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-[#D6CFC2] font-medium">Tel:</span>
+            <a href="tel:+919933280806" class="whitespace-nowrap hover:text-[#FFFFFF] transition-colors no-underline">+91 99332 80806</a>
             <span class="text-white/25">·</span>
-            <a href="tel:+918072934782" class="hover:text-[#FFFFFF] transition-colors no-underline">+91 80729 34782</a>
+            <a href="tel:+918072934782" class="whitespace-nowrap hover:text-[#FFFFFF] transition-colors no-underline">+91 80729 34782</a>
             <span class="text-white/25">·</span>
-            <a href="tel:+919840183047" class="hover:text-[#FFFFFF] transition-colors no-underline">+91 98401 83047</a>
+            <a href="tel:+919840183047" class="whitespace-nowrap hover:text-[#FFFFFF] transition-colors no-underline">+91 98401 83047</a>
           </p>
           <p>
-            <span class="text-[#EDE4D8] font-medium">Email:</span>{' '}
-            <a href="mailto:reservation@seahillshotels.com" class="hover:text-[#FFFFFF] transition-colors no-underline">
+            <span class="text-[#D6CFC2] font-medium">Email:</span>{' '}
+            <a href="mailto:reservation@seahillshotels.com" class="break-all sm:break-normal hover:text-[#FFFFFF] transition-colors no-underline">
               reservation@seahillshotels.com
             </a>
           </p>
@@ -166,14 +191,6 @@
             >
               <span>▶ Resort Video</span>
             </a>
-            <a
-              href="https://drive.google.com/drive/folders/1tNaTqewEcZEozCv-0c2Kxs5VcoCHZKjh"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF]/10 border border-[#354839]/45 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[#E7E1D6] hover:border-[#354839] transition-colors no-underline"
-            >
-              <span>↗ Drive Gallery</span>
-            </a>
           </div>
         </div>
       </div>
@@ -181,9 +198,9 @@
     </div>
 
     <!-- Bottom Legal / Copyright Bar -->
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#D6CFC2]/85">
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3 text-[11px] text-[#D6CFC2]/85 text-left">
       <p>© {new Date().getFullYear()} Sea Hills Hotels &amp; Resorts. All rights reserved.</p>
-      <p class="tracking-[0.18em] uppercase text-[10px] text-[#EDE4D8]">
+      <p class="tracking-[0.18em] uppercase text-[10px] text-[#D6CFC2]">
         Port Blair · Havelock Island · Andaman &amp; Nicobar
       </p>
     </div>

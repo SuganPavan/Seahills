@@ -7,6 +7,7 @@ import { portBlairActivities, portBlairPackages } from '../data/portBlairExperie
 import { resolveActivityImage } from '../utils/activityImages';
 import { resolveNearbyImage } from '../utils/nearbyImages';
 import { cld } from '../data/cloudinary';
+import { PORT_BLAIR_FAQS, PORT_BLAIR_HERO_IMAGE, PORT_BLAIR_SCHEMA } from '../data/seoSchema';
 
 const bookingUrl = portBlairBookingUrl;
 const pbHotelTourVideoUrl = cld('/images/Sea Hills Hotel.mp4');
@@ -17,16 +18,19 @@ const localImg = (folder: string, file: string) =>
 const splitExperiences = [
   {
     id: 'pb-dining',
-    eyebrow: 'Cleopatra Restaurant · 7:30 AM – 10:30 PM',
+    eyebrow: 'Cleopatra Restaurant · 30–50 Pax · Multi-Cuisine',
     title: 'Fine Island Dining',
     summary:
-      'Immerse yourself in Egyptian-themed fine dining at Cleopatra (60-guest capacity), savouring Indian and Chinese cuisine from lavish buffet spreads (Breakfast 7:30–9:30 AM · Lunch 12:00–3:00 PM · Dinner 7:30–10:00 PM) or à la carte.',
+      'Immerse yourself in Egyptian-themed multi-cuisine dining at Cleopatra Restaurant (30–50 guests), adorned with ancient Egyptian friezes and sculpted reliefs. Available for Indian, Chinese, and multi-cuisine meals, and convertible into a conference hall on request.',
     highlights: [
-      'Egyptian-themed fine dining hall for up to 60 guests',
-      'Authentic Indian & Chinese buffet and à la carte menus',
-      'Private rooftop candle light dinners for special occasions',
+      'Egyptian-themed multi-cuisine dining hall accommodating 30–50 guests (30–50 Pax)',
+      'Convertible into a Conference Hall on request (AV & stationery support available)',
+      'Candlelight dinners by the pool or rooftop for special occasions',
     ],
     ctaLabel: 'Reserve a Table',
+    ctaHref:
+      'https://wa.me/919933280806?text=Hello%20Sea%20Hills%20Hotel%20Port%20Blair%2C%20I%20would%20like%20to%20reserve%20a%20table%20at%20Cleopatra%20Restaurant.',
+    ctaExternal: true,
     bgClass: 'bg-[#FFFFFF] border-y border-[#C4BAA8]',
     cards: [
       {
@@ -61,6 +65,8 @@ const splitExperiences = [
       'Full Indian & Chinese menu available (11:00 AM – 10:00 PM)',
     ],
     ctaLabel: 'Explore Bar & Lounge',
+    ctaHref: '/gallery?island=port-blair',
+    ctaExternal: false,
     bgClass: 'bg-[#E7E1D6]',
     cards: [
       {
@@ -85,16 +91,18 @@ const splitExperiences = [
   },
   {
     id: 'pb-pool',
-    eyebrow: 'Outdoor Swimming Pool & Cafeteria',
+    eyebrow: 'Outdoor Swimming Pool with Baby Pool',
     title: 'Swimming Pool & Café',
     summary:
-      'Unwind by our inviting outdoor swimming pool gracefully surrounded by lush tropical foliage and palm trees, paired with Nile’s Cafeteria and pool-facing balconies.',
+      'Unwind by our outdoor swimming pool with a dedicated baby pool, framed by lush tropical foliage, palm trees, a wooden sun deck, pool towels, and Nile’s Cafeteria beside the deck.',
     highlights: [
-      'Outdoor swimming pool nestled amid tropical palms',
+      'Outdoor swimming pool with dedicated baby pool & pool towels',
       'Rich wooden sun deck & poolside dining terrace',
-      'Nile’s Cafeteria right beside the pool deck',
+      'Nile’s Cafeteria & poolside candlelight dinner setups',
     ],
     ctaLabel: 'Book Your Stay',
+    ctaHref: '/port-blair/rooms',
+    ctaExternal: false,
     bgClass: 'bg-[#FFFFFF] border-y border-[#C4BAA8]',
     cards: [
       {
@@ -143,23 +151,23 @@ const arrivalSpaces = [
 const attractions = [
   {
     title: 'Cellular Jail',
-    dist: '~3 Km · Atlanta Point',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp',
+    dist: '2.7 Kms · 7–10 Minutes',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp',
   },
   {
     title: 'Corbyn’s Cove Beach',
-    dist: '~4 Km · Coastal Drive',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774706/sea-hills-andaman/frames/Destination/frame_0035.webp',
+    dist: '4 Kms · 10–15 Minutes',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774706/sea-hills-andaman/frames/Destination/frame_0035.webp',
   },
   {
     title: 'Chidiya Tapu Beach',
-    dist: '~23 Km · Sunset Point',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774710/sea-hills-andaman/frames/Destination/frame_0050.webp',
+    dist: '23.3 Kms · Sunset Point',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774710/sea-hills-andaman/frames/Destination/frame_0050.webp',
   },
   {
-    title: 'Chidiya Tapu Biological Park',
-    dist: '~24 Km · Wildlife & Flora',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774714/sea-hills-andaman/frames/Destination/frame_0060.webp',
+    title: 'Wandoor Beach',
+    dist: '25.8 Kms · Day Trip',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774714/sea-hills-andaman/frames/Destination/frame_0060.webp',
   },
 ];
 
@@ -175,8 +183,11 @@ const offers = [
 ---
 
 <Layout
-  title="Sri Vijaya Puram (Port Blair) | Sea Hills Hotels & Resorts"
-  description="Sea Hills Hotels, Sri Vijaya Puram (Port Blair) at Subhash Nagar, Shadipur—21 rooms & suites with sea & pool views, Cleopatra restaurant, Anubis rooftop bar & pool."
+  title="Sea Hills Hotel Port Blair | Sri Vijaya Puram"
+  description="Stay at Sea Hills Hotel, Sri Vijaya Puram (Port Blair) — 21 rooms & suites, Cleopatra Restaurant, Anubis Rooftop Bar, 3.9 km from Veer Savarkar Airport."
+  ogImage={PORT_BLAIR_HERO_IMAGE}
+  preloadHeroImage={PORT_BLAIR_HERO_IMAGE}
+  schema={PORT_BLAIR_SCHEMA}
 >
   <Header />
 
@@ -184,33 +195,61 @@ const offers = [
     <!-- =====================================================================
          1. HERO BANNER — SEA HILLS HOTEL EXTERIOR & ENTRANCE
          ===================================================================== -->
-    <section class="relative w-full min-h-[550px] sm:min-h-[610px] flex items-center pt-28 pb-24 overflow-hidden bg-[#1E261E]">
+    <section class="relative w-full min-h-[550px] sm:min-h-[610px] flex items-center pt-36 sm:pt-28 pb-24 overflow-hidden bg-[#1E261E]">
       <img
-        src={localImg('Common Area', 'FD 1.JPG')}
-        alt="Sea Hills Hotel Sri Vijaya Puram Port Blair Exterior & Entrance"
+        src={PORT_BLAIR_HERO_IMAGE}
+        alt="Sea Hills Hotels, Sri Vijaya Puram (Port Blair) exterior and entrance at Subhash Nagar, Shadipur"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        decoding="sync"
         class="absolute inset-0 w-full h-full object-cover object-center"
       />
       <div
         class="absolute inset-0"
-        style="background: linear-gradient(90deg, rgba(20, 26, 20, 0.92) 0%, rgba(20, 26, 20, 0.68) 48%, rgba(20, 26, 20, 0.25) 100%);"
+        style="background: linear-gradient(90deg, rgba(30, 38, 30, 0.92) 0%, rgba(30, 38, 30, 0.68) 48%, rgba(30, 38, 30, 0.25) 100%);"
       ></div>
+
+      <!-- RIGHT CORNER VIDEO CTA: WATCH HOTEL TOUR -->
+      <div class="absolute right-4 sm:right-6 lg:right-10 top-20 sm:top-24 z-30">
+        <button
+          id="pb-open-hotel-video-btn"
+          type="button"
+          aria-label="Play Sea Hills Hotel Port Blair Tour Video"
+          class="group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#E7E1D6]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#D6C7B2] pl-2 pr-4 sm:pr-5 py-1.5 sm:py-2 shadow-md transition-all duration-300 cursor-pointer"
+        >
+          <span class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1E261E] text-[#FFFFFF] group-hover:bg-[#354839] transition-colors duration-300 flex-shrink-0">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+          </span>
+          <span class="flex flex-col text-left leading-tight">
+            <span class="text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.22em] text-[#1E261E] font-semibold">
+              Official Tour
+            </span>
+            <span class="font-cormorant text-sm sm:text-base font-semibold text-[#1E261E] whitespace-nowrap">
+              Watch Hotel Tour
+            </span>
+          </span>
+        </button>
+      </div>
 
       <div class="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 lg:px-12">
         <div class="max-w-2xl space-y-4">
           <div class="flex items-center gap-3">
-            <span class="w-8 h-[1px] bg-[#C4A574]"></span>
-            <span class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
-              SEA HILLS HOTELS · SUBHASH NAGAR, SHADIPUR
+            <span class="w-8 h-[1px] bg-[#D6C7B2]"></span>
+            <span class="text-[11px] uppercase tracking-[0.26em] text-[#D6CFC2] font-semibold">
+              SEA HILLS HOTELS · SRI VIJAYA PURAM (PORT BLAIR)
             </span>
           </div>
 
-          <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold text-[#FFFFFF] leading-[1.05]">
-            Sri Vijaya Puram
-            <span class="block font-normal text-[#E7E1D6]">(Port Blair)</span>
+          <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#FFFFFF] leading-[1.06]">
+            Sea Hills Hotels, Sri Vijaya Puram
+            <span class="block font-normal text-[#E7E1D6]">– Your Stay in Port Blair</span>
           </h1>
 
           <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed max-w-xl">
-            Craft your island tale near Cellular Jail—21 meticulously designed rooms and suites with sea and pool views, Cleopatra Egyptian dining, Anubis open-air rooftop bar, 24-hour reception, and an inviting tropical swimming pool.
+            Stay at Sea Hills Hotels in Subhash Nagar, Shadipur, Sri Vijaya Puram (Port Blair)—2.7 km from Cellular Jail and 3.9 km from Veer Savarkar Airport—featuring 21 rooms and suites, Cleopatra Multi-Cuisine Restaurant, Anubis Rooftop Lounge Bar, an outdoor swimming pool with baby pool, and 24x7 reception.
           </p>
 
           <div class="pt-2 flex flex-wrap items-center gap-3">
@@ -218,19 +257,11 @@ const offers = [
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
+              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
             >
               <span>Book Port Blair</span>
               <span>→</span>
             </a>
-            <button
-              id="pb-open-hotel-video-btn"
-              type="button"
-              aria-label="Play Sea Hills Hotel Port Blair Tour Video"
-              class="inline-flex items-center gap-2 rounded-full bg-[#EDE4D8] hover:bg-[#FFFFFF] text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors shadow-md cursor-pointer"
-            >
-              <span>▶ Watch Hotel Tour</span>
-            </button>
             <a
               href="#pb-rooms"
               class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
@@ -280,11 +311,11 @@ const offers = [
         aria-label="Sea Hills Hotel Port Blair Official Video Tour"
         class="hidden fixed inset-0 z-[100] bg-[#141A14]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
       >
-        <div class="relative w-full max-w-5xl rounded-2xl overflow-hidden bg-[#1E261E] border border-[#EDE4D8]/30 shadow-2xl">
-          <div class="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[#EDE4D8]/15 bg-[#141A14]">
+        <div class="relative w-full max-w-5xl rounded-2xl overflow-hidden bg-[#1E261E] border border-[#D6CFC2]/30 shadow-2xl">
+          <div class="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[#D6CFC2]/15 bg-[#141A14]">
             <div class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-[#C4A574]"></span>
-              <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#EDE4D8]">
+              <span class="w-2 h-2 rounded-full bg-[#D6C7B2]"></span>
+              <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#D6CFC2]">
                 Sea Hills Hotel · Port Blair Official Tour
               </span>
             </div>
@@ -292,7 +323,7 @@ const offers = [
               id="pb-close-hotel-video-btn"
               type="button"
               aria-label="Close hotel tour video"
-              class="w-8 h-8 rounded-full bg-[#EDE4D8]/15 hover:bg-[#EDE4D8] text-[#EDE4D8] hover:text-[#1E261E] flex items-center justify-center text-lg font-semibold transition-colors cursor-pointer"
+              class="w-8 h-8 rounded-full bg-[#D6CFC2]/15 hover:bg-[#D6CFC2] text-[#D6CFC2] hover:text-[#1E261E] flex items-center justify-center text-lg font-semibold transition-colors cursor-pointer"
             >
               &times;
             </button>
@@ -329,12 +360,12 @@ const offers = [
               </span>
             </div>
             <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-none">
-              Our Rooms
+              21 Coastal Rooms &amp; Suites in Shadipur
             </h2>
           </div>
 
           <p class="text-xs text-[#6D756A] max-w-xl md:text-right">
-            Unwind in coastal comfort · Free Wi-Fi, 42-inch LED TV, Air Purifier, Tea &amp; Coffee Maker, Mini Fridge &amp; Daily Housekeeping
+            Unwind in coastal comfort · Free Wi-Fi, 32-inch Flat TV, Noiseless Duct AC, Tea &amp; Coffee Maker, Mini Fridge &amp; Daily Housekeeping
           </p>
         </div>
 
@@ -360,23 +391,26 @@ const offers = [
               >
                 <img
                   src={room.heroImage}
-                  alt={room.name}
+                  alt={`${room.name} (${room.size}) at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)`}
+                  width="800"
+                  height="600"
                   loading="lazy"
+                  decoding="async"
                   class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
                 <div
                   class="absolute inset-0 transition-opacity duration-500"
-                  style="background: linear-gradient(180deg, rgba(20, 26, 20, 0.25) 0%, rgba(20, 26, 20, 0.30) 45%, rgba(20, 26, 20, 0.92) 100%);"
+                  style="background: linear-gradient(180deg, rgba(30, 38, 30, 0.25) 0%, rgba(30, 38, 30, 0.30) 45%, rgba(30, 38, 30, 0.92) 100%);"
                 ></div>
 
                 <!-- Top Number & Size Pill -->
                 <div class="relative z-10 p-3.5 flex items-center justify-between gap-2">
-                  <span class="w-7 h-7 rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#EDE4D8]/30 text-[#EDE4D8] font-mono text-[10.5px] font-semibold flex items-center justify-center">
+                  <span class="w-7 h-7 rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#D6CFC2]/30 text-[#D6CFC2] font-mono text-[10.5px] font-semibold flex items-center justify-center">
                     {numLabel}
                   </span>
                   <span
                     data-pb-acc-size
-                    class={`rounded-full bg-[#EFECE6]/95 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-[#1E261E] transition-opacity duration-300 ${
+                    class={`rounded-full bg-[#E7E1D6]/95 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-[#1E261E] transition-opacity duration-300 ${
                       isFirst ? 'opacity-100' : 'lg:opacity-0'
                     }`}
                   >
@@ -391,10 +425,10 @@ const offers = [
                     isFirst ? 'opacity-0 pointer-events-none' : 'opacity-100'
                   }`}
                 >
-                  <span class="text-[10px] font-mono text-[#C4A574]">{room.size}</span>
-                  <h3 class="font-cormorant text-lg font-semibold text-[#FFFFFF] leading-tight line-clamp-2">
+                  <span class="text-[10px] font-mono text-[#D6C7B2]">{room.size}</span>
+                  <p class="font-cormorant text-lg font-semibold text-[#FFFFFF] leading-tight line-clamp-2">
                     {room.name}
-                  </h3>
+                  </p>
                 </div>
 
                 <!-- Expanded Details (always visible on mobile, visible on desktop when active) -->
@@ -404,19 +438,19 @@ const offers = [
                     isFirst ? 'lg:opacity-100 lg:translate-y-0' : 'lg:opacity-0 lg:translate-y-3 lg:pointer-events-none'
                   }`}
                 >
-                  <span class="text-[10.5px] uppercase tracking-[0.2em] text-[#C4A574] font-semibold block">
+                  <span class="text-[10.5px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold block">
                     {room.shortGuests}
                   </span>
                   <h3 class="font-cormorant text-2xl sm:text-[1.75rem] font-semibold text-[#FFFFFF] leading-tight">
                     {room.name}
                   </h3>
-                  <p class="text-xs text-[#EDE4D8]/90 leading-relaxed line-clamp-2 max-w-md">
+                  <p class="text-xs text-[#D6CFC2]/90 leading-relaxed line-clamp-2 max-w-md">
                     {room.shortDescription}
                   </p>
                   <div class="pt-1.5 flex flex-wrap items-center gap-2">
                     <a
                       href={`/port-blair/rooms/${room.slug}`}
-                      class="inline-flex items-center gap-1.5 rounded-full bg-[#EDE4D8] hover:bg-[#FFFFFF] text-[#1E261E] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                      class="inline-flex items-center gap-1.5 rounded-full bg-[#D6CFC2] hover:bg-[#FFFFFF] text-[#1E261E] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
                     >
                       <span>View Room</span>
                       <span>→</span>
@@ -425,7 +459,7 @@ const offers = [
                       href={bookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 rounded-full bg-[#354839] hover:bg-[#1E261E] border border-[#EDE4D8]/30 text-[#FFFFFF] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                      class="inline-flex items-center gap-1.5 rounded-full bg-[#354839] hover:bg-[#1E261E] border border-[#D6CFC2]/30 text-[#FFFFFF] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
                     >
                       <span>Book</span>
                       <span>→</span>
@@ -448,7 +482,12 @@ const offers = [
       const isReversed = secIdx % 2 === 1;
       const firstCard = sec.cards[0];
       return (
-        <section id={sec.id} class={`py-12 sm:py-16 px-4 sm:px-8 lg:px-12 ${sec.bgClass}`} data-pb-reveal>
+        <section
+          id={sec.id}
+          class={`py-12 sm:py-16 px-4 sm:px-8 lg:px-12 overflow-x-hidden ${sec.bgClass}`}
+          data-pb-reveal
+          data-pb-split-reveal="true"
+        >
           <div
             data-exp-showcase
             class={`max-w-[1320px] mx-auto rounded-3xl overflow-hidden border shadow-md grid grid-cols-1 lg:grid-cols-12 items-stretch ${
@@ -458,11 +497,15 @@ const offers = [
             }`}
           >
             <!-- Interactive Stage Photo (7 cols) -->
-            <div class={`lg:col-span-7 relative min-h-[280px] sm:min-h-[420px] bg-[#141A14] overflow-hidden ${isReversed ? 'lg:order-2' : ''}`}>
+            <div class={`lg:col-span-7 relative min-h-[280px] sm:min-h-[420px] bg-[#141A14] overflow-hidden pb-slide-left ${isReversed ? 'lg:order-2' : ''}`}>
               <img
                 data-exp-stage-img
                 src={firstCard.image}
-                alt={firstCard.title}
+                alt={`${firstCard.title} at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)`}
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover object-center transition-opacity duration-500"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/90 via-[#1E261E]/20 to-transparent"></div>
@@ -507,7 +550,7 @@ const offers = [
             </div>
 
             <!-- Compact Editorial Content & Thumbnail Strip (5 cols, Zero Dead Space) -->
-            <div class={`lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 ${isReversed ? 'lg:order-1' : ''}`}>
+            <div class={`lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 pb-slide-right ${isReversed ? 'lg:order-1' : ''}`}>
               <div class="space-y-4">
                 <div class="flex items-center gap-3">
                   <span class="w-7 h-[1px] bg-[#354839]"></span>
@@ -553,8 +596,11 @@ const offers = [
                     >
                       <img
                         src={card.image}
-                        alt={card.title}
+                        alt={`${card.title} — Sea Hills Hotel Port Blair`}
+                        width="320"
+                        height="200"
                         loading="lazy"
+                        decoding="async"
                         class="w-full h-full object-cover object-center"
                       />
                     </button>
@@ -562,12 +608,12 @@ const offers = [
                 </div>
 
                 <a
-                  href={bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={sec.ctaHref}
+                  target={sec.ctaExternal ? '_blank' : undefined}
+                  rel={sec.ctaExternal ? 'noopener noreferrer' : undefined}
                   class={`w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] transition-colors no-underline shadow-sm ${
                     isDark
-                      ? 'bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E]'
+                      ? 'bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E]'
                       : 'bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF]'
                   }`}
                 >
@@ -595,7 +641,7 @@ const offers = [
             <span class="w-7 h-[1px] bg-[#354839]"></span>
           </div>
           <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-            Entrance &amp; Reception
+            24-Hour Welcome Desk in Subhash Nagar
           </h2>
           <p class="text-sm text-[#6D756A] mt-1">
             Warm island hospitality from the moment you step through our doors · Check-in 2:00 PM · Check-out 11:00 AM
@@ -612,8 +658,11 @@ const offers = [
               <div class="aspect-[16/10] bg-[#D6CFC2] overflow-hidden relative">
                 <img
                   src={space.image}
-                  alt={space.title}
+                  alt={`${space.title} at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)`}
+                  width="800"
+                  height="500"
                   loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 <span class="absolute top-3 right-3 text-[10px] uppercase tracking-[0.14em] font-semibold text-[#FFFFFF] bg-[#1E261E]/85 backdrop-blur-sm px-3 py-1 rounded-full border border-[#354839]/40">
@@ -648,7 +697,7 @@ const offers = [
     <section class="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#C4BAA8]" data-pb-reveal>
       <div class="max-w-[1200px] mx-auto text-center">
         <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-          Hotel Facilities
+          Sea Hills Port Blair Amenities &amp; Services
         </h2>
         <p class="text-sm text-[#6D756A] mt-1 mb-10">
           Everything you need for a comfortable stay · Free Wi-Fi &amp; Airport Shuttle
@@ -656,12 +705,12 @@ const offers = [
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
           {[
-            { label: 'Restaurant', sub: 'Cleopatra · 7:30 AM–10:30 PM' },
-            { label: 'Rooftop Bar', sub: 'Anubis · 11 AM–10 PM' },
-            { label: 'Swimming Pool', sub: 'Outdoor Tropical Pool' },
-            { label: 'Front Desk', sub: '24-Hour Assistance' },
-            { label: 'Car Parking', sub: 'On-Site Parking' },
-            { label: 'Wheelchair Access', sub: 'Accessible Pathways' },
+            { label: 'Restaurant', sub: 'Cleopatra · 30–50 Pax' },
+            { label: 'Rooftop Bar', sub: 'Anubis Lounge Bar' },
+            { label: 'Swimming Pool', sub: 'Outdoor Pool & Baby Pool' },
+            { label: '24x7 Reception', sub: 'Concierge & Security' },
+            { label: 'Car Parking', sub: 'On-Site Parking Space' },
+            { label: 'Lift & Backup', sub: 'Elevator, Wi-Fi & Power' },
           ].map((fac, idx) => (
             <div
               data-pb-stagger
@@ -696,10 +745,10 @@ const offers = [
                 Things to Do in &amp; Around Sri Vijaya Puram
               </p>
               <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
-                Explore Nearby Locations
+                Landmarks Around Sri Vijaya Puram (Port Blair)
               </h2>
               <p class="text-xs sm:text-sm text-[#333B32] mt-1">
-                Mohanpura Bus Terminus ~3 Km · Phoenix Bay Jetty ~4 Km · Veer Savarkar Airport ~5 Km
+                Aberdeen Bazaar 2 Kms · Cellular Jail 2.7 Kms · Phoenix Bay Jetty 3.2 Kms · Veer Savarkar Airport 3.9 Kms
               </p>
             </div>
             <a
@@ -720,8 +769,11 @@ const offers = [
               >
                 <img
                   src={resolveNearbyImage(attr.title, attr.image)}
-                  alt={attr.title}
+                  alt={`${attr.title} near Sea Hills Hotel in Sri Vijaya Puram (Port Blair)`}
+                  width="640"
+                  height="480"
                   loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/90 via-[#1E261E]/25 to-transparent"></div>
@@ -764,8 +816,11 @@ const offers = [
                 <div class="relative h-36 w-full overflow-hidden bg-[#D6CFC2]">
                   <img
                     src={resolveActivityImage(act.slug, act.image)}
-                    alt={act.title}
+                    alt={`${act.title} in Port Blair, Andaman — near Sea Hills Hotel`}
+                    width="640"
+                    height="360"
                     loading="lazy"
+                    decoding="async"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/60 via-transparent to-transparent"></div>
@@ -822,8 +877,11 @@ const offers = [
                 <div class="relative h-40 w-full overflow-hidden bg-[#D6CFC2]">
                   <img
                     src={pkg.image}
-                    alt={pkg.title}
+                    alt={`${pkg.title} — Sea Hills Hotel Port Blair holiday package`}
+                    width="640"
+                    height="360"
                     loading="lazy"
+                    decoding="async"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/65 via-transparent to-transparent"></div>
@@ -888,7 +946,10 @@ const offers = [
                 ></iframe>
               </div>
               <p class="text-xs text-[#333B32]">
-                <strong>Hotel Address:</strong> Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman &amp; Nicobar Islands – 744106
+                <strong>Hotel Name:</strong> Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
+              </p>
+              <p class="text-xs text-[#333B32]">
+                <strong>Hotel Address:</strong> Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106, India
               </p>
               <p class="text-xs text-[#333B32]">
                 <strong>Reservation Office:</strong> Middle Point, Junglighat, Port Blair, South Andaman – 744103
@@ -900,15 +961,26 @@ const offers = [
                 <strong>Cancellation:</strong> 7+ days prior: Full refund · 5–7 days: 50% charge · Within 5 days / No show: Full charge
               </p>
               <p class="text-xs text-[#333B32]">
-                <strong>Phone / WhatsApp:</strong> +91 99 3328 0806 · <strong>Email:</strong> reservation@seahillshotels.com
+                <strong>Phone / WhatsApp:</strong>{' '}
+                <a href="tel:+919933280806" class="text-[#1E261E] hover:underline font-medium">+91 99332 80806</a>,{' '}
+                <a href="tel:+918072934782" class="text-[#1E261E] hover:underline font-medium">+91 80729 34782</a>,{' '}
+                <a href="tel:+919840183047" class="text-[#1E261E] hover:underline font-medium">+91 98401 83047</a>
+                {' '}· <strong>Email:</strong>{' '}
+                <a href="mailto:reservation@seahillshotels.com" class="text-[#1E261E] hover:underline font-medium">reservation@seahillshotels.com</a>
               </p>
             </div>
             <div class="pt-2 flex flex-wrap gap-2">
               <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
                 Book Port Blair &rarr;
               </a>
-              <a href="/havelock" class="rounded-full bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
-                View Havelock &rarr;
+              <a href="/port-blair/rooms" class="rounded-full bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+                All Rooms &rarr;
+              </a>
+              <a href="/havelock" class="rounded-full bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+                Havelock Resort &rarr;
+              </a>
+              <a href="/about-us" class="rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+                About &amp; Contact &rarr;
               </a>
             </div>
           </div>
@@ -924,6 +996,56 @@ const offers = [
               ))}
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. FREQUENTLY ASKED QUESTIONS — SEA HILLS HOTEL PORT BLAIR (AEO / GEO)
+         ===================================================================== -->
+    <section
+      id="pb-faq"
+      aria-labelledby="pb-faq-heading"
+      class="py-14 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6] border-t border-[#C4BAA8]"
+      data-pb-reveal
+    >
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <div class="flex items-center justify-center gap-3 mb-1.5">
+            <span class="w-7 h-[1px] bg-[#354839]"></span>
+            <span class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+              Guest Information · Sri Vijaya Puram
+            </span>
+            <span class="w-7 h-[1px] bg-[#354839]"></span>
+          </div>
+          <h2 id="pb-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-xs sm:text-sm text-[#6D756A] mt-1.5">
+            Essential details about rooms, dining, airport access, parking, and direct booking at Sea Hills Hotels, Sri Vijaya Puram (Port Blair).
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          {PORT_BLAIR_FAQS.map((item, idx) => (
+            <details
+              open={idx === 0}
+              class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] px-5 sm:px-6 py-4 shadow-xs transition-colors open:border-[#354839]"
+            >
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.35rem] font-semibold text-[#1E261E] leading-snug">
+                <span>{item.question}</span>
+                <span
+                  aria-hidden="true"
+                  class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-[#D6CFC2] text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                {item.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
@@ -1161,6 +1283,33 @@ const offers = [
     transform: translateY(0);
   }
 
+  [data-pb-reveal][data-pb-split-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .pb-slide-left {
+    opacity: 0;
+    transform: translateX(-64px);
+    transition:
+      opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pb-slide-right {
+    opacity: 0;
+    transform: translateX(64px);
+    transition:
+      opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+  }
+
+  [data-pb-reveal].is-revealed .pb-slide-left,
+  [data-pb-reveal].is-revealed .pb-slide-right {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
   .pb-stagger-item {
     opacity: 0;
     transform: translateY(20px);
@@ -1176,6 +1325,8 @@ const offers = [
 
   @media (prefers-reduced-motion: reduce) {
     [data-pb-reveal],
+    .pb-slide-left,
+    .pb-slide-right,
     .pb-stagger-item {
       opacity: 1;
       transform: none;

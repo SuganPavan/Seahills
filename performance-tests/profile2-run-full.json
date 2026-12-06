@@ -1,0 +1,23 @@
+{
+  "preview_url": "http://127.0.0.1:4325",
+  "profile": "10vu (2m)",
+  "k6_returncode": 1,
+  "k6_duration_sec": 5.57,
+  "safety_abort": {
+    "triggered": true,
+    "reason": "RAM exceeded 95% (96%, 7.44/7.69 GB)"
+  },
+  "cpu_cores": 8,
+  "machine_stats": {
+    "samples_count": 2,
+    "cpu_avg_pct": 79.2,
+    "cpu_max_pct": 83.2,
+    "mem_avg_pct": 95.5,
+    "mem_max_pct": 96,
+    "mem_max_used_gb": 7.44,
+    "mem_total_gb": 7.69
+  },
+  "metrics": {},
+  "k6_stdout_tail": "\n         /\\      Grafana   /\u203e\u203e/  \n    /\\  /  \\     |\\  __   /  /   \n   /  \\/    \\    | |/ /  /   \u203e\u203e\\ \n  /          \\   |   (  |  (\u203e)  |\n / __________ \\  |_|\\_\\  \\_____/ \n\n\n     execution: local\n        script: D:\\SEA_SHELL_HOTEL_ANDAMAN\\performance-tests\\normal-load.js\n        output: -\n\n     scenarios: (100.00%) 1 scenario, 10 max VUs, 2m30s max duration (incl. graceful stop):\n              * default: Up to 10 looping VUs for 2m0s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)\n\n\nrunning (0m01.0s), 01/10 VUs, 0 complete and 0 interrupted iterations\ndefault   [   1% ] 01/10 VUs  0m01.0s/2m00.0s\n\nrunning (0m02.0s), 01/10 VUs, 0 complete and 0 interrupted iterations\ndefault   [   2% ] 01/10 VUs  0m02.0s/2m00.0s\n\nrunning (0m03.0s), 02/10 VUs, 0 complete and 0 interrupted iterations\ndefault   [   2% ] 02/10 VUs  0m03.0s/2m00.0s\n\nrunning (0m04.0s), 02/10 VUs, 1 complete and 0 interrupted iterations\ndefault   [   3% ] 02/10 VUs  0m04.0s/2m00.0s",
+  "k6_stderr_tail": ""
+}

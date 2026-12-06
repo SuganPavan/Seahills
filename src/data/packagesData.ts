@@ -283,7 +283,7 @@ export const RESORT_PACKAGES: ResortPackage[] = [
     destinations: 'Havelock Island (Swaraj Dweep)',
     price: '₹22,800',
     priceNote: 'per guest · 410 Sq. Ft. Rooms, Kramuka Dining & Ferry Assist',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg',
     summary:
       'Experience the ultimate luxury retreat at Sea Hills Resort Havelock — featuring 410 sq. ft. Bamboo Saa & La Bougainvillea bathtub rooms, Kramuka fine dining, evening bonfires, and easy access to Radhanagar (6 km) & Elephant Beach (2.4 km).',
     highlights: [
@@ -310,7 +310,7 @@ export const RESORT_PACKAGES: ResortPackage[] = [
     destinations: 'Port Blair · Havelock Island · Coral Reefs',
     price: '₹34,900',
     priceNote: 'per couple · Port Blair + Havelock Stays, Ferries & Sightseeing',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774845/sea-hills-andaman/images/destinations/two-islands-panorama.jpg',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795774845/sea-hills-andaman/images/destinations/two-islands-panorama.jpg',
     summary:
       'Our signature dual-island holiday uniting Sea Hills Hotel Port Blair (3.9 km from Airport) and Sea Hills Resort Havelock (Swaraj Dweep) — complete with high-speed private ferries, bathtub suites, Cleopatra & Kramuka dining, Anubis Rooftop Bar, and coral reef water sports.',
     highlights: [
@@ -339,7 +339,7 @@ export const RESORT_PACKAGES: ResortPackage[] = [
     destinations: 'Port Blair (Sri Vijaya Puram) · Day Excursions',
     price: '₹18,900',
     priceNote: 'per guest · Bathtub Rooms, Cleopatra Dining & City Sightseeing',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774717/sea-hills-andaman/images/about-port-blair.jpg',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795774717/sea-hills-andaman/images/about-port-blair.jpg',
     summary:
       'Stay in the heart of Port Blair just 10–15 minutes from the Airport (3.9 km) and Phoenix Bay Jetty (3.2 km). Choose from 5 bathtub-equipped room categories up to the 452 sq. ft. VIP Lounge Sea View, with Egyptian-themed dining at Cleopatra and city views from Anubis Rooftop Bar.',
     highlights: [
@@ -366,7 +366,7 @@ export const RESORT_PACKAGES: ResortPackage[] = [
     destinations: 'Port Blair VIP Lounge · Havelock La Bougainvillea',
     price: '₹48,500',
     priceNote: 'per couple · Bathtub Suites, Candlelight Dinner & Honeymoon Decor',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775289/sea-hills-andaman/images/rooms-collection/special-flower-decor.jpg',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795775289/sea-hills-andaman/images/rooms-collection/special-flower-decor.jpg',
     summary:
       'Crafted for honeymooners — combining our one-of-a-kind 452 sq. ft. VIP Lounge Sea View (or 323–366 sq. ft. Sea View Suite) in Port Blair with the 410 sq. ft. La Bougainvillea Bathtub Room in Havelock, honeymoon room decorations, and rooftop/poolside candlelight dining.',
     highlights: [
@@ -392,7 +392,7 @@ export const RESORT_PACKAGES: ResortPackage[] = [
     destinations: 'Port Blair · Baratang (107.9 Km) · Havelock Reefs',
     price: '₹29,500',
     priceNote: 'per guest · Water Sports, Ferries & Sightseeing Assistance',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774719/sea-hills-andaman/images/Activity/scuba_Diving.webp',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1796476513/sea-hills-andaman/packages/scuba-reefs-baratang.jpg',
     summary:
       'Action-packed island adventure featuring Scuba Diving (3.5 km from Havelock resort), Snorkeling, Kayaking, Jet Ski, Banana Boat, and Speed Boat rides at Elephant Beach, plus Port Blair Water Sports Complex (2 km) and Baratang excursion (107.9 km).',
     highlights: [
@@ -419,7 +419,7 @@ export const RESORT_PACKAGES: ResortPackage[] = [
     destinations: 'Port Blair & Havelock Island',
     price: '₹42,000',
     priceNote: 'per family / customizable for corporate & banquet groups',
-    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775330/sea-hills-andaman/images/Swimming_Pool/Swimming_Pool_6.png'),
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1796476504/sea-hills-andaman/packages/family-group-retreat.jpg',
     summary:
       'Designed for families and groups — with Outdoor Swimming Pool + Baby Pool in Port Blair, Kids Play Area & Garden sit-out in Havelock, Kramuka Restaurant (50–80 Pax), Zriya Banquet Hall (1150 Sq. Ft., up to 80 Pax), and convertible Conference Facilities in Port Blair.',
     highlights: [

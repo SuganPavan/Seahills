@@ -1,0 +1,504 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const SITE_URL = 'https://www.seahillshotels.com';
+const CANONICAL_URL = `${SITE_URL}/contact-us`;
+
+const MAPS_HL_LINK =
+  'https://www.google.com/maps/search/?api=1&query=Sea+Hills+Resort+Shyam+Nagar+Havelock+Island+Andaman+744211';
+const MAPS_PB_LINK =
+  'https://www.google.com/maps/search/?api=1&query=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman+744106';
+
+const MAPS_HL_EMBED =
+  'https://maps.google.com/maps?q=Sea%20Hills%20Resort%20Shyam%20Nagar%20Havelock%20Island%20Andaman&t=&z=14&ie=UTF8&iwloc=&output=embed';
+const MAPS_PB_EMBED =
+  'https://maps.google.com/maps?q=Sea%20Hills%20Hotel%20Subhash%20Nagar%20Shadipur%20Port%20Blair%20Andaman&t=&z=14&ie=UTF8&iwloc=&output=embed';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Sea Hills Hotels & Resorts',
+      url: SITE_URL,
+      telephone: '+91-99332-80806',
+      email: 'reservation@seahillshotels.com',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Middle Point, Junglighat',
+        addressLocality: 'Port Blair',
+        addressRegion: 'Andaman and Nicobar Islands',
+        postalCode: '744103',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'Hotel',
+      '@id': `${SITE_URL}/resort-swaraj-dweep/#hotel`,
+      name: 'Sea Hills Hotels & Resorts, Havelock Island',
+      url: `${SITE_URL}/resort-swaraj-dweep/`,
+      telephone: '+91-99332-80806',
+      email: 'reservation@seahillshotels.com',
+      parentOrganization: { '@id': `${SITE_URL}/#organization` },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Shyam Nagar',
+        addressLocality: 'Havelock Island (Swaraj Dweep)',
+        addressRegion: 'Andaman and Nicobar Islands',
+        postalCode: '744211',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'Hotel',
+      '@id': `${SITE_URL}/sri-vijaya-puram-port-blair#hotel`,
+      name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+      url: `${SITE_URL}/sri-vijaya-puram-port-blair`,
+      telephone: '+91-99332-80806',
+      email: 'reservation@seahillshotels.com',
+      parentOrganization: { '@id': `${SITE_URL}/#organization` },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Subhash Nagar, Shadipur',
+        addressLocality: 'Sri Vijaya Puram (Port Blair)',
+        addressRegion: 'Andaman and Nicobar Islands',
+        postalCode: '744106',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${CANONICAL_URL}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Contact Us', item: CANONICAL_URL },
+      ],
+    },
+    {
+      '@type': 'ContactPage',
+      '@id': `${CANONICAL_URL}#webpage`,
+      url: CANONICAL_URL,
+      name: 'Contact Us | Sea Hills Hotels & Resorts',
+      description:
+        'Contact Sea Hills Hotels & Resorts in Havelock Island (Swaraj Dweep) and Sri Vijaya Puram (Port Blair) for reservations, holiday packages, events, and island transfers.',
+      isPartOf: { '@id': `${SITE_URL}/#organization` },
+      breadcrumb: { '@id': `${CANONICAL_URL}#breadcrumb` },
+    },
+  ],
+};
+---
+
+<Layout
+  title="Contact Us | Sea Hills Hotels & Resorts"
+  description="Contact Sea Hills Hotels & Resorts in Havelock Island (744211) and Sri Vijaya Puram / Port Blair (744106). Call +91 99 3328 0806 or email reservations."
+  canonical={CANONICAL_URL}
+  ogImage="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476441/sea-hills-andaman/offers/2-nights-andaman-stay.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+    <!-- Hero Banner -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-24 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-8 lg:px-10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 85% 20%, rgba(214, 199, 178, 0.5) 0%, transparent 55%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1280px] mx-auto space-y-5">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-[13px] text-[#E7E1D6] flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <span class="text-[#FFFFFF] font-semibold">Contact Us</span>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-[1px] bg-[#D6C7B2]"></span>
+              <span class="text-xs uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+                Central Reservations &amp; Guest Concierge
+              </span>
+            </div>
+            <h1 class="font-cormorant text-[2.4rem] sm:text-5xl lg:text-[3.6rem] font-semibold leading-[1.06]">
+              Contact Sea Hills <span class="italic font-normal text-[#E7E1D6]">Hotels &amp; Resorts</span>
+            </h1>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#E7E1D6]/90 leading-relaxed max-w-xl">
+            Reach our reservation desk for room bookings, twin-island Port Blair &amp; Havelock itineraries, holiday packages, Zriya Banquet Hall events, or airport and ferry transfer assistance.
+          </p>
+        </div>
+
+        <!-- Quick Direct Action Strip -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="tel:+919933280806"
+            class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#FFFFFF] text-[#1E261E] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors no-underline"
+          >
+            <span>Call +91 99 3328 0806</span>
+          </a>
+          <a
+            href="mailto:reservation@seahillshotels.com"
+            class="inline-flex items-center gap-2 rounded-full bg-[#141A14]/75 hover:bg-[#354839] text-[#FFFFFF] border border-[#D6C7B2]/45 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+          >
+            <span>reservation@seahillshotels.com</span>
+          </a>
+          <a
+            href="https://wa.me/919933280806?text=Hello%20Sea%20Hills%20Hotels%20%26%20Resorts%2C%20I%20would%20like%20to%20enquire%20about%20a%20stay."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+          >
+            <span>WhatsApp Concierge ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Curved Wave Bottom Divider -->
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+        <svg viewBox="0 0 1440 64" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Main Contact Content: Reach Out to Us -->
+    <section class="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-16 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Column (7 Cols): Enquiry Form -->
+        <div class="lg:col-span-7 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-9 lg:p-10 shadow-sm space-y-6">
+          <div class="space-y-1.5">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+              Send a Direct Message
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+              Reach Out to Us
+            </h2>
+            <p class="text-sm text-[#6D756A]">
+              Share your stay dates, preferred island, or event requirements and our reservations team will assist you promptly.
+            </p>
+          </div>
+
+          <form id="contact-enquiry-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="block space-y-1.5">
+                <span class="block text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1E261E]">
+                  Full Name *
+                </span>
+                <input
+                  id="cu-name"
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                  class="w-full rounded-xl bg-[#E7E1D6]/45 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-4 py-3 text-sm text-[#1E261E] placeholder:text-[#6D756A] focus:outline-none transition-colors"
+                />
+              </label>
+
+              <label class="block space-y-1.5">
+                <span class="block text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1E261E]">
+                  Phone / WhatsApp *
+                </span>
+                <input
+                  id="cu-phone"
+                  type="tel"
+                  required
+                  placeholder="+91 98XXX XXXXX"
+                  class="w-full rounded-xl bg-[#E7E1D6]/45 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-4 py-3 text-sm text-[#1E261E] placeholder:text-[#6D756A] focus:outline-none transition-colors"
+                />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="block space-y-1.5">
+                <span class="block text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1E261E]">
+                  Email Address *
+                </span>
+                <input
+                  id="cu-email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full rounded-xl bg-[#E7E1D6]/45 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-4 py-3 text-sm text-[#1E261E] placeholder:text-[#6D756A] focus:outline-none transition-colors"
+                />
+              </label>
+
+              <label class="block space-y-1.5">
+                <span class="block text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1E261E]">
+                  Property / Enquiry Type
+                </span>
+                <select
+                  id="cu-property"
+                  class="w-full rounded-xl bg-[#E7E1D6]/45 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-4 py-3 text-sm text-[#1E261E] focus:outline-none transition-colors cursor-pointer"
+                >
+                  <option value="Sea Hills Resort, Havelock Island">Sea Hills Resort, Havelock Island</option>
+                  <option value="Sea Hills Hotel, Sri Vijaya Puram (Port Blair)">Sea Hills Hotel, Sri Vijaya Puram (Port Blair)</option>
+                  <option value="Both Islands (Port Blair + Havelock)">Both Islands (Port Blair + Havelock)</option>
+                  <option value="Holiday Packages & Island Transfers">Holiday Packages &amp; Island Transfers</option>
+                  <option value="Meetings, Conferences & Events (Zriya Hall)">Meetings, Conferences &amp; Events (Zriya Hall)</option>
+                  <option value="General Enquiry">General Enquiry</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="block space-y-1.5">
+              <span class="block text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1E261E]">
+                Message / Stay Details *
+              </span>
+              <textarea
+                id="cu-message"
+                rows="4"
+                required
+                placeholder="Share your preferred check-in/check-out dates, number of guests, room preference, or any questions..."
+                class="w-full rounded-xl bg-[#E7E1D6]/45 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-4 py-3 text-sm text-[#1E261E] placeholder:text-[#6D756A] focus:outline-none transition-colors resize-y"
+              ></textarea>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] shadow-sm transition-colors cursor-pointer"
+              >
+                <span>Send via WhatsApp</span>
+                <span>→</span>
+              </button>
+              <button
+                id="cu-email-submit"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-[#E7E1D6] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+              >
+                <span>Send via Email</span>
+              </button>
+            </div>
+
+            <p id="cu-status-msg" class="hidden text-xs font-medium text-[#354839] pt-1"></p>
+          </form>
+        </div>
+
+        <!-- Right Column (5 Cols): Official Property Cards + Corporate Office -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Property 1: Havelock Island -->
+          <article class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
+              <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-bold">
+                Swaraj Dweep · Resort
+              </p>
+            </div>
+            <h3 class="font-cormorant text-2xl sm:text-[1.7rem] font-semibold text-[#1E261E] leading-snug">
+              Sea Hills Hotels &amp; Resorts, Havelock Island
+            </h3>
+            <div class="space-y-2 text-sm text-[#333B32] leading-relaxed">
+              <p>
+                <strong class="text-[#1E261E]">Address:</strong> Shyam Nagar, Havelock, Andaman and Nicobar Islands – 744211
+              </p>
+              <p>
+                <strong class="text-[#1E261E]">Email:</strong>{' '}
+                <a href="mailto:reservation@seahillshotels.com" class="text-[#354839] hover:underline no-underline">
+                  reservation@seahillshotels.com
+                </a>
+              </p>
+              <p>
+                <strong class="text-[#1E261E]">Phone:</strong>{' '}
+                <a href="tel:+919933280806" class="hover:text-[#354839] no-underline">+91 99 3328 0806</a>
+                {' · '}
+                <a href="tel:+918072934782" class="hover:text-[#354839] no-underline">+91 80729 34782</a>
+                {' · '}
+                <a href="tel:+919840183047" class="hover:text-[#354839] no-underline">+91 98401 83047</a>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#E7E1D6]">
+              <a
+                href={MAPS_HL_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+              >
+                <span>Open Map ↗</span>
+              </a>
+              <a
+                href="/havelock"
+                class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] no-underline px-2"
+              >
+                <span>Explore Resort →</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Property 2: Sri Vijaya Puram (Port Blair) -->
+          <article class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
+              <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-bold">
+                Sri Vijaya Puram · Hotel
+              </p>
+            </div>
+            <h3 class="font-cormorant text-2xl sm:text-[1.7rem] font-semibold text-[#1E261E] leading-snug">
+              Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
+            </h3>
+            <div class="space-y-2 text-sm text-[#333B32] leading-relaxed">
+              <p>
+                <strong class="text-[#1E261E]">Address:</strong> Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106
+              </p>
+              <p>
+                <strong class="text-[#1E261E]">Email:</strong>{' '}
+                <a href="mailto:reservation@seahillshotels.com" class="text-[#354839] hover:underline no-underline">
+                  reservation@seahillshotels.com
+                </a>
+              </p>
+              <p>
+                <strong class="text-[#1E261E]">Phone:</strong>{' '}
+                <a href="tel:+919933280806" class="hover:text-[#354839] no-underline">+91 99 3328 0806</a>
+                {' · '}
+                <a href="tel:+918072934782" class="hover:text-[#354839] no-underline">+91 80729 34782</a>
+                {' · '}
+                <a href="tel:+919840183047" class="hover:text-[#354839] no-underline">+91 98401 83047</a>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#E7E1D6]">
+              <a
+                href={MAPS_PB_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+              >
+                <span>Open Map ↗</span>
+              </a>
+              <a
+                href="/sri-vijaya-puram-port-blair"
+                class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] no-underline px-2"
+              >
+                <span>Explore Hotel →</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Corporate Office Strip -->
+          <div class="rounded-2xl bg-[#1E261E] text-[#FFFFFF] p-5 sm:p-6 border border-[#C4BAA8]/30 space-y-1.5">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+              Corporate Office
+            </p>
+            <p class="text-sm text-[#E7E1D6] leading-relaxed">
+              Middle Point, Junglighat, Port Blair, South Andaman, Andaman and Nicobar Islands – 744103
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Property Location Map Switcher (Lazy-loaded for speed) -->
+      <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm">
+        <div class="p-5 sm:p-6 border-b border-[#C4BAA8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#E7E1D6]/50">
+          <div>
+            <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
+              Location Maps
+            </p>
+            <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+              Find Us in Havelock &amp; Port Blair
+            </h2>
+          </div>
+
+          <div class="inline-flex rounded-full bg-[#FFFFFF] border border-[#C4BAA8] p-1 self-start sm:self-auto">
+            <button
+              type="button"
+              data-map-tab="havelock"
+              class="map-tab-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] bg-[#1E261E] text-[#FFFFFF] transition-colors cursor-pointer"
+            >
+              Havelock Resort
+            </button>
+            <button
+              type="button"
+              data-map-tab="port-blair"
+              class="map-tab-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#1E261E] hover:bg-[#E7E1D6] transition-colors cursor-pointer"
+            >
+              Port Blair Hotel
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full h-[340px] sm:h-[420px] bg-[#D6CFC2]">
+          <iframe
+            id="cu-map-iframe"
+            title="Sea Hills Hotels & Resorts Location Map"
+            src={MAPS_HL_EMBED}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="w-full h-full border-0"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script define:vars={{ MAPS_HL_EMBED, MAPS_PB_EMBED }}>
+  const initContactPage = () => {
+    const form = document.getElementById('contact-enquiry-form');
+    const nameEl = document.getElementById('cu-name');
+    const phoneEl = document.getElementById('cu-phone');
+    const emailEl = document.getElementById('cu-email');
+    const propEl = document.getElementById('cu-property');
+    const msgEl = document.getElementById('cu-message');
+    const emailSubmitBtn = document.getElementById('cu-email-submit');
+    const statusMsg = document.getElementById('cu-status-msg');
+
+    const buildSummary = () => {
+      const name = (nameEl?.value || '').trim();
+      const phone = (phoneEl?.value || '').trim();
+      const email = (emailEl?.value || '').trim();
+      const property = propEl?.value || 'General Enquiry';
+      const message = (msgEl?.value || '').trim();
+      return `Hello Sea Hills Reservations,\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nEnquiry For: ${property}\n\nMessage:\n${message}`;
+    };
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = `https://wa.me/919933280806?text=${encodeURIComponent(buildSummary())}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      if (statusMsg) {
+        statusMsg.textContent = 'Opening WhatsApp with your enquiry details...';
+        statusMsg.classList.remove('hidden');
+      }
+    });
+
+    emailSubmitBtn?.addEventListener('click', () => {
+      if (form && !form.reportValidity()) return;
+      const subject = `Website Enquiry – ${propEl?.value || 'Sea Hills Hotels & Resorts'}`;
+      const mailto = `mailto:reservation@seahillshotels.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildSummary())}`;
+      window.location.href = mailto;
+      if (statusMsg) {
+        statusMsg.textContent = 'Opening your email app addressed to reservation@seahillshotels.com...';
+        statusMsg.classList.remove('hidden');
+      }
+    });
+
+    // Map switcher
+    const mapBtns = Array.from(document.querySelectorAll('[data-map-tab]'));
+    const mapIframe = document.getElementById('cu-map-iframe');
+    mapBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-map-tab');
+        if (mapIframe) {
+          mapIframe.src = key === 'port-blair' ? MAPS_PB_EMBED : MAPS_HL_EMBED;
+        }
+        mapBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-[#1E261E]', active);
+          b.classList.toggle('text-[#FFFFFF]', active);
+          b.classList.toggle('text-[#1E261E]', !active);
+        });
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initContactPage, { once: true });
+  } else {
+    initContactPage();
+  }
+</script>

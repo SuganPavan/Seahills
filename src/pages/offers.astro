@@ -1,0 +1,764 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LimitedTimeOffersBanner from '../components/LimitedTimeOffersBanner.astro';
+
+const SITE_URL = 'https://www.seahillshotels.com';
+const CANONICAL_URL = `${SITE_URL}/offers`;
+
+const BOOKING_PB = 'https://letsbook.me/booking/seahillshotelportblair';
+const BOOKING_HL = 'https://letsbook.me/booking/seahillsresorthavelock';
+
+interface OfficialOffer {
+  slug: string;
+  number: string;
+  title: string;
+  badge: string;
+  highlightBenefit: string;
+  minStay: string;
+  properties: string;
+  categories: string[];
+  image: string;
+  alt: string;
+  description: string;
+  inclusions: string[];
+  bookingType: 'either' | 'both';
+}
+
+// All 7 official offers verified from https://www.seahillshotels.com/offers
+const OFFICIAL_OFFERS: OfficialOffer[] = [
+  {
+    slug: '2-nights-andaman-stay',
+    number: '01',
+    title: '2 Nights Andaman Stay',
+    badge: 'Transfer Included',
+    highlightBenefit: 'Complimentary Airport or Ferry Point Transfers',
+    minStay: '2 Nights',
+    properties: 'Port Blair or Havelock Island',
+    categories: ['Stay & Savings'],
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476441/sea-hills-andaman/offers/2-nights-andaman-stay.jpg',
+    alt: '2 Nights Andaman Stay offer with complimentary airport or ferry transfers at Sea Hills Hotels & Resorts',
+    description:
+      'Experience the serene islands with our offer, where you can book a 2-night stay and receive complimentary airport or ferry point transfers for a seamless island getaway.',
+    inclusions: [
+      'Book a 2-night stay at Sea Hills Hotel (Port Blair) or Sea Hills Resort (Havelock)',
+      'Complimentary airport pickup/drop or ferry jetty transfers',
+      'Hassle-free arrival coordination with our island front desk',
+    ],
+    bookingType: 'either',
+  },
+  {
+    slug: 'romantic-andaman-retreat',
+    number: '02',
+    title: 'Romantic Andaman Retreat',
+    badge: 'Couples & Celebrations',
+    highlightBenefit: '10% Off Flower Bed Décor, Cake & Candlelight Dinner',
+    minStay: 'Over 2 Nights',
+    properties: 'Port Blair or Havelock Island',
+    categories: ['Romantic & Dining'],
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476486/sea-hills-andaman/offers/romantic-andaman-retreat.jpg',
+    alt: 'Romantic Andaman Retreat offer with candlelight dinner and honeymoon setup at Sea Hills Hotels & Resorts',
+    description:
+      'Stay over two nights and make your special occasion even more memorable with 10% off on flower bed decoration, a cake, and a candlelight dinner.',
+    inclusions: [
+      'Applicable on stays of more than 2 nights',
+      '10% off on romantic flower bed decoration',
+      '10% off on celebration cake and a private candlelight dinner',
+    ],
+    bookingType: 'either',
+  },
+  {
+    slug: 'stay-longer-and-save-more',
+    number: '03',
+    title: 'Stay Longer and Save More',
+    badge: 'Extended Stay Deal',
+    highlightBenefit: '15% Discount on Your 3rd Night Stay',
+    minStay: '3 Nights (Book 2, Save on 3rd)',
+    properties: 'Port Blair or Havelock Island',
+    categories: ['Stay & Savings'],
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476497/sea-hills-andaman/offers/stay-longer-save-more.jpg',
+    alt: 'Stay Longer and Save More 15% third-night discount at Sea Hills Hotels & Resorts Andaman',
+    description:
+      'Book a 2-night stay and extend your island getaway with a fantastic 15% discount on your third night stay.',
+    inclusions: [
+      'Book 2 consecutive nights at either Sea Hills property',
+      'Receive a 15% discount on your 3rd night room tariff',
+      'Ideal for unhurried beach, dining, and sightseeing itineraries',
+    ],
+    bookingType: 'either',
+  },
+  {
+    slug: 'deals-on-stay-and-dining',
+    number: '04',
+    title: 'Deals on Stay and Dining',
+    badge: 'Stay + Dining Value',
+    highlightBenefit: '25% Off 4th Night + Flat 15% Off 1 Meal',
+    minStay: 'More than 3 Nights (4+ Nights)',
+    properties: 'Port Blair or Havelock Island',
+    categories: ['Stay & Savings', 'Romantic & Dining'],
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476457/sea-hills-andaman/offers/deals-on-stay-and-dining.jpg',
+    alt: 'Deals on Stay and Dining with 25% off 4th night and 15% dining discount at Sea Hills Hotels & Resorts',
+    description:
+      'Stay for more than 3 nights and get 25% off on the 4th night of your stay. Additionally, get a flat 15% discount on one meal, either lunch or dinner.',
+    inclusions: [
+      '25% off on the 4th night when staying more than 3 nights',
+      'Flat 15% discount on one meal — choose lunch or dinner',
+      'Valid across in-house dining at Cleopatra (Port Blair) or Kramuka (Havelock)',
+    ],
+    bookingType: 'either',
+  },
+  {
+    slug: 'complimentary-night-stay',
+    number: '05',
+    title: 'Complimentary Night Stay',
+    badge: 'Free Extra Night',
+    highlightBenefit: 'Stay 4 Nights & Get a Complimentary Night',
+    minStay: '4 Nights Paid',
+    properties: 'Port Blair or Havelock Island',
+    categories: ['Stay & Savings'],
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476451/sea-hills-andaman/offers/complimentary-night-stay.jpg',
+    alt: 'Complimentary Night Stay offer for 4-night bookings at Sea Hills Hotels & Resorts',
+    description:
+      "Stay for 4 nights in our hotel or resort and get a night's stay on a complimentary basis.",
+    inclusions: [
+      'Book 4 nights at Sea Hills Hotel (Port Blair) or Sea Hills Resort (Havelock)',
+      'Enjoy an additional night’s stay on a complimentary basis',
+      'Best value for relaxed multi-day island vacations',
+    ],
+    bookingType: 'either',
+  },
+  {
+    slug: 'save-on-island-hopping',
+    number: '06',
+    title: 'Save on Island Hopping',
+    badge: 'Twin-Island Offer',
+    highlightBenefit: '10% to 15% Off Room Tariff Across Both Islands',
+    minStay: '4 Nights (2N Port Blair + 2N Havelock)',
+    properties: 'Both Islands · Port Blair + Havelock',
+    categories: ['Stay & Savings', 'Both Islands'],
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476494/sea-hills-andaman/offers/save-on-island-hopping.jpg',
+    alt: 'Save on Island Hopping twin-island room tariff deal across Port Blair and Havelock at Sea Hills Hotels & Resorts',
+    description:
+      'Book 2 nights in Port Blair and 2 nights in Havelock to get a 10 to 15% deal in Andaman on your room tariff.',
+    inclusions: [
+      '2 nights at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)',
+      '2 nights at Sea Hills Resort, Swaraj Dweep (Havelock Island)',
+      '10% to 15% off on your combined room tariff',
+    ],
+    bookingType: 'both',
+  },
+  {
+    slug: 'island-explorer-package',
+    number: '07',
+    title: 'Island Explorer Package',
+    badge: 'Ferry & Water Sports Deal',
+    highlightBenefit: '10% Off Private Ferry & Water Sports Activities',
+    minStay: '4 Nights (2N Port Blair + 2N Havelock)',
+    properties: 'Both Islands · Port Blair + Havelock',
+    categories: ['Both Islands'],
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476478/sea-hills-andaman/offers/island-explorer-package.jpg',
+    alt: 'Island Explorer Package with 10% off private ferry and water sports across Port Blair and Havelock',
+    description:
+      'Book 2 nights each in Port Blair and Havelock with us to get 10% off private ferry and water sports activities.',
+    inclusions: [
+      '2 nights at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)',
+      '2 nights at Sea Hills Resort, Swaraj Dweep (Havelock Island)',
+      '10% off on private inter-island ferry tickets and water sports activities',
+    ],
+    bookingType: 'both',
+  },
+];
+
+const filterCategories = ['All Offers', 'Stay & Savings', 'Romantic & Dining', 'Both Islands'];
+
+const OFFER_FAQS = [
+  {
+    q: 'What official offers are available at Sea Hills Hotels & Resorts in Andaman?',
+    a: 'Sea Hills Hotels & Resorts offers 7 official deals across Port Blair (Sri Vijaya Puram) and Havelock Island (Swaraj Dweep): 2 Nights Andaman Stay (complimentary airport or ferry transfers), Romantic Andaman Retreat (10% off flower bed decoration, cake, and candlelight dinner), Stay Longer and Save More (15% off the 3rd night), Deals on Stay and Dining (25% off the 4th night + flat 15% off one meal), Complimentary Night Stay (1 complimentary night on a 4-night stay), Save on Island Hopping (10%–15% off room tariff on 2N Port Blair + 2N Havelock), and Island Explorer Package (10% off private ferry and water sports on 2N Port Blair + 2N Havelock).',
+  },
+  {
+    q: 'Which Sea Hills offer includes complimentary airport or ferry point transfers?',
+    a: 'The 2 Nights Andaman Stay offer includes complimentary airport or ferry point transfers when you book a 2-night stay at Sea Hills Hotel (Port Blair) or Sea Hills Resort (Havelock Island).',
+  },
+  {
+    q: 'How do I get a complimentary night stay at Sea Hills Hotels & Resorts?',
+    a: 'Under the Complimentary Night Stay offer, guests who stay for 4 nights at our hotel in Port Blair or our resort in Havelock Island receive an additional night’s stay on a complimentary basis, subject to availability.',
+  },
+  {
+    q: 'Are there discounts for staying 3 or 4 nights at one Sea Hills property?',
+    a: 'Yes. With Stay Longer and Save More, booking a 2-night stay gives you a 15% discount on your 3rd night. With Deals on Stay and Dining, staying more than 3 nights gives you 25% off the 4th night plus a flat 15% discount on one meal (lunch or dinner).',
+  },
+  {
+    q: 'Does Sea Hills have a romantic or honeymoon offer in Andaman?',
+    a: 'Yes. The Romantic Andaman Retreat offer applies to stays of over 2 nights and gives you 10% off flower bed decoration, a celebration cake, and a candlelight dinner.',
+  },
+  {
+    q: 'What twin-island deals are available when staying in both Port Blair and Havelock Island?',
+    a: 'Guests booking 2 nights in Port Blair and 2 nights in Havelock Island can choose between Save on Island Hopping (10% to 15% off room tariff) or the Island Explorer Package (10% off private ferry tickets and water sports activities).',
+  },
+  {
+    q: 'Which Sea Hills properties are covered under these Andaman offers?',
+    a: 'These offers apply across Sea Hills Hotel in Subhash Nagar, Shadipur, Sri Vijaya Puram (Port Blair – 744106) and Sea Hills Resort in Shyam Nagar, Swaraj Dweep (Havelock Island – 744211), with twin-island offers combining 2 nights at each property.',
+  },
+  {
+    q: 'How can I book or confirm eligibility for a Sea Hills offer?',
+    a: 'You can book directly through the official Port Blair or Havelock booking links on this page, or contact the Sea Hills Reservations Desk at +91 99332 80806, +91 80729 34782, +91 98401 83047, or reservation@seahillshotels.com to confirm seasonal availability and inclusions.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Sea Hills Hotels & Resorts',
+      url: SITE_URL,
+      telephone: '+91-99332-80806',
+      email: 'reservation@seahillshotels.com',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Middle Point, Junglighat',
+        addressLocality: 'Port Blair',
+        addressRegion: 'Andaman and Nicobar Islands',
+        postalCode: '744103',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'Hotel',
+      '@id': `${SITE_URL}/sri-vijaya-puram-port-blair#hotel`,
+      name: 'Sea Hills Hotel, Sri Vijaya Puram (Port Blair)',
+      url: `${SITE_URL}/sri-vijaya-puram-port-blair`,
+      parentOrganization: { '@id': `${SITE_URL}/#organization` },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Subhash Nagar, Shadipur',
+        addressLocality: 'Sri Vijaya Puram (Port Blair)',
+        addressRegion: 'Andaman and Nicobar Islands',
+        postalCode: '744106',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'Hotel',
+      '@id': `${SITE_URL}/resort-swaraj-dweep/#hotel`,
+      name: 'Sea Hills Resort, Swaraj Dweep (Havelock Island)',
+      url: `${SITE_URL}/resort-swaraj-dweep/`,
+      parentOrganization: { '@id': `${SITE_URL}/#organization` },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Shyam Nagar',
+        addressLocality: 'Swaraj Dweep (Havelock Island)',
+        addressRegion: 'Andaman and Nicobar Islands',
+        postalCode: '744211',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${CANONICAL_URL}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Offers', item: CANONICAL_URL },
+      ],
+    },
+    {
+      '@type': 'CollectionPage',
+      '@id': `${CANONICAL_URL}#webpage`,
+      url: CANONICAL_URL,
+      name: 'Offers & Deals in Andaman | Sea Hills Hotels & Resorts',
+      description:
+        'Explore 7 official Andaman hotel offers at Sea Hills in Port Blair & Havelock — free transfers, stay & dining discounts, free nights, and island-hopping deals.',
+      isPartOf: { '@id': `${SITE_URL}/#organization` },
+      breadcrumb: { '@id': `${CANONICAL_URL}#breadcrumb` },
+      mainEntity: { '@id': `${CANONICAL_URL}#offers-list` },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${CANONICAL_URL}#offers-list`,
+      name: 'Sea Hills Hotels & Resorts Official Offers',
+      numberOfItems: OFFICIAL_OFFERS.length,
+      itemListElement: OFFICIAL_OFFERS.map((offer, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Offer',
+          name: offer.title,
+          description: offer.description,
+          url: `${CANONICAL_URL}#${offer.slug}`,
+          image: `${SITE_URL}${offer.image}`,
+          seller: { '@id': `${SITE_URL}/#organization` },
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${CANONICAL_URL}#faq`,
+      mainEntity: OFFER_FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title="Offers & Deals in Andaman | Sea Hills Hotels & Resorts"
+  description="Explore 7 official Andaman hotel offers at Sea Hills in Port Blair & Havelock — free transfers, stay & dining discounts, free nights, and island-hopping deals."
+  canonical={CANONICAL_URL}
+  ogImage="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476441/sea-hills-andaman/offers/2-nights-andaman-stay.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header />
+
+  <!-- Subtle Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
+    <div id="offers-scroll-progress" class="h-full w-0 bg-[#354839] transition-[width] duration-75 ease-out"></div>
+  </div>
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+    <!-- Hero Banner with Forest Dark Background & Curved Sand Divider -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-24 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 85% 20%, rgba(214, 199, 178, 0.5) 0%, transparent 55%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1320px] mx-auto space-y-4 sm:space-y-6">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-[13px] text-[#E7E1D6] flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <span class="text-[#FFFFFF] font-semibold">Offers</span>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+          <div class="space-y-2.5 sm:space-y-3 max-w-2xl">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+              <span class="w-6 sm:w-8 h-[1px] bg-[#D6C7B2]"></span>
+              <span class="text-xs uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#D6C7B2] font-semibold">
+                Exclusive Direct Booking Deals · Port Blair &amp; Havelock
+              </span>
+            </div>
+            <h1 class="font-cormorant text-[2.35rem] sm:text-5xl lg:text-[3.6rem] font-semibold leading-[1.06] sm:leading-[1.05]">
+              Offers at Sea Hills <span class="italic font-normal text-[#E7E1D6]">Hotels &amp; Resorts</span>
+            </h1>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#E7E1D6]/95 leading-relaxed max-w-xl">
+            Enjoy curated stay, dining, celebration, and twin-island offers across Sea Hills Hotel in Sri Vijaya Puram (Port Blair) and Sea Hills Resort in Swaraj Dweep (Havelock Island) — from complimentary airport or ferry transfers to extra-night savings and 10%–15% island-hopping privileges.
+          </p>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="rounded-xl bg-[#141A14]/70 border border-[#C4BAA8]/25 px-4 py-3">
+            <p class="text-[10px] uppercase tracking-[0.18em] text-[#D6C7B2] font-semibold">Official Offers</p>
+            <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] mt-0.5">{OFFICIAL_OFFERS.length} Curated Deals</p>
+          </div>
+          <div class="rounded-xl bg-[#141A14]/70 border border-[#C4BAA8]/25 px-4 py-3">
+            <p class="text-[10px] uppercase tracking-[0.18em] text-[#D6C7B2] font-semibold">Stay Savings</p>
+            <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] mt-0.5">Up to 25% Off &amp; Free Night</p>
+          </div>
+          <div class="rounded-xl bg-[#141A14]/70 border border-[#C4BAA8]/25 px-4 py-3">
+            <p class="text-[10px] uppercase tracking-[0.18em] text-[#D6C7B2] font-semibold">Destinations</p>
+            <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] mt-0.5">Port Blair &amp; Havelock</p>
+          </div>
+          <div class="rounded-xl bg-[#141A14]/70 border border-[#C4BAA8]/25 px-4 py-3">
+            <p class="text-[10px] uppercase tracking-[0.18em] text-[#D6C7B2] font-semibold">Reservations Desk</p>
+            <a href="tel:+919933280806" class="font-cormorant text-2xl font-semibold text-[#FFFFFF] hover:text-[#D6C7B2] transition-colors no-underline block mt-0.5">
+              +91 99332 80806
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curved Wave Bottom Divider -->
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+        <svg viewBox="0 0 1440 64" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Exclusive Limited-Time Offers Spotlight -->
+    <LimitedTimeOffersBanner id="limited-time" showAllOffersLink={false} />
+
+    <!-- Sticky Category Filter Bar -->
+    <section class="sticky top-[64px] sm:top-[76px] z-30 bg-[#E7E1D6]/95 backdrop-blur-md border-b border-[#C4BAA8] py-2.5 sm:py-3.5 px-4 sm:px-8 lg:px-10 shadow-sm">
+      <div class="max-w-[1320px] mx-auto">
+        <div
+          class="flex flex-nowrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible items-center sm:justify-center gap-2 sm:gap-2.5"
+          role="tablist"
+          aria-label="Offer categories"
+        >
+          {filterCategories.map((cat, idx) => (
+            <button
+              type="button"
+              data-offer-filter={cat}
+              class={`offer-filter-btn whitespace-nowrap flex-shrink-0 rounded-full px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.1em] border transition-all duration-200 cursor-pointer shadow-sm ${
+                idx === 0
+                  ? 'bg-[#1E261E] text-[#FFFFFF] border-[#1E261E]'
+                  : 'bg-[#FFFFFF] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- All 7 Official Offers Collection -->
+    <section class="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-16 space-y-8 sm:space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#C4BAA8] pb-4">
+        <div class="space-y-1">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+            Official Sea Hills Privileges
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+            All {OFFICIAL_OFFERS.length} Hotel &amp; Resort Offers
+          </h2>
+        </div>
+        <p id="offers-count-label" class="text-xs sm:text-sm text-[#6D756A] font-medium">
+          Showing {OFFICIAL_OFFERS.length} of {OFFICIAL_OFFERS.length} offers
+        </p>
+      </div>
+
+      <div class="space-y-7 sm:space-y-9">
+        {OFFICIAL_OFFERS.map((offer, idx) => {
+          const isReversed = idx % 2 === 1;
+          const whatsappMsg = encodeURIComponent(
+            `Hello Sea Hills Reservations, I would like to book / enquire about the "${offer.title}" offer (${offer.highlightBenefit}).`
+          );
+          const whatsappHref = `https://wa.me/919933280806?text=${whatsappMsg}`;
+
+          return (
+            <article
+              id={offer.slug}
+              data-offer-card
+              data-categories={offer.categories.join('|')}
+              class="group scroll-mt-32 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:shadow-xl hover:border-[#354839]/60 transition-all duration-300 overflow-hidden"
+            >
+              <div class={`grid grid-cols-1 lg:grid-cols-12 ${isReversed ? 'lg:flex-row-reverse' : ''}`}>
+                <!-- Offer Image -->
+                <div class={`relative lg:col-span-5 overflow-hidden bg-[#141A14] min-h-[240px] sm:min-h-[300px] lg:min-h-[360px] ${isReversed ? 'lg:order-2' : ''}`}>
+                  <img
+                    src={offer.image}
+                    alt={offer.alt}
+                    width="1280"
+                    height="934"
+                    loading={idx < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div class="absolute top-4 left-4 flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#1E261E]/90 text-[#FFFFFF] text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur-sm">
+                      Offer {offer.number}
+                    </span>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[10px] font-semibold uppercase tracking-[0.14em] border border-[#C4BAA8]">
+                      {offer.badge}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Offer Details -->
+                <div class={`lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 ${isReversed ? 'lg:order-1' : ''}`}>
+                  <div class="space-y-4">
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.16em] font-semibold text-[#354839]">
+                      <span>{offer.properties}</span>
+                      <span class="text-[#C4BAA8]">•</span>
+                      <span>Min. Stay: {offer.minStay}</span>
+                    </div>
+
+                    <div class="space-y-2">
+                      <h3 class="font-cormorant text-3xl sm:text-[2.15rem] font-semibold text-[#1E261E] leading-tight">
+                        {offer.title}
+                      </h3>
+                      <div class="inline-flex items-center gap-2 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3.5 py-1.5 text-xs font-semibold text-[#1E261E]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
+                        <span>{offer.highlightBenefit}</span>
+                      </div>
+                    </div>
+
+                    <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+                      {offer.description}
+                    </p>
+
+                    <ul class="space-y-2 pt-1">
+                      {offer.inclusions.map((item) => (
+                        <li class="flex items-start gap-2.5 text-xs sm:text-[13.5px] text-[#333B32]">
+                          <svg class="w-4 h-4 text-[#354839] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <!-- Action CTAs -->
+                  <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-[#D6CFC2]">
+                    {offer.bookingType === 'both' ? (
+                      <>
+                        <a
+                          href={whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] transition-colors no-underline"
+                        >
+                          <span>Enquire &amp; Book Twin-Island Offer</span>
+                          <span>→</span>
+                        </a>
+                        <a
+                          href={BOOKING_PB}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E7E1D6] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                        >
+                          <span>Port Blair Rates</span>
+                          <span>↗</span>
+                        </a>
+                        <a
+                          href={BOOKING_HL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E7E1D6] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                        >
+                          <span>Havelock Rates</span>
+                          <span>↗</span>
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <a
+                          href={BOOKING_PB}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                        >
+                          <span>Book Port Blair</span>
+                          <span>↗</span>
+                        </a>
+                        <a
+                          href={BOOKING_HL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                        >
+                          <span>Book Havelock</span>
+                          <span>↗</span>
+                        </a>
+                        <a
+                          href={whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E7E1D6] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                        >
+                          <span>WhatsApp Enquiry</span>
+                        </a>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- At-a-Glance Offers Comparison Table (AEO / Quick Decision Aid) -->
+    <section class="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-10 pb-12 sm:pb-16">
+      <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 lg:p-10 shadow-sm space-y-5">
+        <div class="space-y-1.5">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+            Quick Comparison Guide
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+            Compare All {OFFICIAL_OFFERS.length} Sea Hills Andaman Deals at a Glance
+          </h2>
+          <p class="text-sm text-[#333B32] max-w-3xl">
+            Compare minimum stay requirements and savings across{' '}
+            <a href="/sri-vijaya-puram-port-blair" class="text-[#354839] font-semibold underline-offset-2 hover:underline">
+              Sea Hills Hotel, Sri Vijaya Puram (Port Blair)
+            </a>{' '}
+            and{' '}
+            <a href="/havelock" class="text-[#354839] font-semibold underline-offset-2 hover:underline">
+              Sea Hills Resort, Swaraj Dweep (Havelock Island)
+            </a>.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto -mx-2 px-2">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b-2 border-[#1E261E] text-[11px] uppercase tracking-[0.16em] text-[#1E261E]">
+                <th class="py-3 pr-4 font-semibold">Offer Name</th>
+                <th class="py-3 px-4 font-semibold">Minimum Stay</th>
+                <th class="py-3 px-4 font-semibold">Key Benefit</th>
+                <th class="py-3 pl-4 font-semibold">Applicable Property</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#D6CFC2] text-xs sm:text-sm text-[#333B32]">
+              {OFFICIAL_OFFERS.map((offer) => (
+                <tr class="hover:bg-[#E7E1D6]/50 transition-colors">
+                  <td class="py-3.5 pr-4 font-semibold text-[#1E261E]">
+                    <a href={`#${offer.slug}`} class="hover:text-[#354839] no-underline text-inherit">
+                      {offer.title}
+                    </a>
+                  </td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">{offer.minStay}</td>
+                  <td class="py-3.5 px-4 font-medium text-[#354839]">{offer.highlightBenefit}</td>
+                  <td class="py-3.5 pl-4">{offer.properties}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions (AEO & GEO) -->
+    <section id="offers-faq" class="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-10 pb-12 sm:pb-16">
+      <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 lg:p-10 shadow-sm space-y-6">
+        <div class="space-y-1.5">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+            Frequently Asked Questions
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+            Sea Hills Andaman Offers — Guest FAQs
+          </h2>
+        </div>
+
+        <div class="divide-y divide-[#D6CFC2]">
+          {OFFER_FAQS.map((faq, idx) => (
+            <details class="group py-4" open={idx === 0}>
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-[#1E261E] hover:text-[#354839] transition-colors">
+                <span>{faq.q}</span>
+                <span class="w-6 h-6 rounded-full border border-[#C4BAA8] flex items-center justify-center text-xs text-[#354839] flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p class="pt-3 pr-8 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Guidance & Reservation Desk -->
+    <section class="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-10 pb-16 sm:pb-20">
+      <div class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] p-7 sm:p-10 lg:p-12 border border-[#C4BAA8]/30 shadow-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-[1px] bg-[#D6C7B2]"></span>
+              <span class="text-[11px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+                How to Redeem Your Offer
+              </span>
+            </div>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] leading-tight">
+              Need Help Combining Port Blair &amp; Havelock Stays?
+            </h2>
+            <p class="text-sm sm:text-[15px] text-[#E7E1D6]/90 leading-relaxed">
+              All offers are subject to room availability and seasonal terms at Sea Hills Hotel, Sri Vijaya Puram (Port Blair) and Sea Hills Resort, Swaraj Dweep (Havelock Island). For twin-island itineraries, private ferry bookings, or custom celebration setups, contact our central reservations desk directly.
+            </p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-[#D6CFC2] pt-1">
+              <span>
+                <strong class="text-[#FFFFFF]">Phone:</strong>{' '}
+                <a href="tel:+919933280806" class="hover:text-[#D6C7B2] no-underline">+91 99332 80806</a>
+                {' · '}
+                <a href="tel:+918072934782" class="hover:text-[#D6C7B2] no-underline">+91 80729 34782</a>
+                {' · '}
+                <a href="tel:+919840183047" class="hover:text-[#D6C7B2] no-underline">+91 98401 83047</a>
+              </span>
+              <span>
+                <strong class="text-[#FFFFFF]">Email:</strong>{' '}
+                <a href="mailto:reservation@seahillshotels.com" class="hover:text-[#D6C7B2] no-underline">
+                  reservation@seahillshotels.com
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <a
+              href="https://wa.me/919933280806?text=Hello%20Sea%20Hills%20Reservations%2C%20I%20would%20like%20help%20choosing%20an%20offer%20for%20my%20Andaman%20stay."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#E7E1D6] text-[#1E261E] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline"
+            >
+              <span>Chat with Reservations on WhatsApp</span>
+              <span>→</span>
+            </a>
+            <a
+              href="/packages"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#354839] text-[#FFFFFF] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline"
+            >
+              <span>Explore Full Holiday Packages</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const progressEl = document.getElementById('offers-scroll-progress');
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-offer-filter]'));
+  const offerCards = Array.from(document.querySelectorAll<HTMLElement>('[data-offer-card]'));
+  const countLabel = document.getElementById('offers-count-label');
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!progressEl) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressEl.style.width = `${pct}%`;
+    },
+    { passive: true }
+  );
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-offer-filter') || 'All Offers';
+
+      filterButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-[#1E261E]', active);
+        b.classList.toggle('text-[#FFFFFF]', active);
+        b.classList.toggle('border-[#1E261E]', active);
+        b.classList.toggle('bg-[#FFFFFF]', !active);
+        b.classList.toggle('text-[#1E261E]', !active);
+        b.classList.toggle('border-[#C4BAA8]', !active);
+      });
+
+      let visibleCount = 0;
+      offerCards.forEach((card) => {
+        const cats = (card.getAttribute('data-categories') || '').split('|');
+        const show = selected === 'All Offers' || cats.includes(selected);
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `Showing ${visibleCount} of ${offerCards.length} offers`;
+      }
+    });
+  });
+</script>

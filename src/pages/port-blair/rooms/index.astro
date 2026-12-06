@@ -2,12 +2,85 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
-import { portBlairRooms, portBlairBookingUrl } from '../../../data/portBlairRooms';
+import {
+  portBlairRooms,
+  portBlairBookingUrl,
+  portBlairRoomsListingFaqs,
+} from '../../../data/portBlairRooms';
+
+const SITE_URL = (Astro.site ? Astro.site.toString() : Astro.url.origin).replace(/\/+$/, '');
+const roomsListingHero = portBlairRooms[0].heroImage;
+
+const roomsListingSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/port-blair/rooms#webpage`,
+      url: `${SITE_URL}/port-blair/rooms`,
+      name: 'Rooms at Sea Hills Hotel Port Blair | Accommodation in Sri Vijaya Puram',
+      description:
+        'Explore 5 room categories at Sea Hills Hotel, Port Blair, including Standard Rooms, Premium Deluxe Rooms, Pool View Suites, Sea View Suites and the VIP Lounge Room.',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: {
+        '@type': 'Hotel',
+        '@id': `${SITE_URL}/sri-vijaya-puram-port-blair#hotel`,
+        name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+        url: `${SITE_URL}/sri-vijaya-puram-port-blair`,
+      },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/port-blair/rooms#roomlist`,
+      name: 'Room Categories at Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+      numberOfItems: portBlairRooms.length,
+      itemListElement: portBlairRooms.map((room, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: `${SITE_URL}/port-blair/rooms/${room.slug}`,
+        name: room.name,
+        item: {
+          '@type': room.schemaType,
+          '@id': `${SITE_URL}/port-blair/rooms/${room.slug}#room`,
+          name: room.name,
+          description: room.shortDescription,
+          url: `${SITE_URL}/port-blair/rooms/${room.slug}`,
+          image: room.heroImage,
+          floorSize:
+            room.floorSizeMin === room.floorSizeMax
+              ? { '@type': 'QuantitativeValue', value: room.floorSizeMin, unitCode: 'FTK' }
+              : {
+                  '@type': 'QuantitativeValue',
+                  minValue: room.floorSizeMin,
+                  maxValue: room.floorSizeMax,
+                  unitCode: 'FTK',
+                },
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/port-blair/rooms#faq`,
+      mainEntity: portBlairRoomsListingFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
 ---
 
 <Layout
-  title="Rooms & Suites in Port Blair | Sea Hills Sri Vijaya Puram"
-  description="Explore all 5 room and suite categories at Sea Hills Hotels, Sri Vijaya Puram (Port Blair): Standard Rooms, Premium Deluxe, Pool View Suite, Sea View Suite & VIP Suite."
+  title="Rooms at Sea Hills Hotel Port Blair | Accommodation in Sri Vijaya Puram"
+  description="Explore 5 room categories at Sea Hills Hotel, Port Blair, including Standard Rooms, Premium Deluxe Rooms, Pool View Suites, Sea View Suites and the VIP Lounge Room."
+  ogImage={roomsListingHero}
+  preloadHeroImage={roomsListingHero}
+  schema={roomsListingSchema}
 >
   <Header />
 
@@ -18,21 +91,21 @@ import { portBlairRooms, portBlairBookingUrl } from '../../../data/portBlairRoom
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
             <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-              <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+              <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
               <span>/</span>
-              <a href="/port-blair" class="hover:text-[#EDE4D8] transition-colors no-underline">Port Blair</a>
+              <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#D6CFC2] transition-colors no-underline">Port Blair</a>
               <span>/</span>
-              <span class="text-[#EDE4D8] font-semibold">Rooms &amp; Suites</span>
+              <span class="text-[#D6CFC2] font-semibold">Rooms &amp; Suites</span>
             </nav>
 
-            <p class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
+            <p class="text-[11px] uppercase tracking-[0.28em] text-[#D6CFC2] font-semibold">
               Accommodations &bull; Sea Hills Sri Vijaya Puram
             </p>
             <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
-              Rooms &amp; Suites in Port Blair
+              Rooms &amp; Suites at Sea Hills Hotel, Port Blair
             </h1>
             <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
-              Thoughtfully crafted island sanctuaries across 5 categories—from 269 sq. ft. Standard Rooms to our expansive 452 sq. ft. VIP Lounge Suite with Bathtub &amp; Sea View.
+              Explore 21 rooms and suites across 5 distinct categories at Sea Hills Hotels, Sri Vijaya Puram (Port Blair)—from 269 sq. ft. Standard Rooms to Pool View Suites, Sea View Suites, and the 452 sq. ft. VIP Lounge Room with a separate lounge and sea-view balcony.
             </p>
           </div>
 
@@ -41,13 +114,13 @@ import { portBlairRooms, portBlairBookingUrl } from '../../../data/portBlairRoom
               href={portBlairBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
             >
               <span>Check Availability</span>
               <span>&rarr;</span>
             </a>
             <a
-              href="/port-blair"
+              href="/sri-vijaya-puram-port-blair"
               class="inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/60 bg-[#FFFFFF]/5 hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>&larr; Port Blair</span>
@@ -89,8 +162,12 @@ import { portBlairRooms, portBlairBookingUrl } from '../../../data/portBlairRoom
               >
                 <img
                   src={room.heroImage}
-                  alt={room.name}
+                  alt={room.heroAlt}
+                  width="900"
+                  height="640"
                   loading={idx === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={idx === 0 ? 'high' : undefined}
+                  decoding={idx === 0 ? 'sync' : 'async'}
                   class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/75 via-[#1E261E]/15 to-transparent"></div>
@@ -179,7 +256,7 @@ import { portBlairRooms, portBlairBookingUrl } from '../../../data/portBlairRoom
                       href={`/port-blair/rooms/${room.slug}`}
                       class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
                     >
-                      <span>View Room Details</span>
+                      <span>View {room.name}</span>
                       <span>&rarr;</span>
                     </a>
                   </div>
@@ -228,9 +305,10 @@ import { portBlairRooms, portBlairBookingUrl } from '../../../data/portBlairRoom
                   <td class="py-4 px-5 text-right">
                     <a
                       href={`/port-blair/rooms/${room.slug}`}
+                      aria-label={`Explore ${room.name}`}
                       class="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#354839] hover:text-[#1E261E] no-underline"
                     >
-                      <span>Explore</span>
+                      <span>Explore {room.name}</span>
                       <span>&rarr;</span>
                     </a>
                   </td>
@@ -238,6 +316,46 @@ import { portBlairRooms, portBlairBookingUrl } from '../../../data/portBlairRoom
               ))}
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Port Blair Rooms FAQ Section (AEO / GEO) -->
+    <section
+      id="pb-rooms-faq"
+      aria-labelledby="pb-rooms-faq-heading"
+      class="py-12 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6] border-t border-[#C4BAA8]"
+    >
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            Accommodation Guide · Sri Vijaya Puram
+          </p>
+          <h2 id="pb-rooms-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+            Port Blair Rooms Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {portBlairRoomsListingFaqs.map((item, idx) => (
+            <details
+              open={idx === 0}
+              class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] px-5 sm:px-6 py-4 shadow-xs transition-colors open:border-[#354839]"
+            >
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.3rem] font-semibold text-[#1E261E] leading-snug">
+                <span>{item.question}</span>
+                <span
+                  aria-hidden="true"
+                  class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-[#D6CFC2] text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                {item.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

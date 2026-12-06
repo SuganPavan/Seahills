@@ -81,7 +81,7 @@ const featuredNearby: UnifiedNearby[] = [
     zone: place.zone,
     distanceOrAccess: place.distanceOrAccess,
     description: place.description,
-    image: resolveNearbyImage(place.slug, place.image ?? 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'),
+    image: resolveNearbyImage(place.slug, place.image ?? 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'),
   })),
 ];
 
@@ -91,7 +91,7 @@ const spotlightCards = [
     title: 'Scuba Diving at Nemo Reef & Johnny’s Gorge',
     meta: 'Havelock · 45–60 Mins · PADI Guided',
     href: '/havelock/activities/scuba-diving',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774719/sea-hills-andaman/images/Activity/scuba_Diving.webp',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774719/sea-hills-andaman/images/Activity/scuba_Diving.webp',
     islandLabel: 'Havelock',
   },
   {
@@ -99,7 +99,7 @@ const spotlightCards = [
     title: 'Radhanagar Beach (Beach No. 7)',
     meta: 'Havelock · ~6 km from Sea Hills',
     href: '/havelock/nearby/radhanagar-beach',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774942/sea-hills-andaman/images/facilities/pool-bright.jpg',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774942/sea-hills-andaman/images/facilities/pool-bright.jpg',
     islandLabel: 'Havelock',
   },
   {
@@ -107,7 +107,7 @@ const spotlightCards = [
     title: 'Cellular Jail & Light & Sound Show',
     meta: 'Port Blair · ~3 km · Historic National Memorial',
     href: '/port-blair/nearby/cellular-jail',
-    image: resolveNearbyImage('cellular-jail', 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'),
+    image: resolveNearbyImage('cellular-jail', 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'),
     islandLabel: 'Port Blair',
   },
   {
@@ -115,7 +115,7 @@ const spotlightCards = [
     title: 'Sea Walking at North Bay & Ross Island',
     meta: 'Port Blair · 20–25 Mins Underwater',
     href: '/port-blair/activities/sea-walking',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774720/sea-hills-andaman/images/Activity/Sea_walking.webp',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774720/sea-hills-andaman/images/Activity/Sea_walking.webp',
     islandLabel: 'Port Blair',
   },
 ];
@@ -139,29 +139,26 @@ const totalFeaturedPortBlair = 8;
       <div
         aria-hidden="true"
         class="absolute inset-0 opacity-20"
-        style="background: radial-gradient(circle at 80% 15%, rgba(165, 138, 97, 0.5) 0%, transparent 55%), radial-gradient(circle at 10% 85%, rgba(165, 138, 97, 0.25) 0%, transparent 50%);"
+        style="background: radial-gradient(circle at 80% 15%, rgba(214, 199, 178, 0.5) 0%, transparent 55%), radial-gradient(circle at 10% 85%, rgba(214, 199, 178, 0.25) 0%, transparent 50%);"
       ></div>
 
       <div class="relative z-10 max-w-[1320px] mx-auto space-y-6">
         <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
           <span>/</span>
-          <span class="text-[#EDE4D8] font-semibold">Experiences Atlas</span>
+          <span class="text-[#D6CFC2] font-semibold">Experiences Atlas</span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div class="lg:col-span-7 space-y-5">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-[1px] bg-[#C4A574]"></span>
-              <span class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
+              <span class="w-8 h-[1px] bg-[#D6C7B2]"></span>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-[#D6CFC2] font-semibold">
                 Andaman Concierge &bull; Havelock &amp; Port Blair
               </span>
             </div>
 
-            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.03]">
-              Two Islands.
-              <span class="block italic font-normal text-[#E7E1D6]">Distinct Andaman Worlds.</span>
-            </h1>
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.03]">Andaman Experiences <span class="block italic font-normal text-[#E7E1D6]">from Sea Hills Port Blair &amp; Havelock</span></h1>
 
             <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed max-w-2xl">
               Explore signature highlights across <strong class="text-[#FFFFFF]">Swaraj Dweep (Havelock Island)</strong> and <strong class="text-[#FFFFFF]">Sri Vijaya Puram (Port Blair)</strong>, compare how the two islands differ, or jump directly to the full island directories.
@@ -171,7 +168,7 @@ const totalFeaturedPortBlair = 8;
             <div class="max-w-lg pt-1">
               <label for="exp-search" class="sr-only">Search featured activities or nearby places</label>
               <div class="relative">
-                <svg class="w-4 h-4 text-[#EDE4D8] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg class="w-4 h-4 text-[#D6CFC2] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
                 </svg>
                 <input
@@ -191,17 +188,17 @@ const totalFeaturedPortBlair = 8;
               data-island-shortcut="havelock"
               class="group relative rounded-2xl overflow-hidden border border-[#D6C7B2]/60/50 bg-[#141A14] p-5 text-left flex items-center gap-4 hover:border-[#FFFFFF] transition-all cursor-pointer shadow-lg"
             >
-              <img
-                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
+              <img width="900" height="600"
+                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
                 alt="Havelock Island Experiences"
                 class="w-20 h-20 rounded-xl object-cover shrink-0 border border-[#D6C7B2]/60/40 group-hover:scale-105 transition-transform duration-300"
               />
               <div class="min-w-0 flex-1">
-                <span class="text-[10px] uppercase tracking-[0.22em] text-[#EDE4D8] font-semibold">Swaraj Dweep</span>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-[#D6CFC2] font-semibold">Swaraj Dweep</span>
                 <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] leading-tight">Havelock Island</p>
                 <p class="text-xs text-[#D6CFC2] mt-0.5">{havelockActivities.length} Activities &bull; {havelockNearbyPlaces.length} Nearby Places</p>
               </div>
-              <span class="text-[#EDE4D8] group-hover:translate-x-1 transition-transform text-lg">&rarr;</span>
+              <span class="text-[#D6CFC2] group-hover:translate-x-1 transition-transform text-lg">&rarr;</span>
             </button>
 
             <button
@@ -209,17 +206,17 @@ const totalFeaturedPortBlair = 8;
               data-island-shortcut="port-blair"
               class="group relative rounded-2xl overflow-hidden border border-[#D6C7B2]/60/50 bg-[#141A14] p-5 text-left flex items-center gap-4 hover:border-[#FFFFFF] transition-all cursor-pointer shadow-lg"
             >
-              <img
-                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png"
+              <img width="900" height="600"
+                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png"
                 alt="Port Blair Experiences"
                 class="w-20 h-20 rounded-xl object-cover shrink-0 border border-[#D6C7B2]/60/40 group-hover:scale-105 transition-transform duration-300"
               />
               <div class="min-w-0 flex-1">
-                <span class="text-[10px] uppercase tracking-[0.22em] text-[#EDE4D8] font-semibold">Sri Vijaya Puram</span>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-[#D6CFC2] font-semibold">Sri Vijaya Puram</span>
                 <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] leading-tight">Port Blair</p>
                 <p class="text-xs text-[#D6CFC2] mt-0.5">{portBlairActivities.length} Activities &bull; {portBlairNearbyPlaces.length} Nearby Places</p>
               </div>
-              <span class="text-[#EDE4D8] group-hover:translate-x-1 transition-transform text-lg">&rarr;</span>
+              <span class="text-[#D6CFC2] group-hover:translate-x-1 transition-transform text-lg">&rarr;</span>
             </button>
           </div>
         </div>
@@ -237,7 +234,7 @@ const totalFeaturedPortBlair = 8;
               Editor’s Picks Across Both Islands
             </p>
             <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
-              Signature Andaman Spotlights
+              Curated Adventures Around Shadipur &amp; Shyam Nagar
             </h2>
           </div>
           <span class="text-xs text-[#333B32]">Click any highlight to open its full guide</span>
@@ -251,7 +248,7 @@ const totalFeaturedPortBlair = 8;
                 idx === 0 || idx === 3 ? 'md:col-span-7 aspect-[16/9] md:aspect-[16/8]' : 'md:col-span-5 aspect-[16/9] md:aspect-auto md:min-h-[240px]'
               }`}
             >
-              <img
+              <img width="900" height="600"
                 src={sp.image}
                 alt={sp.title}
                 loading="lazy"
@@ -292,7 +289,7 @@ const totalFeaturedPortBlair = 8;
               </span>
             </div>
             <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
-              Havelock vs Port Blair: How They Differ
+              Swaraj Dweep vs Sri Vijaya Puram — Choosing Your Base
             </h2>
           </div>
           <p class="text-xs sm:text-sm text-[#333B32] max-w-md">
@@ -314,8 +311,8 @@ const totalFeaturedPortBlair = 8;
             </div>
 
             <div class="lg:col-span-4 p-4 sm:p-5 flex items-center gap-3.5 border-b lg:border-b-0 lg:border-r border-[#FFFFFF]/15">
-              <img
-                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
+              <img loading="lazy" decoding="async" width="900" height="600"
+                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
                 alt="Sea Hills Resort Havelock"
                 class="w-16 h-12 rounded-xl object-cover shrink-0 border border-[#354839]/60"
               />
@@ -323,14 +320,14 @@ const totalFeaturedPortBlair = 8;
                 <span class="text-[10px] uppercase tracking-[0.18em] text-[#354839] font-semibold block">Swaraj Dweep</span>
                 <p class="font-cormorant text-xl font-semibold leading-tight truncate">Havelock Island</p>
               </div>
-              <a href="/havelock" class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0">
+              <a href="/havelock" class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0">
                 Explore &rarr;
               </a>
             </div>
 
             <div class="lg:col-span-5 p-4 sm:p-5 flex items-center gap-3.5">
-              <img
-                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774717/sea-hills-andaman/images/about-port-blair.jpg"
+              <img loading="lazy" decoding="async" width="900" height="600"
+                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774717/sea-hills-andaman/images/about-port-blair.jpg"
                 alt="Sea Hills Hotel Port Blair"
                 class="w-16 h-12 rounded-xl object-cover shrink-0 border border-[#354839]/60"
               />
@@ -338,7 +335,7 @@ const totalFeaturedPortBlair = 8;
                 <span class="text-[10px] uppercase tracking-[0.18em] text-[#354839] font-semibold block">Sri Vijaya Puram</span>
                 <p class="font-cormorant text-xl font-semibold leading-tight truncate">Port Blair</p>
               </div>
-              <a href="/port-blair" class="rounded-full bg-[#FFFFFF]/15 hover:bg-[#354839] text-[#FFFFFF] border border-[#FFFFFF]/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0">
+              <a href="/sri-vijaya-puram-port-blair" class="rounded-full bg-[#FFFFFF]/15 hover:bg-[#354839] text-[#FFFFFF] border border-[#FFFFFF]/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0">
                 Explore &rarr;
               </a>
             </div>
@@ -525,7 +522,7 @@ const totalFeaturedPortBlair = 8;
               class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row no-underline"
             >
               <div class="relative w-full sm:w-48 aspect-[16/10] sm:aspect-auto sm:min-h-[152px] shrink-0 overflow-hidden bg-[#1E261E]">
-                <img
+                <img width="900" height="600"
                   src={act.image}
                   alt={`${act.title} in ${act.islandLabel}`}
                   loading="lazy"
@@ -584,7 +581,7 @@ const totalFeaturedPortBlair = 8;
           <div class="flex flex-wrap gap-2.5">
             <a
               href="/havelock/nearby"
-              class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
+              class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
             >
               View All {havelockNearbyPlaces.length} Havelock Nearby &rarr;
             </a>
@@ -602,8 +599,8 @@ const totalFeaturedPortBlair = 8;
           <!-- Left: Active Nearby Spotlight Stage (6 cols) -->
           {featuredNearby[0] && (
             <div id="nearby-stage-card" class="lg:col-span-6 lg:sticky lg:top-[156px] rounded-3xl overflow-hidden bg-[#141A14] border border-[#354839]/50 shadow-2xl flex flex-col justify-between">
-              <div class="relative aspect-[16/10] overflow-hidden bg-[#0B1726]">
-                <img
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#1E261E]">
+                <img loading="lazy" decoding="async" width="900" height="600"
                   id="nearby-stage-img"
                   src={featuredNearby[0].image}
                   alt={featuredNearby[0].title}
@@ -644,7 +641,7 @@ const totalFeaturedPortBlair = 8;
                   <a
                     id="nearby-stage-link"
                     href={featuredNearby[0].href}
-                    class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shrink-0"
+                    class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shrink-0"
                   >
                     <span>Open Sightseeing Guide</span>
                     <span>&rarr;</span>
@@ -678,7 +675,7 @@ const totalFeaturedPortBlair = 8;
                     : 'bg-[#FFFFFF]/8 text-[#FFFFFF] border-[#FFFFFF]/15 hover:bg-[#FFFFFF]/15 hover:border-[#354839]/60'
                 }`}
               >
-                <img
+                <img loading="lazy" decoding="async" width="900" height="600"
                   src={place.image}
                   alt={place.title}
                   class="w-16 h-14 sm:w-20 sm:h-14 rounded-xl object-cover shrink-0 border border-[#354839]/40"

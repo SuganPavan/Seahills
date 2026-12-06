@@ -1,0 +1,54 @@
+---
+import { HOMEPAGE_FAQS } from '../data/seoSchema';
+---
+
+<section
+  id="faq"
+  aria-labelledby="faq-heading"
+  class="bg-[#E7E1D6] text-[#1E261E] py-12 sm:py-16 px-4 sm:px-8 lg:px-12 border-t border-[#C4BAA8]"
+>
+  <div class="max-w-[1100px] mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+      <div class="flex items-center justify-center gap-3 mb-2">
+        <span class="w-8 h-[1px] bg-[#354839]"></span>
+        <span class="text-[10.5px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+          Essential Travel Information
+        </span>
+        <span class="w-8 h-[1px] bg-[#354839]"></span>
+      </div>
+      <h2
+        id="faq-heading"
+        class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight"
+      >
+        Before You Sail — Sea Hills Andaman Guide
+      </h2>
+      <p class="text-xs sm:text-sm text-[#6D756A] mt-2">
+        Quick answers about Sea Hills Hotels &amp; Resorts across Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands.
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      {HOMEPAGE_FAQS.map((item, idx) => (
+        <details
+          open={idx === 0}
+          class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] open:border-[#354839] shadow-sm transition-colors"
+        >
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#354839] rounded-2xl">
+            <h3 class="font-cormorant text-lg sm:text-xl font-semibold text-[#1E261E] leading-snug text-left">
+              {item.question}
+            </h3>
+            <span
+              aria-hidden="true"
+              class="w-7 h-7 rounded-full bg-[#E7E1D6] group-open:bg-[#1E261E] text-[#1E261E] group-open:text-[#D6CFC2] flex items-center justify-center flex-shrink-0 text-sm font-semibold transition-transform group-open:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-[#333B32] leading-relaxed border-t border-[#E7E1D6]/70">
+            <p class="pt-3">{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

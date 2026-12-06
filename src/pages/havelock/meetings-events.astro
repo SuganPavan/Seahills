@@ -19,28 +19,28 @@ const eventTypes = [
     num: '01',
     title: 'Corporate Retreats & Boardrooms',
     desc: 'Quiet, distraction-free island setting with high-speed Wi-Fi, projector systems, and customizable boardroom or classroom seating.',
-    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775074/sea-hills-andaman/images/Havelock/Common_Area/Swimming_Pool_1.jpg'),
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775074/sea-hills-andaman/images/Havelock/Common_Area/Swimming_Pool_1.jpg'),
     alt: 'Sea Hills Resort Havelock Pavilion & Poolside Retreat',
   },
   {
     num: '02',
     title: 'Destination Weddings & Receptions',
     desc: 'Host intimate island weddings, pre-wedding cocktails, and celebratory dinners paired with 410 sq. ft. guest accommodations.',
-    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775048/sea-hills-andaman/images/Havelock/Common_Area/Bar_1.jpg'),
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775048/sea-hills-andaman/images/Havelock/Common_Area/Bar_1.jpg'),
     alt: 'Evening Courtyard Reception Seating at Sea Hills Havelock',
   },
   {
     num: '03',
     title: 'Conferences & Team Offsites',
     desc: 'Pillarless 1,150 sq. ft. floor plan accommodating up to 70 attendees comfortably, with catering curated by Kramuka Restaurant.',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774942/sea-hills-andaman/images/facilities/events.jpg',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774942/sea-hills-andaman/images/facilities/events.jpg',
     alt: 'Zriya Pillarless Banquet and Conference Hall Setup',
   },
   {
     num: '04',
     title: 'Private Birthdays & Family Gatherings',
     desc: 'Celebrate milestone anniversaries and family get-togethers with custom decor, floral setups, and dedicated hospitality staff.',
-    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775041/sea-hills-andaman/images/Havelock/Candle_Light_Dinner/CLD_3.jpg'),
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775041/sea-hills-andaman/images/Havelock/Candle_Light_Dinner/CLD_3.jpg'),
     alt: 'Private Birthday and Family Celebration Decor at Sea Hills Havelock',
   },
 ];
@@ -50,6 +50,7 @@ const eventTypes = [
   title="Zriya Meetings & Events | Sea Hills Resort Swaraj Dweep (Havelock)"
   description="Host conferences, corporate retreats, and intimate celebrations at Zriya Banquet Hall—1,150 sq. ft. pillarless venue for up to 70 guests at Sea Hills Resort, Havelock Island."
 >
+    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@graph": [{"@type": "Hotel", "@id": "https://www.seahillshotels.com/resort-swaraj-dweep/#hotel", "name": "Sea Hills Resort, Swaraj Dweep (Havelock Island)", "url": "https://www.seahillshotels.com/resort-swaraj-dweep/"}, {"@type": "EventVenue", "name": "Zriya Banquet Hall at Sea Hills Resort, Havelock Island", "description": "1,150 sq. ft. (15 m x 8 m) air-conditioned banquet and conference hall in Swaraj Dweep (Havelock Island).", "containedInPlace": {"@id": "https://www.seahillshotels.com/resort-swaraj-dweep/#hotel"}, "address": {"@type": "PostalAddress", "streetAddress": "Shyam Nagar", "addressLocality": "Swaraj Dweep (Havelock Island)", "addressRegion": "Andaman and Nicobar Islands", "postalCode": "744211", "addressCountry": "IN"}}]})} />
   <Header />
 
   <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
@@ -57,11 +58,11 @@ const eventTypes = [
     <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-16 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
       <div class="max-w-[1320px] mx-auto">
         <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
           <span>/</span>
-          <a href="/havelock" class="hover:text-[#EDE4D8] transition-colors no-underline">Havelock</a>
+          <a href="/havelock" class="hover:text-[#D6CFC2] transition-colors no-underline">Havelock</a>
           <span>/</span>
-          <span class="text-[#EDE4D8] font-semibold">Meetings &amp; Events</span>
+          <span class="text-[#D6CFC2] font-semibold">Meetings &amp; Events</span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -88,7 +89,7 @@ const eventTypes = [
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+                class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
               >
                 <span>Enquire for an Event</span>
                 <span>&rarr;</span>
@@ -104,8 +105,8 @@ const eventTypes = [
 
           <div class="lg:col-span-6">
             <div class="relative rounded-3xl overflow-hidden border-2 border-[#D6C7B2]/60/50 shadow-2xl aspect-[16/10] bg-[#141A14]">
-              <img
-                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774942/sea-hills-andaman/images/facilities/events.jpg"
+              <img width="1000" height="667"
+                src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774942/sea-hills-andaman/images/facilities/events.jpg"
                 alt="Zriya Banquet Hall and Events at Sea Hills Resort Havelock"
                 class="w-full h-full object-cover object-center"
               />
@@ -132,7 +133,7 @@ const eventTypes = [
           {eventTypes.map((ev) => (
             <div class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm flex flex-col">
               <div class="relative aspect-[16/10] overflow-hidden bg-[#1E261E]">
-                <img
+                <img width="1000" height="667"
                   src={ev.image}
                   alt={ev.alt}
                   loading="lazy"
@@ -178,7 +179,7 @@ const eventTypes = [
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               Book Stay &rarr;
             </a>

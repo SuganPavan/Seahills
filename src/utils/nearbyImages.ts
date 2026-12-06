@@ -29,7 +29,7 @@ function getNearbyEntries() {
 
 export function resolveNearbyImage(
   title: string,
-  fallback = 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'
+  fallback = 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'
 ): string {
   const entries = getNearbyEntries();
   if (!entries.length) return cld(fallback);

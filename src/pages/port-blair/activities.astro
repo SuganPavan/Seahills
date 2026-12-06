@@ -31,93 +31,220 @@ const categories = [
 
 const pillars = [
   {
-    title: 'Crystal Clear Waters',
-    sub: 'Dive into vibrant reefs',
+    title: 'Reef & Marine Sites',
+    sub: 'North Bay, Chidiya Tapu & Wandoor',
     icon: 'M3 15c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0M3 19c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0M12 4v6m0 0l-2.5-2.5M12 10l2.5-2.5',
   },
   {
-    title: 'Pristine Beaches',
-    sub: '4 km to Corbyn’s Cove',
+    title: 'Coastal Beach Access',
+    sub: 'Approx. 4 km to Corbyn’s Cove',
     icon: 'M12 3v3m6.36-.64l-2.12 2.12M21 12h-3M6.76 7.48L4.64 5.36M3 12h3m2 8c2-3 6-3 8 0m-9 0h10',
   },
   {
-    title: 'Thrilling Adventures',
-    sub: 'Certified guides & safety gear',
+    title: 'Operator-Led Activities',
+    sub: 'Subject to weather & sea state',
     icon: 'M13 10V3L4 14h7v7l9-11h-7z',
   },
   {
-    title: 'Peaceful Getaway',
-    sub: '24-Hour Travel Desk support',
+    title: 'Hotel Travel Assistance',
+    sub: 'Local sightseeing & ferry guidance',
     icon: 'M12 21s-6-4.35-9-9.5C1.5 8.5 3.5 5 7 5c2 0 3.5 1 5 2.6C13.5 6 15 5 17 5c3.5 0 5.5 3.5 4 6.5-3 5.15-9 9.5-9 9.5z',
   },
 ];
 
-// Asymmetric Bento spans for visual variety across 11 items without over-stretching images
-const bentoSpans = [
-  'lg:col-span-6',
-  'lg:col-span-6',
-  'lg:col-span-4',
-  'lg:col-span-4',
-  'lg:col-span-4',
-  'lg:col-span-4',
-  'lg:col-span-4',
-  'lg:col-span-4',
-  'lg:col-span-4',
-  'lg:col-span-4',
-  'lg:col-span-4',
-];
-
+const SITE_URL = (Astro.site ? Astro.site.toString() : Astro.url.origin).replace(/\/+$/, '');
+const pageUrl = `${SITE_URL}/port-blair/activities`;
 const firstAct = activities[0];
 const whatsappUrl =
-  'https://wa.me/919932088851?text=Hello%20Sea%20Hills%20Port%20Blair%2C%20I%20would%20like%20to%20plan%20activities%20for%20my%20stay.';
+  'https://wa.me/919933280806?text=Hello%20Sea%20Hills%20Hotel%20Port%20Blair%2C%20I%20would%20like%20current%20activity%20rates%20and%20availability%20for%20my%20stay.';
+
+const activityFaqs = [
+  {
+    question: 'What water sports and activities are available in Port Blair?',
+    answer:
+      'Eleven main water sports and coastal activities are available around Sri Vijaya Puram (Port Blair): Scuba Diving, Snorkelling, Sea Walking, Glass Bottom Boat Ride, Semi-Submarine Ride, Jet Skiing, Parasailing, Seakart Ride, Kayaking, Dinner Cruise, and Game Fishing. Availability depends on local operators and sea conditions.',
+  },
+  {
+    question: 'Where can visitors try scuba diving in Port Blair?',
+    answer:
+      'Scuba diving around Port Blair is offered at North Bay Island, Chidiya Tapu, and Wandoor, with both beginner and certified-diver experiences subject to operator schedules, weather, and individual health eligibility.',
+  },
+  {
+    question: 'Can non-swimmers try sea walking?',
+    answer:
+      'Sea walking at North Bay Island uses an underwater helmet and is generally described as suitable for many non-swimmers, though individual age, weight, and medical eligibility must be verified directly with the activity operator.',
+  },
+  {
+    question: 'Where can visitors enjoy snorkelling near Port Blair?',
+    answer:
+      'Snorkelling near Port Blair is available at North Bay Island (reached by boat from Rajiv Gandhi Water Sports Complex) and Jolly Buoy Island (reached from Wandoor Jetty during open seasons with forest permits).',
+  },
+  {
+    question: 'Where is the glass bottom boat ride available?',
+    answer:
+      'Glass bottom boat rides operate at North Bay Island, allowing guests to view coral reefs through a glass-bottom vessel without entering the water, subject to weather and local boat schedules.',
+  },
+  {
+    question: 'Where can visitors try a semi-submarine ride?',
+    answer:
+      'Semi-submarine rides operate at North Bay Island in an air-conditioned underwater viewing cabin. Vessel schedules, ticket charges, and sea visibility vary by operator and weather.',
+  },
+  {
+    question: 'Is jet skiing available at Corbyn’s Cove Beach?',
+    answer:
+      'Yes, jet skiing is available at Corbyn’s Cove Beach (approximately 4 km by road from Sea Hills Hotel Port Blair), subject to weather, sea conditions, and beach operator availability.',
+  },
+  {
+    question: 'Can visitors try parasailing in Port Blair?',
+    answer:
+      'Yes, parasailing operates at Corbyn’s Cove Beach in Port Blair, depending on wind conditions, sea state, and local operator eligibility rules.',
+  },
+  {
+    question: 'Where is the Seakart ride available?',
+    answer:
+      'Seakart rides are available at Corbyn’s Cove Beach in Port Blair, offering a guided self-drive marine experience subject to operator availability, age requirements, and weather.',
+  },
+  {
+    question: 'Where can visitors enjoy kayaking in Port Blair?',
+    answer:
+      'Mangrove kayaking is available at Chidiya Tapu and Sippighat near Port Blair. Guided night bioluminescence tours are also referenced locally, though bioluminescence sightings and night operations depend on tides, moon phase, and operator availability.',
+  },
+  {
+    question: 'Are dinner cruises available in Port Blair?',
+    answer:
+      'Yes, evening dinner cruises operate from Port Blair Harbour (near Phoenix Bay / Junglighat), typically featuring coastal sailing and onboard dining, subject to vessel schedules, menus, and weather.',
+  },
+  {
+    question: 'Can visitors book game fishing trips from Port Blair?',
+    answer:
+      'Guided deep-sea game fishing charters operate off Port Blair, targeting regional species such as tuna and barracuda; charter availability, routes, and catches depend on season, weather, and the charter operator.',
+  },
+  {
+    question: 'Are activity charges included in hotel bookings?',
+    answer:
+      'No. Water sports, boat rides, ferry transfers, and marine park statutory fees are separate from hotel room bookings at Sea Hills Hotel Port Blair unless explicitly listed in a specific holiday package.',
+  },
+  {
+    question: 'Do water sports depend on weather and sea conditions?',
+    answer:
+      'Yes. All water sports, boat transfers, and marine excursions in Port Blair are strictly subject to weather, tides, wind conditions, and local port or forest authority advisories.',
+  },
+  {
+    question: 'How can guests enquire about current activity prices?',
+    answer:
+      'Contact Sea Hills Hotels, Sri Vijaya Puram (Port Blair) for current activity rates and availability by calling or WhatsApping +91 99332 80806, +91 80729 34782, or +91 98401 83047, or emailing reservation@seahillshotels.com.',
+  },
+];
+
+const activitiesSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Water Sports & Activities in Port Blair | Sea Hills Hotels',
+      description:
+        'Discover scuba diving, snorkelling, sea walking, jet skiing, parasailing, kayaking and other water sports in Port Blair with Sea Hills Hotels.',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: {
+        '@type': 'Hotel',
+        '@id': `${SITE_URL}/sri-vijaya-puram-port-blair#hotel`,
+        name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+        url: `${SITE_URL}/sri-vijaya-puram-port-blair`,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Subhash Nagar, Shadipur',
+          addressLocality: 'Sri Vijaya Puram',
+          addressRegion: 'Andaman and Nicobar Islands',
+          postalCode: '744106',
+          addressCountry: 'IN',
+        },
+      },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#activities`,
+      name: 'Water Sports & Activities in Port Blair',
+      numberOfItems: activities.length,
+      itemListElement: activities.map((act, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: `${SITE_URL}/port-blair/activities/${act.slug}`,
+        name: `${act.title} — ${act.location}`,
+        description: act.description,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: activityFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
 ---
 
 <Layout
-  title="Activities in Port Blair | Sea Hills Sri Vijaya Puram"
-  description="Explore 11 curated water sports, reef dives, and coastal cruises in Port Blair (Sri Vijaya Puram)—Scuba Diving, Snorkelling, Sea Walking, Seakart, Parasailing, Kayaking & Dinner Cruise."
+  title="Water Sports & Activities in Port Blair | Sea Hills Hotels"
+  description="Discover scuba diving, snorkelling, sea walking, jet skiing, parasailing, kayaking and other water sports in Port Blair with Sea Hills Hotels."
+  ogImage={firstAct.image}
+  preloadHeroImage={firstAct.image}
+  schema={activitiesSchema}
 >
   <Header />
 
   <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen">
     <!-- Architectural Typographic Header -->
-    <section class="bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-12 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
-      <div class="max-w-[1320px] mx-auto space-y-6">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
-            <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-              <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+    <section class="bg-[#1E261E] text-[#FFFFFF] pt-24 sm:pt-32 pb-8 sm:pb-12 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
+      <div class="max-w-[1320px] mx-auto space-y-5 sm:space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+          <div class="space-y-2.5 sm:space-y-3 max-w-2xl">
+            <nav aria-label="Breadcrumb" class="text-[11px] sm:text-xs text-[#D6CFC2] flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
               <span>/</span>
-              <a href="/port-blair" class="hover:text-[#EDE4D8] transition-colors no-underline">Port Blair</a>
+              <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#D6CFC2] transition-colors no-underline">Port Blair</a>
               <span>/</span>
-              <span class="text-[#EDE4D8] font-semibold">Activities</span>
+              <span class="text-[#D6CFC2] font-semibold">Activities</span>
             </nav>
 
-            <p class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
-              Andaman Adventure Atlas &bull; Sri Vijaya Puram
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.26em] text-[#D6C7B2] sm:text-[#D6CFC2] font-semibold">
+              Sea Hills Hotels · Subhash Nagar, Shadipur, Sri Vijaya Puram (744106)
             </p>
-            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
-              Curated Island Activities
+            <h1 class="font-cormorant text-[2.1rem] sm:text-5xl lg:text-6xl font-semibold leading-[1.06] sm:leading-[1.03]">
+              Water Sports &amp; Activities in Port Blair
             </h1>
-            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
-              Select any experience below to preview its highlights, ideal timing, and access from Sea Hills Port Blair—or explore the full bento gallery.
+            <p class="text-xs sm:text-base text-[#D6CFC2]/95 leading-relaxed">
+              Explore 11 water sports, reef activities, mangrove kayaking, and harbour cruises around Sri Vijaya Puram (Port Blair). Activity availability, schedules, and rates vary by operator and sea conditions—contact Sea Hills Hotel for current details.
             </p>
           </div>
 
           <a
-            href="/port-blair"
-            class="inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/60 bg-[#FFFFFF]/5 hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline self-start lg:self-auto flex-shrink-0"
+            href="/sri-vijaya-puram-port-blair"
+            class="inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/60 bg-[#FFFFFF]/5 hover:bg-[#354839] text-[#FFFFFF] px-4 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline self-start lg:self-auto flex-shrink-0"
           >
             <span>&larr; Back to Port Blair</span>
           </a>
         </div>
 
-        <!-- Category Filter Bar -->
-        <div class="pt-4 border-t border-[#FFFFFF]/15 flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filter Port Blair activities">
+        <!-- Category Filter Bar (Mobile: single-row swipeable pills | Desktop: wrapped row) -->
+        <div
+          class="pt-3 sm:pt-4 border-t border-[#FFFFFF]/15 flex flex-nowrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible items-center gap-2 sm:gap-2.5 pb-1 sm:pb-0"
+          role="tablist"
+          aria-label="Filter Port Blair activities"
+        >
           {categories.map((cat, idx) => (
             <button
               type="button"
               data-act-filter={cat.value}
-              class={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold tracking-[0.06em] border transition-all cursor-pointer ${
+              class={`whitespace-nowrap flex-shrink-0 px-3.5 sm:px-5 py-2 rounded-full text-[11.5px] sm:text-xs font-semibold tracking-[0.05em] sm:tracking-[0.06em] border transition-all cursor-pointer ${
                 idx === 0
                   ? 'bg-[#354839] text-[#FFFFFF] border-[#D6C7B2]/60'
                   : 'bg-[#FFFFFF]/10 text-[#D6CFC2] border-[#FFFFFF]/20 hover:border-[#D6C7B2]/60'
@@ -130,19 +257,22 @@ const whatsappUrl =
       </div>
     </section>
 
-    <!-- Interactive Spotlight Studio (Left Selector List + Right Live Preview) -->
-    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Interactive Spotlight Studio (Mobile: compact swipeable pill bar + live card | Desktop: Left list + Right preview) -->
+    <section class="py-7 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 items-start">
         <!-- Left: Numbered Interactive Selector Menu -->
-        <div class="lg:col-span-5 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 sm:p-5 shadow-sm space-y-2">
-          <div class="px-3 py-2 border-b border-[#C4BAA8] flex items-center justify-between">
-            <span class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+        <div class="lg:col-span-5 rounded-2xl lg:rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-3 sm:p-5 shadow-sm space-y-2">
+          <div class="px-1.5 lg:px-3 py-1.5 lg:py-2 border-b border-[#C4BAA8] flex items-center justify-between">
+            <span class="text-[10.5px] lg:text-[11px] uppercase tracking-[0.2em] lg:tracking-[0.22em] text-[#354839] font-semibold">
               Select an Experience
             </span>
-            <span class="text-[11px] font-medium text-[#6D756A]">Click to preview</span>
+            <span class="text-[10.5px] lg:text-[11px] font-medium text-[#6D756A]">
+              <span class="lg:hidden">Swipe &amp; tap</span>
+              <span class="hidden lg:inline">Click to preview</span>
+            </span>
           </div>
 
-          <div class="space-y-1.5 max-h-[560px] overflow-y-auto pr-1">
+          <div class="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1 lg:pb-0 lg:flex-col lg:gap-0 lg:space-y-1.5 lg:max-h-[560px] lg:overflow-y-auto lg:pr-1">
             {activities.map((act, idx) => (
               <button
                 type="button"
@@ -159,28 +289,28 @@ const whatsappUrl =
                 data-suitability={act.suitability}
                 data-overview={act.overview}
                 data-image={act.image}
-                class={`w-full text-left rounded-2xl px-4 py-3.5 border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                class={`flex-shrink-0 w-auto lg:w-full text-left rounded-full lg:rounded-2xl px-3.5 py-2 lg:px-4 lg:py-3.5 border transition-all flex items-center justify-between gap-2 lg:gap-3 cursor-pointer ${
                   idx === 0
                     ? 'bg-[#1E261E] text-[#FFFFFF] border-[#1E261E] shadow-sm'
                     : 'bg-[#E7E1D6] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839]'
                 }`}
               >
-                <div class="flex items-center gap-3.5 min-w-0">
+                <div class="flex items-center gap-2 lg:gap-3.5 min-w-0">
                   <span
                     data-btn-num
-                    class={`font-mono text-xs font-bold flex-shrink-0 ${
-                      idx === 0 ? 'text-[#354839]' : 'text-[#6D756A]'
+                    class={`font-mono text-[11px] lg:text-xs font-bold flex-shrink-0 ${
+                      idx === 0 ? 'text-[#D6C7B2]' : 'text-[#6D756A]'
                     }`}
                   >
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <div class="min-w-0">
-                    <p class="font-cormorant text-xl font-semibold leading-tight truncate">
+                    <p class="font-cormorant text-base lg:text-xl font-semibold leading-tight whitespace-nowrap lg:truncate">
                       {act.title}
                     </p>
                     <p
                       data-btn-sub
-                      class={`text-[11px] truncate ${
+                      class={`hidden lg:block text-[11px] truncate ${
                         idx === 0 ? 'text-[#D6CFC2]' : 'text-[#6D756A]'
                       }`}
                     >
@@ -188,20 +318,24 @@ const whatsappUrl =
                     </p>
                   </div>
                 </div>
-                <span class="text-xs font-semibold flex-shrink-0">&rarr;</span>
+                <span class="hidden lg:inline text-xs font-semibold flex-shrink-0">&rarr;</span>
               </button>
             ))}
           </div>
         </div>
 
         <!-- Right: Live Spotlight Stage (Framed Photo keeps native sharpness) -->
-        <div class="lg:col-span-7 lg:sticky lg:top-24 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-md">
-          <div class="bg-[#1E261E] p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-            <div class="sm:col-span-6 relative aspect-[4/3] rounded-2xl bg-[#141A14] border border-[#354839]/50 overflow-hidden shadow-lg">
+        <div class="lg:col-span-7 lg:sticky lg:top-24 rounded-[22px] sm:rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-md">
+          <div class="bg-[#1E261E] p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-center">
+            <div class="sm:col-span-6 relative aspect-[16/10] sm:aspect-[4/3] rounded-xl sm:rounded-2xl bg-[#141A14] border border-[#354839]/50 overflow-hidden shadow-lg">
               <img
                 id="spotlight-img"
                 src={firstAct.image}
-                alt={firstAct.title}
+                alt={`${firstAct.title} at ${firstAct.location} — Port Blair, Andaman`}
+                width="640"
+                height="480"
+                fetchpriority="high"
+                decoding="sync"
                 class="w-full h-full object-cover object-center transition-opacity duration-300"
               />
               <span
@@ -212,16 +346,16 @@ const whatsappUrl =
               </span>
             </div>
 
-            <div class="sm:col-span-6 space-y-2 text-[#FFFFFF]">
+            <div class="sm:col-span-6 space-y-1.5 sm:space-y-2 text-[#FFFFFF]">
               <p
                 id="spotlight-tagline"
-                class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold"
+                class="text-[10.5px] sm:text-[11px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold"
               >
                 {firstAct.tagline}
               </p>
               <h2
                 id="spotlight-title"
-                class="font-cormorant text-3xl sm:text-4xl font-semibold leading-tight"
+                class="font-cormorant text-2xl sm:text-4xl font-semibold leading-tight"
               >
                 {firstAct.title}
               </h2>
@@ -234,13 +368,13 @@ const whatsappUrl =
             </div>
           </div>
 
-          <div class="p-6 sm:p-7 space-y-5">
+          <div class="p-4 sm:p-7 space-y-4 sm:space-y-5">
 
-            <p id="spotlight-overview" class="text-sm text-[#333B32] leading-relaxed">
+            <p id="spotlight-overview" class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
               {firstAct.overview}
             </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
               <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
                 <span class="block text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">Duration</span>
                 <span id="spotlight-duration" class="text-xs font-semibold text-[#1E261E]">{firstAct.duration}</span>
@@ -255,14 +389,14 @@ const whatsappUrl =
               </div>
             </div>
 
-            <div class="pt-3 border-t border-[#C4BAA8] flex flex-wrap items-center justify-between gap-4">
-              <span id="spotlight-suitability" class="text-xs text-[#6D756A] font-medium">
+            <div class="pt-3 border-t border-[#C4BAA8] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+              <span id="spotlight-suitability" class="flex-1 min-w-0 text-xs text-[#6D756A] font-medium leading-snug">
                 {firstAct.suitability}
               </span>
               <a
                 id="spotlight-link"
                 href={`/port-blair/activities/${firstAct.slug}`}
-                class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+                class="w-full sm:w-auto shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
               >
                 <span>Explore Full Details</span>
                 <span>&rarr;</span>
@@ -273,20 +407,20 @@ const whatsappUrl =
       </div>
     </section>
 
-    <!-- Asymmetric Luxury Bento Gallery -->
-    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
-      <div class="max-w-[1320px] mx-auto space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <!-- Asymmetric Luxury Bento Gallery (Mobile: Full-bleed editorial cards | Desktop: Horizontal passbook cards) -->
+    <section class="py-9 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto space-y-6 sm:space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            <p class="text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
               Visual Discovery Grid
             </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">
+            <h2 class="font-cormorant text-2xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">
               All 11 Port Blair Adventures
             </h2>
           </div>
           <p class="text-xs sm:text-sm text-[#333B32]">
-            Click any tile to view full timings, inclusions &amp; safety tips.
+            Tap any card to view full details, access &amp; planning tips.
           </p>
         </div>
 
@@ -297,25 +431,28 @@ const whatsappUrl =
               data-bento-card
               data-category={act.category}
               style={`--stagger-delay: ${(idx % 2) * 85}ms;`}
-              class="act-strip-reveal group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 sm:p-5 shadow-sm hover:shadow-xl hover:border-[#354839] transition-all duration-300 flex items-center gap-4 sm:gap-5 no-underline"
+              class="act-strip-reveal group rounded-[22px] sm:rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-0 sm:p-5 overflow-hidden sm:overflow-visible shadow-[0_8px_24px_rgba(30,38,30,0.07)] sm:shadow-sm hover:shadow-xl hover:border-[#354839] transition-all duration-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-0 sm:gap-5 no-underline"
             >
-              <!-- Compact Razor-Sharp Square Thumbnail -->
-              <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-[#D6CFC2] overflow-hidden flex-shrink-0 border border-[#C4BAA8]">
+              <!-- Thumbnail (Mobile: edge-to-edge 16:10 hero | Desktop: 36x36 rounded square) -->
+              <div class="relative w-full aspect-[16/10] sm:aspect-auto sm:w-36 sm:h-36 rounded-none sm:rounded-2xl bg-[#D6CFC2] overflow-hidden flex-shrink-0 border-b sm:border border-[#C4BAA8]">
                 <img
                   src={act.image}
-                  alt={act.title}
+                  alt={`${act.title} at ${act.location} — water sports near Sea Hills Hotel Port Blair`}
+                  width="288"
+                  height="288"
                   loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
-                <span class="absolute top-2 left-2 rounded-full bg-[#1E261E]/90 text-[#354839] text-[10px] font-mono font-bold px-2 py-0.5">
+                <span class="absolute top-2.5 left-2.5 sm:top-2 sm:left-2 rounded-full bg-[#1E261E]/88 backdrop-blur-sm text-[#FFFFFF] sm:text-[#D6CFC2] text-[10px] font-mono font-bold px-2 py-0.5 border border-[#D6C7B2]/40 sm:border-0">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
               </div>
 
               <!-- Editorial Passbook Content -->
-              <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex-1 min-w-0 p-4 sm:p-0 space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-[10px] uppercase tracking-[0.18em] text-[#354839] font-semibold">
+                  <span class="text-[10.5px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#354839] font-semibold">
                     {act.category}
                   </span>
                   <span class="text-[10.5px] font-medium text-[#6D756A] hidden sm:inline">
@@ -323,23 +460,30 @@ const whatsappUrl =
                   </span>
                 </div>
 
-                <h3 class="font-cormorant text-2xl sm:text-[26px] font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors truncate">
+                <h3 class="font-cormorant text-[1.45rem] sm:text-[26px] font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors sm:truncate">
                   {act.title}
                 </h3>
 
-                <p class="text-[11px] font-semibold text-[#1E261E]/75 truncate">
+                <p class="text-[11px] font-semibold text-[#354839] sm:text-[#1E261E]/75 sm:truncate">
                   {act.location}
                 </p>
 
                 <p class="text-xs text-[#333B32] line-clamp-2 leading-relaxed">
                   {act.description}
                 </p>
+
+                <div class="sm:hidden pt-2">
+                  <span class="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1E261E] text-[#FFFFFF] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em]">
+                    <span>Explore {act.title}</span>
+                    <span>&rarr;</span>
+                  </span>
+                </div>
               </div>
 
-              <!-- Circular Arrow CTA -->
+              <!-- Circular Arrow CTA (sm+ only) -->
               <span
                 aria-hidden="true"
-                class="w-10 h-10 rounded-full bg-[#E7E1D6] group-hover:bg-[#1E261E] border border-[#C4BAA8] group-hover:border-[#1E261E] text-[#1E261E] group-hover:text-[#FFFFFF] flex items-center justify-center flex-shrink-0 transition-colors text-sm font-semibold"
+                class="hidden sm:flex w-10 h-10 rounded-full bg-[#E7E1D6] group-hover:bg-[#1E261E] border border-[#C4BAA8] group-hover:border-[#1E261E] text-[#1E261E] group-hover:text-[#FFFFFF] items-center justify-center flex-shrink-0 transition-colors text-sm font-semibold"
               >
                 &rarr;
               </span>
@@ -350,30 +494,30 @@ const whatsappUrl =
     </section>
 
     <!-- Why Experience Port Blair with Us? 4-Pillar Strip -->
-    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6]">
-      <div class="max-w-[1320px] mx-auto rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm px-6 py-9 sm:px-10 sm:py-11">
-        <div class="text-center mb-8">
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+    <section class="py-8 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6]">
+      <div class="max-w-[1320px] mx-auto rounded-[22px] sm:rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm px-4 py-7 sm:px-10 sm:py-11">
+        <div class="text-center mb-6 sm:mb-8">
+          <p class="text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
             Sea Hills Concierge Advantage
           </p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+          <h2 class="font-cormorant text-2xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
             Why Experience Port Blair with Us?
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-[#C4BAA8]">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-0 lg:divide-x lg:divide-[#C4BAA8]">
           {pillars.map((item) => (
-            <div class="flex flex-col items-center text-center px-4 gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] flex items-center justify-center text-[#1E261E]">
-                <svg class="w-6 h-6 text-[#354839]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <div class="flex flex-col items-center text-center px-2 sm:px-4 gap-2.5 sm:gap-3">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] flex items-center justify-center text-[#1E261E]">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#354839]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
                   <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
                 </svg>
               </div>
               <div>
-                <h3 class="font-cormorant text-xl font-semibold text-[#1E261E]">
+                <h3 class="font-cormorant text-lg sm:text-xl font-semibold text-[#1E261E] leading-tight">
                   {item.title}
                 </h3>
-                <p class="text-xs text-[#6D756A] mt-0.5">{item.sub}</p>
+                <p class="text-[11px] sm:text-xs text-[#6D756A] mt-0.5 leading-snug">{item.sub}</p>
               </div>
             </div>
           ))}
@@ -381,35 +525,100 @@ const whatsappUrl =
       </div>
     </section>
 
-    <!-- Bottom CTA Banner -->
-    <section class="relative overflow-hidden bg-[#1E261E] border-t-4 border-[#354839] py-12 sm:py-14 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1160px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-        <div class="space-y-1.5">
+    <!-- Visible AEO FAQ Section -->
+    <section
+      id="pb-activities-faq"
+      aria-labelledby="pb-activities-faq-heading"
+      class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#FFFFFF] border-t border-[#C4BAA8]"
+    >
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
           <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
-            24-Hour Travel Desk &bull; Sea Hills Port Blair
+            Activity Planning Guide · Sri Vijaya Puram
           </p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] italic">
-            Plan Your Andaman Activities Today!
+          <h2 id="pb-activities-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+            Port Blair Water Sports Frequently Asked Questions
           </h2>
-          <p class="text-xs sm:text-sm text-[#D6CFC2]">
-            Our travel desk arranges North Bay boats, Corbyn’s Cove transfers, and certified water-sport slots.
+          <p class="text-xs sm:text-sm text-[#6D756A] mt-1.5">
+            Direct, factual answers on activity locations, weather dependence, separate operator fees, and how to check current availability.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
+        <div class="space-y-3">
+          {activityFaqs.map((item, idx) => (
+            <details
+              open={idx === 0}
+              class="group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] px-5 sm:px-6 py-4 transition-colors open:border-[#354839]"
+            >
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.3rem] font-semibold text-[#1E261E] leading-snug">
+                <span>{item.question}</span>
+                <span
+                  aria-hidden="true"
+                  class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-[#C4BAA8]/70 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                {item.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner & Verified Port Blair Property Contact -->
+    <section class="relative overflow-hidden bg-[#1E261E] border-t-4 border-[#354839] py-12 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1220px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-6 sm:gap-7 text-center xl:text-left">
+        <div class="space-y-2 max-w-2xl mx-auto xl:mx-0">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">
+            Travel Assistance &bull; Sea Hills Hotels, Sri Vijaya Puram
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] italic">
+            Enquire About Current Port Blair Activity Rates
+          </h2>
+          <p class="text-xs sm:text-sm text-[#D6CFC2] leading-relaxed">
+            Contact the hotel for current activity rates, local operator schedules, and sightseeing assistance. Activity charges and marine park fees are separate from room bookings.
+          </p>
+          <p class="text-xs text-[#D6CFC2]/90 pt-0.5">
+            <strong class="text-[#FFFFFF]">Hotel Address:</strong> Sea Hills Hotels, Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106, India
+          </p>
+          <p class="text-xs text-[#D6CFC2]/90">
+            <strong class="text-[#FFFFFF]">Reservation Desk:</strong>{' '}
+            <a href="tel:+919933280806" class="text-[#D6C7B2] hover:underline">+91 99332 80806</a>,{' '}
+            <a href="tel:+918072934782" class="text-[#D6C7B2] hover:underline">+91 80729 34782</a>,{' '}
+            <a href="tel:+919840183047" class="text-[#D6C7B2] hover:underline">+91 98401 83047</a> ·{' '}
+            <a href="mailto:reservation@seahillshotels.com" class="text-[#D6C7B2] hover:underline">reservation@seahillshotels.com</a>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:flex xl:flex-wrap items-stretch xl:items-center justify-center xl:justify-end gap-2.5 sm:gap-3 w-full sm:max-w-2xl sm:mx-auto xl:max-w-none xl:mx-0 xl:w-auto flex-shrink-0">
+          <a
+            href="/port-blair/rooms"
+            class="inline-flex items-center justify-center text-center rounded-full border border-[#C4BAA8]/60 bg-transparent hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-3 xl:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline whitespace-nowrap"
+          >
+            Port Blair Rooms
+          </a>
+          <a
+            href="/port-blair/nearby"
+            class="inline-flex items-center justify-center text-center rounded-full border border-[#C4BAA8]/60 bg-transparent hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-3 xl:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline whitespace-nowrap"
+          >
+            Nearby Places
+          </a>
           <a
             href="/port-blair/packages"
-            class="rounded-full border border-[#C4BAA8]/60 bg-transparent hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            class="inline-flex items-center justify-center text-center rounded-full border border-[#C4BAA8]/60 bg-transparent hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-3 xl:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline whitespace-nowrap"
           >
-            View Packages
+            Port Blair Packages
           </a>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+            class="inline-flex items-center justify-center text-center rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md whitespace-nowrap"
           >
-            Contact Us &rarr;
+            Enquire via WhatsApp &rarr;
           </a>
         </div>
       </div>
@@ -450,7 +659,7 @@ const whatsappUrl =
 
         const num = b.querySelector('[data-btn-num]');
         const sub = b.querySelector('[data-btn-sub]');
-        num?.classList.toggle('text-[#354839]', active);
+        num?.classList.toggle('text-[#D6C7B2]', active);
         num?.classList.toggle('text-[#6D756A]', !active);
         sub?.classList.toggle('text-[#D6CFC2]', active);
         sub?.classList.toggle('text-[#6D756A]', !active);

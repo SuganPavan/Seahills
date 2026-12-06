@@ -1,0 +1,343 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "Journey C: Homepage -> Blogs -> Blog Detail -> Gallery": {
+                "name": "Journey C: Homepage -> Blogs -> Blog Detail -> Gallery",
+                "path": "::Journey C: Homepage -> Blogs -> Blog Detail -> Gallery",
+                "id": "114b2882d958c8188075b32a80f99f88",
+                "groups": {},
+                "checks": {
+                        "Homepage: status is 200": {
+                            "id": "8372b0dea08157d023c88f6ebab2cbc4",
+                            "passes": 28,
+                            "fails": 0,
+                            "name": "Homepage: status is 200",
+                            "path": "::Journey C: Homepage -> Blogs -> Blog Detail -> Gallery::Homepage: status is 200"
+                        },
+                        "Homepage: non-empty HTML": {
+                            "name": "Homepage: non-empty HTML",
+                            "path": "::Journey C: Homepage -> Blogs -> Blog Detail -> Gallery::Homepage: non-empty HTML",
+                            "id": "2d25f8f1cc3fe0177e2a4fb206f27094",
+                            "passes": 28,
+                            "fails": 0
+                        },
+                        "Blogs: status is 200": {
+                            "name": "Blogs: status is 200",
+                            "path": "::Journey C: Homepage -> Blogs -> Blog Detail -> Gallery::Blogs: status is 200",
+                            "id": "1bec919daf58606ed55e6c7566a1a00c",
+                            "passes": 28,
+                            "fails": 0
+                        },
+                        "Blogs: non-empty HTML": {
+                            "name": "Blogs: non-empty HTML",
+                            "path": "::Journey C: Homepage -> Blogs -> Blog Detail -> Gallery::Blogs: non-empty HTML",
+                            "id": "ccfdda46dc858aab3362468d7ce0ead5",
+                            "passes": 28,
+                            "fails": 0
+                        },
+                        "Blog Detail: status is 200": {
+                            "fails": 0,
+                            "name": "Blog Detail: status is 200",
+                            "path": "::Journey C: Homepage -> Blogs -> Blog Detail -> Gallery::Blog Detail: status is 200",
+                            "id": "814c0ede8b7edcb7bc47c5ad5d814a66",
+                            "passes": 28
+                        },
+                        "Blog Detail: non-empty HTML": {
+                            "id": "aa87c0369dc1ce995160683bdf4b46d8",
+                            "passes": 28,
+                            "fails": 0,
+                            "name": "Blog Detail: non-empty HTML",
+                            "path": "::Journey C: Homepage -> Blogs -> Blog Detail -> Gallery::Blog Detail: non-empty HTML"
+                        },
+                        "Gallery: status is 200": {
+                            "id": "6c19b74b08c5e9926516debdf17724c9",
+                            "passes": 28,
+                            "fails": 0,
+                            "name": "Gallery: status is 200",
+                            "path": "::Journey C: Homepage -> Blogs -> Blog Detail -> Gallery::Gallery: status is 200"
+                        },
+                        "Gallery: non-empty HTML": {
+                            "passes": 28,
+                            "fails": 0,
+                            "name": "Gallery: non-empty HTML",
+                            "path": "::Journey C: Homepage -> Blogs -> Blog Detail -> Gallery::Gallery: non-empty HTML",
+                            "id": "8291f2a609e943fab1146b739ece2de6"
+                        }
+                    }
+            },
+            "Journey A: Homepage -> Havelock -> Room Detail -> Offers": {
+                "name": "Journey A: Homepage -> Havelock -> Room Detail -> Offers",
+                "path": "::Journey A: Homepage -> Havelock -> Room Detail -> Offers",
+                "id": "73af84528786dcd037b1f51a99ef0257",
+                "groups": {},
+                "checks": {
+                        "Homepage: status is 200": {
+                            "passes": 27,
+                            "fails": 0,
+                            "name": "Homepage: status is 200",
+                            "path": "::Journey A: Homepage -> Havelock -> Room Detail -> Offers::Homepage: status is 200",
+                            "id": "bf87a479dcc9a9c4b3fcab76ee182d83"
+                        },
+                        "Homepage: non-empty HTML": {
+                            "id": "191f6c7f81e63f0d0d94381e377961d4",
+                            "passes": 27,
+                            "fails": 0,
+                            "name": "Homepage: non-empty HTML",
+                            "path": "::Journey A: Homepage -> Havelock -> Room Detail -> Offers::Homepage: non-empty HTML"
+                        },
+                        "Havelock: status is 200": {
+                            "passes": 27,
+                            "fails": 0,
+                            "name": "Havelock: status is 200",
+                            "path": "::Journey A: Homepage -> Havelock -> Room Detail -> Offers::Havelock: status is 200",
+                            "id": "b09d3eca0736d7980a6aed1f0d6acefc"
+                        },
+                        "Havelock: non-empty HTML": {
+                            "passes": 27,
+                            "fails": 0,
+                            "name": "Havelock: non-empty HTML",
+                            "path": "::Journey A: Homepage -> Havelock -> Room Detail -> Offers::Havelock: non-empty HTML",
+                            "id": "da3f82eabf6bf83ca4bd334ed8fdf2eb"
+                        },
+                        "Havelock Room Detail: status is 200": {
+                            "fails": 0,
+                            "name": "Havelock Room Detail: status is 200",
+                            "path": "::Journey A: Homepage -> Havelock -> Room Detail -> Offers::Havelock Room Detail: status is 200",
+                            "id": "eda294269ef6262625b02c2fca4ad325",
+                            "passes": 27
+                        },
+                        "Havelock Room Detail: non-empty HTML": {
+                            "passes": 27,
+                            "fails": 0,
+                            "name": "Havelock Room Detail: non-empty HTML",
+                            "path": "::Journey A: Homepage -> Havelock -> Room Detail -> Offers::Havelock Room Detail: non-empty HTML",
+                            "id": "d5cb2bc5bdd59cb14defde40f828b28e"
+                        },
+                        "Offers: status is 200": {
+                            "name": "Offers: status is 200",
+                            "path": "::Journey A: Homepage -> Havelock -> Room Detail -> Offers::Offers: status is 200",
+                            "id": "8802a9627ee187cecde0bd137d039bdc",
+                            "passes": 27,
+                            "fails": 0
+                        },
+                        "Offers: non-empty HTML": {
+                            "name": "Offers: non-empty HTML",
+                            "path": "::Journey A: Homepage -> Havelock -> Room Detail -> Offers::Offers: non-empty HTML",
+                            "id": "6f5f7e36b96975346004800e50b22b20",
+                            "passes": 27,
+                            "fails": 0
+                        }
+                    }
+            },
+            "Journey B: Homepage -> Port Blair -> Rooms -> Room Detail": {
+                "groups": {},
+                "checks": {
+                        "Homepage: status is 200": {
+                            "name": "Homepage: status is 200",
+                            "path": "::Journey B: Homepage -> Port Blair -> Rooms -> Room Detail::Homepage: status is 200",
+                            "id": "30e189e630585f8d49849b9ee7598e6d",
+                            "passes": 28,
+                            "fails": 0
+                        },
+                        "Homepage: non-empty HTML": {
+                            "name": "Homepage: non-empty HTML",
+                            "path": "::Journey B: Homepage -> Port Blair -> Rooms -> Room Detail::Homepage: non-empty HTML",
+                            "id": "d383ddd592cd0c4e0d177281776a590f",
+                            "passes": 28,
+                            "fails": 0
+                        },
+                        "Port Blair: status is 200": {
+                            "name": "Port Blair: status is 200",
+                            "path": "::Journey B: Homepage -> Port Blair -> Rooms -> Room Detail::Port Blair: status is 200",
+                            "id": "c5da432dd6dea6c57686ed9612fe5e60",
+                            "passes": 28,
+                            "fails": 0
+                        },
+                        "Port Blair: non-empty HTML": {
+                            "id": "ebd3205f2eb68298b281d1ecddca6dff",
+                            "passes": 28,
+                            "fails": 0,
+                            "name": "Port Blair: non-empty HTML",
+                            "path": "::Journey B: Homepage -> Port Blair -> Rooms -> Room Detail::Port Blair: non-empty HTML"
+                        },
+                        "Rooms: status is 200": {
+                            "fails": 0,
+                            "name": "Rooms: status is 200",
+                            "path": "::Journey B: Homepage -> Port Blair -> Rooms -> Room Detail::Rooms: status is 200",
+                            "id": "7f568f8d6c08a9243384feee4b4986a0",
+                            "passes": 28
+                        },
+                        "Rooms: non-empty HTML": {
+                            "name": "Rooms: non-empty HTML",
+                            "path": "::Journey B: Homepage -> Port Blair -> Rooms -> Room Detail::Rooms: non-empty HTML",
+                            "id": "e6be9950ec33897dc011e7a9412154f7",
+                            "passes": 28,
+                            "fails": 0
+                        },
+                        "Port Blair Room Detail: status is 200": {
+                            "id": "c513c7fa0e97dd9dac484fc218bfc342",
+                            "passes": 28,
+                            "fails": 0,
+                            "name": "Port Blair Room Detail: status is 200",
+                            "path": "::Journey B: Homepage -> Port Blair -> Rooms -> Room Detail::Port Blair Room Detail: status is 200"
+                        },
+                        "Port Blair Room Detail: non-empty HTML": {
+                            "fails": 0,
+                            "name": "Port Blair Room Detail: non-empty HTML",
+                            "path": "::Journey B: Homepage -> Port Blair -> Rooms -> Room Detail::Port Blair Room Detail: non-empty HTML",
+                            "id": "8d95a0564e692f61fb9eaffac3f795c1",
+                            "passes": 28
+                        }
+                    },
+                "name": "Journey B: Homepage -> Port Blair -> Rooms -> Room Detail",
+                "path": "::Journey B: Homepage -> Port Blair -> Rooms -> Room Detail",
+                "id": "13c0817f5d6edab4d2b59fa455c277a4"
+            }
+        },
+        "checks": {}
+    },
+    "metrics": {
+        "http_req_blocked": {
+            "min": 0,
+            "med": 0,
+            "max": 15.3616,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 1.0154509999999999,
+            "avg": 0.07451927710843372
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 100.17908999999997,
+            "p(99)": 122.17829199999998,
+            "avg": 57.54237861445782,
+            "min": 24.832,
+            "med": 50.6486,
+            "max": 227.3189,
+            "p(90)": 87.47596000000001
+        },
+        "iteration_duration": {
+            "med": 3131.0604,
+            "max": 4109.8336,
+            "p(90)": 3769.0382199999995,
+            "p(95)": 3907.2275099999993,
+            "p(99)": 4029.8360399999992,
+            "avg": 3202.7795132530114,
+            "min": 2249.5955
+        },
+        "http_req_receiving": {
+            "p(90)": 64.98862000000001,
+            "p(95)": 75.56557499999998,
+            "p(99)": 94.493115,
+            "avg": 30.1141813253012,
+            "min": 0,
+            "med": 26.42775,
+            "max": 206.7705
+        },
+        "data_received": {
+            "count": 42141955,
+            "rate": 690139.8183299563
+        },
+        "http_req_duration": {
+            "p(95)": 100.17908999999997,
+            "p(99)": 122.17829199999998,
+            "avg": 57.54237861445782,
+            "min": 24.832,
+            "med": 50.6486,
+            "max": 227.3189,
+            "p(90)": 87.47596000000001,
+            "thresholds": {
+                "p(95)<2500": false
+            }
+        },
+        "vus": {
+            "max": 5,
+            "value": 1,
+            "min": 1
+        },
+        "iterations": {
+            "count": 83,
+            "rate": 1.3592536208010846
+        },
+        "http_5xx_responses": {
+            "rate": 0,
+            "count": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_reqs": {
+            "count": 332,
+            "rate": 5.437014483204338
+        },
+        "http_req_sending": {
+            "p(99)": 1.015898,
+            "avg": 0.04593012048192772,
+            "min": 0,
+            "med": 0,
+            "max": 1.9535,
+            "p(90)": 0,
+            "p(95)": 0.4663249999999991
+        },
+        "data_sent": {
+            "count": 46332,
+            "rate": 758.7582983006729
+        },
+        "http_req_failed": {
+            "fails": 332,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_waiting": {
+            "max": 115.729,
+            "p(90)": 53.812470000000054,
+            "p(95)": 69.98232499999999,
+            "p(99)": 87.99009099999999,
+            "avg": 27.38226716867467,
+            "min": 9.0528,
+            "med": 19.7322
+        },
+        "vus_max": {
+            "max": 5,
+            "value": 5,
+            "min": 5
+        },
+        "group_duration": {
+            "med": 3131.0604,
+            "max": 4109.8336,
+            "p(90)": 3769.0382199999995,
+            "p(95)": 3907.2127499999992,
+            "p(99)": 4029.8360399999992,
+            "avg": 3202.524973493975,
+            "min": 2249.4361
+        },
+        "http_req_connecting": {
+            "avg": 0.02828132530120482,
+            "min": 0,
+            "med": 0,
+            "max": 4.9981,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.7915769999999996
+        },
+        "checks": {
+            "passes": 664,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        }
+    }
+}

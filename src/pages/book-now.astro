@@ -1,0 +1,676 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { portBlairRooms } from '../data/portBlairRooms';
+import { havelockRooms } from '../data/havelockRooms';
+
+const SITE_URL = 'https://www.seahillshotels.com';
+const CANONICAL_URL = `${SITE_URL}/book-now`;
+
+const BOOKING_ENDPOINTS = {
+  'port-blair': 'https://letsbook.me/booking/seahillshotelportblair',
+  havelock: 'https://letsbook.me/booking/seahillsresorthavelock',
+};
+
+const PB_IMG =
+  'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774717/sea-hills-andaman/images/about-port-blair.jpg';
+const HL_IMG =
+  'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Sea Hills Hotels & Resorts',
+      url: SITE_URL,
+      telephone: '+91-99332-80806',
+      email: 'reservation@seahillshotels.com',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${CANONICAL_URL}#webpage`,
+      url: CANONICAL_URL,
+      name: 'Book Now | Direct Reservations – Sea Hills Hotels & Resorts',
+      description:
+        'Book directly at Sea Hills Hotel (Port Blair) or Sea Hills Resort (Havelock Island) for live availability, best direct rates, and instant confirmation.',
+      isPartOf: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+};
+---
+
+<Layout
+  title="Book Now | Direct Reservations – Sea Hills Hotels & Resorts"
+  description="Book directly at Sea Hills Hotel (Port Blair) or Sea Hills Resort (Havelock Island) for live availability, best direct rates, and instant confirmation."
+  canonical={CANONICAL_URL}
+  ogImage="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476441/sea-hills-andaman/offers/2-nights-andaman-stay.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+    <!-- Calm, Focused Editorial Header -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-36 pb-24 sm:pb-28 px-4 sm:px-8 lg:px-10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 80% 15%, rgba(214, 199, 178, 0.55) 0%, transparent 55%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1120px] mx-auto text-center space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex items-center justify-center gap-2">
+          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <span class="text-[#FFFFFF] font-semibold">Book Now</span>
+        </nav>
+
+        <h1 class="font-cormorant text-[2.5rem] sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.06]">
+          Book Your <span class="italic font-normal text-[#D6C7B2]">Andaman Stay</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-[#E7E1D6]/90 max-w-xl mx-auto leading-relaxed">
+          Choose your island, dates, and guests below for live direct rates and instant confirmation.
+        </p>
+      </div>
+
+      <!-- Soft Curved Divider -->
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+        <svg viewBox="0 0 1440 64" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Floating White Booking Card (Clean, Single-Focus, User-Friendly) -->
+    <section class="max-w-[1120px] mx-auto px-4 sm:px-8 -mt-14 sm:-mt-16 relative z-30 pb-16 space-y-14">
+      <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-[0_24px_60px_-20px_rgba(20,26,20,0.22)] p-5 sm:p-8 lg:p-9 space-y-6">
+        <!-- Simple Pill Property Toggle -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#E7E1D6]">
+          <div
+            class="inline-grid grid-cols-2 rounded-full bg-[#E7E1D6] p-1 border border-[#C4BAA8] w-full sm:w-auto"
+            role="tablist"
+            aria-label="Choose Property"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tab-port-blair"
+              data-property-tab="port-blair"
+              aria-selected="true"
+              class="prop-pill rounded-full px-5 py-2.5 text-xs font-semibold tracking-[0.06em] transition-all cursor-pointer bg-[#1E261E] text-[#FFFFFF] shadow-sm whitespace-nowrap"
+            >
+              Port Blair Hotel
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-havelock"
+              data-property-tab="havelock"
+              aria-selected="false"
+              class="prop-pill rounded-full px-5 py-2.5 text-xs font-semibold tracking-[0.06em] transition-all cursor-pointer text-[#1E261E] hover:text-[#354839] whitespace-nowrap"
+            >
+              Havelock Resort
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-2.5 text-xs text-[#6D756A]">
+            <span id="bn-selected-location" class="font-medium text-[#1E261E]">
+              Sri Vijaya Puram · 3.9 km from Airport
+            </span>
+            <span
+              id="bn-nights-badge"
+              class="inline-flex items-center rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-[11px] font-bold text-[#354839] shrink-0"
+            >
+              1 Night
+            </span>
+          </div>
+        </div>
+
+        <!-- Clean Booking Controls Row -->
+        <form id="direct-booking-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch">
+            <!-- Check-In -->
+            <label class="lg:col-span-3 flex flex-col justify-center rounded-2xl bg-[#E7E1D6]/45 hover:bg-[#E7E1D6]/75 border border-[#C4BAA8] focus-within:border-[#354839] focus-within:bg-[#FFFFFF] px-4 py-3 transition-colors cursor-pointer">
+              <span class="text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">
+                Check-In
+              </span>
+              <input
+                id="bn-checkin"
+                type="date"
+                required
+                class="mt-1 w-full bg-transparent text-sm sm:text-[15px] font-semibold text-[#1E261E] focus:outline-none cursor-pointer"
+              />
+            </label>
+
+            <!-- Check-Out -->
+            <label class="lg:col-span-3 flex flex-col justify-center rounded-2xl bg-[#E7E1D6]/45 hover:bg-[#E7E1D6]/75 border border-[#C4BAA8] focus-within:border-[#354839] focus-within:bg-[#FFFFFF] px-4 py-3 transition-colors cursor-pointer">
+              <span class="text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">
+                Check-Out
+              </span>
+              <input
+                id="bn-checkout"
+                type="date"
+                required
+                class="mt-1 w-full bg-transparent text-sm sm:text-[15px] font-semibold text-[#1E261E] focus:outline-none cursor-pointer"
+              />
+            </label>
+
+            <!-- Adults Stepper -->
+            <div class="lg:col-span-2 rounded-2xl bg-[#E7E1D6]/45 border border-[#C4BAA8] px-4 py-3 flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">
+                  Adults
+                </span>
+                <span id="bn-adults-display" class="text-sm sm:text-[15px] font-semibold text-[#1E261E] mt-0.5 block">
+                  2
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-step="adults"
+                  data-delta="-1"
+                  aria-label="Decrease adults"
+                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  data-step="adults"
+                  data-delta="1"
+                  aria-label="Increase adults"
+                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Children Stepper -->
+            <div class="lg:col-span-2 rounded-2xl bg-[#E7E1D6]/45 border border-[#C4BAA8] px-4 py-3 flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">
+                  Children
+                </span>
+                <span id="bn-children-display" class="text-sm sm:text-[15px] font-semibold text-[#1E261E] mt-0.5 block">
+                  0
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-step="children"
+                  data-delta="-1"
+                  aria-label="Decrease children"
+                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  data-step="children"
+                  data-delta="1"
+                  aria-label="Increase children"
+                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Primary CTA -->
+            <div class="sm:col-span-2 lg:col-span-2 flex">
+              <button
+                type="submit"
+                class="w-full min-h-[56px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 text-xs font-bold uppercase tracking-[0.14em] shadow-md transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Check Rates</span>
+                <span>↗</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiet Trust & WhatsApp Strip -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 text-xs text-[#6D756A]">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span class="inline-flex items-center gap-1.5 text-[#333B32]">
+                <span class="text-[#354839] font-bold">✓</span> Best Direct Rate
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[#333B32]">
+                <span class="text-[#354839] font-bold">✓</span> Instant Confirmation
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[#333B32]">
+                <span class="text-[#354839] font-bold">✓</span> 25% OFF Rooms · 10% OFF Ferries
+              </span>
+            </div>
+
+            <a
+              id="bn-whatsapp-btn"
+              href="https://wa.me/919933280806"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-semibold text-[#1E261E] hover:text-[#354839] underline underline-offset-4 shrink-0"
+            >
+              <span>Prefer WhatsApp Booking? Chat Now →</span>
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Two Islands Quick Book Cards -->
+      <div class="space-y-5">
+        <div class="text-center space-y-1.5">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+            Two Andaman Properties
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+            Direct Booking by Island
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Port Blair Card -->
+          <article class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+            <div class="relative aspect-[16/9] bg-[#141A14] overflow-hidden">
+              <img
+                src={PB_IMG}
+                alt="Sea Hills Hotel, Sri Vijaya Puram (Port Blair)"
+                width="1000"
+                height="563"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#141A14]/80 via-transparent to-transparent"></div>
+              <span class="absolute bottom-3.5 left-5 text-[11px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold">
+                Sri Vijaya Puram (Port Blair)
+              </span>
+            </div>
+            <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-5">
+              <div class="space-y-2">
+                <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+                  Sea Hills Hotel, Port Blair
+                </h3>
+                <p class="text-sm text-[#333B32] leading-relaxed">
+                  21 Rooms &amp; Suites · Cleopatra Restaurant &amp; Anubis Rooftop Bar · 3.9 km from Veer Savarkar Airport &amp; 3.2 km from Phoenix Bay Jetty.
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#E7E1D6]">
+                <button
+                  type="button"
+                  data-book-room="port-blair"
+                  class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer min-h-[42px]"
+                >
+                  <span>Book Port Blair</span>
+                  <span>↗</span>
+                </button>
+                <a
+                  href="/sri-vijaya-puram-port-blair"
+                  class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] no-underline"
+                >
+                  View Hotel →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Havelock Card -->
+          <article class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+            <div class="relative aspect-[16/9] bg-[#141A14] overflow-hidden">
+              <img
+                src={HL_IMG}
+                alt="Sea Hills Resort, Swaraj Dweep (Havelock Island)"
+                width="1000"
+                height="563"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#141A14]/80 via-transparent to-transparent"></div>
+              <span class="absolute bottom-3.5 left-5 text-[11px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold">
+                Swaraj Dweep (Havelock Island)
+              </span>
+            </div>
+            <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-5">
+              <div class="space-y-2">
+                <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+                  Sea Hills Resort, Havelock
+                </h3>
+                <p class="text-sm text-[#333B32] leading-relaxed">
+                  40 Spacious 410 sq. ft. Rooms (15 with Private Bathtub) · Swimming Pool, Kramuka Restaurant &amp; Zriya Hall · 6 km to Radhanagar Beach.
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#E7E1D6]">
+                <button
+                  type="button"
+                  data-book-room="havelock"
+                  class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer min-h-[42px]"
+                >
+                  <span>Book Havelock</span>
+                  <span>↗</span>
+                </button>
+                <a
+                  href="/havelock"
+                  class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] no-underline"
+                >
+                  View Resort →
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Clean Room Preview Grid (Switches automatically with selected island) -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#C4BAA8] pb-3.5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+              Room Categories
+            </p>
+            <h2 id="bn-rooms-heading" class="font-cormorant text-3xl font-semibold text-[#1E261E]">
+              Rooms at Sea Hills Hotel, Port Blair
+            </h2>
+          </div>
+          <a
+            id="bn-property-link"
+            href="/port-blair/rooms"
+            class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] no-underline"
+          >
+            Compare All Rooms →
+          </a>
+        </div>
+
+        <!-- Port Blair Rooms -->
+        <div id="rooms-grid-port-blair" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {portBlairRooms.map((room) => (
+            <article class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+              <div class="aspect-[16/10] bg-[#141A14] overflow-hidden relative">
+                <img
+                  src={room.heroImage}
+                  alt={room.name}
+                  width="900"
+                  height="560"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/85 text-[#D6C7B2] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]">
+                  {room.area}
+                </span>
+              </div>
+              <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+                <div class="space-y-1">
+                  <p class="text-[11px] uppercase tracking-[0.14em] text-[#6D756A] font-medium">
+                    {room.view}
+                  </p>
+                  <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-snug">
+                    {room.name}
+                  </h3>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-[#E7E1D6]">
+                  <button
+                    type="button"
+                    data-book-room="port-blair"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] transition-colors cursor-pointer py-1"
+                  >
+                    <span>Check Live Rates</span>
+                    <span>↗</span>
+                  </button>
+                  <a
+                    href={`/port-blair/rooms/${room.slug}`}
+                    class="text-xs text-[#6D756A] hover:text-[#1E261E] no-underline py-1"
+                  >
+                    Details
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Havelock Rooms -->
+        <div id="rooms-grid-havelock" class="hidden grid-cols-1 md:grid-cols-2 gap-6">
+          {havelockRooms.map((room) => (
+            <article class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+              <div class="aspect-[16/10] bg-[#141A14] overflow-hidden relative">
+                <img
+                  src={room.heroImage}
+                  alt={room.name}
+                  width="900"
+                  height="560"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/85 text-[#D6C7B2] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]">
+                  {room.area} · {room.roomCount} Rooms
+                </span>
+              </div>
+              <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+                <div class="space-y-1">
+                  <p class="text-[11px] uppercase tracking-[0.14em] text-[#6D756A] font-medium">
+                    {room.view}
+                  </p>
+                  <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] leading-snug">
+                    {room.name}
+                  </h3>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-[#E7E1D6]">
+                  <button
+                    type="button"
+                    data-book-room="havelock"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] transition-colors cursor-pointer py-1"
+                  >
+                    <span>Check Live Rates</span>
+                    <span>↗</span>
+                  </button>
+                  <a
+                    href={`/havelock/rooms/${room.slug}`}
+                    class="text-xs text-[#6D756A] hover:text-[#1E261E] no-underline py-1"
+                  >
+                    Details
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Simple Concierge Help Banner -->
+      <div class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] p-7 sm:p-9 border border-[#C4BAA8]/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-xl">
+          <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+            Need Personal Assistance?
+          </p>
+          <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold">
+            Planning Both Port Blair &amp; Havelock Together?
+          </h2>
+          <p class="text-sm text-[#E7E1D6]/85 leading-relaxed">
+            Our central desk arranges combined stays, Makruzz / Nautika / Green Ocean ferries, and seasonal offers.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="tel:+919933280806"
+            class="inline-flex items-center justify-center rounded-full bg-[#D6C7B2] hover:bg-[#FFFFFF] text-[#1E261E] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] transition-colors no-underline whitespace-nowrap"
+          >
+            Call +91 99332 80806
+          </a>
+          <a
+            href="/offers"
+            class="inline-flex items-center justify-center rounded-full border border-[#C4BAA8]/55 hover:bg-[#354839] text-[#FFFFFF] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline whitespace-nowrap"
+          >
+            View Offers →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script define:vars={{ BOOKING_ENDPOINTS }}>
+  const initCleanBookNow = () => {
+    const tabs = Array.from(document.querySelectorAll('[data-property-tab]'));
+    const checkinEl = document.getElementById('bn-checkin');
+    const checkoutEl = document.getElementById('bn-checkout');
+    const adultsDisplay = document.getElementById('bn-adults-display');
+    const childrenDisplay = document.getElementById('bn-children-display');
+    const nightsBadge = document.getElementById('bn-nights-badge');
+    const locLabel = document.getElementById('bn-selected-location');
+    const whatsappBtn = document.getElementById('bn-whatsapp-btn');
+    const form = document.getElementById('direct-booking-form');
+    const pbGrid = document.getElementById('rooms-grid-port-blair');
+    const hlGrid = document.getElementById('rooms-grid-havelock');
+    const roomsHeading = document.getElementById('bn-rooms-heading');
+    const propertyLink = document.getElementById('bn-property-link');
+
+    if (!checkinEl || !checkoutEl) return;
+
+    const fmtDate = (d) => {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    };
+
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    const dayAfter = new Date(today);
+    dayAfter.setDate(today.getDate() + 2);
+
+    const params = new URLSearchParams(window.location.search);
+    let activeProperty = params.get('property') === 'havelock' ? 'havelock' : 'port-blair';
+    let adults = Math.min(6, Math.max(1, parseInt(params.get('adults') || '2', 10) || 2));
+    let children = Math.min(4, Math.max(0, parseInt(params.get('children') || '0', 10) || 0));
+
+    checkinEl.min = fmtDate(today);
+    checkinEl.value = params.get('checkin') || fmtDate(tomorrow);
+
+    const minCheckout = new Date(checkinEl.value + 'T00:00:00');
+    minCheckout.setDate(minCheckout.getDate() + 1);
+    checkoutEl.min = fmtDate(minCheckout);
+    checkoutEl.value = params.get('checkout') || fmtDate(dayAfter);
+
+    const buildLetsBookUrl = (propKey) => {
+      const base = BOOKING_ENDPOINTS[propKey] || BOOKING_ENDPOINTS['port-blair'];
+      const q = new URLSearchParams({
+        checkin: checkinEl.value,
+        checkout: checkoutEl.value,
+        adults: String(adults),
+        children: String(children),
+      });
+      return `${base}?${q.toString()}`;
+    };
+
+    const updateUI = () => {
+      const inDate = new Date(checkinEl.value + 'T00:00:00');
+      let outDate = new Date(checkoutEl.value + 'T00:00:00');
+      if (isNaN(outDate.getTime()) || outDate <= inDate) {
+        outDate = new Date(inDate);
+        outDate.setDate(inDate.getDate() + 1);
+        checkoutEl.value = fmtDate(outDate);
+      }
+      const nextMin = new Date(inDate);
+      nextMin.setDate(inDate.getDate() + 1);
+      checkoutEl.min = fmtDate(nextMin);
+
+      const nights = Math.max(1, Math.round((outDate - inDate) / (1000 * 60 * 60 * 24)));
+      const nightLabel = `${nights} ${nights === 1 ? 'Night' : 'Nights'}`;
+
+      if (nightsBadge) nightsBadge.textContent = nightLabel;
+      if (adultsDisplay) adultsDisplay.textContent = String(adults);
+      if (childrenDisplay) childrenDisplay.textContent = String(children);
+
+      const isHL = activeProperty === 'havelock';
+      const propLabel = isHL ? 'Sea Hills Resort, Havelock' : 'Sea Hills Hotel, Port Blair';
+
+      if (locLabel) {
+        locLabel.textContent = isHL
+          ? 'Swaraj Dweep · 6 km to Radhanagar Beach'
+          : 'Sri Vijaya Puram · 3.9 km from Airport';
+      }
+
+      if (whatsappBtn) {
+        const msg = `Hello Sea Hills Reservations, I would like to book ${propLabel} from ${checkinEl.value} to ${checkoutEl.value} (${nightLabel}) for ${adults} adults and ${children} children.`;
+        whatsappBtn.href = `https://wa.me/919933280806?text=${encodeURIComponent(msg)}`;
+      }
+
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute('data-property-tab') === activeProperty;
+        tab.setAttribute('aria-selected', String(active));
+        tab.classList.toggle('bg-[#1E261E]', active);
+        tab.classList.toggle('text-[#FFFFFF]', active);
+        tab.classList.toggle('shadow-sm', active);
+        tab.classList.toggle('text-[#1E261E]', !active);
+      });
+
+      if (pbGrid && hlGrid) {
+        pbGrid.classList.toggle('hidden', isHL);
+        pbGrid.classList.toggle('grid', !isHL);
+        hlGrid.classList.toggle('hidden', !isHL);
+        hlGrid.classList.toggle('grid', isHL);
+      }
+
+      if (roomsHeading) {
+        roomsHeading.textContent = isHL
+          ? 'Rooms at Sea Hills Resort, Havelock'
+          : 'Rooms at Sea Hills Hotel, Port Blair';
+      }
+      if (propertyLink) {
+        propertyLink.href = isHL ? '/havelock#hl-rooms' : '/port-blair/rooms';
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeProperty = tab.getAttribute('data-property-tab') || 'port-blair';
+        updateUI();
+      });
+    });
+
+    document.querySelectorAll('[data-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const field = btn.getAttribute('data-step');
+        const delta = parseInt(btn.getAttribute('data-delta') || '0', 10);
+        if (field === 'adults') {
+          adults = Math.min(6, Math.max(1, adults + delta));
+        } else if (field === 'children') {
+          children = Math.min(4, Math.max(0, children + delta));
+        }
+        updateUI();
+      });
+    });
+
+    [checkinEl, checkoutEl].forEach((el) => el.addEventListener('change', updateUI));
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.open(buildLetsBookUrl(activeProperty), '_blank', 'noopener,noreferrer');
+    });
+
+    document.querySelectorAll('[data-book-room]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const propKey = btn.getAttribute('data-book-room') || activeProperty;
+        window.open(buildLetsBookUrl(propKey), '_blank', 'noopener,noreferrer');
+      });
+    });
+
+    updateUI();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCleanBookNow, { once: true });
+  } else {
+    initCleanBookNow();
+  }
+</script>

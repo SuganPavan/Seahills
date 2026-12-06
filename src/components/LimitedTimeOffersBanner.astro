@@ -1,0 +1,168 @@
+---
+interface Props {
+  id?: string;
+  showAllOffersLink?: boolean;
+}
+
+const { id = 'limited-time-offers', showAllOffersLink = true } = Astro.props;
+
+const whatsappBase = 'https://wa.me/919933280806?text=';
+
+const roomOfferHref = `${whatsappBase}${encodeURIComponent(
+  'Hello Sea Hills Reservations, I would like to claim the Limited-Time 25% OFF on Rooms offer for Port Blair / Havelock.'
+)}`;
+const scubaOfferHref = `${whatsappBase}${encodeURIComponent(
+  'Hello Sea Hills Reservations, I would like to claim the Limited-Time 25% OFF on Scuba Diving offer in Havelock Island.'
+)}`;
+const ferryOfferHref = `${whatsappBase}${encodeURIComponent(
+  'Hello Sea Hills Reservations, I would like to claim the Limited-Time 10% OFF on Makruzz / Nautika / Green Ocean Ferry Bookings (Port Blair – Havelock – Neil – Port Blair).'
+)}`;
+---
+
+<section
+  id={id}
+  class="scroll-mt-32 bg-[#E7E1D6] text-[#1E261E] py-12 sm:py-16 px-4 sm:px-8 lg:px-10 border-b border-[#C4BAA8]"
+>
+  <div class="max-w-[1320px] mx-auto space-y-7 sm:space-y-9">
+    <!-- Quiet Luxury Editorial Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-[1px] bg-[#354839]"></span>
+          <span class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+            Seasonal Privileges · Limited Time Only
+          </span>
+        </div>
+        <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#1E261E] leading-tight">
+          Exclusive Sea Hills Offers <span class="italic font-normal text-[#354839]">— Direct Booking Privileges</span>
+        </h2>
+      </div>
+
+      {showAllOffersLink && (
+        <a
+          href="/offers"
+          class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#1E261E] hover:text-[#354839] transition-colors no-underline self-start lg:self-end"
+        >
+          <span>Explore All Offers</span>
+          <span>→</span>
+        </a>
+      )}
+    </div>
+
+    <!-- Six Senses / Oberoi Asymmetric Photo Bento Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+      <!-- Flagship Left Card (7 Cols): 25% OFF on Rooms -->
+      <article class="group lg:col-span-7 relative rounded-3xl overflow-hidden bg-[#141A14] border border-[#C4BAA8] min-h-[380px] sm:min-h-[450px] flex flex-col justify-end shadow-md">
+        <img
+          src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476441/sea-hills-andaman/offers/2-nights-andaman-stay.jpg"
+          alt="25% OFF on Rooms at Sea Hills Port Blair & Havelock Properties"
+          width="1280"
+          height="934"
+          loading="eager"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        <div
+          class="absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(20, 26, 20, 0.25) 0%, rgba(20, 26, 20, 0.72) 50%, rgba(20, 26, 20, 0.96) 100%);"
+        ></div>
+
+        <div class="relative z-10 p-6 sm:p-9 space-y-3.5 text-[#FFFFFF]">
+          <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+            Port Blair &amp; Havelock Properties
+          </p>
+          <h3 class="font-cormorant text-4xl sm:text-5xl font-semibold leading-[1.04]">
+            25% OFF <span class="italic font-normal text-[#E7E1D6]">on Rooms</span>
+          </h3>
+          <p class="text-sm text-[#E7E1D6]/90 max-w-lg leading-relaxed">
+            Reserve your direct stay at Sea Hills Hotel (Sri Vijaya Puram) or Sea Hills Resort (Swaraj Dweep) and enjoy an exclusive 25% seasonal privilege on room tariffs.
+          </p>
+          <div class="pt-2">
+            <a
+              href={roomOfferHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#FFFFFF] text-[#1E261E] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors no-underline"
+            >
+              <span>Reserve Privilege</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Right Stacked Companion Cards (5 Cols) -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 sm:gap-6">
+        <!-- Top Right Card: 25% OFF on Scuba Diving -->
+        <article class="group relative rounded-3xl overflow-hidden bg-[#141A14] border border-[#C4BAA8] min-h-[215px] flex flex-col justify-end shadow-md">
+          <img
+            src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1796476513/sea-hills-andaman/packages/scuba-reefs-baratang.jpg"
+            alt="25% OFF on Scuba Diving in Havelock Island"
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-0"
+            style="background: linear-gradient(180deg, rgba(20, 26, 20, 0.15) 0%, rgba(20, 26, 20, 0.88) 100%);"
+          ></div>
+
+          <div class="relative z-10 p-6 space-y-2 text-[#FFFFFF]">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+              Havelock Island
+            </p>
+            <h3 class="font-cormorant text-3xl font-semibold leading-tight">
+              25% OFF <span class="italic font-normal text-[#E7E1D6]">on Scuba Diving</span>
+            </h3>
+            <a
+              href={scubaOfferHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D6C7B2] hover:text-[#FFFFFF] transition-colors no-underline pt-1"
+            >
+              <span>Claim Scuba Privilege</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Bottom Right Card: 10% OFF Ferries -->
+        <article class="group relative rounded-3xl overflow-hidden bg-[#141A14] border border-[#C4BAA8] min-h-[215px] flex flex-col justify-end shadow-md">
+          <img
+            src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476494/sea-hills-andaman/offers/save-on-island-hopping.jpg"
+            alt="10% OFF on Makruzz, Nautika and Green Ocean Ferry Bookings"
+            width="1280"
+            height="934"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-0"
+            style="background: linear-gradient(180deg, rgba(20, 26, 20, 0.15) 0%, rgba(20, 26, 20, 0.9) 100%);"
+          ></div>
+
+          <div class="relative z-10 p-6 space-y-2 text-[#FFFFFF]">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+              Port Blair – Havelock – Neil – Port Blair
+            </p>
+            <h3 class="font-cormorant text-[1.65rem] font-semibold leading-snug">
+              10% OFF <span class="italic font-normal text-[#E7E1D6]">Makruzz / Nautika / Green Ocean Ferries</span>
+            </h3>
+            <a
+              href={ferryOfferHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D6C7B2] hover:text-[#FFFFFF] transition-colors no-underline pt-1"
+            >
+              <span>Claim Ferry Privilege</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

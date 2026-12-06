@@ -8,13 +8,18 @@ import DiningAndBar from '../components/DiningAndBar.astro';
 import PackagesShowcase from '../components/PackagesShowcase.astro';
 import GalleryShowcase from '../components/GalleryShowcase.astro';
 import ReviewsShowcase from '../components/ReviewsShowcase.astro';
+import FaqSection from '../components/FaqSection.astro';
 import BookingSection from '../components/BookingSection.astro';
 import Footer from '../components/Footer.astro';
+import OfferScrollCard from '../components/OfferScrollCard.astro';
+import { HOMEPAGE_SCHEMA } from '../data/seoSchema';
 ---
 
 <Layout
-  title="Sea Hills Hotels & Resorts | Andaman & Nicobar Islands"
-  description="Experience the breathtaking beauty of turquoise waters, pristine beaches, tropical islands and unforgettable adventures in the Andaman Islands."
+  title="Sea Hills Hotels & Resorts | Hotels in Andaman Islands"
+  description="Discover Sea Hills Hotels & Resorts in the Andaman Islands. Explore our properties in Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock) and plan your island getaway."
+  preloadHeroImage="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1440,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
+  schema={HOMEPAGE_SCHEMA}
 >
   <!-- Navigation Header -->
   <Header />
@@ -41,54 +46,54 @@ import Footer from '../components/Footer.astro';
     <!-- SECTION 8: GOOGLE GUEST REVIEWS (Port Blair & Havelock) -->
     <ReviewsShowcase />
 
+    <!-- SECTION 8B: FREQUENTLY ASKED QUESTIONS (AEO / GEO) -->
+    <FaqSection />
+
     <!-- SECTION 9: TWO DESTINATIONS BOOKING & COMPLETE ANDAMAN JOURNEY -->
     <BookingSection />
   </main>
 
   <!-- FOOTER -->
   <Footer />
+
+  <!-- HOME-ONLY SCROLL-TRIGGERED OFFER CARD -->
+  <OfferScrollCard />
 </Layout>
 
 <script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.config({ ignoreMobileResize: true });
-
+  // Zero-dependency IntersectionObserver reveal (replaces 130KB+ GSAP/ScrollTrigger)
   function initLastFourScrollAnimations() {
-    const isMobile = window.innerWidth < 768;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (prefersReduced || !('IntersectionObserver' in window)) return;
+    const isMobile = window.innerWidth < 768;
 
     const animateSection = (sectionId: string, targets: string) => {
       const section = document.getElementById(sectionId);
       if (!section) return;
-      const items = section.querySelectorAll(targets);
+      const items = Array.from(section.querySelectorAll<HTMLElement>(targets));
       if (!items.length) return;
 
-      gsap.fromTo(
-        items,
-        {
-          opacity: 0,
-          y: isMobile ? 0 : 28,
-          scale: isMobile ? 1 : 0.97,
+      items.forEach((el, idx) => {
+        el.style.opacity = '0';
+        el.style.transform = isMobile ? 'none' : 'translate3d(0, 16px, 0)';
+        el.style.transition = `opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 45}ms, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 45}ms`;
+      });
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              items.forEach((el) => {
+                el.style.opacity = '1';
+                el.style.transform = 'none';
+              });
+              obs.disconnect();
+            }
+          });
         },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.75,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 80%',
-            once: true,
-          },
-        }
+        { threshold: 0.01, rootMargin: '0px 0px -20px 0px' }
       );
+      obs.observe(section);
     };
 
     animateSection('reviews', 'h2, .review-island-tab, #featured-review-card, .side-review-card');
@@ -96,7 +101,7 @@ import Footer from '../components/Footer.astro';
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initLastFourScrollAnimations);
+    document.addEventListener('DOMContentLoaded', initLastFourScrollAnimations, { once: true });
   } else {
     initLastFourScrollAnimations();
   }

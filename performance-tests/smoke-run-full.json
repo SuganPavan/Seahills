@@ -1,0 +1,160 @@
+{
+  "build_returncode": 0,
+  "build_seconds": 50.98,
+  "preview_url": "http://127.0.0.1:4325",
+  "k6_returncode": 0,
+  "k6_duration_sec": 66.46,
+  "cpu_cores": 8,
+  "machine_stats": {
+    "samples_count": 23,
+    "cpu_avg_pct": 57.1,
+    "cpu_max_pct": 62.6,
+    "mem_avg_pct": 90.1,
+    "mem_max_pct": 93,
+    "mem_max_used_gb": 7.18,
+    "mem_total_gb": 7.69
+  },
+  "metrics": {
+    "http_req_blocked": {
+      "min": 0,
+      "med": 0,
+      "max": 15.3616,
+      "p(90)": 0,
+      "p(95)": 0,
+      "p(99)": 1.0154509999999999,
+      "avg": 0.07451927710843372
+    },
+    "http_req_duration{expected_response:true}": {
+      "p(95)": 100.17908999999997,
+      "p(99)": 122.17829199999998,
+      "avg": 57.54237861445782,
+      "min": 24.832,
+      "med": 50.6486,
+      "max": 227.3189,
+      "p(90)": 87.47596000000001
+    },
+    "iteration_duration": {
+      "med": 3131.0604,
+      "max": 4109.8336,
+      "p(90)": 3769.0382199999995,
+      "p(95)": 3907.2275099999993,
+      "p(99)": 4029.8360399999992,
+      "avg": 3202.7795132530114,
+      "min": 2249.5955
+    },
+    "http_req_receiving": {
+      "p(90)": 64.98862000000001,
+      "p(95)": 75.56557499999998,
+      "p(99)": 94.493115,
+      "avg": 30.1141813253012,
+      "min": 0,
+      "med": 26.42775,
+      "max": 206.7705
+    },
+    "data_received": {
+      "count": 42141955,
+      "rate": 690139.8183299563
+    },
+    "http_req_duration": {
+      "p(95)": 100.17908999999997,
+      "p(99)": 122.17829199999998,
+      "avg": 57.54237861445782,
+      "min": 24.832,
+      "med": 50.6486,
+      "max": 227.3189,
+      "p(90)": 87.47596000000001,
+      "thresholds": {
+        "p(95)<2500": false
+      }
+    },
+    "vus": {
+      "max": 5,
+      "value": 1,
+      "min": 1
+    },
+    "iterations": {
+      "count": 83,
+      "rate": 1.3592536208010846
+    },
+    "http_5xx_responses": {
+      "rate": 0,
+      "count": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "http_reqs": {
+      "count": 332,
+      "rate": 5.437014483204338
+    },
+    "http_req_sending": {
+      "p(99)": 1.015898,
+      "avg": 0.04593012048192772,
+      "min": 0,
+      "med": 0,
+      "max": 1.9535,
+      "p(90)": 0,
+      "p(95)": 0.4663249999999991
+    },
+    "data_sent": {
+      "count": 46332,
+      "rate": 758.7582983006729
+    },
+    "http_req_failed": {
+      "fails": 332,
+      "passes": 0,
+      "thresholds": {
+        "rate<0.01": false
+      },
+      "value": 0
+    },
+    "http_req_waiting": {
+      "max": 115.729,
+      "p(90)": 53.812470000000054,
+      "p(95)": 69.98232499999999,
+      "p(99)": 87.99009099999999,
+      "avg": 27.38226716867467,
+      "min": 9.0528,
+      "med": 19.7322
+    },
+    "vus_max": {
+      "max": 5,
+      "value": 5,
+      "min": 5
+    },
+    "group_duration": {
+      "med": 3131.0604,
+      "max": 4109.8336,
+      "p(90)": 3769.0382199999995,
+      "p(95)": 3907.2127499999992,
+      "p(99)": 4029.8360399999992,
+      "avg": 3202.524973493975,
+      "min": 2249.4361
+    },
+    "http_req_connecting": {
+      "avg": 0.02828132530120482,
+      "min": 0,
+      "med": 0,
+      "max": 4.9981,
+      "p(90)": 0,
+      "p(95)": 0,
+      "p(99)": 0.7915769999999996
+    },
+    "checks": {
+      "passes": 664,
+      "fails": 0,
+      "value": 1
+    },
+    "http_req_tls_handshaking": {
+      "p(90)": 0,
+      "p(95)": 0,
+      "p(99)": 0,
+      "avg": 0,
+      "min": 0,
+      "med": 0,
+      "max": 0
+    }
+  },
+  "k6_stdout_tail": "    \u2713 Havelock Room Detail: status is 200\n    \u2713 Havelock Room Detail: non-empty HTML\n    \u2713 Offers: status is 200\n    \u2713 Offers: non-empty HTML\n    \u2713 Port Blair: status is 200\n    \u2713 Port Blair: non-empty HTML\n    \u2713 Rooms: status is 200\n    \u2713 Rooms: non-empty HTML\n    \u2713 Port Blair Room Detail: status is 200\n    \u2713 Port Blair Room Detail: non-empty HTML\n\n    CUSTOM\n    http_5xx_responses.............: 0     0/s\n\n    HTTP\n    http_req_duration..............: avg=57.54ms min=24.83ms med=50.64ms max=227.31ms p(90)=87.47ms p(95)=100.17ms p(99)=122.17ms\n      { expected_response:true }...: avg=57.54ms min=24.83ms med=50.64ms max=227.31ms p(90)=87.47ms p(95)=100.17ms p(99)=122.17ms\n    http_req_failed................: 0.00% 0 out of 332\n    http_reqs......................: 332   5.437014/s\n\n    EXECUTION\n    iteration_duration.............: avg=3.2s    min=2.24s   med=3.13s   max=4.1s     p(90)=3.76s   p(95)=3.9s     p(99)=4.02s   \n    iterations.....................: 83    1.359254/s\n    vus............................: 1     min=1        max=5\n    vus_max........................: 5     min=5        max=5\n\n    NETWORK\n    data_received..................: 42 MB 690 kB/s\n    data_sent......................: 46 kB 759 B/s\n\n\n\n\nrunning (1m01.1s), 0/5 VUs, 83 complete and 0 interrupted iterations\ndefault \u2713 [ 100% ] 0/5 VUs  1m0s",
+  "k6_stderr_tail": ""
+}

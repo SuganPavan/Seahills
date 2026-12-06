@@ -24,6 +24,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
   title="All Rooms & Suites | Havelock & Port Blair | Sea Hills Hotels & Resorts"
   description="Browse all 7 room and suite categories across Sea Hills Resort Havelock (Bamboo Saa & La Bougainvillea Bathtub Rooms) and Sea Hills Hotel Port Blair (Standard to VIP Lounge Sea View)."
 >
+    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.seahillshotels.com/#organization", "name": "Sea Hills Hotels & Resorts", "url": "https://www.seahillshotels.com"}, {"@type": "Hotel", "name": "Sea Hills Hotel, Sri Vijaya Puram (Port Blair)", "url": "https://www.seahillshotels.com/sri-vijaya-puram-port-blair", "parentOrganization": {"@id": "https://www.seahillshotels.com/#organization"}}, {"@type": "Hotel", "name": "Sea Hills Resort, Swaraj Dweep (Havelock Island)", "url": "https://www.seahillshotels.com/resort-swaraj-dweep/", "parentOrganization": {"@id": "https://www.seahillshotels.com/#organization"}}, {"@type": "ItemList", "name": "Sea Hills Rooms & Suites across Port Blair and Havelock", "numberOfItems": 7}]})} />
   <Header />
 
   <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
@@ -31,21 +32,21 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
     <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-16 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
       <div class="max-w-[1320px] mx-auto space-y-6">
         <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
           <span>/</span>
-          <span class="text-[#EDE4D8] font-semibold">All Rooms &amp; Suites</span>
+          <span class="text-[#D6CFC2] font-semibold">All Rooms &amp; Suites</span>
         </nav>
 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-[1px] bg-[#C4A574]"></span>
-              <span class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
+              <span class="w-8 h-[1px] bg-[#D6C7B2]"></span>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-[#D6CFC2] font-semibold">
                 Port Blair (21 Rooms) &bull; Havelock (40 Rooms)
               </span>
             </div>
             <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
-              Rooms &amp; Suites Across Andaman
+              Sea Hills Rooms &amp; Suites — Port Blair &amp; Havelock
             </h1>
             <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
               Explore all <strong class="text-[#FFFFFF]">{totalRoomsCount} signature room categories</strong> across Sea Hills Resort in Swaraj Dweep (Havelock) and Sea Hills Hotel in Sri Vijaya Puram (Port Blair).
@@ -57,7 +58,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
               href={havelockBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+              class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
             >
               Book Havelock &rarr;
             </a>
@@ -119,7 +120,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
               Swaraj Dweep (Havelock Island) &bull; 40 Luxury Rooms
             </p>
             <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
-              Sea Hills Resort · Havelock Rooms
+              Sea Hills Resort, Shyam Nagar · 40 Havelock Rooms
             </h2>
           </div>
           <a
@@ -135,7 +136,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
             <article class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:border-[#354839] hover:shadow-lg transition-all flex flex-col justify-between">
               <div>
                 <div class="relative aspect-[16/10] overflow-hidden bg-[#1E261E]">
-                  <img
+                  <img width="1000" height="667"
                     src={room.image}
                     alt={`${room.name} at Sea Hills Resort Havelock`}
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
@@ -199,11 +200,11 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
               Sri Vijaya Puram (Port Blair) &bull; 21 Boutique Rooms &amp; Suites
             </p>
             <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
-              Sea Hills Hotel · Port Blair Rooms &amp; Suites
+              Sea Hills Hotel, Shadipur · 21 Port Blair Rooms &amp; Suites
             </h2>
           </div>
           <a
-            href="/port-blair"
+            href="/sri-vijaya-puram-port-blair"
             class="self-start md:self-auto rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
           >
             Explore Port Blair Hotel &rarr;
@@ -219,7 +220,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
               class="lg:col-span-7 lg:sticky lg:top-[156px] rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-lg"
             >
               <div class="relative aspect-[16/10] overflow-hidden bg-[#1E261E]">
-                <img
+                <img width="1000" height="667"
                   id="pb-stage-img"
                   src={portBlairRooms[0].heroImage}
                   alt={portBlairRooms[0].name}
@@ -305,7 +306,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
                       : 'bg-[#FFFFFF] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839] shadow-sm'
                   }`}
                 >
-                  <img
+                  <img loading="lazy" decoding="async" width="1000" height="667"
                     src={room.heroImage}
                     alt={room.name}
                     class="w-20 h-16 rounded-xl object-cover shrink-0 border border-[#354839]/40"

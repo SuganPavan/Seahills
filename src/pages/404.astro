@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Page Not Found (404) | Sea Hills Hotels & Resorts"
+  description="The page you are looking for could not be found. Explore Sea Hills Hotels & Resorts in Port Blair (Sri Vijaya Puram) and Havelock Island (Swaraj Dweep)."
+  robots="noindex, follow"
+>
+  <Header />
+
+  <main class="flex-1 bg-[#E7E1D6] text-[#333B32] pt-28 sm:pt-36 pb-20 px-4 sm:px-8 lg:px-10 flex items-center justify-center">
+    <section class="max-w-[780px] w-full mx-auto rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm p-8 sm:p-12 lg:p-14 text-center space-y-6">
+      <div class="inline-flex items-center gap-2.5 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-4 py-1.5 text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+        <span>Error 404</span>
+        <span>·</span>
+        <span>Page Not Found</span>
+      </div>
+
+      <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#1E261E] leading-[1.08]">
+        This Island Path <span class="italic font-normal text-[#354839]">Could Not Be Found</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-[#333B32] leading-relaxed max-w-xl mx-auto">
+        The link you followed may have moved or been mistyped. Continue exploring Sea Hills Hotels &amp; Resorts across Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock Island) below.
+      </p>
+
+      <!-- Primary CTAs -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] transition-colors no-underline"
+        >
+          <span>Return Home</span>
+          <span>→</span>
+        </a>
+        <a
+          href="/book-now"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#E7E1D6] text-[#1E261E] border border-[#C4BAA8] px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] transition-colors no-underline"
+        >
+          <span>Book Your Stay</span>
+        </a>
+      </div>
+
+      <!-- Quick Destination Links -->
+      <div class="pt-6 border-t border-[#E7E1D6] grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <a
+          href="/sri-vijaya-puram-port-blair"
+          class="rounded-xl bg-[#E7E1D6]/70 hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-3 py-2.5 font-semibold transition-colors no-underline"
+        >
+          Port Blair Hotel
+        </a>
+        <a
+          href="/havelock"
+          class="rounded-xl bg-[#E7E1D6]/70 hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-3 py-2.5 font-semibold transition-colors no-underline"
+        >
+          Havelock Resort
+        </a>
+        <a
+          href="/offers"
+          class="rounded-xl bg-[#E7E1D6]/70 hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-3 py-2.5 font-semibold transition-colors no-underline"
+        >
+          Offers
+        </a>
+        <a
+          href="/contact-us"
+          class="rounded-xl bg-[#E7E1D6]/70 hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-3 py-2.5 font-semibold transition-colors no-underline"
+        >
+          Contact Us
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

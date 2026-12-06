@@ -4,6 +4,10 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { havelockActivities } from '../../data/havelockExperiences';
 
+const PROD_ORIGIN = 'https://www.seahillshotels.com';
+const canonicalUrl = `${PROD_ORIGIN}/activities/activities-in-havelock`;
+const bookingUrl = 'https://letsbook.me/booking/seahillsresorthavelock';
+
 const categories = [
   { label: 'All Activities', value: 'All Activities', count: havelockActivities.length },
   {
@@ -25,12 +29,166 @@ const categories = [
 
 const firstAct = havelockActivities[0];
 const whatsappUrl =
-  'https://wa.me/919932088851?text=Hello%20Sea%20Hills%20Resort%20Havelock%2C%20I%20would%20like%20to%20plan%20activities%20for%20my%20stay.';
+  'https://wa.me/919933280806?text=Hello%20Sea%20Hills%20Resort%20Havelock%2C%20I%20would%20like%20to%20enquire%20about%20activities%20in%20Havelock%20Island.';
+
+const factSheetWaterSports = [
+  'Scuba Diving',
+  'Snorkelling',
+  'Kayaking',
+  'Glass Bottom Boat',
+  'Fishing Trips',
+  'Jet Ski',
+  'Banana Boat Ride',
+  'Speed Boat Ride',
+];
+
+// Section 8: All 12 Required AEO FAQs (100% Fact-Sheet & Verified Info Only)
+const havelockActivityFaqs = [
+  {
+    question: 'What are the best activities to do in Havelock Island?',
+    answer:
+      'Popular activities in Havelock Island (Swaraj Dweep) listed in the Sea Hills Resort fact sheet include scuba diving, snorkelling, kayaking, glass-bottom boat rides, fishing trips, jet skiing, banana boat rides, and speed boat rides. Additional marine tours displayed on the official website should be confirmed for current availability.',
+  },
+  {
+    question: 'Where can visitors enjoy water sports in Havelock?',
+    answer:
+      'Water sports in Havelock Island are commonly operated by independent providers at designated coastal zones such as Elephant Beach (approx. 2.4 km from Sea Hills Resort to the trekking point, or via boat from Havelock Jetty) and near local dive centres around Govind Nagar (~3.5–3.6 km from the resort).',
+  },
+  {
+    question: 'Can beginners try snorkelling in Havelock?',
+    answer:
+      'Yes. Snorkelling is listed in the Sea Hills Resort Havelock fact sheet and is offered by external local operators in shallow coastal reefs. Eligibility, equipment, and safety instructions should be confirmed directly with the activity operator.',
+  },
+  {
+    question: 'Is scuba diving available in Havelock Island?',
+    answer:
+      'Yes. Scuba diving is listed in the Sea Hills Resort fact sheet, with a scuba diving access spot approximately 3.5 km from the resort. Dives are operated by independent local dive centres; guests should confirm programmes, eligibility, and charges directly.',
+  },
+  {
+    question: 'Can visitors go kayaking in Havelock?',
+    answer:
+      'Yes. Kayaking is listed in the Sea Hills Resort Havelock fact sheet and is operated by external local providers across Swaraj Dweep’s coastal mangrove creeks, subject to tide and weather conditions.',
+  },
+  {
+    question: 'What water sports are listed by Sea Hills Resort?',
+    answer:
+      'The Sea Hills Resort Havelock fact sheet lists Scuba Diving, Snorkelling, Kayaking, Glass Bottom Boat, Fishing Trips, Jet Ski, Banana Boat Ride, and Speed Boat Ride as island activities conducted by external operators.',
+  },
+  {
+    question: 'Are water sports included in the hotel package?',
+    answer:
+      'No. Water sports and marine activities are not automatically included in room bookings or published holiday-package inclusions. Additional charges apply and should be confirmed separately.',
+  },
+  {
+    question: 'Do water sports depend on weather conditions?',
+    answer:
+      'Yes. All water sports and marine excursions in Havelock Island depend on weather and sea conditions, and schedules may change or be suspended for guest safety.',
+  },
+  {
+    question: 'Should guests book water activities in advance?',
+    answer:
+      'Yes. Advance booking is recommended according to the resort fact sheet, especially during busy travel periods. Guests can enquire at the Sea Hills Resort Travel Desk for current local information.',
+  },
+  {
+    question: 'How long does the ferry from Port Blair to Havelock take?',
+    answer:
+      'According to the Sea Hills Resort fact sheet, Government Ferries operate in the morning until approximately 2:00 PM and take about 2.5 hours, while Private Ferries (Makruzz, Green Ocean, and Nautika) take approximately 1.5 hours. Timings are subject to weather conditions.',
+  },
+  {
+    question: 'How far is Sea Hills Resort from Havelock Jetty?',
+    answer:
+      'Sea Hills Resort in Shyam Nagar is approximately 5 km from Havelock Jetty (an estimated 10–15 minute drive). The resort does not have a logistics-partner tie-up, and taxis are available outside the jetty.',
+  },
+  {
+    question: 'How can guests contact the resort about activities?',
+    answer:
+      'Guests can contact Sea Hills Resort, Swaraj Dweep (Havelock) by phone at +91 99 3328 0806 (or +91 80729 34782 / +91 98401 83047) or by email at reservation@seahillshotels.com to enquire with the Travel Desk.',
+  },
+];
+
+// Section 11: Accurate JSON-LD (@graph: Organization + Hotel + CollectionPage + ItemList + FAQPage)
+const havelockActivitiesSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${PROD_ORIGIN}/#organization`,
+      name: 'Sea Hills Hotels & Resorts',
+      url: `${PROD_ORIGIN}/`,
+      email: 'reservation@seahillshotels.com',
+      telephone: '+91-99332-80806',
+    },
+    {
+      '@type': 'Hotel',
+      '@id': `${PROD_ORIGIN}/resort-swaraj-dweep/#hotel`,
+      name: 'Sea Hills Resort, Swaraj Dweep (Havelock)',
+      url: `${PROD_ORIGIN}/resort-swaraj-dweep/`,
+      telephone: '+91-99332-80806',
+      email: 'reservation@seahillshotels.com',
+      parentOrganization: { '@id': `${PROD_ORIGIN}/#organization` },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Shyam Nagar',
+        addressLocality: 'Havelock Island (Swaraj Dweep)',
+        addressRegion: 'Andaman and Nicobar Islands',
+        postalCode: '744211',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#collection`,
+      url: canonicalUrl,
+      name: 'Activities in Havelock Island | Water Sports & Adventures – Sea Hills',
+      description:
+        'Discover activities in Havelock Island (Swaraj Dweep), including scuba diving, snorkelling, kayaking, glass-bottom boat rides and water sports near Sea Hills Resort.',
+      about: { '@id': `${PROD_ORIGIN}/resort-swaraj-dweep/#hotel` },
+      mainEntity: { '@id': `${canonicalUrl}#itemlist` },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#itemlist`,
+      name: 'Water Sports & Island Activities in Havelock Island (Swaraj Dweep)',
+      numberOfItems: havelockActivities.length,
+      itemListElement: havelockActivities.map((act, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'TouristAttraction',
+          name: act.title,
+          description: act.description,
+          url: `${PROD_ORIGIN}/havelock/activities/${act.slug}`,
+          containedInPlace: {
+            '@type': 'Place',
+            name: 'Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands, India',
+          },
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: havelockActivityFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
 ---
 
 <Layout
-  title="Activities in Havelock (Swaraj Dweep) | Sea Hills Resort"
-  description="Explore 13 curated water sports, reef dives, and island cruises in Havelock Island (Swaraj Dweep)—Snorkelling, Scuba Diving, Sea Walk, Parasailing, Kayaking, Dinner Cruise & Barren Island."
+  title="Activities in Havelock Island | Water Sports & Adventures – Sea Hills"
+  description="Discover activities in Havelock Island (Swaraj Dweep), including scuba diving, snorkelling, kayaking, glass-bottom boat rides and water sports near Sea Hills Resort."
+  canonical={canonicalUrl}
+  ogImage={firstAct.image}
+  preloadHeroImage={firstAct.image}
+  schema={havelockActivitiesSchema}
 >
   <Header />
 
@@ -41,21 +199,21 @@ const whatsappUrl =
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
             <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-              <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
-              <span>/</span>
-              <a href="/havelock" class="hover:text-[#EDE4D8] transition-colors no-underline">Havelock</a>
-              <span>/</span>
-              <span class="text-[#EDE4D8] font-semibold">Activities</span>
+              <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="/havelock" class="hover:text-[#D6C7B2] transition-colors no-underline">Havelock Island</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-[#FFFFFF] font-semibold" aria-current="page">Activities</span>
             </nav>
 
-            <p class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
-              Swaraj Dweep Adventure Passbook
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">
+              Sea Hills Resort, Swaraj Dweep (Havelock) &bull; Shyam Nagar (744211)
             </p>
             <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
-              Activities in Havelock
+              Activities in Havelock Island
             </h1>
             <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
-              13 curated reef dives, Elephant Beach water sports, mangrove kayaking, and Barren Island expeditions arranged by Sea Hills Resort’s Travel Desk.
+              Explore marine experiences, water sports, and island adventures across Havelock Island (Swaraj Dweep) near <a href="/havelock" class="text-[#D6C7B2] font-semibold hover:underline">Sea Hills Resort</a>. External water sports are conducted by independent local operators—contact our Travel Desk for current guest enquiries.
             </p>
           </div>
 
@@ -63,7 +221,7 @@ const whatsappUrl =
             href="/havelock"
             class="inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/60 bg-[#FFFFFF]/5 hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline self-start lg:self-auto flex-shrink-0"
           >
-            <span>&larr; Back to Havelock</span>
+            <span>&larr; Explore Sea Hills Resort in Havelock</span>
           </a>
         </div>
 
@@ -85,13 +243,13 @@ const whatsappUrl =
       </div>
     </section>
 
-    <!-- Interactive Spotlight Studio -->
+    <!-- Interactive Spotlight Studio (Preserved Selector + Live Preview) -->
     <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
       <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 sm:p-5 shadow-sm space-y-2">
           <div class="px-3 py-2 border-b border-[#C4BAA8] flex items-center justify-between">
             <span class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
-              Select an Experience
+              Select an Activity
             </span>
             <span class="text-[11px] font-medium text-[#6D756A]">Click to preview</span>
           </div>
@@ -120,7 +278,7 @@ const whatsappUrl =
                 }`}
               >
                 <div class="flex items-center gap-3 min-w-0">
-                  <span data-btn-num class={`font-mono text-xs font-bold flex-shrink-0 ${idx === 0 ? 'text-[#354839]' : 'text-[#6D756A]'}`}>
+                  <span data-btn-num class={`font-mono text-xs font-bold flex-shrink-0 ${idx === 0 ? 'text-[#D6C7B2]' : 'text-[#6D756A]'}`}>
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <div class="min-w-0">
@@ -137,14 +295,23 @@ const whatsappUrl =
         <div class="lg:col-span-7 lg:sticky lg:top-24 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-md">
           <div class="bg-[#1E261E] p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
             <div class="sm:col-span-6 relative aspect-[4/3] rounded-2xl bg-[#141A14] border border-[#354839]/50 overflow-hidden shadow-lg">
-              <img id="spotlight-img" src={firstAct.image} alt={firstAct.title} class="w-full h-full object-cover object-center" />
+              <img
+                id="spotlight-img"
+                src={firstAct.image}
+                alt={`${firstAct.title} at ${firstAct.location} — Havelock Island (Swaraj Dweep)`}
+                width="640"
+                height="480"
+                fetchpriority="high"
+                decoding="sync"
+                class="w-full h-full object-cover object-center"
+              />
               <span id="spotlight-badge" class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[10.5px] font-semibold px-3 py-1 border border-[#C4BAA8]">
                 {firstAct.badge}
               </span>
             </div>
 
             <div class="sm:col-span-6 space-y-2 text-[#FFFFFF]">
-              <p id="spotlight-tagline" class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">{firstAct.tagline}</p>
+              <p id="spotlight-tagline" class="text-[11px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">{firstAct.tagline}</p>
               <h2 id="spotlight-title" class="font-cormorant text-3xl sm:text-4xl font-semibold leading-tight">{firstAct.title}</h2>
               <p id="spotlight-location" class="text-xs font-medium text-[#D6CFC2]">{firstAct.location}</p>
             </div>
@@ -159,23 +326,23 @@ const whatsappUrl =
                 <span id="spotlight-duration" class="text-xs font-semibold text-[#1E261E]">{firstAct.duration}</span>
               </div>
               <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
-                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">Best Time</span>
+                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">Schedule</span>
                 <span id="spotlight-best-time" class="text-xs font-semibold text-[#1E261E]">{firstAct.bestTime}</span>
               </div>
               <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
-                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">From Sea Hills</span>
+                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">Access Note</span>
                 <span id="spotlight-distance" class="text-xs font-semibold text-[#1E261E]">{firstAct.distanceFromHotel}</span>
               </div>
             </div>
 
-            <div class="pt-3 border-t border-[#C4BAA8] flex flex-wrap items-center justify-between gap-4">
-              <span id="spotlight-suitability" class="text-xs text-[#6D756A] font-medium">{firstAct.suitability}</span>
+            <div class="pt-3 border-t border-[#C4BAA8] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+              <span id="spotlight-suitability" class="flex-1 min-w-0 text-xs text-[#6D756A] font-medium">{firstAct.suitability}</span>
               <a
                 id="spotlight-link"
                 href={`/havelock/activities/${firstAct.slug}`}
-                class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+                class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
               >
-                <span>Explore Full Details</span>
+                <span>View Activity Guide</span>
                 <span>&rarr;</span>
               </a>
             </div>
@@ -184,15 +351,15 @@ const whatsappUrl =
       </div>
     </section>
 
-    <!-- Swaraj Dweep Experience Passbook Strips -->
+    <!-- All 13 Havelock Island Activities (Filterable Bento Grid) -->
     <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
       <div class="max-w-[1320px] mx-auto space-y-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">Swaraj Dweep Passbook</p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">All 13 Havelock Adventures</h2>
+          <div class="max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">Underwater, Water Sports &amp; Island Experiences</p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">Water Sports &amp; Marine Experiences in Havelock Island</h2>
           </div>
-          <p class="text-xs sm:text-sm text-[#333B32]">Click any activity to view full timings, inclusions &amp; tips.</p>
+          <p class="text-xs sm:text-sm text-[#333B32]">Select any activity to open its guide, access notes &amp; safety tips.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
@@ -205,8 +372,16 @@ const whatsappUrl =
               class="act-strip-reveal group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 sm:p-5 shadow-sm hover:shadow-xl hover:border-[#354839] transition-all duration-300 flex items-center gap-4 sm:gap-5 no-underline"
             >
               <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-[#D6CFC2] overflow-hidden flex-shrink-0 border border-[#C4BAA8]">
-                <img src={act.image} alt={act.title} loading="lazy" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
-                <span class="absolute top-2 left-2 rounded-full bg-[#1E261E]/90 text-[#354839] text-[10px] font-mono font-bold px-2 py-0.5">
+                <img
+                  src={act.image}
+                  alt={`${act.title} in Havelock Island (Swaraj Dweep) near Sea Hills Resort`}
+                  width="288"
+                  height="288"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-2 left-2 rounded-full bg-[#1E261E]/90 text-[#D6C7B2] text-[10px] font-mono font-bold px-2 py-0.5">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
               </div>
@@ -214,7 +389,7 @@ const whatsappUrl =
               <div class="flex-1 min-w-0 space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-[10px] uppercase tracking-[0.18em] text-[#354839] font-semibold">{act.category}</span>
-                  <span class="text-[10.5px] font-medium text-[#6D756A] hidden sm:inline">{act.duration}</span>
+                  <span class="text-[10.5px] font-semibold text-[#6D756A] hidden sm:inline">{act.badge}</span>
                 </div>
                 <h3 class="font-cormorant text-2xl sm:text-[26px] font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors truncate">
                   {act.title}
@@ -229,24 +404,162 @@ const whatsappUrl =
             </a>
           ))}
         </div>
+
+        <!-- Fact Sheet Activity Inventory Note (Includes Fishing Trips & Speed Boat Ride) -->
+        <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 sm:p-6 space-y-3 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E]">Fact-Sheet Listed Island Activities</h3>
+            <span class="text-xs font-semibold text-[#354839]">Operated by Independent Local Providers</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {factSheetWaterSports.map((item) => (
+              <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3.5 py-1 text-xs font-semibold text-[#1E261E]">
+                {item}
+              </span>
+            ))}
+          </div>
+          <p class="text-xs text-[#6D756A] leading-relaxed">
+            In addition to the guides above, <strong>Fishing Trips</strong> and <strong>Speed Boat Rides</strong> are listed in the Sea Hills Resort Havelock fact sheet. Activities marked “Confirm Availability” or “Confirm Permits” appear on the official Sea Hills activities page and should be confirmed with the Travel Desk or local operators prior to booking.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- Bottom CTA -->
-    <section class="bg-[#1E261E] border-t-4 border-[#354839] py-12 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1160px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-        <div class="space-y-1.5">
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">Resort Travel Desk &bull; Shyam Nagar</p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] italic">Plan Your Havelock Adventures Today!</h2>
+    <!-- Planning Your Activities in Havelock (Fact Sheet Page 1) & Important Information Before Booking -->
+    <section class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6] border-t border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 space-y-4 shadow-sm">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">Ferry &amp; Local Transit</p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+            Planning Your Activities in Havelock
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm text-[#333B32]">
+            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
+              <p class="font-semibold text-[#1E261E]">Government Ferry</p>
+              <p>Morning services until approximately 2:00 PM · Journey approx. 2.5 hours (weather-dependent).</p>
+            </div>
+            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
+              <p class="font-semibold text-[#1E261E]">Private Ferries</p>
+              <p>Makruzz, Green Ocean &amp; Nautika · Journey approx. 1.5 hours (weather-dependent).</p>
+            </div>
+            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
+              <p class="font-semibold text-[#1E261E]">From Havelock Jetty</p>
+              <p>Sea Hills Resort is approx. 5 km away (estimated 10–15 minutes). Taxis are available outside the jetty; the resort does not have a logistics-partner tie-up.</p>
+            </div>
+            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
+              <p class="font-semibold text-[#1E261E]">Main Market &amp; Access</p>
+              <p>Main Market is approx. 3 km (5–10 mins); Elephant Beach trekking point is approx. 2.4 km; Scuba diving spot is approx. 3.5 km.</p>
+            </div>
+          </div>
+          <p class="text-xs text-[#6D756A]">
+            Ferry timings are subject to weather conditions and may vary. Local transfer rates are subject to confirmation with independent cab operators.
+          </p>
         </div>
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
-        >
-          Contact Travel Desk &rarr;
-        </a>
+
+        <div class="lg:col-span-5 rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/60 p-6 sm:p-8 space-y-4 shadow-md flex flex-col justify-between">
+          <div class="space-y-3">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">Guest Guidance &amp; Transparency</p>
+            <h2 class="font-cormorant text-3xl font-semibold text-[#FFFFFF]">
+              Important Information Before Booking
+            </h2>
+            <p class="text-xs sm:text-sm text-[#D6CFC2] leading-relaxed">
+              Water sports activities are subject to weather conditions. Advance booking is recommended. Additional charges apply, and guests should follow all safety instructions provided by the activity operator.
+            </p>
+            <p class="text-xs text-[#D6CFC2]/90 leading-relaxed">
+              Water sports and marine excursions are operated by independent island providers and are <strong>not included</strong> in room bookings or published holiday-package inclusions. Guests should confirm activity charges separately.
+            </p>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <a href="/havelock/nearby" class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+              Discover Nearby Places in Swaraj Dweep
+            </a>
+            <a href="/havelock#hl-rooms" class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+              Explore Havelock Accommodation
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visible AEO FAQ Section (12 Direct, Confirmed Questions) -->
+    <section
+      id="hl-activities-faq"
+      aria-labelledby="hl-activities-faq-heading"
+      class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#FFFFFF] border-t border-[#C4BAA8]"
+    >
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            Swaraj Dweep Activity Guide &bull; Quick Answers
+          </p>
+          <h2 id="hl-activities-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-xs sm:text-sm text-[#6D756A] mt-1.5">
+            Verified answers on Havelock Island water sports, scuba diving, snorkelling, kayaking, ferries, and Travel Desk enquiries.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          {havelockActivityFaqs.map((item, idx) => (
+            <details
+              open={idx === 0}
+              class="group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] px-5 sm:px-6 py-4 transition-colors open:border-[#354839]"
+            >
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.3rem] font-semibold text-[#1E261E] leading-snug">
+                <span>{item.question}</span>
+                <span
+                  aria-hidden="true"
+                  class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-[#C4BAA8]/70 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                {item.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA & Verified Havelock Property Contact -->
+    <section class="bg-[#1E261E] border-t-4 border-[#354839] py-12 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1220px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-6 text-center xl:text-left">
+        <div class="space-y-2 max-w-2xl mx-auto xl:mx-0">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">Sea Hills Resort, Swaraj Dweep (Havelock)</p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] italic">Contact the Resort About Island Activities</h2>
+          <p class="text-xs sm:text-sm text-[#D6CFC2] leading-relaxed">
+            Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands, India – 744211 &bull;{' '}
+            <a href="tel:+919933280806" class="text-[#D6C7B2] hover:underline">+91 99 3328 0806</a> &bull;{' '}
+            <a href="mailto:reservation@seahillshotels.com" class="text-[#D6C7B2] hover:underline">reservation@seahillshotels.com</a>
+          </p>
+          <p class="text-xs text-[#D6CFC2]/90">
+            Explore <a href="/havelock/dining" class="text-[#D6C7B2] hover:underline">Kramuka Dining at Havelock</a> &bull;{' '}
+            <a href="/packages" class="text-[#D6C7B2] hover:underline">Andaman Holiday Packages</a> &bull;{' '}
+            <a href="/experiences" class="text-[#D6C7B2] hover:underline">All Andaman Experiences</a> &bull;{' '}
+            <a href="/#contact" class="text-[#D6C7B2] hover:underline">Contact Us</a>
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:flex xl:flex-wrap items-center justify-center xl:justify-end gap-3 w-full sm:max-w-xl sm:mx-auto xl:max-w-none xl:mx-0 xl:w-auto shrink-0">
+          <a
+            href={bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline text-center"
+          >
+            Book Havelock Stay
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md text-center"
+          >
+            Enquire via WhatsApp &rarr;
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -255,13 +568,18 @@ const whatsappUrl =
 </Layout>
 
 <style>
-  .act-strip-reveal {
+  /* Crawler-safe progressive reveal: visible (opacity: 1) by default without JS */
+  .js-hl-act-anim .act-strip-reveal:not(.is-revealed) {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.55s ease-out var(--stagger-delay, 0ms), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+    transform: translateY(20px);
   }
-  .act-strip-reveal.is-revealed { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .act-strip-reveal { opacity: 1; transform: none; transition: none; } }
+  .act-strip-reveal {
+    transition: opacity 0.55s ease-out var(--stagger-delay, 0ms), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+  }
+  .act-strip-reveal.is-revealed { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js-hl-act-anim .act-strip-reveal { opacity: 1; transform: none; transition: none; }
+  }
 </style>
 
 <script>
@@ -291,8 +609,17 @@ const whatsappUrl =
         b.classList.toggle('bg-[#E7E1D6]', !active);
         b.classList.toggle('text-[#1E261E]', !active);
         b.classList.toggle('border-[#C4BAA8]', !active);
+        const num = b.querySelector('[data-btn-num]');
+        const sub = b.querySelector('[data-btn-sub]');
+        num?.classList.toggle('text-[#D6C7B2]', active);
+        num?.classList.toggle('text-[#6D756A]', !active);
+        sub?.classList.toggle('text-[#D6CFC2]', active);
+        sub?.classList.toggle('text-[#6D756A]', !active);
       });
-      if (spotImg) { spotImg.src = btn.dataset.image || ''; spotImg.alt = btn.dataset.title || ''; }
+      if (spotImg) {
+        spotImg.src = btn.dataset.image || '';
+        spotImg.alt = `${btn.dataset.title || ''} at ${btn.dataset.location || 'Havelock Island'}`;
+      }
       if (spotBadge) spotBadge.textContent = btn.dataset.badge || '';
       if (spotLocation) spotLocation.textContent = btn.dataset.location || '';
       if (spotTagline) spotTagline.textContent = btn.dataset.tagline || '';
@@ -312,9 +639,10 @@ const whatsappUrl =
         filterButtons.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('bg-[#354839]', active);
-          b.classList.toggle('border-[#354839]', active);
+          b.classList.toggle('border-[#D6C7B2]/60', active);
           b.classList.toggle('text-[#FFFFFF]', active);
           b.classList.toggle('bg-[#FFFFFF]/10', !active);
+          b.classList.toggle('border-[#FFFFFF]/20', !active);
           b.classList.toggle('text-[#D6CFC2]', !active);
         });
         let firstVisible: HTMLButtonElement | null = null;
@@ -332,8 +660,12 @@ const whatsappUrl =
       });
     });
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const revealCard = (el: HTMLElement) => el.classList.add('is-revealed');
-    if ('IntersectionObserver' in window) {
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      bentoCards.forEach(revealCard);
+    } else {
+      document.documentElement.classList.add('js-hl-act-anim');
       const obs = new IntersectionObserver(
         (entries) => entries.forEach((e) => { if (e.isIntersecting) { revealCard(e.target as HTMLElement); obs.unobserve(e.target); } }),
         { threshold: 0.1 }
@@ -342,8 +674,6 @@ const whatsappUrl =
         if (card.getBoundingClientRect().top < window.innerHeight * 0.94) revealCard(card);
         else obs.observe(card);
       });
-    } else {
-      bentoCards.forEach(revealCard);
     }
   });
 </script>

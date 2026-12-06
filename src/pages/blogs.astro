@@ -1,0 +1,398 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { BLOG_POSTS, BLOG_CATEGORIES } from '../data/blogsData';
+
+const SITE_URL = 'https://www.seahillshotels.com';
+const CANONICAL_URL = `${SITE_URL}/blogs`;
+
+const featuredPost = BLOG_POSTS[0];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Sea Hills Hotels & Resorts',
+      url: SITE_URL,
+      telephone: '+91-99332-80806',
+      email: 'reservation@seahillshotels.com',
+    },
+    {
+      '@type': 'Blog',
+      '@id': `${CANONICAL_URL}#blog`,
+      url: CANONICAL_URL,
+      name: 'Blogs | Sea Hills Hotels and Resorts',
+      description:
+        'Explore Andaman & Nicobar travel guides, beach spotlights, ferry & cruise planning tips, and water sports insights from Sea Hills Hotels & Resorts.',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      blogPost: BLOG_POSTS.map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt,
+        url: post.officialUrl,
+        image: `${SITE_URL}${post.image}`,
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title="Blogs | Sea Hills Hotels and Resorts – Andaman Travel Guides"
+  description="Read all 21 official Andaman & Nicobar travel guides from Sea Hills Hotels & Resorts — Radhanagar Beach, Elephant Beach, ferry routes, Cellular Jail, water sports, and Havelock Island tips."
+  canonical={CANONICAL_URL}
+  ogImage={featuredPost.image}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header />
+
+  <!-- Subtle GPU Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
+    <div
+      id="blogs-scroll-progress"
+      class="h-full w-full origin-left bg-[#D6C7B2]"
+      style="transform: scaleX(0); will-change: transform;"
+    ></div>
+  </div>
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+    <!-- Hero Banner -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-24 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 85% 20%, rgba(214, 199, 178, 0.5) 0%, transparent 55%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1320px] mx-auto space-y-4 sm:space-y-6">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-[13px] text-[#E7E1D6] flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <span class="text-[#FFFFFF] font-semibold">Blogs</span>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+          <div class="space-y-2.5 sm:space-y-3 max-w-2xl">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+              <span class="w-6 sm:w-8 h-[1px] bg-[#D6C7B2]"></span>
+              <span class="text-xs uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#D6C7B2] font-semibold">
+                Andaman &amp; Nicobar Travel Journal
+              </span>
+            </div>
+            <h1 class="font-cormorant text-[2.35rem] sm:text-5xl lg:text-[3.6rem] font-semibold leading-[1.06] sm:leading-[1.05]">
+              Sea Hills Blogs <span class="italic font-normal text-[#E7E1D6]">— Island Stories &amp; Guides</span>
+            </h1>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#E7E1D6]/95 leading-relaxed max-w-xl">
+            Explore {BLOG_POSTS.length} official travel guides covering Radhanagar Beach, Elephant Beach, Vijay Nagar Beach, Cellular Jail, ferry &amp; cruise routes, water sports, and planning your stay across Port Blair and Havelock Island.
+          </p>
+        </div>
+      </div>
+
+      <!-- Curved Wave Bottom Divider -->
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+        <svg viewBox="0 0 1440 64" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Sticky Category Filter & Search Bar -->
+    <section class="sticky top-[70px] sm:top-[76px] z-30 bg-[#E7E1D6]/95 backdrop-blur-md border-b border-[#C4BAA8] py-3 px-4 sm:px-8 lg:px-10 shadow-sm">
+      <div class="max-w-[1320px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div
+          class="flex flex-nowrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible items-center gap-2"
+          role="tablist"
+          aria-label="Blog categories"
+        >
+          {BLOG_CATEGORIES.map((cat, idx) => (
+            <button
+              type="button"
+              data-blog-filter={cat}
+              class={`blog-filter-btn whitespace-nowrap flex-shrink-0 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] border transition-all duration-200 cursor-pointer shadow-sm ${
+                idx === 0
+                  ? 'bg-[#1E261E] text-[#FFFFFF] border-[#1E261E]'
+                  : 'bg-[#FFFFFF] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div class="relative w-full lg:w-72 flex-shrink-0">
+          <input
+            id="blog-search-input"
+            type="search"
+            placeholder="Search Andaman blogs..."
+            aria-label="Search blogs"
+            class="w-full rounded-full bg-[#FFFFFF] border border-[#C4BAA8] focus:border-[#354839] focus:outline-none px-4 py-2 pr-9 text-xs sm:text-sm text-[#1E261E] placeholder:text-[#6D756A]"
+          />
+          <svg class="w-4 h-4 text-[#6D756A] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.25 5.25a7.5 7.5 0 0011.4 11.4z" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Story + All 21 Official Blog Cards -->
+    <section class="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-14 space-y-10">
+      <!-- Featured Lead Blog Card -->
+      <article
+        id="featured-blog-card"
+        class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 relative overflow-hidden bg-[#141A14] min-h-[250px] sm:min-h-[340px]">
+            <img
+              src={featuredPost.image}
+              alt={featuredPost.title}
+              width="1200"
+              height="675"
+              loading="eager"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <span class="absolute top-4 left-4 inline-flex items-center px-3 py-1 rounded-full bg-[#1E261E]/90 text-[#D6C7B2] text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur-sm">
+              Featured Guide
+            </span>
+          </div>
+
+          <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-5">
+            <div class="space-y-3.5">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.16em] font-semibold text-[#354839]">
+                <span>{featuredPost.category}</span>
+                <span class="text-[#C4BAA8]">•</span>
+                <span>{featuredPost.readTime}</span>
+              </div>
+              <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
+                {featuredPost.title}
+              </h2>
+              <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+                {featuredPost.excerpt}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-[#D6CFC2] flex flex-wrap items-center gap-3">
+              <a
+                href={`/blogs/${featuredPost.slug}`}
+                class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              >
+                <span>Read Full Article</span>
+                <span>→</span>
+              </a>
+              <a
+                href="/havelock"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+              >
+                <span>Explore Havelock Resort</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section Count Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#C4BAA8] pb-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+            Complete Editorial Archive
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+            All {BLOG_POSTS.length} Andaman Travel Articles
+          </h2>
+        </div>
+        <p id="blogs-count-label" class="text-xs sm:text-sm text-[#6D756A] font-medium">
+          Showing {BLOG_POSTS.length} of {BLOG_POSTS.length} articles
+        </p>
+      </div>
+
+      <!-- 3-Column Blog Grid -->
+      <div id="blogs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        {BLOG_POSTS.map((post, idx) => (
+          <article
+            id={post.slug}
+            data-blog-card
+            data-category={post.category}
+            data-search={`${post.title} ${post.excerpt} ${post.category}`.toLowerCase()}
+            class="group flex flex-col rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:shadow-xl hover:border-[#354839]/60 transition-all duration-300 overflow-hidden"
+          >
+            <a
+              href={`/blogs/${post.slug}`}
+              class="relative block aspect-[16/10] overflow-hidden bg-[#141A14] no-underline"
+            >
+              <img
+                src={post.image}
+                alt={post.title}
+                width="1200"
+                height="675"
+                loading={idx < 3 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#1E261E]/85 text-[#FFFFFF] text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-sm">
+                {post.category}
+              </span>
+            </a>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
+              <div class="space-y-2.5">
+                <p class="text-[11px] uppercase tracking-[0.16em] text-[#6D756A] font-medium">
+                  Sea Hills Travel Desk · {post.readTime}
+                </p>
+                <h3 class="font-cormorant text-[1.55rem] font-semibold text-[#1E261E] leading-snug group-hover:text-[#354839] transition-colors">
+                  <a
+                    href={`/blogs/${post.slug}`}
+                    class="no-underline text-inherit"
+                  >
+                    {post.title}
+                  </a>
+                </h3>
+                <p class="text-xs sm:text-[13.5px] text-[#333B32] leading-relaxed line-clamp-3">
+                  {post.excerpt}
+                </p>
+              </div>
+
+              <div class="pt-3.5 border-t border-[#D6CFC2] flex items-center justify-between">
+                <a
+                  href={`/blogs/${post.slug}`}
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] transition-colors no-underline"
+                >
+                  <span>Read More</span>
+                  <span>→</span>
+                </a>
+                <span class="text-[10px] uppercase tracking-[0.16em] text-[#6D756A]">
+                  #{String(idx + 1).padStart(2, '0')}
+                </span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="blogs-empty-state" class="hidden rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-10 text-center space-y-3">
+        <p class="font-cormorant text-2xl font-semibold text-[#1E261E]">No matching articles found</p>
+        <p class="text-sm text-[#6D756A]">Try clearing your search term or selecting "All Posts".</p>
+      </div>
+    </section>
+
+    <!-- Bottom Stay Planning CTA -->
+    <section class="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-10 pb-16 sm:pb-20">
+      <div class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] p-7 sm:p-10 lg:p-12 border border-[#C4BAA8]/30 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+            Plan Your Andaman Stay
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF]">
+            Turn Your Island Research into a Seamless Getaway
+          </h2>
+          <p class="text-sm text-[#E7E1D6]/90 leading-relaxed">
+            Stay at Sea Hills Hotel in Sri Vijaya Puram (Port Blair) and Sea Hills Resort in Swaraj Dweep (Havelock Island) with curated offers and holiday packages.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 flex-shrink-0">
+          <a
+            href="/offers"
+            class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#E7E1D6] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] transition-colors no-underline"
+          >
+            <span>View Offers</span>
+            <span>→</span>
+          </a>
+          <a
+            href="/packages"
+            class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#354839] text-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] transition-colors no-underline"
+          >
+            <span>Holiday Packages</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const progressBar = document.getElementById('blogs-scroll-progress');
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-card]'));
+  const searchInput = document.getElementById('blog-search-input') as HTMLInputElement | null;
+  const countLabel = document.getElementById('blogs-count-label');
+  const emptyState = document.getElementById('blogs-empty-state');
+  const featuredCard = document.getElementById('featured-blog-card');
+
+  let activeCategory = 'All Posts';
+  let searchQuery = '';
+
+  const applyFilters = () => {
+    let visible = 0;
+    cards.forEach((card) => {
+      const cat = card.getAttribute('data-category') || '';
+      const haystack = card.getAttribute('data-search') || '';
+      const catOk = activeCategory === 'All Posts' || cat === activeCategory;
+      const qOk = !searchQuery || haystack.includes(searchQuery);
+      const show = catOk && qOk;
+      card.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+
+    if (featuredCard) {
+      featuredCard.classList.toggle('hidden', activeCategory !== 'All Posts' || Boolean(searchQuery));
+    }
+    if (countLabel) {
+      countLabel.textContent = `Showing ${visible} of ${cards.length} articles`;
+    }
+    if (emptyState) {
+      emptyState.classList.toggle('hidden', visible > 0);
+    }
+  };
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.getAttribute('data-blog-filter') || 'All Posts';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-[#1E261E]', active);
+        b.classList.toggle('text-[#FFFFFF]', active);
+        b.classList.toggle('border-[#1E261E]', active);
+        b.classList.toggle('bg-[#FFFFFF]', !active);
+        b.classList.toggle('text-[#1E261E]', !active);
+        b.classList.toggle('border-[#C4BAA8]', !active);
+      });
+      applyFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      applyFilters();
+    });
+  }
+
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking || !progressBar) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
+      });
+    },
+    { passive: true }
+  );
+</script>

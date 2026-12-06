@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { place } = Astro.props;
-const heroImg = resolveNearbyImage(place.title, place.image || 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp');
+const heroImg = resolveNearbyImage(place.title, place.image || 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp');
 
 const siblingPlaces = portBlairNearbyPlaces
   .filter((p) => p.slug !== place.slug)
@@ -26,7 +26,7 @@ const siblingPlaces = portBlairNearbyPlaces
   .slice(0, 3)
   .map((p) => ({
     ...p,
-    resolvedImage: resolveNearbyImage(p.title, p.image || 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'),
+    resolvedImage: resolveNearbyImage(p.title, p.image || 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'),
   }));
 
 const zoneTips: Record<PortBlairNearbyPlace['zone'], string[]> = {
@@ -42,8 +42,13 @@ const zoneTips: Record<PortBlairNearbyPlace['zone'], string[]> = {
   ],
   'Islands & Day Trips': [
     'Morning boat departures from Rajiv Gandhi Water Sports Complex or Wandoor Jetty require early check-in and valid photo ID.',
-    'Permits and ferry tickets are weather-dependent; pre-book at least 1–2 days ahead through our Travel Desk.',
+    'Permits and ferry tickets are weather-dependent; verify schedules and seasonal openings ahead of time.',
     'Eco-preserved marine zones like Jolly Buoy & Red Skin strictly prohibit single-use plastics.',
+  ],
+  'Longer Excursions': [
+    'Baratang Island requires an early-morning convoy departure along the Andaman Trunk Road and vehicle ferry transit.',
+    'North Andaman destinations such as Diglipur, Saddle Peak, and Ross & Smith Islands require a full overnight or multi-day itinerary.',
+    'Carry valid government photo ID and confirm local permits, convoy timings, and ferry schedules before departure.',
   ],
 };
 
@@ -69,18 +74,18 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
       <div
         aria-hidden="true"
         class="absolute inset-0 opacity-20"
-        style="background: radial-gradient(circle at 80% 25%, rgba(165, 138, 97, 0.45) 0%, transparent 55%), radial-gradient(circle at 12% 85%, rgba(165, 138, 97, 0.22) 0%, transparent 50%);"
+        style="background: radial-gradient(circle at 80% 25%, rgba(214, 199, 178, 0.45) 0%, transparent 55%), radial-gradient(circle at 12% 85%, rgba(214, 199, 178, 0.22) 0%, transparent 50%);"
       ></div>
 
       <div class="relative z-10 max-w-[1320px] mx-auto">
         <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
           <span>/</span>
-          <a href="/port-blair" class="hover:text-[#EDE4D8] transition-colors no-underline">Port Blair</a>
+          <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#D6CFC2] transition-colors no-underline">Port Blair</a>
           <span>/</span>
-          <a href="/port-blair/nearby" class="hover:text-[#EDE4D8] transition-colors no-underline">Nearby Locations</a>
+          <a href="/port-blair/nearby" class="hover:text-[#D6CFC2] transition-colors no-underline">Nearby Locations</a>
           <span>/</span>
-          <span class="text-[#EDE4D8] font-semibold">{place.title}</span>
+          <span class="text-[#D6CFC2] font-semibold">{place.title}</span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -103,7 +108,7 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
             </p>
 
             <div class="rounded-2xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 p-4 text-xs sm:text-sm text-[#FFFFFF]">
-              <span class="block text-[10px] uppercase tracking-[0.18em] text-[#EDE4D8] font-semibold mb-0.5">
+              <span class="block text-[10px] uppercase tracking-[0.18em] text-[#D6CFC2] font-semibold mb-0.5">
                 Timings &amp; Entry Notes
               </span>
               <span>{place.timings}</span>
@@ -114,7 +119,7 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+                class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
               >
                 <span>Arrange Transfer via WhatsApp</span>
                 <span>&rarr;</span>
@@ -139,7 +144,7 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
               <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/75 via-transparent to-transparent"></div>
               <div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-[#E7E1D6]/95 backdrop-blur-md border border-[#C4BAA8] px-4 py-3 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#EDE4D8] font-semibold">From Sea Hills Hotel</p>
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#D6CFC2] font-semibold">From Sea Hills Hotel</p>
                   <p class="text-xs font-semibold text-[#1E261E] mt-0.5">{place.distanceOrAccess}</p>
                 </div>
               </div>
@@ -238,7 +243,7 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
               >
                 Plan Visit on WhatsApp &rarr;
               </a>

@@ -21,6 +21,73 @@ interface Props {
 
 const { room } = Astro.props;
 const otherRooms = portBlairRooms.filter((r) => r.slug !== room.slug);
+const SITE_URL = (Astro.site ? Astro.site.toString() : Astro.url.origin).replace(/\/+$/, '');
+const pageUrl = `${SITE_URL}/port-blair/rooms/${room.slug}`;
+
+const roomSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: room.seoTitle,
+      description: room.seoDescription,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${pageUrl}#room` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: room.heroImage,
+        caption: room.heroAlt,
+      },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': room.schemaType,
+      '@id': `${pageUrl}#room`,
+      name: room.h1,
+      description: room.fullDescription,
+      url: pageUrl,
+      image: room.gallery.map((url, idx) => ({
+        '@type': 'ImageObject',
+        url,
+        caption: room.galleryAlts[idx] || room.heroAlt,
+      })),
+      floorSize:
+        room.floorSizeMin === room.floorSizeMax
+          ? { '@type': 'QuantitativeValue', value: room.floorSizeMin, unitCode: 'FTK' }
+          : {
+              '@type': 'QuantitativeValue',
+              minValue: room.floorSizeMin,
+              maxValue: room.floorSizeMax,
+              unitCode: 'FTK',
+            },
+      amenityFeature: room.amenities.map((name) => ({
+        '@type': 'LocationFeatureSpecification',
+        name,
+        value: true,
+      })),
+      containedInPlace: {
+        '@type': 'Hotel',
+        '@id': `${SITE_URL}/sri-vijaya-puram-port-blair#hotel`,
+        name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+        url: `${SITE_URL}/sri-vijaya-puram-port-blair`,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: room.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
 
 const hasBathtub = room.amenities.some((a) => /bathtub/i.test(a));
 const keyAmenityIcons = [
@@ -34,8 +101,11 @@ const keyAmenityIcons = [
 ---
 
 <Layout
-  title={`${room.name} | Sea Hills Sri Vijaya Puram (Port Blair)`}
-  description={`${room.name} (${room.size}, ${room.occupancy}) at Sea Hills Hotels, Sri Vijaya Puram (Port Blair).`}
+  title={room.seoTitle}
+  description={room.seoDescription}
+  ogImage={room.heroImage}
+  preloadHeroImage={room.heroImage}
+  schema={roomSchema}
 >
   <Header />
 
@@ -46,34 +116,40 @@ const keyAmenityIcons = [
     <section class="relative w-full min-h-[300px] sm:min-h-[340px] flex items-end pt-28 pb-16 overflow-hidden bg-[#1E261E]">
       <img
         src={room.heroImage}
-        alt={`${room.name} at Sea Hills Hotel Port Blair`}
+        alt={room.heroAlt}
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        decoding="sync"
         class="absolute inset-0 w-full h-full object-cover object-center"
       />
       <div
         class="absolute inset-0"
-        style="background: linear-gradient(90deg, rgba(20, 26, 20, 0.72) 0%, rgba(20, 26, 20, 0.40) 52%, rgba(20, 26, 20, 0.12) 100%);"
+        style="background: linear-gradient(90deg, rgba(30, 38, 30, 0.72) 0%, rgba(30, 38, 30, 0.40) 52%, rgba(30, 38, 30, 0.12) 100%);"
       ></div>
 
       <div class="relative z-10 max-w-[1220px] w-full mx-auto px-4 sm:px-8 lg:px-10">
         <nav aria-label="Breadcrumb" class="mb-2.5 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <a href="/" class="hover:text-[#FFFFFF] transition-colors no-underline">Home</a>
           <span>/</span>
-          <a href="/port-blair" class="hover:text-[#EDE4D8] transition-colors no-underline">Port Blair</a>
+          <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#FFFFFF] transition-colors no-underline">Port Blair</a>
           <span>/</span>
-          <span class="text-[#EDE4D8] font-semibold">{room.name}</span>
+          <a href="/port-blair/rooms" class="hover:text-[#FFFFFF] transition-colors no-underline">Rooms</a>
+          <span>/</span>
+          <span class="text-[#FFFFFF] font-semibold">{room.name}</span>
         </nav>
 
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="space-y-1.5 max-w-2xl">
-            <h1 class="font-cormorant text-4xl sm:text-5xl font-semibold text-[#FFFFFF] leading-[1.06]">
-              {room.name}
+            <h1 class="font-cormorant text-3xl sm:text-5xl font-semibold text-[#FFFFFF] leading-[1.08]">
+              {room.h1}
             </h1>
             <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
               {room.shortDescription}
             </p>
           </div>
-          <p class="font-cormorant italic text-xl sm:text-2xl text-[#EDE4D8] flex-shrink-0">
-            Your Perfect Stay in Andaman
+          <p class="font-cormorant italic text-xl sm:text-2xl text-[#D6CFC2] flex-shrink-0">
+            Sea Hills Sri Vijaya Puram
           </p>
         </div>
       </div>
@@ -100,7 +176,7 @@ const keyAmenityIcons = [
               poster={room.heroImage}
               controls
               playsinline
-              preload="metadata"
+              preload="none"
               class="w-full h-full object-cover"
             ></video>
           )}
@@ -108,7 +184,11 @@ const keyAmenityIcons = [
           <img
             id="room-stage-photo"
             src={room.gallery[0]}
-            alt={`${room.name} preview`}
+            alt={room.galleryAlts[0] || room.heroAlt}
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
             class={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${
               room.videoSrc ? 'opacity-0 pointer-events-none' : 'opacity-100'
             }`}
@@ -177,8 +257,11 @@ const keyAmenityIcons = [
             >
               <img
                 src={imgSrc}
-                alt={`${room.name} view ${idx + 1}`}
+                alt={room.galleryAlts[idx] || `${room.name} at Sea Hills Hotel Port Blair`}
+                width="320"
+                height="200"
                 loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
             </button>
@@ -348,7 +431,7 @@ const keyAmenityIcons = [
             href={portBlairBookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
+            class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
           >
             <span>Check Availability</span>
             <span>→</span>
@@ -356,6 +439,52 @@ const keyAmenityIcons = [
           <p class="text-xs text-[#D6CFC2]">
             +91 99 3328 0806 · <span class="text-[#6D756A]">Our team is here to assist you</span>
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5B. ROOM-SPECIFIC FREQUENTLY ASKED QUESTIONS (AEO / GEO)
+         ===================================================================== -->
+    <section
+      id="room-faq"
+      aria-labelledby="room-faq-heading"
+      class="pb-12 px-4 sm:px-8 lg:px-10"
+      data-room-reveal
+    >
+      <div class="max-w-[1220px] mx-auto rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm">
+        <div class="mb-5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-[#354839]"></span>
+            <h2 id="room-faq-heading" class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+              {room.name} — Frequently Asked Questions
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[#6D756A] mt-1">
+            Verified details for {room.name} at Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          {room.faqs.map((item, idx) => (
+            <details
+              open={idx === 0}
+              class="group rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-4 sm:px-5 py-3.5 open:border-[#354839] transition-colors"
+            >
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-lg sm:text-xl font-semibold text-[#1E261E] leading-snug">
+                <span>{item.question}</span>
+                <span
+                  aria-hidden="true"
+                  class="w-6 h-6 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-xs font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-2.5 pt-2.5 border-t border-[#C4BAA8]/70 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                {item.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
@@ -374,12 +503,20 @@ const keyAmenityIcons = [
               Explore Other Room Categories
             </h2>
           </div>
-          <a
-            href="/port-blair"
-            class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] transition-colors no-underline"
-          >
-            Back to Port Blair Overview →
-          </a>
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="/port-blair/rooms"
+              class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] transition-colors no-underline"
+            >
+              All Port Blair Rooms →
+            </a>
+            <a
+              href="/sri-vijaya-puram-port-blair"
+              class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] transition-colors no-underline"
+            >
+              Back to Port Blair Overview →
+            </a>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -394,8 +531,11 @@ const keyAmenityIcons = [
                 <div class="aspect-[4/3] bg-[#D6CFC2] overflow-hidden relative">
                   <img
                     src={other.heroImage}
-                    alt={other.name}
+                    alt={other.heroAlt}
+                    width="640"
+                    height="480"
                     loading="lazy"
+                    decoding="async"
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                   <span class="absolute top-3 left-3 text-[10px] font-mono font-semibold text-[#FFFFFF] bg-[#1E261E]/85 px-2.5 py-0.5 rounded-full">
@@ -410,7 +550,7 @@ const keyAmenityIcons = [
                 </div>
               </div>
               <div class="px-4 pb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] group-hover:text-[#1E261E] transition-colors">
-                View Room Details →
+                Explore {other.name} →
               </div>
             </a>
           ))}

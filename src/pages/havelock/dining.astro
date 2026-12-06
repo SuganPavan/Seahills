@@ -19,28 +19,28 @@ const experiences = [
     num: '01',
     title: 'Kramuka Forest-Themed Dining',
     desc: 'Our signature 60-seat restaurant blends coastal island charm with refined culinary craft—serving Indian classics and Chinese favourites.',
-    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775083/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_3.jpg'),
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795775083/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_3.jpg'),
     alt: 'Kramuka Forest-Themed Dining Room at Sea Hills Resort Havelock',
   },
   {
     num: '02',
     title: 'Poolside & Starlit Candlelight Dinners',
     desc: 'Pre-book an intimate candle-lit table beside the pool or beneath Havelock’s starlit canopy for honeymoons and anniversaries.',
-    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775032/sea-hills-andaman/images/Havelock/Candle_Light_Dinner/CLD_1.jpg'),
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775032/sea-hills-andaman/images/Havelock/Candle_Light_Dinner/CLD_1.jpg'),
     alt: 'Poolside Candlelight Dinner Setup at Sea Hills Resort Havelock',
   },
   {
     num: '03',
     title: 'Birthday & Private Celebrations',
     desc: 'Custom celebration cakes, curated multi-course menus, and personalized table styling arranged by our hospitality team.',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775003/sea-hills-andaman/images/Havelock/birthday-celebration.jpg',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775003/sea-hills-andaman/images/Havelock/birthday-celebration.jpg',
     alt: 'Birthday and Private Celebration Table Decor at Sea Hills Havelock',
   },
   {
     num: '04',
     title: 'Upcoming Bar Lounge (Coming Soon)',
     desc: 'An exclusive resort bar experience is coming soon to complement Kramuka’s evening dining.',
-    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775051/sea-hills-andaman/images/Havelock/Common_Area/Bar_2.jpg'),
+    image: encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775051/sea-hills-andaman/images/Havelock/Common_Area/Bar_2.jpg'),
     alt: 'Outdoor Bar Lounge Pavilion at Sea Hills Resort Havelock',
   },
 ];
@@ -50,6 +50,7 @@ const experiences = [
   title="Kramuka Dining | Sea Hills Resort Swaraj Dweep (Havelock)"
   description="Experience forest-themed multi-cuisine dining at Kramuka Restaurant (60-guest capacity), poolside candlelight dinners, and in-room dining at Sea Hills Resort, Havelock Island."
 >
+    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@graph": [{"@type": "Hotel", "@id": "https://www.seahillshotels.com/resort-swaraj-dweep/#hotel", "name": "Sea Hills Resort, Swaraj Dweep (Havelock Island)", "url": "https://www.seahillshotels.com/resort-swaraj-dweep/"}, {"@type": "Restaurant", "name": "Kramuka Restaurant at Sea Hills Resort, Havelock Island", "servesCuisine": ["Indian", "Continental", "Chinese", "Andaman Local"], "containedInPlace": {"@id": "https://www.seahillshotels.com/resort-swaraj-dweep/#hotel"}, "address": {"@type": "PostalAddress", "streetAddress": "Shyam Nagar", "addressLocality": "Swaraj Dweep (Havelock Island)", "addressRegion": "Andaman and Nicobar Islands", "postalCode": "744211", "addressCountry": "IN"}}]})} />
   <Header />
 
   <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
@@ -57,11 +58,11 @@ const experiences = [
     <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-16 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
       <div class="max-w-[1320px] mx-auto">
         <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
+          <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
           <span>/</span>
-          <a href="/havelock" class="hover:text-[#EDE4D8] transition-colors no-underline">Havelock</a>
+          <a href="/havelock" class="hover:text-[#D6CFC2] transition-colors no-underline">Havelock</a>
           <span>/</span>
-          <span class="text-[#EDE4D8] font-semibold">Dining</span>
+          <span class="text-[#D6CFC2] font-semibold">Dining</span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -88,7 +89,7 @@ const experiences = [
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+                class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
               >
                 <span>Reserve a Table</span>
                 <span>&rarr;</span>
@@ -104,8 +105,8 @@ const experiences = [
 
           <div class="lg:col-span-6">
             <div class="relative rounded-3xl overflow-hidden border-2 border-[#D6C7B2]/60/50 shadow-2xl aspect-[16/10] bg-[#141A14]">
-              <img
-                src={encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto/v1795775082/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_1.jpg')}
+              <img width="1000" height="667"
+                src={encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795775082/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_1.jpg')}
                 alt="Kramuka Restaurant at Sea Hills Resort Havelock"
                 class="w-full h-full object-cover object-center"
               />
@@ -133,7 +134,7 @@ const experiences = [
           {experiences.map((exp) => (
             <div class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm flex flex-col">
               <div class="relative aspect-[16/10] overflow-hidden bg-[#1E261E]">
-                <img
+                <img width="1000" height="667"
                   src={exp.image}
                   alt={exp.alt}
                   loading="lazy"
@@ -179,7 +180,7 @@ const experiences = [
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               Book Stay &rarr;
             </a>

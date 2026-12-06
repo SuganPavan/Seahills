@@ -4,7 +4,10 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { havelockNearbyPlaces } from '../../data/havelockExperiences';
 
+const PROD_ORIGIN = 'https://www.seahillshotels.com';
+const canonicalUrl = `${PROD_ORIGIN}/in-around/things-to-do-in-havelock`;
 const bookingUrl = 'https://letsbook.me/booking/seahillsresorthavelock';
+const heroOgImage = 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1796476432/sea-hills-andaman/havelock/nearby/radhanagar-beach.jpg';
 
 const places = havelockNearbyPlaces.map((place, idx) => ({
   ...place,
@@ -17,23 +20,23 @@ const chapters = [
     num: '01',
     eyebrow: 'White Sands & Sunsets',
     title: 'Signature Beaches',
-    subtitle: 'Swaraj Dweep’s world-famous shorelines within 3 to 7 km of Sea Hills Resort.',
+    subtitle: 'Swaraj Dweep’s renowned shorelines—including Radhanagar (~6 km), Elephant Beach (trekking point ~2.4 km), Kalapathar (~7 km), Vijay Nagar, and Govind Nagar (~3.6 km).',
     items: places.filter((p) => p.zone === 'Signature Beaches'),
   },
   {
     id: 'Reefs, Coves & Treks',
     num: '02',
-    eyebrow: 'Coral Lagoons & Trails',
+    eyebrow: 'Coral Reefs & Nature Trails',
     title: 'Reefs, Coves & Treks',
-    subtitle: 'Shallow snorkelling reefs, secluded coves, mangrove creeks, and coastal forest trails.',
+    subtitle: 'Shallow reefs, coastal coves, rainforest trekking trails, mangrove creeks, and permitted nature experiences across Havelock Island.',
     items: places.filter((p) => p.zone === 'Reefs, Coves & Treks'),
   },
   {
     id: 'Island Excursions',
     num: '03',
-    eyebrow: 'Chartered Day Trips',
+    eyebrow: 'Permitted Offshore Boat Trips',
     title: 'Island Excursions',
-    subtitle: 'Uninhabited coral islands and India’s only active volcano off Swaraj Dweep.',
+    subtitle: 'Authorised boat excursions departing from Havelock Jetty to uninhabited Inglis Island and offshore Barren Island.',
     items: places.filter((p) => p.zone === 'Island Excursions'),
   },
 ] as const;
@@ -43,16 +46,160 @@ const zones = [
   ...chapters.map((c) => ({ label: c.title, value: c.id, count: c.items.length })),
 ];
 
+// Fact Sheet Pages 1 & 9: Travel Hubs & Local Reference Points (provisional ~5 km jetty flagged)
 const transitHubs = [
-  { mode: 'By Sea', hub: 'Havelock Jetty Point', dist: '~5 km · ~10 mins from Shyam Nagar' },
-  { mode: 'By Air', hub: 'Helicopter Terminal Havelock', dist: '~5 km · Inter-island heliport' },
-  { mode: 'Local Hub', hub: 'Havelock Market', dist: '~3 km · Shopping & souvenirs' },
+  { mode: 'Ferry Hub', hub: 'Havelock Jetty', dist: 'Approx. 5 km by road (Fact Sheet: 4.5–5 km) · Cabs outside jetty' },
+  { mode: 'Air Hub', hub: 'Helicopter Terminal Havelock', dist: 'Approx. 5 km · Inter-island heliport near jetty area' },
+  { mode: 'Local Essentials', hub: 'Havelock Main Market', dist: 'Approx. 3 km · Primary Health Centre ~2.9 km · Dive Spot ~3.5 km' },
 ];
+
+// Section 5: All 12 Required AEO FAQs (100% Fact-Sheet Consistent)
+const havelockNearbyFaqs = [
+  {
+    question: 'What are the best places to visit in Havelock Island?',
+    answer:
+      'Top places to visit in Havelock Island (Swaraj Dweep) near Sea Hills Resort include Radhanagar Beach, Elephant Beach, Kalapathar Beach, Vijay Nagar Beach, Govind Nagar Beach, Nemo Reef, Neil’s Cove, the Elephant Beach and Kalapathar trekking trails, Mangrove Forest creeks, and permitted offshore excursions to Inglis Island and Barren Island.',
+  },
+  {
+    question: 'How far is Radhanagar Beach from Sea Hills Resort?',
+    answer:
+      'Radhanagar Beach (Beach No. 7) is approximately 6 km by road from Sea Hills Resort in Shyam Nagar, Swaraj Dweep.',
+  },
+  {
+    question: 'How far is Elephant Beach trekking point?',
+    answer:
+      'The Elephant Beach trekking point is approximately 2.4 km by road from Sea Hills Resort. Note that 2.4 km is the road distance to the forest trailhead, not to the beach shoreline itself.',
+  },
+  {
+    question: 'How can visitors reach Elephant Beach?',
+    answer:
+      'Visitors can reach Elephant Beach either on foot along the rainforest trail starting at the Elephant Beach trekking point (~2.4 km by road from Sea Hills Resort) or by passenger boat departing from Havelock Jetty (~5 km from the resort), subject to weather and local boat schedules.',
+  },
+  {
+    question: 'What activities are available at Elephant Beach?',
+    answer:
+      'External island operators at Elephant Beach offer water sports such as snorkelling, glass-bottom boat rides, jet skiing, banana boat rides, and speed boat rides. Activities are subject to weather, advance booking, additional operator charges, and compulsory life jackets.',
+  },
+  {
+    question: 'Where is Nemo Reef located?',
+    answer:
+      'Nemo Reef is located off Govind Nagar Beach on Swaraj Dweep (Havelock Island), approximately 3.5 to 3.6 km by road from Sea Hills Resort near the island’s dive centre hub.',
+  },
+  {
+    question: 'What is the best time to visit Kalapathar Beach?',
+    answer:
+      'Kalapathar Beach (approximately 7 km by road from Sea Hills Resort) sits on the eastern coast of Havelock Island and is most popular during sunrise and early morning hours for soft light and coastal photography.',
+  },
+  {
+    question: 'Is Neil’s Cove accessible to visitors?',
+    answer:
+      'Neil’s Cove is a secluded cove reached via a short coastal walk north of Radhanagar Beach during daytime hours. Access and swimming are subject to current local forest and wildlife safety advisories, and visitors should leave before dusk.',
+  },
+  {
+    question: 'Can visitors go kayaking in Havelock Island?',
+    answer:
+      'Yes. Guided kayaking through Havelock Island’s coastal mangrove creeks is offered by external local operators, subject to tide timings, weather conditions, additional charges, and mandatory life jackets.',
+  },
+  {
+    question: 'How far is Havelock Jetty from Sea Hills Resort?',
+    answer:
+      'Havelock Jetty is approximately 5 km by road from Sea Hills Resort in Shyam Nagar (the resort fact sheet lists 4.5–5 km across sections). Taxis are available outside the jetty, as the resort does not have logistics partner tie-ups.',
+  },
+  {
+    question: 'How far is Havelock Main Market?',
+    answer:
+      'Havelock Main Market is approximately 3 km by road from Sea Hills Resort, with the Primary Health Centre approximately 2.9 km away.',
+  },
+  {
+    question: 'Can visitors take a day trip to Barren Island?',
+    answer:
+      'Offshore day trips to Barren Island (South Asia’s only active volcano) are arranged only through authorised chartered boat or scuba operators with advance permits and favourable sea conditions. Landing on Barren Island is strictly restricted by authorities.',
+  },
+];
+
+// Section 7: Verified JSON-LD (@graph: Organization + Hotel + CollectionPage + ItemList + FAQPage)
+const havelockNearbySchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${PROD_ORIGIN}/#organization`,
+      name: 'Sea Hills Hotels & Resorts',
+      url: `${PROD_ORIGIN}/`,
+      email: 'reservation@seahillshotels.com',
+      telephone: '+91-99332-80806',
+    },
+    {
+      '@type': 'Hotel',
+      '@id': `${PROD_ORIGIN}/resort-swaraj-dweep/#hotel`,
+      name: 'Sea Hills Resort',
+      url: `${PROD_ORIGIN}/resort-swaraj-dweep/`,
+      telephone: '+91-99332-80806',
+      email: 'reservation@seahillshotels.com',
+      parentOrganization: { '@id': `${PROD_ORIGIN}/#organization` },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Shyam Nagar',
+        addressLocality: 'Swaraj Dweep (Havelock Island)',
+        addressRegion: 'Andaman and Nicobar Islands',
+        postalCode: '744211',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#collection`,
+      url: canonicalUrl,
+      name: 'Things to Do in Havelock Island | Beaches & Attractions – Sea Hills',
+      description:
+        'Explore things to do in Havelock Island (Swaraj Dweep), near Sea Hills Resort. Discover Radhanagar Beach, Elephant Beach, Kalapathar Beach, Nemo Reef, island excursions and local attractions.',
+      about: { '@id': `${PROD_ORIGIN}/resort-swaraj-dweep/#hotel` },
+      mainEntity: { '@id': `${canonicalUrl}#itemlist` },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#itemlist`,
+      name: 'Nearby Attractions, Beaches, Reefs & Excursions in Havelock Island',
+      numberOfItems: places.length,
+      itemListElement: places.map((place, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'TouristAttraction',
+          name: place.title,
+          description: place.description,
+          url: `${PROD_ORIGIN}/havelock/nearby/${place.slug}`,
+          containedInPlace: {
+            '@type': 'Place',
+            name: 'Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands, India',
+          },
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: havelockNearbyFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
 ---
 
 <Layout
-  title="Things to Do & Nearby Places in Havelock | Sea Hills Resort"
-  description="Explore 13 beaches, reefs, treks, and island excursions near Sea Hills Resort, Swaraj Dweep (Havelock)—Radhanagar Beach, Elephant Beach, Nemo Reef, Kalapathar, Neil's Cove & Barren Island."
+  title="Things to Do in Havelock Island | Beaches & Attractions – Sea Hills"
+  description="Explore 13 beaches, reefs, treks & islands near Sea Hills Resort in Havelock Island (Swaraj Dweep) with verified Fact Sheet distances & travel tips."
+  canonical={canonicalUrl}
+  ogImage={heroOgImage}
+  preloadHeroImage={heroOgImage}
+  schema={havelockNearbySchema}
 >
   <Header />
 
@@ -62,33 +209,33 @@ const transitHubs = [
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
             <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-              <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
-              <span>/</span>
-              <a href="/havelock" class="hover:text-[#EDE4D8] transition-colors no-underline">Havelock</a>
-              <span>/</span>
-              <span class="text-[#EDE4D8] font-semibold">Nearby Locations</span>
+              <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="/havelock" class="hover:text-[#D6C7B2] transition-colors no-underline">Havelock Island</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-[#FFFFFF] font-semibold" aria-current="page">Nearby Places</span>
             </nav>
 
-            <p class="text-[11px] uppercase tracking-[0.28em] text-[#EDE4D8] font-semibold">
-              Swaraj Dweep Explorer’s Directory
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">
+              Sea Hills Resort · Shyam Nagar, Swaraj Dweep (744211)
             </p>
             <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
-              Things to Do &amp; Nearby Places
+              Things to Do &amp; Nearby Places in Havelock Island
             </h1>
             <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
-              13 official Havelock Island beaches, coral lagoons, rainforest treks, and boat excursions from Sea Hills Resort in Shyam Nagar.
+              Discover 13 beaches, coral reefs, forest trails, and island excursions around Swaraj Dweep (Havelock Island) from <a href="/havelock" class="text-[#D6C7B2] font-semibold hover:underline">Sea Hills Resort</a> in Shyam Nagar. All attractions listed below are independently managed public beaches, trails, or marine sites.
             </p>
           </div>
 
           <a href="/havelock" class="inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/60 bg-[#FFFFFF]/5 hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline self-start lg:self-auto flex-shrink-0">
-            <span>&larr; Back to Havelock</span>
+            <span>&larr; Back to Sea Hills Havelock</span>
           </a>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {transitHubs.map((t) => (
             <div class="rounded-2xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 p-4">
-              <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#EDE4D8] font-semibold">{t.mode}</p>
+              <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#D6C7B2] font-semibold">{t.mode}</p>
               <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] mt-0.5">{t.hub}</p>
               <p class="text-xs text-[#D6CFC2] mt-0.5">{t.dist}</p>
             </div>
@@ -125,21 +272,25 @@ const transitHubs = [
       <div class="max-w-[1380px] mx-auto space-y-12">
         {chapters.map((chapter) => (
           <div data-chapter-block data-chapter-zone={chapter.id} class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pb-10 border-b border-[#C4BAA8] last:border-b-0 last:pb-0">
-            <div class="lg:col-span-3 lg:sticky lg:top-24 space-y-2.5">
-              <div class="flex items-center gap-3">
-                <span class="font-cormorant text-3xl font-semibold text-[#354839] leading-none">{chapter.num}</span>
-                <span class="h-[1px] flex-1 bg-[#C4BAA8]"></span>
+            <div class="lg:col-span-3 lg:sticky lg:top-24 sm:flex sm:items-end sm:justify-between sm:gap-6 lg:block space-y-2.5 sm:space-y-0 lg:space-y-2.5">
+              <div class="space-y-2 flex-1 min-w-0">
+                <div class="flex items-center gap-3">
+                  <span class="font-cormorant text-3xl font-semibold text-[#354839] leading-none">{chapter.num}</span>
+                  <span class="h-[1px] flex-1 bg-[#C4BAA8]"></span>
+                </div>
+                <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#354839] font-semibold">{chapter.eyebrow}</p>
+                <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] leading-tight">{chapter.title}</h2>
+                <p class="text-xs text-[#333B32] leading-relaxed">{chapter.subtitle}</p>
               </div>
-              <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#354839] font-semibold">{chapter.eyebrow}</p>
-              <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] leading-tight">{chapter.title}</h2>
-              <p class="text-xs text-[#333B32] leading-relaxed">{chapter.subtitle}</p>
-              <p class="text-[11px] font-semibold text-[#1E261E]">{chapter.items.length} Destinations</p>
+              <p class="text-[11px] font-semibold text-[#1E261E] shrink-0 sm:rounded-full sm:bg-[#D6CFC2] sm:border sm:border-[#C4BAA8] sm:px-3.5 sm:py-1 lg:rounded-none lg:bg-transparent lg:border-0 lg:p-0">
+                {chapter.items.length} Destinations
+              </p>
             </div>
 
             <div data-nearby-timeline class="lg:col-span-9 relative pl-10 sm:pl-12 space-y-4">
               <div aria-hidden="true" class="absolute left-[17px] sm:left-[21px] top-4 bottom-4 w-[2px] border-l-2 border-dashed border-[#354839]/45"></div>
               <div aria-hidden="true" data-nearby-fill class="absolute left-[17px] sm:left-[21px] top-4 w-[3px] -ml-[0.5px] rounded-full bg-gradient-to-b from-[#354839] to-[#1E261E] transition-[height] duration-150 ease-out" style="height: 0px;"></div>
-              <div aria-hidden="true" data-nearby-ferry class="absolute left-0 sm:left-[4px] top-2 z-20 w-9 h-9 rounded-full bg-[#1E261E] border-2 border-[#354839] shadow-md flex items-center justify-center text-[#E7E1D6] will-change-transform" style="transform: translateY(0px);">
+              <div aria-hidden="true" data-nearby-ferry class="absolute left-0 sm:left-[4px] top-2 z-20 w-9 h-9 rounded-full bg-[#1E261E] border-2 border-[#354839] shadow-md flex items-center justify-center text-[#E7E1D6]" style="transform: translateY(0px);">
                 <svg class="w-4 h-4 ferry-bob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
                   <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76" />
@@ -159,19 +310,28 @@ const transitHubs = [
                   <span aria-hidden="true" data-nearby-dot class="absolute -left-[29px] sm:-left-[33px] top-7 w-3 h-3 rounded-full bg-[#E7E1D6] border-2 border-[#354839] transition-all duration-300"></span>
 
                   <div class="relative w-full sm:w-52 h-44 sm:h-36 rounded-xl bg-[#D6CFC2] overflow-hidden flex-shrink-0 border border-[#C4BAA8]">
-                    <img src={place.image} alt={place.title} loading="lazy" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
-                    <span class="absolute top-2 left-2 rounded-full bg-[#1E261E]/90 text-[#354839] text-[10px] font-mono font-bold px-2 py-0.5">{place.indexNum}</span>
+                    <img
+                      src={place.image}
+                      alt={`${place.title} — ${chapter.title} near Sea Hills Resort, Swaraj Dweep (Havelock Island)`}
+                      width="416"
+                      height="288"
+                      loading={place.indexNum === '01' ? 'eager' : 'lazy'}
+                      fetchpriority={place.indexNum === '01' ? 'high' : undefined}
+                      decoding={place.indexNum === '01' ? 'sync' : 'async'}
+                      class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span class="absolute top-2 left-2 rounded-full bg-[#1E261E]/90 text-[#D6C7B2] text-[10px] font-mono font-bold px-2 py-0.5">{place.indexNum}</span>
                   </div>
 
                   <div class="flex-1 min-w-0 space-y-1.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                      <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors">{place.title}</h3>
-                      <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1E261E]">{place.distanceOrAccess}</span>
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                      <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors min-w-0">{place.title}</h3>
+                      <span class="w-fit flex-shrink-0 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1E261E]">{place.distanceOrAccess}</span>
                     </div>
                     <p class="text-xs sm:text-[13px] text-[#333B32] leading-relaxed">{place.description}</p>
-                    <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6D756A]">
-                      <span><strong class="text-[#1E261E]">Timings:</strong> {place.timings}</span>
-                      <span class="font-semibold text-[#354839] group-hover:text-[#1E261E] transition-colors flex-shrink-0">View Guide &rarr;</span>
+                    <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#6D756A]">
+                      <span class="min-w-0 flex-1"><strong class="text-[#1E261E]">Access &amp; Notes:</strong> {place.timings}</span>
+                      <span class="font-semibold text-[#354839] group-hover:text-[#1E261E] transition-colors flex-shrink-0 whitespace-nowrap">Read Destination Guide &rarr;</span>
                     </div>
                   </div>
                 </a>
@@ -182,15 +342,71 @@ const transitHubs = [
 
         <p id="nearby-empty" class="hidden text-center text-sm text-[#6D756A] py-8">No Havelock places match your search.</p>
 
-        <div class="rounded-3xl bg-[#1E261E] border border-[#354839]/50 p-6 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="space-y-1 text-center md:text-left">
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">Resort Travel Desk &bull; Shyam Nagar</p>
-            <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#FFFFFF]">Explore Swaraj Dweep with Our Concierge</h2>
+        <!-- Resort Travel Desk, Verified Address & Semantic Internal Links -->
+        <div class="rounded-3xl bg-[#1E261E] border border-[#354839]/50 p-6 sm:p-9 space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 text-center lg:text-left max-w-2xl mx-auto lg:mx-0">
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">Resort Travel Desk &bull; Shyam Nagar, Swaraj Dweep</p>
+              <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#FFFFFF]">Plan Your Havelock Sightseeing from Sea Hills Resort</h2>
+              <p class="text-xs sm:text-sm text-[#D6CFC2] leading-relaxed">
+                Staying at <a href="/havelock" class="text-[#D6C7B2] hover:underline font-medium">Sea Hills Resort, Swaraj Dweep</a> places you within convenient road reach of Radhanagar Beach (~6 km), the Elephant Beach trekking point (~2.4 km), Havelock Main Market (~3 km), and Havelock Jetty (~5 km). Explore <a href="/havelock#hl-rooms" class="text-[#D6C7B2] hover:underline">Havelock rooms</a>, <a href="/havelock/dining" class="text-[#D6C7B2] hover:underline">Kramuka Restaurant</a>, <a href="/gallery?island=havelock" class="text-[#D6C7B2] hover:underline">Havelock photo gallery</a>, <a href="/sri-vijaya-puram-port-blair" class="text-[#D6C7B2] hover:underline">Sea Hills Port Blair</a>, or the official <a href="https://www.seahillshotels.com/activities/activities-in-havelock" target="_blank" rel="noopener noreferrer" class="text-[#D6C7B2] hover:underline">Sea Hills Havelock activities guide</a>.
+              </p>
+              <p class="text-xs text-[#D6CFC2]/90 pt-1">
+                <strong class="text-[#FFFFFF]">Property Address:</strong> Sea Hills Resort, Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands, India – 744211 &bull;{' '}
+                <a href="tel:+919933280806" class="text-[#D6C7B2] hover:underline">+91 99332 80806</a> &bull;{' '}
+                <a href="mailto:reservation@seahillshotels.com" class="text-[#D6C7B2] hover:underline">reservation@seahillshotels.com</a>
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap justify-center lg:justify-end gap-2.5 sm:gap-3 w-full lg:w-auto flex-shrink-0">
+              <a href="/havelock/activities" class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline text-center">Havelock Water Sports &amp; Activities</a>
+              <a href="/packages" class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline text-center">Andaman Holiday Packages</a>
+              <a href="/#contact" class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline text-center">Contact Reservation Desk</a>
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline text-center">Book Sea Hills Havelock &rarr;</a>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-3">
-            <a href="/havelock/activities" class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline">View Activities</a>
-            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline">Book Stay &rarr;</a>
-          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visible AEO FAQ Section (All 12 Fact-Sheet Consistent Questions) -->
+    <section
+      id="hl-nearby-faq"
+      aria-labelledby="hl-nearby-faq-heading"
+      class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#FFFFFF] border-t border-[#C4BAA8]"
+    >
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            Swaraj Dweep Sightseeing &bull; Quick Answers
+          </p>
+          <h2 id="hl-nearby-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+            Frequently Asked Questions About Places to Visit in Havelock Island
+          </h2>
+          <p class="text-xs sm:text-sm text-[#6D756A] mt-1.5">
+            Direct, verified answers on beach distances, Elephant Beach access, Nemo Reef, kayaking, local hubs, and Barren Island excursions.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          {havelockNearbyFaqs.map((item, idx) => (
+            <details
+              open={idx === 0}
+              class="group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] px-5 sm:px-6 py-4 transition-colors open:border-[#354839]"
+            >
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.3rem] font-semibold text-[#1E261E] leading-snug">
+                <span>{item.question}</span>
+                <span
+                  aria-hidden="true"
+                  class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-[#C4BAA8]/70 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                {item.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
@@ -200,95 +416,117 @@ const transitHubs = [
 </Layout>
 
 <style>
-  @keyframes ferryBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-2px) rotate(2deg); } }
+  @keyframes ferryBob {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-2px) rotate(2deg); }
+  }
   .ferry-bob { animation: ferryBob 2.4s ease-in-out infinite; }
-  .nearby-reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease-out var(--stagger-delay, 0ms), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms); }
-  .nearby-reveal.is-revealed { opacity: 1; transform: translateY(0); }
-  .nearby-reveal.is-passed { border-color: #354839; }
   .nearby-reveal.is-passed [data-nearby-dot] { background-color: #354839; border-color: #1E261E; transform: scale(1.2); }
-  @media (prefers-reduced-motion: reduce) { .ferry-bob { animation: none; } .nearby-reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* Crawler-safe progressive reveal: visible (opacity: 1) by default without JS */
+  .js-hl-nearby-anim .nearby-reveal:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .nearby-reveal {
+    transition: opacity 0.55s ease-out var(--stagger-delay, 0ms), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .nearby-reveal.is-revealed { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ferry-bob { animation: none; }
+    .js-hl-nearby-anim .nearby-reveal { opacity: 1; transform: none; transition: none; }
+  }
 </style>
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-zone-filter]'));
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-zone-card]'));
-    const chapters = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter-block]'));
+    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-zone-filter]'));
     const searchInput = document.getElementById('nearby-search') as HTMLInputElement | null;
-    const emptyMsg = document.getElementById('nearby-empty');
+    const chapters = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter-block]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-zone-card]'));
+    const emptyState = document.getElementById('nearby-empty');
     let activeZone = 'All';
 
-    const revealCard = (el: HTMLElement) => el.classList.add('is-revealed');
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        (entries) => entries.forEach((e) => { if (e.isIntersecting) { revealCard(e.target as HTMLElement); obs.unobserve(e.target); } }),
-        { threshold: 0.1 }
-      );
-      cards.forEach((c, idx) => {
-        if (idx < 3 || c.getBoundingClientRect().top < window.innerHeight * 0.94) revealCard(c);
-        else obs.observe(c);
-      });
-    } else {
-      cards.forEach(revealCard);
-    }
-
-    const timelines = Array.from(document.querySelectorAll<HTMLElement>('[data-nearby-timeline]'));
-    let ticking = false;
-    const updateFerries = () => {
-      ticking = false;
-      const triggerY = window.innerHeight * 0.48;
-      timelines.forEach((tl) => {
-        if (tl.closest('.hidden')) return;
-        const ferry = tl.querySelector<HTMLElement>('[data-nearby-ferry]');
-        const fill = tl.querySelector<HTMLElement>('[data-nearby-fill]');
-        const tlCards = Array.from(tl.querySelectorAll<HTMLElement>('[data-zone-card]:not(.hidden)'));
-        if (!ferry || !fill || !tlCards.length) return;
-        const rect = tl.getBoundingClientRect();
-        const totalTravel = Math.max(1, tl.offsetHeight - 44);
-        const progress = Math.min(1, Math.max(0, (triggerY - rect.top) / Math.max(1, rect.height - 40)));
-        const ferryY = Math.round(progress * totalTravel);
-        ferry.style.transform = `translateY(${ferryY}px)`;
-        fill.style.height = `${Math.max(0, ferryY + 12)}px`;
-        tlCards.forEach((c) => c.classList.toggle('is-passed', c.getBoundingClientRect().top <= triggerY + 60));
-      });
-    };
-
     const applyFilters = () => {
-      const query = (searchInput?.value || '').trim().toLowerCase();
+      const q = (searchInput?.value || '').trim().toLowerCase();
       let totalVisible = 0;
-      chapters.forEach((ch) => {
-        const chZone = ch.dataset.chapterZone || '';
-        const chCards = Array.from(ch.querySelectorAll<HTMLElement>('[data-zone-card]'));
-        let chVis = 0;
-        chCards.forEach((c) => {
-          const show = (activeZone === 'All' || chZone === activeZone) && (!query || (c.dataset.search || '').includes(query));
-          c.classList.toggle('hidden', !show);
-          if (show) { revealCard(c); chVis++; totalVisible++; }
-        });
-        ch.classList.toggle('hidden', chVis === 0);
+      cards.forEach((card) => {
+        const matchesZone = activeZone === 'All' || card.dataset.zone === activeZone;
+        const matchesQuery = !q || (card.dataset.search || '').includes(q);
+        const show = matchesZone && matchesQuery;
+        card.style.display = show ? '' : 'none';
+        if (show) { totalVisible++; card.classList.add('is-revealed'); }
       });
-      emptyMsg?.classList.toggle('hidden', totalVisible > 0);
-      updateFerries();
+      chapters.forEach((ch) => {
+        const chCards = Array.from(ch.querySelectorAll<HTMLElement>('[data-zone-card]'));
+        ch.style.display = chCards.some((c) => c.style.display !== 'none') ? '' : 'none';
+      });
+      emptyState?.classList.toggle('hidden', totalVisible > 0);
+      updateAllFerryRails();
     };
 
-    buttons.forEach((btn) => {
+    filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        activeZone = btn.getAttribute('data-zone-filter') || 'All';
-        buttons.forEach((b) => {
+        activeZone = btn.dataset.zoneFilter || 'All';
+        filterButtons.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('bg-[#354839]', active);
-          b.classList.toggle('border-[#354839]', active);
           b.classList.toggle('text-[#FFFFFF]', active);
+          b.classList.toggle('border-[#D6C7B2]/60', active);
           b.classList.toggle('bg-[#FFFFFF]/10', !active);
           b.classList.toggle('text-[#D6CFC2]', !active);
+          b.classList.toggle('border-[#FFFFFF]/20', !active);
         });
         applyFilters();
       });
     });
 
     searchInput?.addEventListener('input', applyFilters);
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; window.requestAnimationFrame(updateFerries); } }, { passive: true });
-    window.addEventListener('resize', updateFerries, { passive: true });
-    updateFerries();
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      cards.forEach((c) => c.classList.add('is-revealed'));
+    } else {
+      document.documentElement.classList.add('js-hl-nearby-anim');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-revealed'); obs.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      cards.forEach((c) => {
+        const rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.94) c.classList.add('is-revealed');
+        else obs.observe(c);
+      });
+    }
+
+    const timelines = Array.from(document.querySelectorAll<HTMLElement>('[data-nearby-timeline]'));
+    const updateAllFerryRails = () => {
+      const anchorY = window.innerHeight * 0.56;
+      timelines.forEach((tl) => {
+        const ferry = tl.querySelector<HTMLElement>('[data-nearby-ferry]');
+        const fill = tl.querySelector<HTMLElement>('[data-nearby-fill]');
+        const tlCards = Array.from(tl.querySelectorAll<HTMLElement>('[data-zone-card]')).filter((c) => c.style.display !== 'none');
+        if (!ferry || !fill || tlCards.length === 0) return;
+        const rect = tl.getBoundingClientRect();
+        const maxTravel = Math.max(0, tl.offsetHeight - 44);
+        const progress = Math.max(0, Math.min(1, (anchorY - rect.top) / Math.max(1, rect.height)));
+        const y = progress * maxTravel;
+        ferry.style.transform = `translateY(${y}px)`;
+        fill.style.height = `${y + 18}px`;
+        tlCards.forEach((c) => c.classList.toggle('is-passed', c.offsetTop <= y + 36));
+      });
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => { updateAllFerryRails(); ticking = false; });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateAllFerryRails, { passive: true });
+    updateAllFerryRails();
   });
 </script>

@@ -16,12 +16,355 @@ interface Props {
 }
 
 const { room } = Astro.props;
+const isBamboo = room.slug === 'bamboo-saa-rooms';
 const otherRooms = havelockRooms.filter((r) => r.slug !== room.slug);
+
+const PROD_ORIGIN = 'https://www.seahillshotels.com';
+const canonicalUrl = isBamboo
+  ? `${PROD_ORIGIN}/resort-swaraj-dweep/rooms/bamboo-saa-rooms`
+  : `${PROD_ORIGIN}/resort-swaraj-dweep/rooms/la-bougainvillea-room-with-bathtub`;
+
+const pageTitle = isBamboo
+  ? 'Bamboo Saa Rooms in Havelock Island | Sea Hills Resort'
+  : 'La Bougainvillea Rooms with Bathtub in Havelock | Sea Hills Resort';
+
+const pageDescription = isBamboo
+  ? 'Stay in Bamboo Saa Rooms at Sea Hills Resort, Havelock Island. Explore 410 sq. ft. rooms with private balconies and forest or pool views at Swaraj Dweep.'
+  : 'Discover La Bougainvillea Rooms at Sea Hills Resort, Havelock Island. Enjoy 410 sq. ft. accommodation with a private bathtub, spacious balcony and forest or pool views at Swaraj Dweep.';
+
+const h1Text = isBamboo
+  ? 'Bamboo Saa Rooms in Havelock Island'
+  : 'La Bougainvillea Rooms with Bathtub in Havelock Island';
+
+const bougainvilleaAmenityGroups = [
+  {
+    title: 'Comfort',
+    items: ['Noiseless duct air conditioning', 'Ceiling fan', 'Seating area'],
+  },
+  {
+    title: 'Room Facilities',
+    items: ['Wi-Fi', 'Telephone', 'Intercom', 'Work desk', 'Charging points', 'Closet', 'Hangers', 'Clothes rack'],
+  },
+  {
+    title: 'Bathtub & Bathroom',
+    items: ['Private bathtub', 'Bathroom', 'Iron/ironing board on request'],
+  },
+  {
+    title: 'Convenience',
+    items: ['Tea/coffee kettle', 'RO water', 'Mini bar (chargeable)', 'Daily housekeeping'],
+  },
+  {
+    title: 'Safety',
+    items: ['Smoke alarm'],
+  },
+  {
+    title: 'Additional Facilities',
+    items: ['Private balcony', 'Blackout curtains', 'Extra mattress at additional charge'],
+  },
+];
+
+const bougainvilleaFeaturePillars = [
+  {
+    heading: 'Private Bathtub & Relaxation',
+    body: 'Each of our 15 La Bougainvillea Rooms spans 410 sq. ft. and stands out for its private in-room bathtub alongside an attached bathroom, offering a quiet space to unwind after exploring Swaraj Dweep.',
+  },
+  {
+    heading: 'Spacious Balcony and Views',
+    body: 'Step onto your private balcony overlooking the surrounding tropical forest or the resort swimming pool at Sea Hills Resort in Shyam Nagar, subject to room allocation and availability.',
+  },
+  {
+    heading: 'Comfort & Everyday Convenience',
+    body: 'Rooms include noiseless duct air conditioning, a ceiling fan, seating area, blackout curtains, tea/coffee kettle, RO water, chargeable mini bar, daily housekeeping, and iron/ironing board on request.',
+  },
+  {
+    heading: 'Connectivity and Work Space',
+    body: 'Equipped with Wi-Fi, a dedicated work desk, charging points, telephone, intercom, smoke alarm, closet, hangers, and a clothes rack—with an extra mattress available at an additional charge.',
+  },
+];
+
+const bougainvilleaFaqs = [
+  {
+    question: 'What is La Bougainvillea Room at Sea Hills Resort?',
+    answer:
+      'La Bougainvillea Rooms with Bathtub are 410 sq. ft. accommodations at Sea Hills Resort in Shyam Nagar, Havelock Island (Swaraj Dweep), featuring a private in-room bathtub, spacious private balcony, noiseless duct air conditioning, Wi-Fi, and a chargeable mini bar.',
+  },
+  {
+    question: 'How large are La Bougainvillea Rooms?',
+    answer: 'Each La Bougainvillea Room with Bathtub measures 410 sq. ft.',
+  },
+  {
+    question: 'How many La Bougainvillea Rooms are available?',
+    answer: 'Sea Hills Resort in Havelock Island has 15 La Bougainvillea Rooms with Bathtub.',
+  },
+  {
+    question: 'Do La Bougainvillea Rooms have a private bathtub?',
+    answer: 'Yes. Every La Bougainvillea Room includes a private in-room bathtub.',
+  },
+  {
+    question: 'Do the rooms have a private balcony?',
+    answer: 'Yes. All 15 La Bougainvillea Rooms include a private balcony.',
+  },
+  {
+    question: 'What views are available from the rooms?',
+    answer:
+      'La Bougainvillea Rooms offer forest or swimming pool views from their private balcony, subject to room allocation and availability.',
+  },
+  {
+    question: 'What amenities are available in the rooms?',
+    answer:
+      'Verified fact-sheet amenities include a private bathtub, private balcony, noiseless duct air conditioning, ceiling fan, Wi-Fi, seating area, work desk, tea/coffee kettle, RO water, chargeable mini bar, telephone, intercom, blackout curtains, smoke alarm, bathroom, closet, hangers, clothes rack, charging points, daily housekeeping, iron/ironing board on request, and extra mattress at additional charge.',
+  },
+  {
+    question: 'Is Wi-Fi available?',
+    answer: 'Yes. Wi-Fi is available in La Bougainvillea Rooms with Bathtub.',
+  },
+  {
+    question: 'Is an extra mattress available?',
+    answer: 'Yes. An extra mattress is available at an additional charge.',
+  },
+  {
+    question: 'How can guests book La Bougainvillea Rooms?',
+    answer:
+      'Guests can book La Bougainvillea Rooms directly through the Sea Hills Resort Havelock online booking page, or contact the reservation desk at +91 99332 80806 or reservation@seahillshotels.com.',
+  },
+];
+
+const bougainvilleaAltTemplates = [
+  'La Bougainvillea room interior at Sea Hills Resort Havelock',
+  'Private bathtub in La Bougainvillea Room at Sea Hills Resort',
+  'Private balcony with forest or pool view in La Bougainvillea Room',
+  'La Bougainvillea room seating area and warm wood accents',
+  'La Bougainvillea room sleeping space at Sea Hills Resort Swaraj Dweep',
+  'Attached bathroom and vanity area in La Bougainvillea Room',
+  'Work desk and in-room furnishings in La Bougainvillea Room Havelock',
+  'Spacious 410 sq. ft. La Bougainvillea room layout at Sea Hills Resort',
+  'Natural daylight and blackout curtains in La Bougainvillea Room',
+  'In-room relaxation corner at Sea Hills Resort Shyam Nagar',
+];
+
+const getGalleryAlt = (idx: number) =>
+  isBamboo
+    ? `Bamboo Saa Room interior view ${idx + 1} at Sea Hills Resort in Havelock Island`
+    : bougainvilleaAltTemplates[idx] ||
+      `La Bougainvillea Room with Bathtub view ${idx + 1} at Sea Hills Resort Havelock`;
+
+const bambooAmenityGroups = [
+  {
+    title: 'Comfort',
+    items: ['Air conditioning', 'Ceiling fan', 'Seating area'],
+  },
+  {
+    title: 'Room Facilities',
+    items: ['Wi-Fi', 'Telephone', 'Intercom', 'Work desk', 'Charging points', 'Closet', 'Hangers', 'Clothes rack'],
+  },
+  {
+    title: 'Bathroom',
+    items: ['Bathroom', 'Toiletries', 'Cotton towels', 'Hair dryer on request', 'Iron/ironing board on request'],
+  },
+  {
+    title: 'Convenience',
+    items: ['Tea/coffee kettle', 'RO water', 'Daily housekeeping'],
+  },
+  {
+    title: 'Safety',
+    items: ['In-room safe', 'Smoke alarm'],
+  },
+  {
+    title: 'Additional Facilities',
+    items: ['Private balcony', 'Blackout curtains', 'Extra mattress at additional charge'],
+  },
+];
+
+const bambooFeaturePillars = [
+  {
+    heading: 'Comfort and Sleeping',
+    body: 'Designed across 410 sq. ft. with cane-inspired interiors, Bamboo Saa Rooms include air conditioning, a ceiling fan, blackout curtains, a comfortable seating area, and daily housekeeping. An extra mattress is available at an additional charge.',
+  },
+  {
+    heading: 'Balcony and Views',
+    body: 'Every Bamboo Saa Room features a private balcony opening onto lush forest greenery or the resort swimming pool, depending on room allocation and availability at Sea Hills Resort in Swaraj Dweep.',
+  },
+  {
+    heading: 'Bathroom and Convenience',
+    body: 'Each room includes an attached bathroom stocked with toiletries and cotton towels, along with RO water, a tea/coffee kettle, an in-room safe, smoke alarm, and hair dryer or iron/ironing board on request.',
+  },
+  {
+    heading: 'Connectivity and Work Space',
+    body: 'Stay connected during your Havelock Island stay with in-room Wi-Fi, a dedicated work desk, convenient charging points, telephone, intercom, and organized storage with closet, hangers, and a clothes rack.',
+  },
+];
+
+// Step 5: All 11 Required AEO FAQs for Bamboo Saa Rooms (100% Verified Facts Only)
+const bambooFaqs = [
+  {
+    question: 'What are Bamboo Saa Rooms at Sea Hills Resort?',
+    answer:
+      'Bamboo Saa Rooms are 410 sq. ft. cane-inspired accommodations at Sea Hills Resort in Shyam Nagar, Swaraj Dweep (Havelock Island), featuring a private balcony, air conditioning, Wi-Fi, and forest or pool views subject to availability.',
+  },
+  {
+    question: 'How large are Bamboo Saa Rooms?',
+    answer: 'Each Bamboo Saa Room at Sea Hills Resort measures 410 sq. ft.',
+  },
+  {
+    question: 'How many Bamboo Saa Rooms are available?',
+    answer: 'Sea Hills Resort, Swaraj Dweep (Havelock) has 25 Bamboo Saa Rooms.',
+  },
+  {
+    question: 'Do Bamboo Saa Rooms have a private balcony?',
+    answer: 'Yes. Every Bamboo Saa Room includes a private balcony.',
+  },
+  {
+    question: 'What views are available from Bamboo Saa Rooms?',
+    answer:
+      'Bamboo Saa Rooms offer either forest views or swimming pool views from their private balcony, subject to room allocation and availability.',
+  },
+  {
+    question: 'What amenities are available in Bamboo Saa Rooms?',
+    answer:
+      'Verified room amenities include air conditioning, ceiling fan, seating area, Wi-Fi, work desk, tea/coffee kettle, RO water, telephone, intercom, blackout curtains, in-room safe, smoke alarm, closet, hangers, clothes rack, charging points, bathroom with toiletries and cotton towels, daily housekeeping, hair dryer and iron/ironing board on request, and an extra mattress at additional charge.',
+  },
+  {
+    question: 'Does Bamboo Saa Rooms have air conditioning?',
+    answer: 'Yes. All Bamboo Saa Rooms are equipped with air conditioning as well as a ceiling fan.',
+  },
+  {
+    question: 'Is Wi-Fi available in Bamboo Saa Rooms?',
+    answer: 'Yes. Wi-Fi is available in Bamboo Saa Rooms.',
+  },
+  {
+    question: 'Is room service available?',
+    answer:
+      'Yes. Room service is listed among the indoor facilities at Sea Hills Resort, Havelock Island. Please confirm current service hours with the front desk during your stay.',
+  },
+  {
+    question: 'How can guests book Bamboo Saa Rooms?',
+    answer:
+      'Guests can book Bamboo Saa Rooms directly via the Sea Hills Resort online booking page, or contact the reservation desk at +91 99332 80806 or reservation@seahillshotels.com.',
+  },
+  {
+    question: 'Where is Sea Hills Resort located in Havelock?',
+    answer:
+      'Sea Hills Resort is located in Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands, India – 744211.',
+  },
+];
+
+// Step 8: Accurate JSON-LD (@graph: Organization + Hotel + HotelRoom + WebPage + optional FAQPage)
+const roomSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${PROD_ORIGIN}/#organization`,
+      name: 'Sea Hills Hotels & Resorts',
+      url: `${PROD_ORIGIN}/`,
+      email: 'reservation@seahillshotels.com',
+      telephone: '+91-99332-80806',
+    },
+    {
+      '@type': 'Hotel',
+      '@id': `${PROD_ORIGIN}/resort-swaraj-dweep/#hotel`,
+      name: 'Sea Hills Resort, Swaraj Dweep (Havelock)',
+      url: `${PROD_ORIGIN}/resort-swaraj-dweep/`,
+      telephone: '+91-99332-80806',
+      email: 'reservation@seahillshotels.com',
+      parentOrganization: { '@id': `${PROD_ORIGIN}/#organization` },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Shyam Nagar',
+        addressLocality: 'Havelock Island (Swaraj Dweep)',
+        addressRegion: 'Andaman and Nicobar Islands',
+        postalCode: '744211',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'HotelRoom',
+      '@id': `${canonicalUrl}#room`,
+      name: room.name,
+      description: room.fullDescription,
+      url: canonicalUrl,
+      image: room.gallery.slice(0, 6),
+      floorSize: {
+        '@type': 'QuantitativeValue',
+        value: 410,
+        unitCode: 'FTK',
+        unitText: 'sq. ft.',
+      },
+      containedInPlace: { '@id': `${PROD_ORIGIN}/resort-swaraj-dweep/#hotel` },
+      amenityFeature: (isBamboo
+        ? [
+            'Private Balcony',
+            'Forest or Swimming Pool View (Subject to Availability)',
+            'Air Conditioning',
+            'Ceiling Fan',
+            'Wi-Fi',
+            'Work Desk',
+            'Seating Area',
+            'Tea/Coffee Kettle',
+            'RO Water',
+            'Telephone & Intercom',
+            'Blackout Curtains',
+            'In-Room Safe',
+            'Smoke Alarm',
+            'Daily Housekeeping',
+          ]
+        : [
+            'Private Bathtub',
+            'Private Balcony',
+            'Forest or Swimming Pool View (Subject to Availability)',
+            'Noiseless Duct Air Conditioning',
+            'Ceiling Fan',
+            'Wi-Fi',
+            'Work Desk',
+            'Seating Area',
+            'Tea/Coffee Kettle',
+            'RO Water',
+            'Mini Bar (Chargeable)',
+            'Telephone & Intercom',
+            'Blackout Curtains',
+            'Smoke Alarm',
+            'Daily Housekeeping',
+          ]
+      ).map((name) => ({
+        '@type': 'LocationFeatureSpecification',
+        name,
+        value: true,
+      })),
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
+      about: { '@id': `${canonicalUrl}#room` },
+      mainEntity: { '@id': `${canonicalUrl}#room` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: room.heroImage },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: (isBamboo ? bambooFaqs : bougainvilleaFaqs).map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
 ---
 
 <Layout
-  title={`${room.name} | Sea Hills Resort Swaraj Dweep (Havelock)`}
-  description={`${room.name} (${room.size}, ${room.guests}) at Sea Hills Resort, Shyam Nagar, Havelock Island.`}
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalUrl}
+  ogImage={room.heroImage}
+  preloadHeroImage={room.heroImage}
+  schema={roomSchema}
 >
   <Header />
 
@@ -32,23 +375,27 @@ const otherRooms = havelockRooms.filter((r) => r.slug !== room.slug);
     <section class="relative w-full min-h-[300px] sm:min-h-[340px] flex items-end pt-28 pb-16 overflow-hidden bg-[#1E261E]">
       <img
         src={room.heroImage}
-        alt={`${room.name} at Sea Hills Resort Havelock`}
+        alt={`${room.name} interior at Sea Hills Resort in Havelock Island`}
+        width="1200"
+        height="800"
+        fetchpriority="high"
+        decoding="sync"
         class="absolute inset-0 w-full h-full object-cover object-center"
       />
       <div
         class="absolute inset-0"
-        style="background: linear-gradient(90deg, rgba(20, 26, 20, 0.72) 0%, rgba(20, 26, 20, 0.40) 52%, rgba(20, 26, 20, 0.12) 100%);"
+        style="background: linear-gradient(90deg, rgba(30, 38, 30, 0.78) 0%, rgba(30, 38, 30, 0.45) 52%, rgba(30, 38, 30, 0.14) 100%);"
       ></div>
 
       <div class="relative z-10 max-w-[1220px] w-full mx-auto px-4 sm:px-8 lg:px-10">
         <nav aria-label="Breadcrumb" class="mb-2.5 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#EDE4D8] transition-colors no-underline">Home</a>
-          <span>/</span>
-          <a href="/havelock" class="hover:text-[#EDE4D8] transition-colors no-underline">Havelock</a>
-          <span>/</span>
-          <a href="/rooms" class="hover:text-[#EDE4D8] transition-colors no-underline">Rooms</a>
-          <span>/</span>
-          <span class="text-[#EDE4D8] font-semibold">{room.name}</span>
+          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/havelock" class="hover:text-[#D6C7B2] transition-colors no-underline">Havelock Island</a>
+          <span aria-hidden="true">/</span>
+          <a href="/havelock#hl-rooms" class="hover:text-[#D6C7B2] transition-colors no-underline">Rooms</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-[#FFFFFF] font-semibold" aria-current="page">{room.name}</span>
         </nav>
 
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -57,12 +404,15 @@ const otherRooms = havelockRooms.filter((r) => r.slug !== room.slug);
               <span class="rounded-full bg-[#354839] text-[#FFFFFF] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
                 {room.roomCount}
               </span>
-              <span class="rounded-full border border-[#D6C7B2]/60 bg-[#1E261E]/80 text-[#D6CFC2] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
+              <span class="rounded-full border border-[#D6C7B2]/60 bg-[#1E261E]/85 text-[#D6CFC2] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
                 {room.size}
+              </span>
+              <span class="rounded-full border border-[#D6C7B2]/40 bg-[#1E261E]/85 text-[#D6C7B2] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
+                Shyam Nagar, Swaraj Dweep
               </span>
             </div>
             <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold text-[#FFFFFF] leading-[1.04]">
-              {room.name}
+              {h1Text}
             </h1>
             <p class="text-xs sm:text-sm text-[#D6CFC2]">{room.guests} &bull; {room.subtitle}</p>
           </div>
@@ -72,16 +422,16 @@ const otherRooms = havelockRooms.filter((r) => r.slug !== room.slug);
               href={havelockBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#C4A574] hover:bg-[#EDE4D8] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
             >
-              <span>Book Havelock</span>
+              <span>Book {room.name}</span>
               <span>&rarr;</span>
             </a>
             <a
               href="/havelock#hl-rooms"
               class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
-              <span>&larr; Havelock</span>
+              <span>&larr; All Havelock Rooms</span>
             </a>
           </div>
         </div>
@@ -96,116 +446,132 @@ const otherRooms = havelockRooms.filter((r) => r.slug !== room.slug);
     </section>
 
     <!-- =====================================================================
-         2. FULL-WIDTH GALLERY STAGE (9 COLS) + SCROLLABLE THUMBNAIL RAIL (3 COLS)
+         2. EXPLORE THE ROOM GALLERY (9 COLS STAGE + 3 COLS THUMBNAIL RAIL)
          ===================================================================== -->
     <section class="py-8 sm:py-10 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1220px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Left: Main Stage Video / Photo Frame with Prev / Next Arrows (9 cols) -->
-        <div class="lg:col-span-9 relative rounded-2xl overflow-hidden bg-[#1E261E] border border-[#C4BAA8] shadow-md aspect-video">
-          {room.videoSrc && (
-            <video
-              id="hl-room-tour-video"
-              src={room.videoSrc}
-              poster={room.heroImage}
-              controls
-              playsinline
-              preload="metadata"
-              class="w-full h-full object-cover"
-            ></video>
-          )}
-
-          <img
-            id="hl-room-stage-img"
-            src={room.gallery[0]}
-            alt={`${room.name} interior view 1`}
-            class={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${
-              room.videoSrc ? 'opacity-0 pointer-events-none' : 'opacity-100'
-            }`}
-          />
-
-          {room.videoSrc && (
-            <button
-              id="hl-room-video-play-btn"
-              type="button"
-              aria-label={`Play ${room.name} room tour`}
-              class="absolute inset-0 m-auto w-fit h-fit flex flex-col items-center gap-1.5 sm:gap-2 group cursor-pointer z-20 -translate-y-2 sm:translate-y-0"
-            >
-              <span class="w-12 h-12 sm:w-20 sm:h-20 rounded-full bg-[#FFFFFF]/92 group-hover:bg-[#354839] text-[#1E261E] group-hover:text-[#FFFFFF] flex items-center justify-center shadow-2xl border-2 border-[#354839] transition-all">
-                <svg class="w-5 h-5 sm:w-8 sm:h-8 ml-0.5 sm:ml-1" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </span>
-              <span class="hidden sm:inline-block rounded-full bg-[#1E261E]/90 text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.14em] px-4 py-1 border border-[#354839]/50 shadow">
-                Play Room Tour
-              </span>
-            </button>
-          )}
-
-          {room.videoSrc && (
-            <button
-              id="hl-back-to-video-btn"
-              type="button"
-              class="hidden absolute top-3.5 left-3.5 z-20 rounded-full bg-[#1E261E]/90 hover:bg-[#354839] text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1.5 border border-[#354839]/50 shadow cursor-pointer transition-colors"
-            >
-              ▶ Watch Tour Video
-            </button>
-          )}
-
-          <span
-            id="hl-room-counter"
-            class={`absolute top-3.5 right-3.5 z-20 rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#354839]/60 px-3 py-1 text-xs font-mono font-semibold text-[#FFFFFF] ${
-              room.videoSrc ? 'hidden' : ''
-            }`}
-          >
-            01 / {String(room.gallery.length).padStart(2, '0')}
-          </span>
-
-          <button
-            id="hl-stage-prev"
-            type="button"
-            aria-label="Previous room photo"
-            class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#354839] text-[#1E261E] hover:text-[#FFFFFF] text-xl font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
-          >
-            &lsaquo;
-          </button>
-          <button
-            id="hl-stage-next"
-            type="button"
-            aria-label="Next room photo"
-            class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#354839] text-[#1E261E] hover:text-[#FFFFFF] text-xl font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
-          >
-            &rsaquo;
-          </button>
+      <div class="max-w-[1220px] mx-auto space-y-5">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+            Explore the Room Gallery
+          </h2>
+          <span class="text-xs font-medium text-[#6D756A]">{room.gallery.length} Authentic Room Photos</span>
         </div>
 
-        <!-- Right: Scrollable Vertical Thumbnail Stack (3 cols) -->
-        <div class="lg:col-span-3 grid grid-cols-4 sm:grid-cols-6 lg:flex lg:flex-col gap-2.5 lg:gap-3 lg:max-h-[530px] lg:overflow-y-auto pr-0.5 [scrollbar-width:thin]">
-          {room.gallery.map((photo, idx) => (
-            <button
-              type="button"
-              data-room-thumb
-              data-src={photo}
-              data-index={idx}
-              aria-label={`View ${room.name} photo ${idx + 1}`}
-              class={`hl-thumb-btn group lg:flex-none lg:w-full rounded-xl overflow-hidden aspect-[16/10] bg-[#D6CFC2] border-2 shadow-sm transition-all cursor-pointer ${
-                idx === 0
-                  ? 'border-[#354839] ring-2 ring-[#354839]/40'
-                  : 'border-[#C4BAA8] hover:border-[#354839]'
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left: Main Stage Video / Photo Frame with Prev / Next Arrows (9 cols) -->
+          <div class="lg:col-span-9 relative rounded-2xl overflow-hidden bg-[#1E261E] border border-[#C4BAA8] shadow-md aspect-video">
+            {room.videoSrc && (
+              <video
+                id="hl-room-tour-video"
+                src={room.videoSrc}
+                poster={room.heroImage}
+                controls
+                playsinline
+                preload="none"
+                class="w-full h-full object-cover"
+              ></video>
+            )}
+
+            <img
+              id="hl-room-stage-img"
+              src={room.gallery[0]}
+              alt={`${room.name} interior at Sea Hills Resort in Havelock Island`}
+              width="960"
+              height="540"
+              decoding="async"
+              class={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${
+                room.videoSrc ? 'opacity-0 pointer-events-none' : 'opacity-100'
+              }`}
+            />
+
+            {room.videoSrc && (
+              <button
+                id="hl-room-video-play-btn"
+                type="button"
+                aria-label={`Play ${room.name} room tour`}
+                class="absolute inset-0 m-auto w-fit h-fit flex flex-col items-center gap-1.5 sm:gap-2 group cursor-pointer z-20 -translate-y-2 sm:translate-y-0"
+              >
+                <span class="w-12 h-12 sm:w-20 sm:h-20 rounded-full bg-[#FFFFFF]/92 group-hover:bg-[#354839] text-[#1E261E] group-hover:text-[#FFFFFF] flex items-center justify-center shadow-2xl border-2 border-[#354839] transition-all">
+                  <svg class="w-5 h-5 sm:w-8 sm:h-8 ml-0.5 sm:ml-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+                <span class="hidden sm:inline-block rounded-full bg-[#1E261E]/90 text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.14em] px-4 py-1 border border-[#354839]/50 shadow">
+                  Play Room Tour
+                </span>
+              </button>
+            )}
+
+            {room.videoSrc && (
+              <button
+                id="hl-back-to-video-btn"
+                type="button"
+                class="hidden absolute top-3.5 left-3.5 z-20 rounded-full bg-[#1E261E]/90 hover:bg-[#354839] text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1.5 border border-[#354839]/50 shadow cursor-pointer transition-colors"
+              >
+                ▶ Watch Tour Video
+              </button>
+            )}
+
+            <span
+              id="hl-room-counter"
+              class={`absolute top-3.5 right-3.5 z-20 rounded-full bg-[#1E261E]/85 border border-[#D6C7B2]/40 px-3 py-1 text-xs font-mono font-semibold text-[#FFFFFF] ${
+                room.videoSrc ? 'hidden' : ''
               }`}
             >
-              <img
-                src={photo}
-                alt={`${room.name} view ${idx + 1}`}
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-              />
+              01 / {String(room.gallery.length).padStart(2, '0')}
+            </span>
+
+            <button
+              id="hl-stage-prev"
+              type="button"
+              aria-label="Previous room photo"
+              class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#354839] text-[#1E261E] hover:text-[#FFFFFF] text-xl font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
+            >
+              &lsaquo;
             </button>
-          ))}
+            <button
+              id="hl-stage-next"
+              type="button"
+              aria-label="Next room photo"
+              class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#354839] text-[#1E261E] hover:text-[#FFFFFF] text-xl font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
+            >
+              &rsaquo;
+            </button>
+          </div>
+
+          <!-- Right: Scrollable Vertical Thumbnail Stack (3 cols) -->
+          <div class="lg:col-span-3 grid grid-cols-4 sm:grid-cols-6 lg:flex lg:flex-col gap-2.5 lg:gap-3 lg:max-h-[530px] lg:overflow-y-auto pr-0.5 [scrollbar-width:thin]">
+            {room.gallery.map((photo, idx) => (
+              <button
+                type="button"
+                data-room-thumb
+                data-src={photo}
+                data-index={idx}
+                aria-label={`View ${room.name} interior photo ${idx + 1}`}
+                class={`hl-thumb-btn group lg:flex-none lg:w-full rounded-xl overflow-hidden aspect-[16/10] bg-[#D6CFC2] border-2 shadow-sm transition-all cursor-pointer ${
+                  idx === 0
+                    ? 'border-[#354839] ring-2 ring-[#354839]/40'
+                    : 'border-[#C4BAA8] hover:border-[#354839]'
+                }`}
+              >
+                <img
+                  src={photo}
+                  alt={getGalleryAlt(idx)}
+                  width="320"
+                  height="200"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         3. FULL-WIDTH ROOM DETAILS CARD
+         3. DISCOVER ROOM DETAILS CARD
          ===================================================================== -->
     <section class="pb-8 px-4 sm:px-8 lg:px-10">
       <div class="max-w-[1220px] mx-auto rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm">
@@ -215,11 +581,11 @@ const otherRooms = havelockRooms.filter((r) => r.slug !== room.slug);
               <div class="flex items-center gap-2.5">
                 <span class="w-3 h-3 rounded-full bg-[#354839]"></span>
                 <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
-                  Room Details
+                  {isBamboo ? 'Discover Bamboo Saa Rooms' : `Discover ${room.name}`}
                 </h2>
               </div>
               <p class="text-xs sm:text-sm text-[#6D756A] mt-1">
-                {room.roomCount} &bull; {room.subtitle} &bull; Check-in 2:00 PM &bull; Check-out 11:00 AM
+                Sea Hills Resort, Shyam Nagar, Swaraj Dweep (Havelock Island) &bull; {room.roomCount}
               </p>
             </div>
 
@@ -233,8 +599,8 @@ const otherRooms = havelockRooms.filter((r) => r.slug !== room.slug);
                 <p class="text-xs sm:text-sm font-semibold text-[#1E261E] mt-0.5">{room.roomCount}</p>
               </div>
               <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
-                <p class="text-[11px] text-[#6D756A]">Room Service</p>
-                <p class="text-xs sm:text-sm font-semibold text-[#1E261E] mt-0.5">7:30 AM – 10:00 PM</p>
+                <p class="text-[11px] text-[#6D756A]">Balcony View</p>
+                <p class="text-xs sm:text-sm font-semibold text-[#1E261E] mt-0.5">Forest / Pool*</p>
               </div>
             </div>
           </div>
@@ -256,16 +622,16 @@ const otherRooms = havelockRooms.filter((r) => r.slug !== room.slug);
     </section>
 
     <!-- =====================================================================
-         4. FULL-WIDTH ROOM AMENITIES & WALKTHROUGH VIDEO
+         4. ROOM FEATURES AND AMENITIES (Structured H2/H3 + Verified Groups)
          ===================================================================== -->
     <section class="pb-12 px-4 sm:px-8 lg:px-10">
       <div class="max-w-[1220px] mx-auto space-y-8">
-        <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#C4BAA8] pb-4">
             <div class="flex items-center gap-2.5">
               <span class="w-3 h-3 rounded-full bg-[#354839]"></span>
               <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
-                In-Room Amenities ({room.amenities.length})
+                Room Features and Amenities
               </h2>
             </div>
             <a
@@ -278,13 +644,40 @@ const otherRooms = havelockRooms.filter((r) => r.slug !== room.slug);
             </a>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            {room.amenities.map((item) => (
-              <div class="flex items-center gap-2 rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-3.5 py-2.5 text-xs text-[#1E261E]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#354839] shrink-0"></span>
-                <span>{item}</span>
-              </div>
-            ))}
+          <div class="space-y-6">
+            <!-- 4 Editorial Feature Subsections (Exact H3 Hierarchy) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {(isBamboo ? bambooFeaturePillars : bougainvilleaFeaturePillars).map((pillar) => (
+                <div class="rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-5 space-y-1.5">
+                  <h3 class="font-cormorant text-xl sm:text-2xl font-semibold text-[#1E261E]">
+                    {pillar.heading}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">{pillar.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <!-- 6 Verified Room Amenity Groups (Fact Sheet Confirmed Only) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+              {(isBamboo ? bambooAmenityGroups : bougainvilleaAmenityGroups).map((group) => (
+                <div class="rounded-2xl bg-[#E7E1D6]/75 border border-[#C4BAA8] p-4 space-y-2.5">
+                  <p class="text-xs uppercase tracking-[0.18em] text-[#354839] font-semibold">
+                    {group.title}
+                  </p>
+                  <ul class="space-y-1.5">
+                    {group.items.map((item) => (
+                      <li class="flex items-center gap-2 text-xs sm:text-sm text-[#1E261E]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#354839] shrink-0"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p class="text-xs text-[#6D756A]">
+              *Room view (forest or swimming pool) and floor allocation are subject to availability. Extra mattress is provided at an additional charge.
+            </p>
           </div>
         </div>
 
@@ -295,38 +688,130 @@ const otherRooms = havelockRooms.filter((r) => r.slug !== room.slug);
             </p>
             <video
               src={room.videoSrc}
+              poster={room.heroImage}
               controls
               playsinline
-              preload="metadata"
+              preload="none"
               class="w-full rounded-xl aspect-video bg-[#1E261E]"
             ></video>
           </div>
         )}
 
-        {otherRooms.length > 0 && (
-          <div class="rounded-2xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            {otherRooms.map((other) => (
-              <a
-                href={`/havelock/rooms/${other.slug}`}
-                class="w-full flex items-center gap-4 rounded-2xl bg-[#FFFFFF]/10 hover:bg-[#FFFFFF]/15 border border-[#FFFFFF]/15 p-4 transition-colors no-underline"
+        <!-- =====================================================================
+             5. VISIBLE AEO FAQ SECTION
+             ===================================================================== -->
+        <section
+          id={isBamboo ? 'bamboo-saa-faq' : 'la-bougainvillea-faq'}
+          aria-labelledby="hl-room-faq-heading"
+          class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-6"
+        >
+          <div class="space-y-1">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+              {room.name} &bull; Guest Answers
+            </p>
+            <h2 id="hl-room-faq-heading" class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div class="space-y-3">
+            {(isBamboo ? bambooFaqs : bougainvilleaFaqs).map((item, idx) => (
+              <details
+                open={idx === 0}
+                class="group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] px-5 py-4 transition-colors open:border-[#354839]"
               >
-                <img
-                  src={other.heroImage}
-                  alt={other.name}
-                  class="w-24 h-16 rounded-xl object-cover shrink-0 border border-[#354839]/40"
-                />
-                <div class="min-w-0 flex-1">
-                  <span class="text-[10px] uppercase tracking-[0.2em] text-[#354839] font-semibold">Also at Sea Hills Havelock</span>
-                  <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] truncate">{other.name}</p>
-                  <p class="text-xs text-[#D6CFC2]">{other.size} &bull; {other.roomCount}</p>
-                </div>
-                <span class="rounded-full bg-[#354839] text-[#FFFFFF] px-4 py-2 text-xs font-semibold uppercase tracking-wider shrink-0">
-                  Explore &rarr;
-                </span>
-              </a>
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.25rem] font-semibold text-[#1E261E] leading-snug">
+                  <span>{item.question}</span>
+                  <span
+                    aria-hidden="true"
+                    class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p class="mt-3 pt-3 border-t border-[#C4BAA8]/70 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                  {item.answer}
+                </p>
+              </details>
             ))}
           </div>
-        )}
+        </section>
+
+        <!-- =====================================================================
+             6. EXPLORE MORE AT SEA HILLS RESORT (Semantic Internal Links)
+             ===================================================================== -->
+        <section class="rounded-2xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">
+                Sea Hills Resort, Swaraj Dweep (Havelock) &bull; Shyam Nagar (744211)
+              </p>
+              <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#FFFFFF]">
+                Explore More at Sea Hills Resort
+              </h2>
+            </div>
+            <p class="text-xs text-[#D6CFC2]">
+              Reservation Desk: <a href="tel:+919933280806" class="text-[#D6C7B2] hover:underline">+91 99332 80806</a> &bull;{' '}
+              <a href="mailto:reservation@seahillshotels.com" class="text-[#D6C7B2] hover:underline">reservation@seahillshotels.com</a>
+            </p>
+          </div>
+
+          {otherRooms.length > 0 && (
+            <div class="grid grid-cols-1 gap-4">
+              {otherRooms.map((other) => (
+                <a
+                  href={`/havelock/rooms/${other.slug}`}
+                  class="w-full flex items-center gap-4 rounded-2xl bg-[#FFFFFF]/10 hover:bg-[#FFFFFF]/15 border border-[#FFFFFF]/15 p-4 transition-colors no-underline"
+                >
+                  <img
+                    src={other.heroImage}
+                    alt={`${other.name} at Sea Hills Resort in Havelock Island`}
+                    width="192"
+                    height="128"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-24 h-16 rounded-xl object-cover shrink-0 border border-[#D6C7B2]/40"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold">Also at Sea Hills Resort, Havelock</span>
+                    <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] truncate">{other.name}</p>
+                    <p class="text-xs text-[#D6CFC2]">{other.size} &bull; {other.roomCount}</p>
+                  </div>
+                  <span class="rounded-full bg-[#D6C7B2] text-[#1E261E] px-4 py-2 text-xs font-semibold uppercase tracking-wider shrink-0">
+                    Explore &rarr;
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <a href="/havelock" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+              Sea Hills Resort Havelock
+            </a>
+            <a href="/havelock#hl-rooms" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+              Havelock Rooms Overview
+            </a>
+            <a href="/havelock/activities" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+              Havelock Activities
+            </a>
+            <a href="/havelock/nearby" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+              Havelock Nearby Attractions
+            </a>
+            <a href="/havelock/dining" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+              Dining at Sea Hills Resort
+            </a>
+            <a href="/packages" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+              Andaman Holiday Packages
+            </a>
+            <a href="/#contact" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+              Contact Reservation Desk
+            </a>
+            <a href={havelockBookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+              Book Direct Online &rarr;
+            </a>
+          </div>
+        </section>
       </div>
     </section>
   </main>

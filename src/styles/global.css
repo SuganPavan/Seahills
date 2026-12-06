@@ -4,29 +4,42 @@
 
 @layer base {
   :root {
-    --brand-gold: #354839;
-    --brand-gold-light: #D6CFC2;
-    --ocean-dark: #1E261E;
-    --ocean-deep: #1E261E;
-    --sand-light: #E7E1D6;
-    --seafoam-mist: #D6CFC2;
-    --charcoal: #1E261E;
-    --body-text: #333B32;
-    --warm-grey: #6D756A;
-    --accent-text: #354839;
-    --text-on-dark: #FFFFFF;
-    --border-beige: #C4BAA8;
+    --color-primary: #1E261E;
+    --color-accent: #D6C7B2;
+    --color-background: #E7E1D6;
+    --color-surface: #D6CFC2;
+    --color-text: #333B32;
+    --color-primary-deep: #141A14;
+    --color-primary-soft: #354839;
+    --color-muted: #6D756A;
+    --color-border: #C4BAA8;
+    --color-white: #FFFFFF;
+
+    /* Legacy semantic aliases mapped to Midnight Ocean tokens */
+    --brand-gold: var(--color-accent);
+    --brand-gold-light: var(--color-surface);
+    --ocean-dark: var(--color-primary);
+    --ocean-deep: var(--color-primary);
+    --sand-light: var(--color-background);
+    --seafoam-mist: var(--color-surface);
+    --charcoal: var(--color-primary);
+    --body-text: var(--color-text);
+    --warm-grey: var(--color-muted);
+    --accent-text: var(--color-primary-soft);
+    --text-on-dark: var(--color-white);
+    --border-beige: var(--color-border);
   }
-  
+
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    color: #333B32;
-    background-color: #E7E1D6;
-    overflow-x: hidden;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    overflow-x: clip;
     margin: 0;
     padding: 0;
   }
@@ -68,4 +81,263 @@ html.lenis, html.lenis body {
 
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
+}
+
+/* Hide scrollbars cleanly on horizontal mobile swipe strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================================================
+   MOBILE-ONLY TYPOGRAPHY READABILITY SCALE (< 640px)
+   Desktop & tablet (>= 640px) remain 100% unchanged.
+   NOTE: Excludes .absolute overlays so text on top of images stays compact
+   and never hides the photographs underneath.
+   ============================================================================ */
+@media (max-width: 639px) {
+  /* Comfortable mobile body text floor for solid-background paragraphs & lists */
+  main p.text-xs:not(.absolute):not(.absolute *),
+  main li.text-xs:not(.absolute):not(.absolute *),
+  main dd.text-xs:not(.absolute):not(.absolute *),
+  footer p.text-xs,
+  footer li.text-xs {
+    font-size: 0.85rem;
+    line-height: 1.58;
+  }
+
+  /* Gentle lift on 14px body copy outside image overlays */
+  main p.text-sm:not(.absolute):not(.absolute *),
+  main li.text-sm:not(.absolute):not(.absolute *) {
+    font-size: 0.91rem;
+    line-height: 1.6;
+  }
+
+  /* Lift tiny <12px labels ONLY when NOT overlaid on images */
+  main [class*="text-[10"]:not(.absolute):not(.absolute *),
+  main [class*="text-[11"]:not(.absolute):not(.absolute *),
+  footer [class*="text-[10"],
+  footer [class*="text-[11"] {
+    font-size: 0.72rem;
+    line-height: 1.42;
+  }
+
+  /* Keep uppercase tracked eyebrows crisp without wrapping overflow */
+  main [class*="uppercase"][class*="text-[10"]:not(.absolute):not(.absolute *),
+  main [class*="uppercase"][class*="text-[11"]:not(.absolute):not(.absolute *) {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+  }
+
+  /* Keep image overlay text compact on mobile so photos stay clearly visible */
+  main .absolute h2,
+  main .absolute h3 {
+    line-height: 1.15;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form fields */
+  main input,
+  main select,
+  main textarea {
+    font-size: 0.9375rem;
+  }
+
+  /* Mobile-only CTA button alignment (< 640px):
+     Aligns multi-button CTA bars into clean, edge-to-edge centered buttons
+     with 44px touch targets while leaving filter tabs, icon circles, header
+     controls, and image overlays untouched. */
+  main div[class*="flex-wrap"]:not([role="tablist"]):not(.no-scrollbar):has(> a[class*="rounded-full"][class*="py-2.5"]),
+  main div[class*="flex-wrap"]:not([role="tablist"]):not(.no-scrollbar):has(> a[class*="rounded-full"][class*="py-3"]),
+  main div[class*="flex-wrap"]:not([role="tablist"]):not(.no-scrollbar):has(> button[class*="rounded-full"][class*="py-2.5"]),
+  main div[class*="flex-wrap"]:not([role="tablist"]):not(.no-scrollbar):has(> button[class*="rounded-full"][class*="py-3"]) {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.625rem;
+  }
+
+  main div[class*="flex-wrap"]:not([role="tablist"]):not(.no-scrollbar) > a[class*="rounded-full"][class*="py-2.5"]:not(.absolute),
+  main div[class*="flex-wrap"]:not([role="tablist"]):not(.no-scrollbar) > a[class*="rounded-full"][class*="py-3"]:not(.absolute),
+  main div[class*="flex-wrap"]:not([role="tablist"]):not(.no-scrollbar) > a[class*="rounded-full"][class*="py-3.5"]:not(.absolute),
+  main div[class*="flex-wrap"]:not([role="tablist"]):not(.no-scrollbar) > button[class*="rounded-full"][class*="py-2.5"]:not(.absolute):not([data-pkg-filter]):not([data-zone-filter]):not([data-act-filter]),
+  main div[class*="flex-wrap"]:not([role="tablist"]):not(.no-scrollbar) > button[class*="rounded-full"][class*="py-3"]:not(.absolute):not([data-pkg-filter]):not([data-zone-filter]):not([data-act-filter]),
+  main div[class*="grid-cols-1"] > a[class*="rounded-full"][class*="py-2.5"]:not(.absolute),
+  main div[class*="grid-cols-1"] > a[class*="rounded-full"][class*="py-3"]:not(.absolute) {
+    width: 100%;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ============================================================================
+   TABLET-ONLY TYPOGRAPHY CLARITY & ANTI-BLUR (640px – 1023px)
+   Desktop (>= 1024px) uses the exact native seahills.vercel.app typography
+   and text styles with zero overrides. Mobile (< 640px) uses its block above.
+   ============================================================================ */
+@media (min-width: 640px) and (max-width: 1023px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
+  }
+
+  /* Keep light text on dark navy sections crisp without over-thickening */
+  section[class*="bg-[#1E261E]"],
+  section[class*="bg-[#141A14]"],
+  div[class*="bg-[#1E261E]"],
+  footer {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Release GPU bitmap compositing layers on ALL settled/revealed sections &
+     cards across every page so iPad (1032/1076) and Surface Pro (960/1440)
+     render vector-sharp native text instead of blurry GPU textures */
+  .is-visible,
+  .is-revealed,
+  .pkg-reveal-item.is-visible,
+  [data-exp-reveal].is-visible,
+  .pkg-slide-card.is-visible,
+  .room-slide-card.is-visible,
+  .about-stagger-item.is-revealed,
+  .mv-card.is-revealed,
+  .hl-stagger-item.is-revealed,
+  .pb-stagger-item.is-revealed,
+  .pb-slide-left.is-revealed,
+  .pb-slide-right.is-revealed,
+  .act-strip-reveal.is-revealed,
+  .act-stagger-item.is-revealed,
+  .nearby-reveal.is-revealed,
+  .nearby-stagger-item.is-revealed,
+  .room-slide-right.is-revealed,
+  .room-stagger-item.is-revealed,
+  [data-about-reveal].is-revealed,
+  [data-hl-reveal].is-revealed,
+  [data-pb-reveal].is-revealed,
+  [data-act-reveal].is-revealed,
+  [data-nearby-reveal].is-revealed,
+  [data-room-reveal].is-revealed {
+    transform: none !important;
+    scale: none !important;
+    will-change: auto !important;
+  }
+
+  /* Prevent persistent will-change layer rasterization blur on text containers */
+  .pkg-reveal-item,
+  [data-exp-reveal],
+  .pkg-slide-card,
+  .room-slide-card,
+  .mv-card,
+  .about-stagger-item,
+  .hl-stagger-item,
+  .pb-stagger-item,
+  .act-strip-reveal,
+  .nearby-reveal {
+    will-change: auto !important;
+    backface-visibility: visible;
+  }
+
+  /* Stop backdrop-filter from double-compositing & softening text inside
+     cards, badges, and sticky filter bars on iPad & Surface Pro */
+  main [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Comfortable, readable typography scale outside .absolute image overlays
+     across iPad (1032/1076) and Surface Pro (960/1440) */
+  main p[class*="text-xs"]:not(.absolute):not(.absolute *),
+  main p[class*="text-[13"]:not(.absolute):not(.absolute *),
+  main li[class*="text-xs"]:not(.absolute):not(.absolute *),
+  main li[class*="text-[13"]:not(.absolute):not(.absolute *),
+  main dd[class*="text-xs"]:not(.absolute):not(.absolute *) {
+    font-size: 0.9375rem !important;
+    line-height: 1.62 !important;
+  }
+
+  main p[class*="text-sm"]:not(.absolute):not(.absolute *),
+  main li[class*="text-sm"]:not(.absolute):not(.absolute *),
+  main dd[class*="text-sm"]:not(.absolute):not(.absolute *) {
+    font-size: 0.975rem !important;
+    line-height: 1.65 !important;
+  }
+
+  main p[class*="sm:text-base"]:not(.absolute):not(.absolute *),
+  main p[class*="text-base"]:not(.absolute):not(.absolute *) {
+    font-size: 1.0625rem !important;
+    line-height: 1.65 !important;
+  }
+
+  /* Lift tiny <12px labels & spans outside image overlays to 13px */
+  main [class*="text-[9"]:not(.absolute):not(.absolute *),
+  main [class*="text-[10"]:not(.absolute):not(.absolute *),
+  main [class*="text-[11"]:not(.absolute):not(.absolute *),
+  main span[class*="text-xs"]:not(.absolute):not(.absolute *) {
+    font-size: 0.8125rem !important;
+    line-height: 1.48 !important;
+  }
+
+  main [class*="uppercase"][class*="text-[10"]:not(.absolute):not(.absolute *),
+  main [class*="uppercase"][class*="text-[11"]:not(.absolute):not(.absolute *) {
+    font-size: 0.75rem !important;
+    letter-spacing: 0.14em !important;
+  }
+
+  /* Readable footer copy & links on iPad & Surface Pro */
+  footer p,
+  footer li,
+  footer a {
+    font-size: 0.875rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Crisp serif headings & FAQ summaries */
+  main h1.font-cormorant,
+  main h2.font-cormorant,
+  main h3.font-cormorant {
+    font-weight: 600;
+    text-rendering: optimizeLegibility;
+  }
+
+  main details > summary {
+    font-size: 1.35rem !important;
+    line-height: 1.32 !important;
+  }
+
+  /* Consistent section heading & CTA button alignment */
+  main div.text-center[class*="max-w-"] {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main a[class*="rounded-full"][class*="py-2.5"]:not(.absolute),
+  main a[class*="rounded-full"][class*="py-3"]:not(.absolute),
+  main button[class*="rounded-full"][class*="py-2.5"]:not(.absolute),
+  main button[class*="rounded-full"][class*="py-3"]:not(.absolute) {
+    font-size: 0.8125rem !important;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Prevent iPad Safari auto-zoom on inputs */
+  main input,
+  main select,
+  main textarea {
+    font-size: 1rem;
+  }
 }
