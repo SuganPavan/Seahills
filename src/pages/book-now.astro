@@ -51,9 +51,9 @@ const jsonLd = {
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Header />
 
-  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+  <main class="bg-[#F3F7FC] text-[#1D3354] min-h-screen overflow-x-clip">
     <!-- Calm, Focused Editorial Header -->
-    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-36 pb-24 sm:pb-28 px-4 sm:px-8 lg:px-10 overflow-hidden">
+    <section class="relative bg-[#0A2247] text-[#FFFFFF] pt-28 sm:pt-36 pb-24 sm:pb-28 px-4 sm:px-8 lg:px-10 overflow-hidden">
       <div
         aria-hidden="true"
         class="absolute inset-0 opacity-20"
@@ -61,17 +61,17 @@ const jsonLd = {
       ></div>
 
       <div class="relative z-10 max-w-[1120px] mx-auto text-center space-y-4">
-        <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex items-center justify-center gap-2">
-          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+        <nav aria-label="Breadcrumb" class="text-xs text-[#E3ECF7] flex items-center justify-center gap-2">
+          <a href="/" class="hover:text-[#C9DDF5] transition-colors no-underline">Home</a>
           <span>/</span>
           <span class="text-[#FFFFFF] font-semibold">Book Now</span>
         </nav>
 
         <h1 class="font-cormorant text-[2.5rem] sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.06]">
-          Book Your <span class="italic font-normal text-[#D6C7B2]">Andaman Stay</span>
+          Book Your <span class="italic font-normal text-[#C9DDF5]">Andaman Stay</span>
         </h1>
 
-        <p class="text-sm sm:text-base text-[#E7E1D6]/90 max-w-xl mx-auto leading-relaxed">
+        <p class="text-sm sm:text-base text-[#F3F7FC]/90 max-w-xl mx-auto leading-relaxed">
           Choose your island, dates, and guests below for live direct rates and instant confirmation.
         </p>
       </div>
@@ -79,18 +79,18 @@ const jsonLd = {
       <!-- Soft Curved Divider -->
       <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
         <svg viewBox="0 0 1440 64" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
-          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#F3F7FC" />
         </svg>
       </div>
     </section>
 
     <!-- Floating White Booking Card (Clean, Single-Focus, User-Friendly) -->
     <section class="max-w-[1120px] mx-auto px-4 sm:px-8 -mt-14 sm:-mt-16 relative z-30 pb-16 space-y-14">
-      <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-[0_24px_60px_-20px_rgba(20,26,20,0.22)] p-5 sm:p-8 lg:p-9 space-y-6">
+      <div class="rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] shadow-[0_24px_60px_-20px_rgba(20,26,20,0.22)] p-5 sm:p-8 lg:p-9 space-y-6">
         <!-- Simple Pill Property Toggle -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#E7E1D6]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#F3F7FC]">
           <div
-            class="inline-grid grid-cols-2 rounded-full bg-[#E7E1D6] p-1 border border-[#C4BAA8] w-full sm:w-auto"
+            class="inline-grid grid-cols-2 rounded-full bg-[#F3F7FC] p-1 border border-[#BFD2EA] w-full sm:w-auto"
             role="tablist"
             aria-label="Choose Property"
           >
@@ -100,7 +100,7 @@ const jsonLd = {
               id="tab-port-blair"
               data-property-tab="port-blair"
               aria-selected="true"
-              class="prop-pill rounded-full px-5 py-2.5 text-xs font-semibold tracking-[0.06em] transition-all cursor-pointer bg-[#1E261E] text-[#FFFFFF] shadow-sm whitespace-nowrap"
+              class="prop-pill rounded-full px-5 py-2.5 text-xs font-semibold tracking-[0.06em] transition-all cursor-pointer bg-[#0A2247] text-[#FFFFFF] shadow-sm whitespace-nowrap"
             >
               Port Blair Hotel
             </button>
@@ -110,19 +110,19 @@ const jsonLd = {
               id="tab-havelock"
               data-property-tab="havelock"
               aria-selected="false"
-              class="prop-pill rounded-full px-5 py-2.5 text-xs font-semibold tracking-[0.06em] transition-all cursor-pointer text-[#1E261E] hover:text-[#354839] whitespace-nowrap"
+              class="prop-pill rounded-full px-5 py-2.5 text-xs font-semibold tracking-[0.06em] transition-all cursor-pointer text-[#0A2247] hover:text-[#0B4EA2] whitespace-nowrap"
             >
               Havelock Resort
             </button>
           </div>
 
-          <div class="flex items-center justify-between sm:justify-end gap-2.5 text-xs text-[#6D756A]">
-            <span id="bn-selected-location" class="font-medium text-[#1E261E]">
+          <div class="flex items-center justify-between sm:justify-end gap-2.5 text-xs text-[#4E6787]">
+            <span id="bn-selected-location" class="font-medium text-[#0A2247]">
               Sri Vijaya Puram · 3.9 km from Airport
             </span>
             <span
               id="bn-nights-badge"
-              class="inline-flex items-center rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-[11px] font-bold text-[#354839] shrink-0"
+              class="inline-flex items-center rounded-full bg-[#F3F7FC] border border-[#BFD2EA] px-3 py-1 text-[11px] font-bold text-[#0B4EA2] shrink-0"
             >
               1 Night
             </span>
@@ -133,38 +133,38 @@ const jsonLd = {
         <form id="direct-booking-form" class="space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch">
             <!-- Check-In -->
-            <label class="lg:col-span-3 flex flex-col justify-center rounded-2xl bg-[#E7E1D6]/45 hover:bg-[#E7E1D6]/75 border border-[#C4BAA8] focus-within:border-[#354839] focus-within:bg-[#FFFFFF] px-4 py-3 transition-colors cursor-pointer">
-              <span class="text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">
+            <label class="lg:col-span-3 flex flex-col justify-center rounded-2xl bg-[#F3F7FC]/45 hover:bg-[#F3F7FC]/75 border border-[#BFD2EA] focus-within:border-[#0B4EA2] focus-within:bg-[#FFFFFF] px-4 py-3 transition-colors cursor-pointer">
+              <span class="text-[10px] uppercase tracking-[0.16em] text-[#4E6787] font-semibold">
                 Check-In
               </span>
               <input
                 id="bn-checkin"
                 type="date"
                 required
-                class="mt-1 w-full bg-transparent text-sm sm:text-[15px] font-semibold text-[#1E261E] focus:outline-none cursor-pointer"
+                class="mt-1 w-full bg-transparent text-sm sm:text-[15px] font-semibold text-[#0A2247] focus:outline-none cursor-pointer"
               />
             </label>
 
             <!-- Check-Out -->
-            <label class="lg:col-span-3 flex flex-col justify-center rounded-2xl bg-[#E7E1D6]/45 hover:bg-[#E7E1D6]/75 border border-[#C4BAA8] focus-within:border-[#354839] focus-within:bg-[#FFFFFF] px-4 py-3 transition-colors cursor-pointer">
-              <span class="text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">
+            <label class="lg:col-span-3 flex flex-col justify-center rounded-2xl bg-[#F3F7FC]/45 hover:bg-[#F3F7FC]/75 border border-[#BFD2EA] focus-within:border-[#0B4EA2] focus-within:bg-[#FFFFFF] px-4 py-3 transition-colors cursor-pointer">
+              <span class="text-[10px] uppercase tracking-[0.16em] text-[#4E6787] font-semibold">
                 Check-Out
               </span>
               <input
                 id="bn-checkout"
                 type="date"
                 required
-                class="mt-1 w-full bg-transparent text-sm sm:text-[15px] font-semibold text-[#1E261E] focus:outline-none cursor-pointer"
+                class="mt-1 w-full bg-transparent text-sm sm:text-[15px] font-semibold text-[#0A2247] focus:outline-none cursor-pointer"
               />
             </label>
 
             <!-- Adults Stepper -->
-            <div class="lg:col-span-2 rounded-2xl bg-[#E7E1D6]/45 border border-[#C4BAA8] px-4 py-3 flex items-center justify-between gap-2">
+            <div class="lg:col-span-2 rounded-2xl bg-[#F3F7FC]/45 border border-[#BFD2EA] px-4 py-3 flex items-center justify-between gap-2">
               <div>
-                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">
+                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#4E6787] font-semibold">
                   Adults
                 </span>
-                <span id="bn-adults-display" class="text-sm sm:text-[15px] font-semibold text-[#1E261E] mt-0.5 block">
+                <span id="bn-adults-display" class="text-sm sm:text-[15px] font-semibold text-[#0A2247] mt-0.5 block">
                   2
                 </span>
               </div>
@@ -174,7 +174,7 @@ const jsonLd = {
                   data-step="adults"
                   data-delta="-1"
                   aria-label="Decrease adults"
-                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
+                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
                 >
                   −
                 </button>
@@ -183,7 +183,7 @@ const jsonLd = {
                   data-step="adults"
                   data-delta="1"
                   aria-label="Increase adults"
-                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
+                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
                 >
                   +
                 </button>
@@ -191,12 +191,12 @@ const jsonLd = {
             </div>
 
             <!-- Children Stepper -->
-            <div class="lg:col-span-2 rounded-2xl bg-[#E7E1D6]/45 border border-[#C4BAA8] px-4 py-3 flex items-center justify-between gap-2">
+            <div class="lg:col-span-2 rounded-2xl bg-[#F3F7FC]/45 border border-[#BFD2EA] px-4 py-3 flex items-center justify-between gap-2">
               <div>
-                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#6D756A] font-semibold">
+                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#4E6787] font-semibold">
                   Children
                 </span>
-                <span id="bn-children-display" class="text-sm sm:text-[15px] font-semibold text-[#1E261E] mt-0.5 block">
+                <span id="bn-children-display" class="text-sm sm:text-[15px] font-semibold text-[#0A2247] mt-0.5 block">
                   0
                 </span>
               </div>
@@ -206,7 +206,7 @@ const jsonLd = {
                   data-step="children"
                   data-delta="-1"
                   aria-label="Decrease children"
-                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
+                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
                 >
                   −
                 </button>
@@ -215,7 +215,7 @@ const jsonLd = {
                   data-step="children"
                   data-delta="1"
                   aria-label="Increase children"
-                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
+                  class="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] flex items-center justify-center text-base font-medium transition-colors cursor-pointer"
                 >
                   +
                 </button>
@@ -226,7 +226,7 @@ const jsonLd = {
             <div class="sm:col-span-2 lg:col-span-2 flex">
               <button
                 type="submit"
-                class="w-full min-h-[56px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 text-xs font-bold uppercase tracking-[0.14em] shadow-md transition-colors cursor-pointer whitespace-nowrap"
+                class="w-full min-h-[56px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 text-xs font-bold uppercase tracking-[0.14em] shadow-md transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Check Rates</span>
                 <span>↗</span>
@@ -235,16 +235,16 @@ const jsonLd = {
           </div>
 
           <!-- Quiet Trust & WhatsApp Strip -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 text-xs text-[#6D756A]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 text-xs text-[#4E6787]">
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span class="inline-flex items-center gap-1.5 text-[#333B32]">
-                <span class="text-[#354839] font-bold">✓</span> Best Direct Rate
+              <span class="inline-flex items-center gap-1.5 text-[#1D3354]">
+                <span class="text-[#0B4EA2] font-bold">✓</span> Best Direct Rate
               </span>
-              <span class="inline-flex items-center gap-1.5 text-[#333B32]">
-                <span class="text-[#354839] font-bold">✓</span> Instant Confirmation
+              <span class="inline-flex items-center gap-1.5 text-[#1D3354]">
+                <span class="text-[#0B4EA2] font-bold">✓</span> Instant Confirmation
               </span>
-              <span class="inline-flex items-center gap-1.5 text-[#333B32]">
-                <span class="text-[#354839] font-bold">✓</span> 25% OFF Rooms · 10% OFF Ferries
+              <span class="inline-flex items-center gap-1.5 text-[#1D3354]">
+                <span class="text-[#0B4EA2] font-bold">✓</span> 25% OFF Rooms · 10% OFF Ferries
               </span>
             </div>
 
@@ -253,7 +253,7 @@ const jsonLd = {
               href="https://wa.me/919933280806"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 font-semibold text-[#1E261E] hover:text-[#354839] underline underline-offset-4 shrink-0"
+              class="inline-flex items-center gap-1.5 font-semibold text-[#0A2247] hover:text-[#0B4EA2] underline underline-offset-4 shrink-0"
             >
               <span>Prefer WhatsApp Booking? Chat Now →</span>
             </a>
@@ -264,18 +264,18 @@ const jsonLd = {
       <!-- Two Islands Quick Book Cards -->
       <div class="space-y-5">
         <div class="text-center space-y-1.5">
-          <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#0B4EA2] font-semibold">
             Two Andaman Properties
           </p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247]">
             Direct Booking by Island
           </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Port Blair Card -->
-          <article class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
-            <div class="relative aspect-[16/9] bg-[#141A14] overflow-hidden">
+          <article class="group rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+            <div class="relative aspect-[16/9] bg-[#071734] overflow-hidden">
               <img
                 src={PB_IMG}
                 alt="Sea Hills Hotel, Sri Vijaya Puram (Port Blair)"
@@ -285,32 +285,32 @@ const jsonLd = {
                 decoding="async"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#141A14]/80 via-transparent to-transparent"></div>
-              <span class="absolute bottom-3.5 left-5 text-[11px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#071734]/80 via-transparent to-transparent"></div>
+              <span class="absolute bottom-3.5 left-5 text-[11px] uppercase tracking-[0.2em] text-[#C9DDF5] font-semibold">
                 Sri Vijaya Puram (Port Blair)
               </span>
             </div>
             <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-5">
               <div class="space-y-2">
-                <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+                <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
                   Sea Hills Hotel, Port Blair
                 </h3>
-                <p class="text-sm text-[#333B32] leading-relaxed">
+                <p class="text-sm text-[#1D3354] leading-relaxed">
                   21 Rooms &amp; Suites · Cleopatra Restaurant &amp; Anubis Rooftop Bar · 3.9 km from Veer Savarkar Airport &amp; 3.2 km from Phoenix Bay Jetty.
                 </p>
               </div>
-              <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#E7E1D6]">
+              <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#F3F7FC]">
                 <button
                   type="button"
                   data-book-room="port-blair"
-                  class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer min-h-[42px]"
+                  class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer min-h-[42px]"
                 >
                   <span>Book Port Blair</span>
                   <span>↗</span>
                 </button>
                 <a
                   href="/sri-vijaya-puram-port-blair"
-                  class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] no-underline"
+                  class="text-xs font-semibold uppercase tracking-[0.14em] text-[#0B4EA2] hover:text-[#0A2247] no-underline"
                 >
                   View Hotel →
                 </a>
@@ -319,8 +319,8 @@ const jsonLd = {
           </article>
 
           <!-- Havelock Card -->
-          <article class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
-            <div class="relative aspect-[16/9] bg-[#141A14] overflow-hidden">
+          <article class="group rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+            <div class="relative aspect-[16/9] bg-[#071734] overflow-hidden">
               <img
                 src={HL_IMG}
                 alt="Sea Hills Resort, Swaraj Dweep (Havelock Island)"
@@ -330,32 +330,32 @@ const jsonLd = {
                 decoding="async"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#141A14]/80 via-transparent to-transparent"></div>
-              <span class="absolute bottom-3.5 left-5 text-[11px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#071734]/80 via-transparent to-transparent"></div>
+              <span class="absolute bottom-3.5 left-5 text-[11px] uppercase tracking-[0.2em] text-[#C9DDF5] font-semibold">
                 Swaraj Dweep (Havelock Island)
               </span>
             </div>
             <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-5">
               <div class="space-y-2">
-                <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+                <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
                   Sea Hills Resort, Havelock
                 </h3>
-                <p class="text-sm text-[#333B32] leading-relaxed">
+                <p class="text-sm text-[#1D3354] leading-relaxed">
                   40 Spacious 410 sq. ft. Rooms (15 with Private Bathtub) · Swimming Pool, Kramuka Restaurant &amp; Zriya Hall · 6 km to Radhanagar Beach.
                 </p>
               </div>
-              <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#E7E1D6]">
+              <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#F3F7FC]">
                 <button
                   type="button"
                   data-book-room="havelock"
-                  class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer min-h-[42px]"
+                  class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer min-h-[42px]"
                 >
                   <span>Book Havelock</span>
                   <span>↗</span>
                 </button>
                 <a
                   href="/havelock"
-                  class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] no-underline"
+                  class="text-xs font-semibold uppercase tracking-[0.14em] text-[#0B4EA2] hover:text-[#0A2247] no-underline"
                 >
                   View Resort →
                 </a>
@@ -367,19 +367,19 @@ const jsonLd = {
 
       <!-- Clean Room Preview Grid (Switches automatically with selected island) -->
       <div class="space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#C4BAA8] pb-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#BFD2EA] pb-3.5">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-[#0B4EA2] font-semibold">
               Room Categories
             </p>
-            <h2 id="bn-rooms-heading" class="font-cormorant text-3xl font-semibold text-[#1E261E]">
+            <h2 id="bn-rooms-heading" class="font-cormorant text-3xl font-semibold text-[#0A2247]">
               Rooms at Sea Hills Hotel, Port Blair
             </h2>
           </div>
           <a
             id="bn-property-link"
             href="/port-blair/rooms"
-            class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] no-underline"
+            class="text-xs font-semibold uppercase tracking-[0.14em] text-[#0B4EA2] hover:text-[#0A2247] no-underline"
           >
             Compare All Rooms →
           </a>
@@ -388,8 +388,8 @@ const jsonLd = {
         <!-- Port Blair Rooms -->
         <div id="rooms-grid-port-blair" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {portBlairRooms.map((room) => (
-            <article class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-              <div class="aspect-[16/10] bg-[#141A14] overflow-hidden relative">
+            <article class="group rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+              <div class="aspect-[16/10] bg-[#071734] overflow-hidden relative">
                 <img
                   src={room.heroImage}
                   alt={room.name}
@@ -399,31 +399,31 @@ const jsonLd = {
                   decoding="async"
                   class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/85 text-[#D6C7B2] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]">
+                <span class="absolute top-3 left-3 rounded-full bg-[#0A2247]/85 text-[#C9DDF5] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]">
                   {room.area}
                 </span>
               </div>
               <div class="p-5 flex flex-col flex-1 justify-between gap-4">
                 <div class="space-y-1">
-                  <p class="text-[11px] uppercase tracking-[0.14em] text-[#6D756A] font-medium">
+                  <p class="text-[11px] uppercase tracking-[0.14em] text-[#4E6787] font-medium">
                     {room.view}
                   </p>
-                  <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-snug">
+                  <h3 class="font-cormorant text-2xl font-semibold text-[#0A2247] leading-snug">
                     {room.name}
                   </h3>
                 </div>
-                <div class="flex items-center justify-between pt-3 border-t border-[#E7E1D6]">
+                <div class="flex items-center justify-between pt-3 border-t border-[#F3F7FC]">
                   <button
                     type="button"
                     data-book-room="port-blair"
-                    class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] transition-colors cursor-pointer py-1"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#0A2247] hover:text-[#0B4EA2] transition-colors cursor-pointer py-1"
                   >
                     <span>Check Live Rates</span>
                     <span>↗</span>
                   </button>
                   <a
                     href={`/port-blair/rooms/${room.slug}`}
-                    class="text-xs text-[#6D756A] hover:text-[#1E261E] no-underline py-1"
+                    class="text-xs text-[#4E6787] hover:text-[#0A2247] no-underline py-1"
                   >
                     Details
                   </a>
@@ -436,8 +436,8 @@ const jsonLd = {
         <!-- Havelock Rooms -->
         <div id="rooms-grid-havelock" class="hidden grid-cols-1 md:grid-cols-2 gap-6">
           {havelockRooms.map((room) => (
-            <article class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-              <div class="aspect-[16/10] bg-[#141A14] overflow-hidden relative">
+            <article class="group rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+              <div class="aspect-[16/10] bg-[#071734] overflow-hidden relative">
                 <img
                   src={room.heroImage}
                   alt={room.name}
@@ -447,31 +447,31 @@ const jsonLd = {
                   decoding="async"
                   class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/85 text-[#D6C7B2] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]">
+                <span class="absolute top-3 left-3 rounded-full bg-[#0A2247]/85 text-[#C9DDF5] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]">
                   {room.area} · {room.roomCount} Rooms
                 </span>
               </div>
               <div class="p-6 flex flex-col flex-1 justify-between gap-4">
                 <div class="space-y-1">
-                  <p class="text-[11px] uppercase tracking-[0.14em] text-[#6D756A] font-medium">
+                  <p class="text-[11px] uppercase tracking-[0.14em] text-[#4E6787] font-medium">
                     {room.view}
                   </p>
-                  <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] leading-snug">
+                  <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247] leading-snug">
                     {room.name}
                   </h3>
                 </div>
-                <div class="flex items-center justify-between pt-3 border-t border-[#E7E1D6]">
+                <div class="flex items-center justify-between pt-3 border-t border-[#F3F7FC]">
                   <button
                     type="button"
                     data-book-room="havelock"
-                    class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] transition-colors cursor-pointer py-1"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#0A2247] hover:text-[#0B4EA2] transition-colors cursor-pointer py-1"
                   >
                     <span>Check Live Rates</span>
                     <span>↗</span>
                   </button>
                   <a
                     href={`/havelock/rooms/${room.slug}`}
-                    class="text-xs text-[#6D756A] hover:text-[#1E261E] no-underline py-1"
+                    class="text-xs text-[#4E6787] hover:text-[#0A2247] no-underline py-1"
                   >
                     Details
                   </a>
@@ -483,15 +483,15 @@ const jsonLd = {
       </div>
 
       <!-- Simple Concierge Help Banner -->
-      <div class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] p-7 sm:p-9 border border-[#C4BAA8]/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="rounded-3xl bg-[#0A2247] text-[#FFFFFF] p-7 sm:p-9 border border-[#BFD2EA]/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-1.5 max-w-xl">
-          <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+          <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#C9DDF5] font-semibold">
             Need Personal Assistance?
           </p>
           <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold">
             Planning Both Port Blair &amp; Havelock Together?
           </h2>
-          <p class="text-sm text-[#E7E1D6]/85 leading-relaxed">
+          <p class="text-sm text-[#F3F7FC]/85 leading-relaxed">
             Our central desk arranges combined stays, Makruzz / Nautika / Green Ocean ferries, and seasonal offers.
           </p>
         </div>
@@ -499,13 +499,13 @@ const jsonLd = {
         <div class="flex flex-wrap items-center gap-3 shrink-0">
           <a
             href="tel:+919933280806"
-            class="inline-flex items-center justify-center rounded-full bg-[#D6C7B2] hover:bg-[#FFFFFF] text-[#1E261E] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] transition-colors no-underline whitespace-nowrap"
+            class="inline-flex items-center justify-center rounded-full bg-[#C9DDF5] hover:bg-[#FFFFFF] text-[#0A2247] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] transition-colors no-underline whitespace-nowrap"
           >
             Call +91 99332 80806
           </a>
           <a
             href="/offers"
-            class="inline-flex items-center justify-center rounded-full border border-[#C4BAA8]/55 hover:bg-[#354839] text-[#FFFFFF] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline whitespace-nowrap"
+            class="inline-flex items-center justify-center rounded-full border border-[#BFD2EA]/55 hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline whitespace-nowrap"
           >
             View Offers →
           </a>
@@ -608,10 +608,10 @@ const jsonLd = {
       tabs.forEach((tab) => {
         const active = tab.getAttribute('data-property-tab') === activeProperty;
         tab.setAttribute('aria-selected', String(active));
-        tab.classList.toggle('bg-[#1E261E]', active);
+        tab.classList.toggle('bg-[#0A2247]', active);
         tab.classList.toggle('text-[#FFFFFF]', active);
         tab.classList.toggle('shadow-sm', active);
-        tab.classList.toggle('text-[#1E261E]', !active);
+        tab.classList.toggle('text-[#0A2247]', !active);
       });
 
       if (pbGrid && hlGrid) {

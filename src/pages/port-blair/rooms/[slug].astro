@@ -109,11 +109,11 @@ const keyAmenityIcons = [
 >
   <Header />
 
-  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+  <main class="bg-[#F3F7FC] text-[#1D3354] min-h-screen overflow-x-hidden">
     <!-- =====================================================================
          1. COMPACT HERO BANNER WITH CURVED WAVE BOTTOM DIVIDER
          ===================================================================== -->
-    <section class="relative w-full min-h-[300px] sm:min-h-[340px] flex items-end pt-28 pb-16 overflow-hidden bg-[#1E261E]">
+    <section class="relative w-full min-h-[300px] sm:min-h-[340px] flex items-end pt-28 pb-16 overflow-hidden bg-[#0A2247]">
       <img
         src={room.heroImage}
         alt={room.heroAlt}
@@ -129,7 +129,7 @@ const keyAmenityIcons = [
       ></div>
 
       <div class="relative z-10 max-w-[1220px] w-full mx-auto px-4 sm:px-8 lg:px-10">
-        <nav aria-label="Breadcrumb" class="mb-2.5 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+        <nav aria-label="Breadcrumb" class="mb-2.5 text-xs text-[#E3ECF7] flex flex-wrap items-center gap-2">
           <a href="/" class="hover:text-[#FFFFFF] transition-colors no-underline">Home</a>
           <span>/</span>
           <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#FFFFFF] transition-colors no-underline">Port Blair</a>
@@ -144,11 +144,11 @@ const keyAmenityIcons = [
             <h1 class="font-cormorant text-3xl sm:text-5xl font-semibold text-[#FFFFFF] leading-[1.08]">
               {room.h1}
             </h1>
-            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
+            <p class="text-sm sm:text-base text-[#E3ECF7] leading-relaxed">
               {room.shortDescription}
             </p>
           </div>
-          <p class="font-cormorant italic text-xl sm:text-2xl text-[#D6CFC2] flex-shrink-0">
+          <p class="font-cormorant italic text-xl sm:text-2xl text-[#E3ECF7] flex-shrink-0">
             Sea Hills Sri Vijaya Puram
           </p>
         </div>
@@ -157,7 +157,7 @@ const keyAmenityIcons = [
       <!-- Organic Curved Wave Bottom Divider -->
       <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
         <svg viewBox="0 0 1440 56" fill="none" class="w-full h-8 sm:h-11" preserveAspectRatio="none">
-          <path d="M0 24 Q 360 58 720 26 T 1440 20 L 1440 56 L 0 56 Z" fill="#E7E1D6" />
+          <path d="M0 24 Q 360 58 720 26 T 1440 20 L 1440 56 L 0 56 Z" fill="#F3F7FC" />
         </svg>
       </div>
     </section>
@@ -168,7 +168,7 @@ const keyAmenityIcons = [
     <section class="pt-4 pb-8 px-4 sm:px-8 lg:px-10" data-room-reveal>
       <div class="max-w-[1220px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <!-- Left: Main Video / Photo Frame with Prev/Next Arrows -->
-        <div class="lg:col-span-9 relative rounded-2xl overflow-hidden bg-[#1E261E] border border-[#C4BAA8] shadow-lg aspect-video">
+        <div class="lg:col-span-9 relative rounded-2xl overflow-hidden bg-[#0A2247] border border-[#BFD2EA] shadow-lg aspect-video">
           {room.videoSrc && (
             <video
               id="room-tour-video"
@@ -201,12 +201,12 @@ const keyAmenityIcons = [
               aria-label={`Play ${room.name} room tour`}
               class="absolute inset-0 m-auto w-fit h-fit flex flex-col items-center gap-1.5 sm:gap-2 group cursor-pointer z-20 -translate-y-2 sm:translate-y-0"
             >
-              <span class="w-12 h-12 sm:w-20 sm:h-20 rounded-full bg-[#FFFFFF]/92 group-hover:bg-[#354839] text-[#1E261E] group-hover:text-[#FFFFFF] flex items-center justify-center shadow-2xl border-2 border-[#354839] transition-all">
+              <span class="w-12 h-12 sm:w-20 sm:h-20 rounded-full bg-[#FFFFFF]/92 group-hover:bg-[#0B4EA2] text-[#0A2247] group-hover:text-[#FFFFFF] flex items-center justify-center shadow-2xl border-2 border-[#0B4EA2] transition-all">
                 <svg class="w-5 h-5 sm:w-8 sm:h-8 ml-0.5 sm:ml-1" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </span>
-              <span class="hidden sm:inline-block rounded-full bg-[#1E261E]/90 text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.14em] px-4 py-1 border border-[#354839]/50 shadow">
+              <span class="hidden sm:inline-block rounded-full bg-[#0A2247]/90 text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.14em] px-4 py-1 border border-[#0B4EA2]/50 shadow">
                 Play Room Tour
               </span>
             </button>
@@ -216,7 +216,7 @@ const keyAmenityIcons = [
             <button
               id="back-to-video-btn"
               type="button"
-              class="hidden absolute top-3 left-3 z-20 rounded-full bg-[#1E261E]/90 hover:bg-[#354839] text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1.5 border border-[#354839]/50 shadow cursor-pointer transition-colors"
+              class="hidden absolute top-3 left-3 z-20 rounded-full bg-[#0A2247]/90 hover:bg-[#0B4EA2] text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1.5 border border-[#0B4EA2]/50 shadow cursor-pointer transition-colors"
             >
               ▶ Watch Tour Video
             </button>
@@ -227,7 +227,7 @@ const keyAmenityIcons = [
             id="stage-prev-btn"
             type="button"
             aria-label="Previous room photo"
-            class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#354839] text-[#1E261E] hover:text-[#FFFFFF] text-lg font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
+            class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#0B4EA2] text-[#0A2247] hover:text-[#FFFFFF] text-lg font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
           >
             ‹
           </button>
@@ -235,7 +235,7 @@ const keyAmenityIcons = [
             id="stage-next-btn"
             type="button"
             aria-label="Next room photo"
-            class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#354839] text-[#1E261E] hover:text-[#FFFFFF] text-lg font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
+            class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#0B4EA2] text-[#0A2247] hover:text-[#FFFFFF] text-lg font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
           >
             ›
           </button>
@@ -249,10 +249,10 @@ const keyAmenityIcons = [
               data-stage-thumb={imgSrc}
               data-stage-index={idx}
               aria-label={`View ${room.name} photo ${idx + 1}`}
-              class={`group lg:flex-none lg:w-full rounded-xl overflow-hidden aspect-[16/10] bg-[#D6CFC2] border-2 shadow-sm transition-all cursor-pointer ${
+              class={`group lg:flex-none lg:w-full rounded-xl overflow-hidden aspect-[16/10] bg-[#E3ECF7] border-2 shadow-sm transition-all cursor-pointer ${
                 idx === 0
-                  ? 'border-[#354839] ring-1 ring-[#354839]/50'
-                  : 'border-[#C4BAA8] hover:border-[#354839]'
+                  ? 'border-[#0B4EA2] ring-1 ring-[#0B4EA2]/50'
+                  : 'border-[#BFD2EA] hover:border-[#0B4EA2]'
               }`}
             >
               <img
@@ -274,61 +274,61 @@ const keyAmenityIcons = [
          3. FULL-WIDTH ROOM DETAILS CARD
          ===================================================================== -->
     <section class="pb-8 px-4 sm:px-8 lg:px-10" data-room-reveal>
-      <div class="max-w-[1220px] mx-auto rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm">
+      <div class="max-w-[1220px] mx-auto rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 shadow-sm">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <!-- Left: Title + 3 Key Specs -->
           <div class="lg:col-span-6 space-y-5">
             <div>
               <div class="flex items-center gap-2.5">
-                <span class="w-3 h-3 rounded-full bg-[#354839]"></span>
-                <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+                <span class="w-3 h-3 rounded-full bg-[#0B4EA2]"></span>
+                <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
                   Room Details
                 </h2>
               </div>
-              <p class="text-xs sm:text-sm text-[#6D756A] mt-1">
+              <p class="text-xs sm:text-sm text-[#4E6787] mt-1">
                 {room.roomCount} · {room.balcony} · Check-in 2:00 PM · Check-out 11:00 AM
               </p>
             </div>
 
             <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
               <div class="flex items-start gap-2.5 room-stagger-item" data-room-stagger style="--stagger-delay: 0ms;">
-                <svg class="w-5 h-5 text-[#1E261E] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                <svg class="w-5 h-5 text-[#0A2247] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
                 </svg>
                 <div>
-                  <p class="text-[11px] text-[#6D756A]">Room Size</p>
-                  <p class="text-xs sm:text-sm font-semibold text-[#1E261E]">{room.size}</p>
+                  <p class="text-[11px] text-[#4E6787]">Room Size</p>
+                  <p class="text-xs sm:text-sm font-semibold text-[#0A2247]">{room.size}</p>
                 </div>
               </div>
 
               <div class="flex items-start gap-2.5 room-stagger-item" data-room-stagger style="--stagger-delay: 110ms;">
-                <svg class="w-5 h-5 text-[#1E261E] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                <svg class="w-5 h-5 text-[#0A2247] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10m0-5h18m0 5V9a2 2 0 00-2-2H5a2 2 0 00-2 2" />
                 </svg>
                 <div>
-                  <p class="text-[11px] text-[#6D756A]">Bed Type</p>
-                  <p class="text-xs sm:text-sm font-semibold text-[#1E261E]">{room.bedType}</p>
+                  <p class="text-[11px] text-[#4E6787]">Bed Type</p>
+                  <p class="text-xs sm:text-sm font-semibold text-[#0A2247]">{room.bedType}</p>
                 </div>
               </div>
 
               <div class="flex items-start gap-2.5 room-stagger-item" data-room-stagger style="--stagger-delay: 220ms;">
-                <svg class="w-5 h-5 text-[#1E261E] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                <svg class="w-5 h-5 text-[#0A2247] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
                 <div>
-                  <p class="text-[11px] text-[#6D756A]">Max Occupancy</p>
-                  <p class="text-xs sm:text-sm font-semibold text-[#1E261E]">{room.occupancy}</p>
+                  <p class="text-[11px] text-[#4E6787]">Max Occupancy</p>
+                  <p class="text-xs sm:text-sm font-semibold text-[#0A2247]">{room.occupancy}</p>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Right: Full Description + Note -->
-          <div class="lg:col-span-6 lg:border-l lg:border-[#C4BAA8] lg:pl-8 space-y-2.5 room-slide-right" data-room-stagger style="--stagger-delay: 160ms;">
-            <p class="text-sm text-[#333B32] leading-relaxed">
+          <div class="lg:col-span-6 lg:border-l lg:border-[#BFD2EA] lg:pl-8 space-y-2.5 room-slide-right" data-room-stagger style="--stagger-delay: 160ms;">
+            <p class="text-sm text-[#1D3354] leading-relaxed">
               {room.fullDescription}
             </p>
-            <p class="text-xs text-[#6D756A] leading-relaxed">
+            <p class="text-xs text-[#4E6787] leading-relaxed">
               <strong>Note:</strong> {room.note}
             </p>
           </div>
@@ -340,15 +340,15 @@ const keyAmenityIcons = [
          4. FULL-WIDTH ROOM AMENITIES ICON GRID + EXPANDABLE FULL LIST
          ===================================================================== -->
     <section class="pb-8 px-4 sm:px-8 lg:px-10" data-room-reveal>
-      <div class="max-w-[1220px] mx-auto rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="max-w-[1220px] mx-auto rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 shadow-sm space-y-6">
         <div>
           <div class="flex items-center gap-2.5">
-            <span class="w-3 h-3 rounded-full bg-[#354839]"></span>
-            <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+            <span class="w-3 h-3 rounded-full bg-[#0B4EA2]"></span>
+            <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
               Room Amenities
             </h2>
           </div>
-          <p class="text-xs sm:text-sm text-[#6D756A] mt-1">
+          <p class="text-xs sm:text-sm text-[#4E6787] mt-1">
             Modern facilities for your comfortable stay
           </p>
         </div>
@@ -358,53 +358,53 @@ const keyAmenityIcons = [
             <div
               data-room-stagger
               style={`--stagger-delay: ${idx * 70}ms;`}
-              class="room-stagger-item rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-4 flex flex-col items-center text-center gap-2 hover:border-[#354839] transition-colors"
+              class="room-stagger-item rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] px-3 py-4 flex flex-col items-center text-center gap-2 hover:border-[#0B4EA2] transition-colors"
             >
               {item.icon === 'ac' && (
-                <svg class="w-6 h-6 text-[#1E261E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                <svg class="w-6 h-6 text-[#0A2247]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12h18M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5" />
                 </svg>
               )}
               {item.icon === 'wifi' && (
-                <svg class="w-6 h-6 text-[#1E261E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                <svg class="w-6 h-6 text-[#0A2247]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
                 </svg>
               )}
               {item.icon === 'tv' && (
-                <svg class="w-6 h-6 text-[#1E261E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                <svg class="w-6 h-6 text-[#0A2247]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               )}
               {item.icon === 'bath' && (
-                <svg class="w-6 h-6 text-[#1E261E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                <svg class="w-6 h-6 text-[#0A2247]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16v3a4 4 0 01-4 4H8a4 4 0 01-4-4v-3zm2 0V7a2 2 0 012-2h1" />
                 </svg>
               )}
               {item.icon === 'coffee' && (
-                <svg class="w-6 h-6 text-[#1E261E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                <svg class="w-6 h-6 text-[#0A2247]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a3 3 0 010 6h-1M4 8h14v7a4 4 0 01-4 4H8a4 4 0 01-4-4V8zm4-4h1m4 0h1" />
                 </svg>
               )}
               {item.icon === 'service' && (
-                <svg class="w-6 h-6 text-[#1E261E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                <svg class="w-6 h-6 text-[#0A2247]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v2m-7 9h14M6 17a6 6 0 1112 0" />
                 </svg>
               )}
-              <span class="text-xs font-semibold text-[#1E261E] leading-snug">{item.label}</span>
+              <span class="text-xs font-semibold text-[#0A2247] leading-snug">{item.label}</span>
             </div>
           ))}
         </div>
 
         <details class="pt-1">
-          <summary class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] cursor-pointer select-none list-none inline-flex items-center gap-1.5">
+          <summary class="text-xs font-semibold uppercase tracking-[0.14em] text-[#0B4EA2] hover:text-[#0A2247] cursor-pointer select-none list-none inline-flex items-center gap-1.5">
             <span>View All {room.amenities.length} In-Room Amenities</span>
             <span>+</span>
           </summary>
           <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
             {room.amenities.map((amenity) => (
-              <div class="flex items-center gap-2 rounded-lg bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#354839] flex-shrink-0"></span>
-                <span class="text-xs font-medium text-[#1E261E]">{amenity}</span>
+              <div class="flex items-center gap-2 rounded-lg bg-[#F3F7FC] border border-[#BFD2EA] px-3 py-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0B4EA2] flex-shrink-0"></span>
+                <span class="text-xs font-medium text-[#0A2247]">{amenity}</span>
               </div>
             ))}
           </div>
@@ -416,12 +416,12 @@ const keyAmenityIcons = [
          5. BOTTOM AVAILABILITY & ASSISTANCE BANNER
          ===================================================================== -->
     <section class="pb-12 px-4 sm:px-8 lg:px-10" data-room-reveal>
-      <div class="max-w-[1220px] mx-auto rounded-2xl overflow-hidden bg-[#1E261E] border border-[#C4BAA8] shadow-md p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="max-w-[1220px] mx-auto rounded-2xl overflow-hidden bg-[#0A2247] border border-[#BFD2EA] shadow-md p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="text-center md:text-left space-y-1">
           <p class="font-cormorant italic text-3xl sm:text-4xl text-[#FFFFFF]">
             Experience the Best of Andaman
           </p>
-          <p class="text-xs uppercase tracking-[0.26em] text-[#354839] font-semibold">
+          <p class="text-xs uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
             Relax · Unwind · Explore
           </p>
         </div>
@@ -431,13 +431,13 @@ const keyAmenityIcons = [
             href={portBlairBookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
+            class="inline-flex items-center gap-2 rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
           >
             <span>Check Availability</span>
             <span>→</span>
           </a>
-          <p class="text-xs text-[#D6CFC2]">
-            +91 99 3328 0806 · <span class="text-[#6D756A]">Our team is here to assist you</span>
+          <p class="text-xs text-[#E3ECF7]">
+            +91 99 3328 0806 · <span class="text-[#4E6787]">Our team is here to assist you</span>
           </p>
         </div>
       </div>
@@ -452,15 +452,15 @@ const keyAmenityIcons = [
       class="pb-12 px-4 sm:px-8 lg:px-10"
       data-room-reveal
     >
-      <div class="max-w-[1220px] mx-auto rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm">
+      <div class="max-w-[1220px] mx-auto rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 shadow-sm">
         <div class="mb-5">
           <div class="flex items-center gap-2.5">
-            <span class="w-3 h-3 rounded-full bg-[#354839]"></span>
-            <h2 id="room-faq-heading" class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+            <span class="w-3 h-3 rounded-full bg-[#0B4EA2]"></span>
+            <h2 id="room-faq-heading" class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
               {room.name} — Frequently Asked Questions
             </h2>
           </div>
-          <p class="text-xs sm:text-sm text-[#6D756A] mt-1">
+          <p class="text-xs sm:text-sm text-[#4E6787] mt-1">
             Verified details for {room.name} at Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
           </p>
         </div>
@@ -469,18 +469,18 @@ const keyAmenityIcons = [
           {room.faqs.map((item, idx) => (
             <details
               open={idx === 0}
-              class="group rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-4 sm:px-5 py-3.5 open:border-[#354839] transition-colors"
+              class="group rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] px-4 sm:px-5 py-3.5 open:border-[#0B4EA2] transition-colors"
             >
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-lg sm:text-xl font-semibold text-[#1E261E] leading-snug">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-lg sm:text-xl font-semibold text-[#0A2247] leading-snug">
                 <span>{item.question}</span>
                 <span
                   aria-hidden="true"
-                  class="w-6 h-6 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-xs font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
+                  class="w-6 h-6 rounded-full bg-[#E3ECF7] text-[#0A2247] flex items-center justify-center text-xs font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#0A2247] group-open:text-[#FFFFFF]"
                 >
                   +
                 </span>
               </summary>
-              <p class="mt-2.5 pt-2.5 border-t border-[#C4BAA8]/70 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+              <p class="mt-2.5 pt-2.5 border-t border-[#BFD2EA]/70 text-xs sm:text-sm text-[#1D3354] leading-relaxed">
                 {item.answer}
               </p>
             </details>
@@ -492,27 +492,27 @@ const keyAmenityIcons = [
     <!-- =====================================================================
          6. EXPLORE OTHER PORT BLAIR ROOMS
          ===================================================================== -->
-    <section class="py-12 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]" data-room-reveal>
+    <section class="py-12 px-4 sm:px-8 lg:px-10 bg-[#E3ECF7] border-t border-[#BFD2EA]" data-room-reveal>
       <div class="max-w-[1220px] mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
               More Stays in Port Blair
             </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
               Explore Other Room Categories
             </h2>
           </div>
           <div class="flex flex-wrap items-center gap-4">
             <a
               href="/port-blair/rooms"
-              class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] transition-colors no-underline"
+              class="text-xs font-semibold uppercase tracking-[0.14em] text-[#0B4EA2] hover:text-[#0A2247] transition-colors no-underline"
             >
               All Port Blair Rooms →
             </a>
             <a
               href="/sri-vijaya-puram-port-blair"
-              class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] transition-colors no-underline"
+              class="text-xs font-semibold uppercase tracking-[0.14em] text-[#0A2247] hover:text-[#0B4EA2] transition-colors no-underline"
             >
               Back to Port Blair Overview →
             </a>
@@ -525,10 +525,10 @@ const keyAmenityIcons = [
               href={`/port-blair/rooms/${other.slug}`}
               data-room-stagger
               style={`--stagger-delay: ${idx * 90}ms;`}
-              class="room-stagger-item rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group no-underline"
+              class="room-stagger-item rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#BFD2EA] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group no-underline"
             >
               <div>
-                <div class="aspect-[4/3] bg-[#D6CFC2] overflow-hidden relative">
+                <div class="aspect-[4/3] bg-[#E3ECF7] overflow-hidden relative">
                   <img
                     src={other.heroImage}
                     alt={other.heroAlt}
@@ -538,18 +538,18 @@ const keyAmenityIcons = [
                     decoding="async"
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span class="absolute top-3 left-3 text-[10px] font-mono font-semibold text-[#FFFFFF] bg-[#1E261E]/85 px-2.5 py-0.5 rounded-full">
+                  <span class="absolute top-3 left-3 text-[10px] font-mono font-semibold text-[#FFFFFF] bg-[#0A2247]/85 px-2.5 py-0.5 rounded-full">
                     {other.size}
                   </span>
                 </div>
                 <div class="p-4">
-                  <h3 class="font-cormorant text-xl font-semibold text-[#1E261E] leading-tight">
+                  <h3 class="font-cormorant text-xl font-semibold text-[#0A2247] leading-tight">
                     {other.name}
                   </h3>
-                  <p class="text-[11px] text-[#6D756A] mt-0.5">{other.shortGuests}</p>
+                  <p class="text-[11px] text-[#4E6787] mt-0.5">{other.shortGuests}</p>
                 </div>
               </div>
-              <div class="px-4 pb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] group-hover:text-[#1E261E] transition-colors">
+              <div class="px-4 pb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#0B4EA2] group-hover:text-[#0A2247] transition-colors">
                 Explore {other.name} →
               </div>
             </a>
@@ -588,10 +588,10 @@ const keyAmenityIcons = [
 
       thumbs.forEach((btn, i) => {
         const isActive = i === activeIdx;
-        btn.classList.toggle('border-[#354839]', isActive);
+        btn.classList.toggle('border-[#0B4EA2]', isActive);
         btn.classList.toggle('ring-1', isActive);
-        btn.classList.toggle('ring-[#354839]/50', isActive);
-        btn.classList.toggle('border-[#C4BAA8]', !isActive);
+        btn.classList.toggle('ring-[#0B4EA2]/50', isActive);
+        btn.classList.toggle('border-[#BFD2EA]', !isActive);
       });
     };
 

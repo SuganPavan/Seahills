@@ -76,7 +76,7 @@ const categories = [
   </div>
 
   <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
-    <!-- Luxury Navy Hero Banner with Curved Wave Divider -->
+    <!-- Luxury Forest Hero Banner with Curved Wave Divider -->
     <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-24 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-10 overflow-hidden">
       <div
         aria-hidden="true"
@@ -119,7 +119,7 @@ const categories = [
     </section>
 
     <!-- Sticky Category Filter Bar (Mobile: single-row horizontal scroll | Desktop: centered wrap) -->
-    <section class="sticky top-[64px] sm:top-[76px] z-30 bg-[#E7E1D6]/95 backdrop-blur-md border-b border-[#C4BAA8] py-2.5 sm:py-3.5 px-4 sm:px-8 lg:px-10 shadow-sm">
+    <section class="sticky top-[64px] sm:top-[76px] z-30 bg-[#E7E1D6] border-b border-[#C4BAA8] py-2.5 sm:py-3.5 px-4 sm:px-8 lg:px-10 shadow-sm">
       <div class="max-w-[1320px] mx-auto">
         <div
           class="flex flex-nowrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible items-center sm:justify-center gap-2 sm:gap-2.5"
@@ -188,7 +188,7 @@ const categories = [
                     <div class="absolute inset-0 bg-gradient-to-t from-[#141A14]/55 via-transparent to-transparent sm:from-[#141A14]/90 sm:via-[#141A14]/25"></div>
 
                     <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
-                      <span class="rounded-full bg-[#1E261E]/90 backdrop-blur-sm border border-[#D6C7B2]/45 px-2.5 sm:px-3 py-0.5 sm:py-1 font-cormorant text-xs sm:text-base font-semibold text-[#FFFFFF]">
+                      <span class="rounded-full bg-[#1E261E]/95 border border-[#D6C7B2]/45 px-2.5 sm:px-3 py-0.5 sm:py-1 font-cormorant text-xs sm:text-base font-semibold text-[#FFFFFF]">
                         {numLabel} &bull; {pkg.badge}
                       </span>
                       <span class="rounded-full bg-[#D6C7B2] sm:bg-[#354839] text-[#1E261E] sm:text-[#FFFFFF] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[10.5px] font-bold sm:font-semibold uppercase tracking-wider">
@@ -203,7 +203,7 @@ const categories = [
                       </p>
                       <div class="flex flex-wrap gap-1.5">
                         {pkg.stays.map((stay) => (
-                          <span class="rounded-full bg-[#141A14]/85 backdrop-blur-sm border border-[#FFFFFF]/25 px-2.5 py-0.5 text-[10.5px] font-medium text-[#FFFFFF]">
+                          <span class="rounded-full bg-[#141A14]/95 border border-[#FFFFFF]/25 px-2.5 py-0.5 text-[10.5px] font-medium text-[#FFFFFF]">
                             {stay}
                           </span>
                         ))}
@@ -313,7 +313,7 @@ const categories = [
                     <div class="absolute inset-0 bg-gradient-to-t from-[#141A14]/55 via-transparent to-transparent sm:from-[#141A14]/90 sm:via-[#141A14]/25"></div>
 
                     <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
-                      <span class="rounded-full bg-[#1E261E]/90 backdrop-blur-sm border border-[#D6C7B2]/45 px-2.5 sm:px-3 py-0.5 sm:py-1 font-cormorant text-xs sm:text-base font-semibold text-[#FFFFFF]">
+                      <span class="rounded-full bg-[#1E261E]/95 border border-[#D6C7B2]/45 px-2.5 sm:px-3 py-0.5 sm:py-1 font-cormorant text-xs sm:text-base font-semibold text-[#FFFFFF]">
                         {numLabel} &bull; {pkg.badge}
                       </span>
                       <span class="rounded-full bg-[#D6C7B2] sm:bg-[#354839] text-[#1E261E] sm:text-[#FFFFFF] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[10.5px] font-bold sm:font-semibold uppercase tracking-wider">
@@ -328,7 +328,7 @@ const categories = [
                       </p>
                       <div class="flex flex-wrap gap-1.5">
                         {pkg.stays.map((stay) => (
-                          <span class="rounded-full bg-[#141A14]/85 backdrop-blur-sm border border-[#FFFFFF]/25 px-2.5 py-0.5 text-[10.5px] font-medium text-[#FFFFFF]">
+                          <span class="rounded-full bg-[#141A14]/95 border border-[#FFFFFF]/25 px-2.5 py-0.5 text-[10.5px] font-medium text-[#FFFFFF]">
                             {stay}
                           </span>
                         ))}
@@ -567,7 +567,7 @@ const categories = [
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -10px 0px' }
     );
 
     revealItems.forEach((el) => {
@@ -583,27 +583,26 @@ const categories = [
 
 <style>
   .pkg-reveal-item {
-    opacity: 0;
-    transform: translateY(28px);
+    opacity: 1;
+    transform: none;
     transition:
-      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--pkg-delay, 0ms),
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--pkg-delay, 0ms),
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--pkg-delay, 0ms),
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--pkg-delay, 0ms),
       border-color 0.3s ease,
       box-shadow 0.3s ease;
-    will-change: opacity, transform;
   }
 
   .pkg-reveal-item[data-pkg-dir='left'] {
-    transform: translate3d(-22px, 24px, 0);
+    transform: translateY(18px);
   }
 
   .pkg-reveal-item[data-pkg-dir='right'] {
-    transform: translate3d(22px, 24px, 0);
+    transform: translateY(18px);
   }
 
   .pkg-reveal-item.is-visible {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

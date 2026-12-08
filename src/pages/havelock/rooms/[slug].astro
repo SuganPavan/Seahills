@@ -368,11 +368,11 @@ const roomSchema = {
 >
   <Header />
 
-  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+  <main class="bg-[#F3F7FC] text-[#1D3354] min-h-screen overflow-x-clip">
     <!-- =====================================================================
          1. COMPACT HERO BANNER WITH CURVED WAVE BOTTOM DIVIDER
          ===================================================================== -->
-    <section class="relative w-full min-h-[300px] sm:min-h-[340px] flex items-end pt-28 pb-16 overflow-hidden bg-[#1E261E]">
+    <section class="relative w-full min-h-[300px] sm:min-h-[340px] flex items-end pt-28 pb-16 overflow-hidden bg-[#0A2247]">
       <img
         src={room.heroImage}
         alt={`${room.name} interior at Sea Hills Resort in Havelock Island`}
@@ -388,12 +388,12 @@ const roomSchema = {
       ></div>
 
       <div class="relative z-10 max-w-[1220px] w-full mx-auto px-4 sm:px-8 lg:px-10">
-        <nav aria-label="Breadcrumb" class="mb-2.5 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+        <nav aria-label="Breadcrumb" class="mb-2.5 text-xs text-[#E3ECF7] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#C9DDF5] transition-colors no-underline">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="/havelock" class="hover:text-[#D6C7B2] transition-colors no-underline">Havelock Island</a>
+          <a href="/havelock" class="hover:text-[#C9DDF5] transition-colors no-underline">Havelock Island</a>
           <span aria-hidden="true">/</span>
-          <a href="/havelock#hl-rooms" class="hover:text-[#D6C7B2] transition-colors no-underline">Rooms</a>
+          <a href="/havelock#hl-rooms" class="hover:text-[#C9DDF5] transition-colors no-underline">Rooms</a>
           <span aria-hidden="true">/</span>
           <span class="text-[#FFFFFF] font-semibold" aria-current="page">{room.name}</span>
         </nav>
@@ -401,20 +401,20 @@ const roomSchema = {
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded-full bg-[#354839] text-[#FFFFFF] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
+              <span class="rounded-full bg-[#0B4EA2] text-[#FFFFFF] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
                 {room.roomCount}
               </span>
-              <span class="rounded-full border border-[#D6C7B2]/60 bg-[#1E261E]/85 text-[#D6CFC2] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
+              <span class="rounded-full border border-[#C9DDF5]/60 bg-[#0A2247]/85 text-[#E3ECF7] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
                 {room.size}
               </span>
-              <span class="rounded-full border border-[#D6C7B2]/40 bg-[#1E261E]/85 text-[#D6C7B2] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
+              <span class="rounded-full border border-[#C9DDF5]/40 bg-[#0A2247]/85 text-[#C9DDF5] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
                 Shyam Nagar, Swaraj Dweep
               </span>
             </div>
             <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold text-[#FFFFFF] leading-[1.04]">
               {h1Text}
             </h1>
-            <p class="text-xs sm:text-sm text-[#D6CFC2]">{room.guests} &bull; {room.subtitle}</p>
+            <p class="text-xs sm:text-sm text-[#E3ECF7]">{room.guests} &bull; {room.subtitle}</p>
           </div>
 
           <div class="flex flex-wrap gap-3 shrink-0">
@@ -422,14 +422,14 @@ const roomSchema = {
               href={havelockBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+              class="inline-flex items-center gap-2 rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
             >
               <span>Book {room.name}</span>
               <span>&rarr;</span>
             </a>
             <a
               href="/havelock#hl-rooms"
-              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>&larr; All Havelock Rooms</span>
             </a>
@@ -440,7 +440,7 @@ const roomSchema = {
       <!-- Curved Wave Bottom Divider -->
       <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
         <svg viewBox="0 0 1440 56" fill="none" class="w-full h-8 sm:h-11" preserveAspectRatio="none">
-          <path d="M0 24 Q 360 56 720 26 T 1440 20 L 1440 56 L 0 56 Z" fill="#E7E1D6" />
+          <path d="M0 24 Q 360 56 720 26 T 1440 20 L 1440 56 L 0 56 Z" fill="#F3F7FC" />
         </svg>
       </div>
     </section>
@@ -451,15 +451,15 @@ const roomSchema = {
     <section class="py-8 sm:py-10 px-4 sm:px-8 lg:px-10">
       <div class="max-w-[1220px] mx-auto space-y-5">
         <div class="flex items-center justify-between gap-3">
-          <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+          <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
             Explore the Room Gallery
           </h2>
-          <span class="text-xs font-medium text-[#6D756A]">{room.gallery.length} Authentic Room Photos</span>
+          <span class="text-xs font-medium text-[#4E6787]">{room.gallery.length} Authentic Room Photos</span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <!-- Left: Main Stage Video / Photo Frame with Prev / Next Arrows (9 cols) -->
-          <div class="lg:col-span-9 relative rounded-2xl overflow-hidden bg-[#1E261E] border border-[#C4BAA8] shadow-md aspect-video">
+          <div class="lg:col-span-9 relative rounded-2xl overflow-hidden bg-[#0A2247] border border-[#BFD2EA] shadow-md aspect-video">
             {room.videoSrc && (
               <video
                 id="hl-room-tour-video"
@@ -491,12 +491,12 @@ const roomSchema = {
                 aria-label={`Play ${room.name} room tour`}
                 class="absolute inset-0 m-auto w-fit h-fit flex flex-col items-center gap-1.5 sm:gap-2 group cursor-pointer z-20 -translate-y-2 sm:translate-y-0"
               >
-                <span class="w-12 h-12 sm:w-20 sm:h-20 rounded-full bg-[#FFFFFF]/92 group-hover:bg-[#354839] text-[#1E261E] group-hover:text-[#FFFFFF] flex items-center justify-center shadow-2xl border-2 border-[#354839] transition-all">
+                <span class="w-12 h-12 sm:w-20 sm:h-20 rounded-full bg-[#FFFFFF]/92 group-hover:bg-[#0B4EA2] text-[#0A2247] group-hover:text-[#FFFFFF] flex items-center justify-center shadow-2xl border-2 border-[#0B4EA2] transition-all">
                   <svg class="w-5 h-5 sm:w-8 sm:h-8 ml-0.5 sm:ml-1" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </span>
-                <span class="hidden sm:inline-block rounded-full bg-[#1E261E]/90 text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.14em] px-4 py-1 border border-[#354839]/50 shadow">
+                <span class="hidden sm:inline-block rounded-full bg-[#0A2247]/90 text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.14em] px-4 py-1 border border-[#0B4EA2]/50 shadow">
                   Play Room Tour
                 </span>
               </button>
@@ -506,7 +506,7 @@ const roomSchema = {
               <button
                 id="hl-back-to-video-btn"
                 type="button"
-                class="hidden absolute top-3.5 left-3.5 z-20 rounded-full bg-[#1E261E]/90 hover:bg-[#354839] text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1.5 border border-[#354839]/50 shadow cursor-pointer transition-colors"
+                class="hidden absolute top-3.5 left-3.5 z-20 rounded-full bg-[#0A2247]/90 hover:bg-[#0B4EA2] text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1.5 border border-[#0B4EA2]/50 shadow cursor-pointer transition-colors"
               >
                 ▶ Watch Tour Video
               </button>
@@ -514,7 +514,7 @@ const roomSchema = {
 
             <span
               id="hl-room-counter"
-              class={`absolute top-3.5 right-3.5 z-20 rounded-full bg-[#1E261E]/85 border border-[#D6C7B2]/40 px-3 py-1 text-xs font-mono font-semibold text-[#FFFFFF] ${
+              class={`absolute top-3.5 right-3.5 z-20 rounded-full bg-[#0A2247]/85 border border-[#C9DDF5]/40 px-3 py-1 text-xs font-mono font-semibold text-[#FFFFFF] ${
                 room.videoSrc ? 'hidden' : ''
               }`}
             >
@@ -525,7 +525,7 @@ const roomSchema = {
               id="hl-stage-prev"
               type="button"
               aria-label="Previous room photo"
-              class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#354839] text-[#1E261E] hover:text-[#FFFFFF] text-xl font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
+              class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#0B4EA2] text-[#0A2247] hover:text-[#FFFFFF] text-xl font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
             >
               &lsaquo;
             </button>
@@ -533,7 +533,7 @@ const roomSchema = {
               id="hl-stage-next"
               type="button"
               aria-label="Next room photo"
-              class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#354839] text-[#1E261E] hover:text-[#FFFFFF] text-xl font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
+              class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#0B4EA2] text-[#0A2247] hover:text-[#FFFFFF] text-xl font-bold flex items-center justify-center shadow-md transition-colors cursor-pointer"
             >
               &rsaquo;
             </button>
@@ -548,10 +548,10 @@ const roomSchema = {
                 data-src={photo}
                 data-index={idx}
                 aria-label={`View ${room.name} interior photo ${idx + 1}`}
-                class={`hl-thumb-btn group lg:flex-none lg:w-full rounded-xl overflow-hidden aspect-[16/10] bg-[#D6CFC2] border-2 shadow-sm transition-all cursor-pointer ${
+                class={`hl-thumb-btn group lg:flex-none lg:w-full rounded-xl overflow-hidden aspect-[16/10] bg-[#E3ECF7] border-2 shadow-sm transition-all cursor-pointer ${
                   idx === 0
-                    ? 'border-[#354839] ring-2 ring-[#354839]/40'
-                    : 'border-[#C4BAA8] hover:border-[#354839]'
+                    ? 'border-[#0B4EA2] ring-2 ring-[#0B4EA2]/40'
+                    : 'border-[#BFD2EA] hover:border-[#0B4EA2]'
                 }`}
               >
                 <img
@@ -574,44 +574,44 @@ const roomSchema = {
          3. DISCOVER ROOM DETAILS CARD
          ===================================================================== -->
     <section class="pb-8 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1220px] mx-auto rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm">
+      <div class="max-w-[1220px] mx-auto rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 shadow-sm">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div class="lg:col-span-6 space-y-5">
             <div>
               <div class="flex items-center gap-2.5">
-                <span class="w-3 h-3 rounded-full bg-[#354839]"></span>
-                <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+                <span class="w-3 h-3 rounded-full bg-[#0B4EA2]"></span>
+                <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
                   {isBamboo ? 'Discover Bamboo Saa Rooms' : `Discover ${room.name}`}
                 </h2>
               </div>
-              <p class="text-xs sm:text-sm text-[#6D756A] mt-1">
+              <p class="text-xs sm:text-sm text-[#4E6787] mt-1">
                 Sea Hills Resort, Shyam Nagar, Swaraj Dweep (Havelock Island) &bull; {room.roomCount}
               </p>
             </div>
 
             <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
-              <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
-                <p class="text-[11px] text-[#6D756A]">Room Size</p>
-                <p class="text-xs sm:text-sm font-semibold text-[#1E261E] mt-0.5">{room.size}</p>
+              <div class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] p-3">
+                <p class="text-[11px] text-[#4E6787]">Room Size</p>
+                <p class="text-xs sm:text-sm font-semibold text-[#0A2247] mt-0.5">{room.size}</p>
               </div>
-              <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
-                <p class="text-[11px] text-[#6D756A]">Inventory</p>
-                <p class="text-xs sm:text-sm font-semibold text-[#1E261E] mt-0.5">{room.roomCount}</p>
+              <div class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] p-3">
+                <p class="text-[11px] text-[#4E6787]">Inventory</p>
+                <p class="text-xs sm:text-sm font-semibold text-[#0A2247] mt-0.5">{room.roomCount}</p>
               </div>
-              <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
-                <p class="text-[11px] text-[#6D756A]">Balcony View</p>
-                <p class="text-xs sm:text-sm font-semibold text-[#1E261E] mt-0.5">Forest / Pool*</p>
+              <div class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] p-3">
+                <p class="text-[11px] text-[#4E6787]">Balcony View</p>
+                <p class="text-xs sm:text-sm font-semibold text-[#0A2247] mt-0.5">Forest / Pool*</p>
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-6 lg:border-l lg:border-[#C4BAA8] lg:pl-8 space-y-4">
-            <p class="text-sm text-[#333B32] leading-relaxed">
+          <div class="lg:col-span-6 lg:border-l lg:border-[#BFD2EA] lg:pl-8 space-y-4">
+            <p class="text-sm text-[#1D3354] leading-relaxed">
               {room.fullDescription}
             </p>
             <div class="flex flex-wrap gap-2">
               {room.highlights.map((h) => (
-                <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-xs font-medium text-[#1E261E]">
+                <span class="rounded-full bg-[#F3F7FC] border border-[#BFD2EA] px-3 py-1 text-xs font-medium text-[#0A2247]">
                   {h}
                 </span>
               ))}
@@ -626,11 +626,11 @@ const roomSchema = {
          ===================================================================== -->
     <section class="pb-12 px-4 sm:px-8 lg:px-10">
       <div class="max-w-[1220px] mx-auto space-y-8">
-        <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#C4BAA8] pb-4">
+        <div class="rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#BFD2EA] pb-4">
             <div class="flex items-center gap-2.5">
-              <span class="w-3 h-3 rounded-full bg-[#354839]"></span>
-              <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+              <span class="w-3 h-3 rounded-full bg-[#0B4EA2]"></span>
+              <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
                 Room Features and Amenities
               </h2>
             </div>
@@ -638,7 +638,7 @@ const roomSchema = {
               href={havelockBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+              class="rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
             >
               Book {room.name} &rarr;
             </a>
@@ -648,11 +648,11 @@ const roomSchema = {
             <!-- 4 Editorial Feature Subsections (Exact H3 Hierarchy) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               {(isBamboo ? bambooFeaturePillars : bougainvilleaFeaturePillars).map((pillar) => (
-                <div class="rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-5 space-y-1.5">
-                  <h3 class="font-cormorant text-xl sm:text-2xl font-semibold text-[#1E261E]">
+                <div class="rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] p-5 space-y-1.5">
+                  <h3 class="font-cormorant text-xl sm:text-2xl font-semibold text-[#0A2247]">
                     {pillar.heading}
                   </h3>
-                  <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">{pillar.body}</p>
+                  <p class="text-xs sm:text-sm text-[#1D3354] leading-relaxed">{pillar.body}</p>
                 </div>
               ))}
             </div>
@@ -660,14 +660,14 @@ const roomSchema = {
             <!-- 6 Verified Room Amenity Groups (Fact Sheet Confirmed Only) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
               {(isBamboo ? bambooAmenityGroups : bougainvilleaAmenityGroups).map((group) => (
-                <div class="rounded-2xl bg-[#E7E1D6]/75 border border-[#C4BAA8] p-4 space-y-2.5">
-                  <p class="text-xs uppercase tracking-[0.18em] text-[#354839] font-semibold">
+                <div class="rounded-2xl bg-[#F3F7FC]/75 border border-[#BFD2EA] p-4 space-y-2.5">
+                  <p class="text-xs uppercase tracking-[0.18em] text-[#0B4EA2] font-semibold">
                     {group.title}
                   </p>
                   <ul class="space-y-1.5">
                     {group.items.map((item) => (
-                      <li class="flex items-center gap-2 text-xs sm:text-sm text-[#1E261E]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#354839] shrink-0"></span>
+                      <li class="flex items-center gap-2 text-xs sm:text-sm text-[#0A2247]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#0B4EA2] shrink-0"></span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -675,15 +675,15 @@ const roomSchema = {
                 </div>
               ))}
             </div>
-            <p class="text-xs text-[#6D756A]">
+            <p class="text-xs text-[#4E6787]">
               *Room view (forest or swimming pool) and floor allocation are subject to availability. Extra mattress is provided at an additional charge.
             </p>
           </div>
         </div>
 
         {room.videoSrc && (
-          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 space-y-3 shadow-sm">
-            <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 space-y-3 shadow-sm">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-[#0B4EA2] font-semibold">
               Room Walkthrough Video
             </p>
             <video
@@ -692,7 +692,7 @@ const roomSchema = {
               controls
               playsinline
               preload="none"
-              class="w-full rounded-xl aspect-video bg-[#1E261E]"
+              class="w-full rounded-xl aspect-video bg-[#0A2247]"
             ></video>
           </div>
         )}
@@ -703,13 +703,13 @@ const roomSchema = {
         <section
           id={isBamboo ? 'bamboo-saa-faq' : 'la-bougainvillea-faq'}
           aria-labelledby="hl-room-faq-heading"
-          class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-6"
+          class="rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 shadow-sm space-y-6"
         >
           <div class="space-y-1">
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#0B4EA2] font-semibold">
               {room.name} &bull; Guest Answers
             </p>
-            <h2 id="hl-room-faq-heading" class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+            <h2 id="hl-room-faq-heading" class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
               Frequently Asked Questions
             </h2>
           </div>
@@ -718,18 +718,18 @@ const roomSchema = {
             {(isBamboo ? bambooFaqs : bougainvilleaFaqs).map((item, idx) => (
               <details
                 open={idx === 0}
-                class="group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] px-5 py-4 transition-colors open:border-[#354839]"
+                class="group rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] px-5 py-4 transition-colors open:border-[#0B4EA2]"
               >
-                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.25rem] font-semibold text-[#1E261E] leading-snug">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.25rem] font-semibold text-[#0A2247] leading-snug">
                   <span>{item.question}</span>
                   <span
                     aria-hidden="true"
-                    class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
+                    class="w-7 h-7 rounded-full bg-[#E3ECF7] text-[#0A2247] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#0A2247] group-open:text-[#FFFFFF]"
                   >
                     +
                   </span>
                 </summary>
-                <p class="mt-3 pt-3 border-t border-[#C4BAA8]/70 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                <p class="mt-3 pt-3 border-t border-[#BFD2EA]/70 text-xs sm:text-sm text-[#1D3354] leading-relaxed">
                   {item.answer}
                 </p>
               </details>
@@ -740,19 +740,19 @@ const roomSchema = {
         <!-- =====================================================================
              6. EXPLORE MORE AT SEA HILLS RESORT (Semantic Internal Links)
              ===================================================================== -->
-        <section class="rounded-2xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-6 sm:p-8 space-y-6">
+        <section class="rounded-2xl bg-[#0A2247] text-[#FFFFFF] border border-[#0B4EA2]/50 p-6 sm:p-8 space-y-6">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="space-y-1">
-              <p class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#C9DDF5] font-semibold">
                 Sea Hills Resort, Swaraj Dweep (Havelock) &bull; Shyam Nagar (744211)
               </p>
               <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#FFFFFF]">
                 Explore More at Sea Hills Resort
               </h2>
             </div>
-            <p class="text-xs text-[#D6CFC2]">
-              Reservation Desk: <a href="tel:+919933280806" class="text-[#D6C7B2] hover:underline">+91 99332 80806</a> &bull;{' '}
-              <a href="mailto:reservation@seahillshotels.com" class="text-[#D6C7B2] hover:underline">reservation@seahillshotels.com</a>
+            <p class="text-xs text-[#E3ECF7]">
+              Reservation Desk: <a href="tel:+919933280806" class="text-[#C9DDF5] hover:underline">+91 99332 80806</a> &bull;{' '}
+              <a href="mailto:reservation@seahillshotels.com" class="text-[#C9DDF5] hover:underline">reservation@seahillshotels.com</a>
             </p>
           </div>
 
@@ -770,14 +770,14 @@ const roomSchema = {
                     height="128"
                     loading="lazy"
                     decoding="async"
-                    class="w-24 h-16 rounded-xl object-cover shrink-0 border border-[#D6C7B2]/40"
+                    class="w-24 h-16 rounded-xl object-cover shrink-0 border border-[#C9DDF5]/40"
                   />
                   <div class="min-w-0 flex-1">
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold">Also at Sea Hills Resort, Havelock</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#C9DDF5] font-semibold">Also at Sea Hills Resort, Havelock</span>
                     <p class="font-cormorant text-2xl font-semibold text-[#FFFFFF] truncate">{other.name}</p>
-                    <p class="text-xs text-[#D6CFC2]">{other.size} &bull; {other.roomCount}</p>
+                    <p class="text-xs text-[#E3ECF7]">{other.size} &bull; {other.roomCount}</p>
                   </div>
-                  <span class="rounded-full bg-[#D6C7B2] text-[#1E261E] px-4 py-2 text-xs font-semibold uppercase tracking-wider shrink-0">
+                  <span class="rounded-full bg-[#C9DDF5] text-[#0A2247] px-4 py-2 text-xs font-semibold uppercase tracking-wider shrink-0">
                     Explore &rarr;
                   </span>
                 </a>
@@ -786,28 +786,28 @@ const roomSchema = {
           )}
 
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <a href="/havelock" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+            <a href="/havelock" class="rounded-full border border-[#BFD2EA]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
               Sea Hills Resort Havelock
             </a>
-            <a href="/havelock#hl-rooms" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+            <a href="/havelock#hl-rooms" class="rounded-full border border-[#BFD2EA]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
               Havelock Rooms Overview
             </a>
-            <a href="/havelock/activities" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+            <a href="/havelock/activities" class="rounded-full border border-[#BFD2EA]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
               Havelock Activities
             </a>
-            <a href="/havelock/nearby" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+            <a href="/havelock/nearby" class="rounded-full border border-[#BFD2EA]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
               Havelock Nearby Attractions
             </a>
-            <a href="/havelock/dining" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+            <a href="/havelock/dining" class="rounded-full border border-[#BFD2EA]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
               Dining at Sea Hills Resort
             </a>
-            <a href="/packages" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+            <a href="/packages" class="rounded-full border border-[#BFD2EA]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
               Andaman Holiday Packages
             </a>
-            <a href="/#contact" class="rounded-full border border-[#C4BAA8]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+            <a href="/#contact" class="rounded-full border border-[#BFD2EA]/50 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
               Contact Reservation Desk
             </a>
-            <a href={havelockBookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
+            <a href={havelockBookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
               Book Direct Online &rarr;
             </a>
           </div>
@@ -864,10 +864,10 @@ const roomSchema = {
       }
       thumbs.forEach(function (t, i) {
         var isSel = i === currentIdx;
-        t.classList.toggle('border-[#354839]', isSel);
+        t.classList.toggle('border-[#0B4EA2]', isSel);
         t.classList.toggle('ring-2', isSel);
-        t.classList.toggle('ring-[#354839]/40', isSel);
-        t.classList.toggle('border-[#C4BAA8]', !isSel);
+        t.classList.toggle('ring-[#0B4EA2]/40', isSel);
+        t.classList.toggle('border-[#BFD2EA]', !isSel);
       });
     }
 

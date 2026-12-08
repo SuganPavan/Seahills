@@ -219,34 +219,34 @@ const nearbySchema = {
 >
   <Header />
 
-  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+  <main class="bg-[#F3F7FC] text-[#1D3354] min-h-screen overflow-x-clip">
     <!-- Architectural Compass Header -->
-    <section class="bg-[#1E261E] text-[#FFFFFF] pt-24 sm:pt-32 pb-8 sm:pb-12 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
+    <section class="bg-[#0A2247] text-[#FFFFFF] pt-24 sm:pt-32 pb-8 sm:pb-12 px-4 sm:px-8 lg:px-10 border-b-4 border-[#C9DDF5]/60">
       <div class="max-w-[1320px] mx-auto space-y-5 sm:space-y-7">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
           <div class="space-y-2.5 sm:space-y-3 max-w-2xl">
-            <nav aria-label="Breadcrumb" class="text-[11px] sm:text-xs text-[#D6CFC2] flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
+            <nav aria-label="Breadcrumb" class="text-[11px] sm:text-xs text-[#E3ECF7] flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <a href="/" class="hover:text-[#E3ECF7] transition-colors no-underline">Home</a>
               <span>/</span>
-              <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#D6CFC2] transition-colors no-underline">Port Blair</a>
+              <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#E3ECF7] transition-colors no-underline">Port Blair</a>
               <span>/</span>
-              <span class="text-[#D6CFC2] font-semibold">Nearby Locations</span>
+              <span class="text-[#E3ECF7] font-semibold">Nearby Locations</span>
             </nav>
 
-            <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.26em] text-[#D6C7B2] sm:text-[#D6CFC2] font-semibold">
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.26em] text-[#C9DDF5] sm:text-[#E3ECF7] font-semibold">
               Sea Hills Hotels · Subhash Nagar, Shadipur, Sri Vijaya Puram (744106)
             </p>
             <h1 class="font-cormorant text-[2.1rem] sm:text-5xl lg:text-6xl font-semibold leading-[1.06] sm:leading-[1.04]">
               Places to Visit Near Sea Hills Hotel, Port Blair
             </h1>
-            <p class="text-xs sm:text-base text-[#D6CFC2]/95 leading-relaxed">
+            <p class="text-xs sm:text-base text-[#E3ECF7]/95 leading-relaxed">
               Explore 18 sightseeing spots from Sea Hills Hotels in Sri Vijaya Puram (Port Blair)—organized clearly into city beaches and viewpoints, museums and heritage landmarks, ferry-based island excursions, and longer North Andaman journeys.
             </p>
           </div>
 
           <a
             href="/sri-vijaya-puram-port-blair"
-            class="inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/60 bg-[#FFFFFF]/5 hover:bg-[#354839] text-[#FFFFFF] px-4 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline self-start lg:self-auto flex-shrink-0"
+            class="inline-flex items-center gap-2 rounded-full border border-[#C9DDF5]/60 bg-[#FFFFFF]/5 hover:bg-[#0B4EA2] text-[#FFFFFF] px-4 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline self-start lg:self-auto flex-shrink-0"
           >
             <span>&larr; Back to Port Blair</span>
           </a>
@@ -256,9 +256,9 @@ const nearbySchema = {
         <div class="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-4 no-scrollbar">
           {transitHubs.map((t) => (
             <div class="min-w-[78%] snap-start sm:min-w-0 rounded-2xl bg-[#FFFFFF]/10 backdrop-blur-sm border border-[#FFFFFF]/15 p-3.5 sm:p-4 flex-shrink-0">
-              <p class="text-[10px] sm:text-[10.5px] uppercase tracking-[0.18em] text-[#D6C7B2] sm:text-[#D6CFC2] font-semibold">{t.mode}</p>
+              <p class="text-[10px] sm:text-[10.5px] uppercase tracking-[0.18em] text-[#C9DDF5] sm:text-[#E3ECF7] font-semibold">{t.mode}</p>
               <p class="font-cormorant text-xl sm:text-2xl font-semibold text-[#FFFFFF] mt-0.5">{t.hub}</p>
-              <p class="text-[11.5px] sm:text-xs text-[#D6CFC2] mt-0.5 leading-snug">{t.dist}</p>
+              <p class="text-[11.5px] sm:text-xs text-[#E3ECF7] mt-0.5 leading-snug">{t.dist}</p>
             </div>
           ))}
         </div>
@@ -276,8 +276,8 @@ const nearbySchema = {
                 data-zone-filter={z.value}
                 class={`whitespace-nowrap flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-full text-[11.5px] sm:text-xs font-semibold tracking-[0.05em] sm:tracking-[0.06em] border transition-all cursor-pointer ${
                   idx === 0
-                    ? 'bg-[#354839] text-[#FFFFFF] border-[#D6C7B2]/60'
-                    : 'bg-[#FFFFFF]/10 text-[#D6CFC2] border-[#FFFFFF]/20 hover:border-[#D6C7B2]/60'
+                    ? 'bg-[#0B4EA2] text-[#FFFFFF] border-[#C9DDF5]/60'
+                    : 'bg-[#FFFFFF]/10 text-[#E3ECF7] border-[#FFFFFF]/20 hover:border-[#C9DDF5]/60'
                 }`}
               >
                 {z.label} ({z.count})
@@ -291,7 +291,7 @@ const nearbySchema = {
               type="search"
               placeholder="Search beaches, islands, museums..."
               aria-label="Search nearby places"
-              class="w-full rounded-full bg-[#FFFFFF]/12 sm:bg-[#FFFFFF]/10 border border-[#FFFFFF]/25 focus:border-[#D6C7B2]/60 focus:outline-none text-xs text-[#FFFFFF] placeholder:text-[#D6CFC2]/75 px-4 py-2.5"
+              class="w-full rounded-full bg-[#FFFFFF]/12 sm:bg-[#FFFFFF]/10 border border-[#FFFFFF]/25 focus:border-[#C9DDF5]/60 focus:outline-none text-xs text-[#FFFFFF] placeholder:text-[#E3ECF7]/75 px-4 py-2.5"
             />
           </div>
         </div>
@@ -305,33 +305,33 @@ const nearbySchema = {
           <div
             data-chapter-block
             data-chapter-zone={chapter.id}
-            class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start pb-8 sm:pb-10 border-b border-[#C4BAA8] last:border-b-0 last:pb-0"
+            class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start pb-8 sm:pb-10 border-b border-[#BFD2EA] last:border-b-0 last:pb-0"
           >
             <!-- Left: Compact Chapter Header (Mobile: compact pill badge + title | iPad: horizontal bar | Desktop: sticky sidebar) -->
             <div class="lg:col-span-3 lg:sticky lg:top-24 sm:flex sm:items-end sm:justify-between sm:gap-6 lg:block space-y-2 sm:space-y-0 lg:space-y-2.5">
               <div class="space-y-2 sm:space-y-1.5 lg:space-y-2.5 flex-1 min-w-0">
                 <div class="flex items-center justify-between sm:justify-start gap-3">
                   <div class="flex items-center gap-2.5 flex-1">
-                    <span class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#354839] leading-none">
+                    <span class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0B4EA2] leading-none">
                       {chapter.num}
                     </span>
-                    <span class="h-[1px] flex-1 bg-[#C4BAA8]"></span>
+                    <span class="h-[1px] flex-1 bg-[#BFD2EA]"></span>
                   </div>
-                  <span class="sm:hidden rounded-full bg-[#D6CFC2] border border-[#C4BAA8] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#1E261E]">
+                  <span class="sm:hidden rounded-full bg-[#E3ECF7] border border-[#BFD2EA] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#0A2247]">
                     {chapter.items.length} Places
                   </span>
                 </div>
-                <p class="text-[10px] sm:text-[10.5px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+                <p class="text-[10px] sm:text-[10.5px] uppercase tracking-[0.22em] text-[#0B4EA2] font-semibold">
                   {chapter.eyebrow}
                 </p>
-                <h2 class="font-cormorant text-[1.75rem] sm:text-3xl font-semibold text-[#1E261E] leading-tight">
+                <h2 class="font-cormorant text-[1.75rem] sm:text-3xl font-semibold text-[#0A2247] leading-tight">
                   {chapter.title}
                 </h2>
-                <p class="text-xs text-[#333B32] leading-relaxed">
+                <p class="text-xs text-[#1D3354] leading-relaxed">
                   {chapter.subtitle}
                 </p>
               </div>
-              <p class="hidden sm:inline-flex lg:block shrink-0 sm:rounded-full sm:bg-[#D6CFC2] sm:border sm:border-[#C4BAA8] sm:px-3.5 sm:py-1 lg:rounded-none lg:bg-transparent lg:border-0 lg:p-0 text-[11px] font-semibold text-[#1E261E]">
+              <p class="hidden sm:inline-flex lg:block shrink-0 sm:rounded-full sm:bg-[#E3ECF7] sm:border sm:border-[#BFD2EA] sm:px-3.5 sm:py-1 lg:rounded-none lg:bg-transparent lg:border-0 lg:p-0 text-[11px] font-semibold text-[#0A2247]">
                 {chapter.items.length} Destinations
               </p>
             </div>
@@ -341,14 +341,14 @@ const nearbySchema = {
               <!-- Base Dashed Rail (sm+ only so mobile gets full card width) -->
               <div
                 aria-hidden="true"
-                class="hidden sm:block absolute left-[17px] sm:left-[21px] top-4 bottom-4 w-[2px] border-l-2 border-dashed border-[#354839]/45"
+                class="hidden sm:block absolute left-[17px] sm:left-[21px] top-4 bottom-4 w-[2px] border-l-2 border-dashed border-[#0B4EA2]/45"
               ></div>
 
               <!-- Animated Progress Fill (sm+ only) -->
               <div
                 aria-hidden="true"
                 data-nearby-fill
-                class="hidden sm:block absolute left-[17px] sm:left-[21px] top-4 w-[3px] -ml-[0.5px] rounded-full bg-gradient-to-b from-[#354839] to-[#1E261E] transition-[height] duration-150 ease-out"
+                class="hidden sm:block absolute left-[17px] sm:left-[21px] top-4 w-[3px] -ml-[0.5px] rounded-full bg-gradient-to-b from-[#0B4EA2] to-[#0A2247] transition-[height] duration-150 ease-out"
                 style="height: 0px;"
               ></div>
 
@@ -356,7 +356,7 @@ const nearbySchema = {
               <div
                 aria-hidden="true"
                 data-nearby-ferry
-                class="hidden sm:flex absolute left-0 sm:left-[4px] top-2 z-20 w-9 h-9 rounded-full bg-[#1E261E] border-2 border-[#354839] shadow-md items-center justify-center text-[#E7E1D6] will-change-transform"
+                class="hidden sm:flex absolute left-0 sm:left-[4px] top-2 z-20 w-9 h-9 rounded-full bg-[#0A2247] border-2 border-[#0B4EA2] shadow-md items-center justify-center text-[#F3F7FC] will-change-transform"
                 style="transform: translateY(0px);"
               >
                 <svg class="w-4 h-4 ferry-bob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -375,17 +375,17 @@ const nearbySchema = {
                   data-zone={place.zone}
                   data-search={`${place.title} ${place.zone} ${place.description}`.toLowerCase()}
                   style={`--stagger-delay: ${(idx % 3) * 70}ms;`}
-                  class="nearby-reveal relative group rounded-[22px] sm:rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-0 sm:p-5 overflow-hidden sm:overflow-visible shadow-[0_8px_24px_rgba(30,38,30,0.07)] sm:shadow-sm hover:shadow-lg hover:border-[#354839] transition-all duration-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-0 sm:gap-5 no-underline"
+                  class="nearby-reveal relative group rounded-[22px] sm:rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-0 sm:p-5 overflow-hidden sm:overflow-visible shadow-[0_8px_24px_rgba(30,38,30,0.07)] sm:shadow-sm hover:shadow-lg hover:border-[#0B4EA2] transition-all duration-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-0 sm:gap-5 no-underline"
                 >
                   <!-- Milestone Dot on Explorer Rail (sm+ only) -->
                   <span
                     aria-hidden="true"
                     data-nearby-dot
-                    class="hidden sm:block absolute -left-[29px] sm:-left-[33px] top-7 w-3 h-3 rounded-full bg-[#E7E1D6] border-2 border-[#354839] group-hover:bg-[#354839] transition-all duration-300"
+                    class="hidden sm:block absolute -left-[29px] sm:-left-[33px] top-7 w-3 h-3 rounded-full bg-[#F3F7FC] border-2 border-[#0B4EA2] group-hover:bg-[#0B4EA2] transition-all duration-300"
                   ></span>
 
                   <!-- Thumbnail (Mobile: edge-to-edge 16:10 hero banner with distance overlay | Desktop: 52x36 rounded tile) -->
-                  <div class="relative w-full aspect-[16/10] sm:aspect-auto sm:w-52 sm:h-36 rounded-none sm:rounded-xl bg-[#D6CFC2] overflow-hidden flex-shrink-0 border-b sm:border border-[#C4BAA8]">
+                  <div class="relative w-full aspect-[16/10] sm:aspect-auto sm:w-52 sm:h-36 rounded-none sm:rounded-xl bg-[#E3ECF7] overflow-hidden flex-shrink-0 border-b sm:border border-[#BFD2EA]">
                     <img
                       src={place.resolvedImage}
                       alt={`${place.title} — ${chapter.title} near Sea Hills Hotel, Sri Vijaya Puram (Port Blair)`}
@@ -396,8 +396,8 @@ const nearbySchema = {
                       decoding={place.indexNum === '01' ? 'sync' : 'async'}
                       class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div class="sm:hidden pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#141A14]/55 to-transparent"></div>
-                    <span class="absolute top-2.5 left-2.5 sm:top-2 sm:left-2 rounded-full bg-[#1E261E]/88 backdrop-blur-sm text-[#FFFFFF] sm:text-[#D6CFC2] text-[10px] font-mono font-bold px-2 py-0.5 border border-[#D6C7B2]/40 sm:border-0">
+                    <div class="sm:hidden pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#071734]/55 to-transparent"></div>
+                    <span class="absolute top-2.5 left-2.5 sm:top-2 sm:left-2 rounded-full bg-[#0A2247]/88 backdrop-blur-sm text-[#FFFFFF] sm:text-[#E3ECF7] text-[10px] font-mono font-bold px-2 py-0.5 border border-[#C9DDF5]/40 sm:border-0">
                       {place.indexNum}
                     </span>
                   </div>
@@ -405,21 +405,21 @@ const nearbySchema = {
                   <!-- Destination Details -->
                   <div class="flex-1 min-w-0 p-4 sm:p-0 space-y-2 sm:space-y-1.5">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-3">
-                      <h3 class="font-cormorant text-[1.45rem] sm:text-2xl font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors min-w-0">
+                      <h3 class="font-cormorant text-[1.45rem] sm:text-2xl font-semibold text-[#0A2247] leading-tight group-hover:text-[#0B4EA2] transition-colors min-w-0">
                         {place.title}
                       </h3>
-                      <span class="w-fit flex-shrink-0 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-2.5 py-0.5 text-[11px] sm:text-[10.5px] font-semibold text-[#1E261E]">
+                      <span class="w-fit flex-shrink-0 rounded-full bg-[#F3F7FC] border border-[#BFD2EA] px-2.5 py-0.5 text-[11px] sm:text-[10.5px] font-semibold text-[#0A2247]">
                         {place.distanceOrAccess}
                       </span>
                     </div>
 
-                    <p class="text-xs sm:text-[13px] text-[#333B32] leading-relaxed">
+                    <p class="text-xs sm:text-[13px] text-[#1D3354] leading-relaxed">
                       {place.description}
                     </p>
 
-                    <div class="pt-2 sm:pt-1 border-t border-[#D6CFC2] sm:border-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 text-[11px] text-[#6D756A]">
-                      <span class="leading-snug min-w-0 flex-1"><strong class="text-[#1E261E]">Timings:</strong> {place.timings}</span>
-                      <span class="inline-flex items-center justify-center sm:justify-start gap-1.5 rounded-full bg-[#1E261E] sm:bg-transparent text-[#FFFFFF] sm:text-[#354839] sm:group-hover:text-[#1E261E] px-4 py-2 sm:p-0 text-[11px] font-semibold uppercase sm:normal-case tracking-[0.12em] sm:tracking-normal transition-colors flex-shrink-0 whitespace-nowrap w-full sm:w-auto">
+                    <div class="pt-2 sm:pt-1 border-t border-[#E3ECF7] sm:border-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 text-[11px] text-[#4E6787]">
+                      <span class="leading-snug min-w-0 flex-1"><strong class="text-[#0A2247]">Timings:</strong> {place.timings}</span>
+                      <span class="inline-flex items-center justify-center sm:justify-start gap-1.5 rounded-full bg-[#0A2247] sm:bg-transparent text-[#FFFFFF] sm:text-[#0B4EA2] sm:group-hover:text-[#0A2247] px-4 py-2 sm:p-0 text-[11px] font-semibold uppercase sm:normal-case tracking-[0.12em] sm:tracking-normal transition-colors flex-shrink-0 whitespace-nowrap w-full sm:w-auto">
                         View Guide &rarr;
                       </span>
                     </div>
@@ -430,58 +430,58 @@ const nearbySchema = {
           </div>
         ))}
 
-        <p id="nearby-empty" class="hidden text-center text-sm text-[#6D756A] py-8">
+        <p id="nearby-empty" class="hidden text-center text-sm text-[#4E6787] py-8">
           No nearby locations match your search. Try another keyword or select “All Places”.
         </p>
 
         <!-- Bottom Concierge, Property Address (PIN 744106) & Internal Links -->
-        <div class="rounded-3xl bg-[#1E261E] border border-[#354839]/50 p-6 sm:p-9 space-y-6">
+        <div class="rounded-3xl bg-[#0A2247] border border-[#0B4EA2]/50 p-6 sm:p-9 space-y-6">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="space-y-2 text-center lg:text-left max-w-2xl mx-auto lg:mx-0">
-              <p class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#C9DDF5] font-semibold">
                 Concierge &amp; Travel Assistance &bull; Sea Hills Hotels, Sri Vijaya Puram
               </p>
               <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#FFFFFF]">
                 Plan Your Port Blair Sightseeing from Sea Hills Hotel
               </h2>
-              <p class="text-xs sm:text-sm text-[#D6CFC2] leading-relaxed">
+              <p class="text-xs sm:text-sm text-[#E3ECF7] leading-relaxed">
                 Contact the hotel for assistance with airport transfers, ferry information, local sightseeing guidance, and travel arrangements. Schedules, boat departures, and forest permits are subject to current local authority guidelines.
               </p>
-              <p class="text-xs text-[#D6CFC2]/90 pt-1">
+              <p class="text-xs text-[#E3ECF7]/90 pt-1">
                 <strong class="text-[#FFFFFF]">Hotel Address:</strong> Sea Hills Hotels, Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106, India ·{' '}
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-[#D6C7B2] hover:underline font-medium"
+                  class="text-[#C9DDF5] hover:underline font-medium"
                 >
                   Open Google Maps
                 </a>
               </p>
-              <p class="text-xs text-[#D6CFC2]/90">
+              <p class="text-xs text-[#E3ECF7]/90">
                 <strong class="text-[#FFFFFF]">Reservation Desk:</strong>{' '}
-                <a href="tel:+919933280806" class="text-[#D6C7B2] hover:underline">+91 99332 80806</a>,{' '}
-                <a href="tel:+918072934782" class="text-[#D6C7B2] hover:underline">+91 80729 34782</a>,{' '}
-                <a href="tel:+919840183047" class="text-[#D6C7B2] hover:underline">+91 98401 83047</a> ·{' '}
-                <a href="mailto:reservation@seahillshotels.com" class="text-[#D6C7B2] hover:underline">reservation@seahillshotels.com</a>
+                <a href="tel:+919933280806" class="text-[#C9DDF5] hover:underline">+91 99332 80806</a>,{' '}
+                <a href="tel:+918072934782" class="text-[#C9DDF5] hover:underline">+91 80729 34782</a>,{' '}
+                <a href="tel:+919840183047" class="text-[#C9DDF5] hover:underline">+91 98401 83047</a> ·{' '}
+                <a href="mailto:reservation@seahillshotels.com" class="text-[#C9DDF5] hover:underline">reservation@seahillshotels.com</a>
               </p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap justify-center lg:justify-end gap-2.5 sm:gap-3 w-full lg:w-auto flex-shrink-0">
               <a
                 href="/port-blair/rooms"
-                class="text-center rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                class="text-center rounded-full border border-[#BFD2EA]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
               >
                 Explore Port Blair Rooms
               </a>
               <a
                 href="/port-blair/activities"
-                class="text-center rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                class="text-center rounded-full border border-[#BFD2EA]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
               >
                 Discover Port Blair Activities
               </a>
               <a
                 href="/port-blair/packages"
-                class="text-center rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                class="text-center rounded-full border border-[#BFD2EA]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
               >
                 Port Blair Holiday Packages
               </a>
@@ -489,7 +489,7 @@ const nearbySchema = {
                 href={portBlairBookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-center rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-3 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                class="text-center rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-6 py-3 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
               >
                 Book Stay at Port Blair &rarr;
               </a>
@@ -503,17 +503,17 @@ const nearbySchema = {
     <section
       id="pb-nearby-faq"
       aria-labelledby="pb-nearby-faq-heading"
-      class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#FFFFFF] border-t border-[#C4BAA8]"
+      class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#FFFFFF] border-t border-[#BFD2EA]"
     >
       <div class="max-w-4xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-8">
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
             Sightseeing &amp; Travel Guide · Sri Vijaya Puram
           </p>
-          <h2 id="pb-nearby-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+          <h2 id="pb-nearby-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
             Port Blair Sightseeing Frequently Asked Questions
           </h2>
-          <p class="text-xs sm:text-sm text-[#6D756A] mt-1.5">
+          <p class="text-xs sm:text-sm text-[#4E6787] mt-1.5">
             Direct answers on distances, boat departure points, permits, and excursions from Sea Hills Hotel, Port Blair.
           </p>
         </div>
@@ -522,18 +522,18 @@ const nearbySchema = {
           {nearbyFaqs.map((item, idx) => (
             <details
               open={idx === 0}
-              class="group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] px-5 sm:px-6 py-4 transition-colors open:border-[#354839]"
+              class="group rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] px-5 sm:px-6 py-4 transition-colors open:border-[#0B4EA2]"
             >
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.3rem] font-semibold text-[#1E261E] leading-snug">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.3rem] font-semibold text-[#0A2247] leading-snug">
                 <span>{item.question}</span>
                 <span
                   aria-hidden="true"
-                  class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
+                  class="w-7 h-7 rounded-full bg-[#E3ECF7] text-[#0A2247] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#0A2247] group-open:text-[#FFFFFF]"
                 >
                   +
                 </span>
               </summary>
-              <p class="mt-3 pt-3 border-t border-[#C4BAA8]/70 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+              <p class="mt-3 pt-3 border-t border-[#BFD2EA]/70 text-xs sm:text-sm text-[#1D3354] leading-relaxed">
                 {item.answer}
               </p>
             </details>
@@ -576,12 +576,12 @@ const nearbySchema = {
   }
 
   .nearby-reveal.is-passed {
-    border-color: #354839;
+    border-color: #0B4EA2;
   }
 
   .nearby-reveal.is-passed [data-nearby-dot] {
-    background-color: #354839;
-    border-color: #1E261E;
+    background-color: #0B4EA2;
+    border-color: #0A2247;
     transform: scale(1.2);
   }
 
@@ -667,11 +667,11 @@ const nearbySchema = {
         activeZone = btn.getAttribute('data-zone-filter') || 'All';
         buttons.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('bg-[#354839]', active);
-          b.classList.toggle('border-[#354839]', active);
+          b.classList.toggle('bg-[#0B4EA2]', active);
+          b.classList.toggle('border-[#0B4EA2]', active);
           b.classList.toggle('text-[#FFFFFF]', active);
           b.classList.toggle('bg-[#FFFFFF]/10', !active);
-          b.classList.toggle('text-[#D6CFC2]', !active);
+          b.classList.toggle('text-[#E3ECF7]', !active);
           b.classList.toggle('border-[#FFFFFF]/20', !active);
         });
         applyFilters();

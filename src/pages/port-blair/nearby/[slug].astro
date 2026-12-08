@@ -68,9 +68,9 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
 >
   <Header />
 
-  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+  <main class="bg-[#F3F7FC] text-[#1D3354] min-h-screen overflow-x-hidden">
     <!-- Split Destination Guide Header -->
-    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-14 sm:pb-18 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60 overflow-hidden">
+    <section class="relative bg-[#0A2247] text-[#FFFFFF] pt-28 sm:pt-32 pb-14 sm:pb-18 px-4 sm:px-8 lg:px-10 border-b-4 border-[#C9DDF5]/60 overflow-hidden">
       <div
         aria-hidden="true"
         class="absolute inset-0 opacity-20"
@@ -78,23 +78,23 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
       ></div>
 
       <div class="relative z-10 max-w-[1320px] mx-auto">
-        <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
+        <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[#E3ECF7] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#E3ECF7] transition-colors no-underline">Home</a>
           <span>/</span>
-          <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#D6CFC2] transition-colors no-underline">Port Blair</a>
+          <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#E3ECF7] transition-colors no-underline">Port Blair</a>
           <span>/</span>
-          <a href="/port-blair/nearby" class="hover:text-[#D6CFC2] transition-colors no-underline">Nearby Locations</a>
+          <a href="/port-blair/nearby" class="hover:text-[#E3ECF7] transition-colors no-underline">Nearby Locations</a>
           <span>/</span>
-          <span class="text-[#D6CFC2] font-semibold">{place.title}</span>
+          <span class="text-[#E3ECF7] font-semibold">{place.title}</span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div class="lg:col-span-6 space-y-5">
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#354839] text-[#FFFFFF] text-[10.5px] font-semibold uppercase tracking-[0.16em]">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0B4EA2] text-[#FFFFFF] text-[10.5px] font-semibold uppercase tracking-[0.16em]">
                 {place.zone}
               </span>
-              <span class="rounded-full border border-[#D6C7B2]/60/50 bg-[#FFFFFF]/5 text-[#D6CFC2] text-[10.5px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1">
+              <span class="rounded-full border border-[#C9DDF5]/60/50 bg-[#FFFFFF]/5 text-[#E3ECF7] text-[10.5px] font-semibold uppercase tracking-[0.12em] px-3.5 py-1">
                 {place.distanceOrAccess}
               </span>
             </div>
@@ -103,12 +103,12 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
               {place.title}
             </h1>
 
-            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
+            <p class="text-sm sm:text-base text-[#E3ECF7] leading-relaxed">
               {place.description}
             </p>
 
             <div class="rounded-2xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 p-4 text-xs sm:text-sm text-[#FFFFFF]">
-              <span class="block text-[10px] uppercase tracking-[0.18em] text-[#D6CFC2] font-semibold mb-0.5">
+              <span class="block text-[10px] uppercase tracking-[0.18em] text-[#E3ECF7] font-semibold mb-0.5">
                 Timings &amp; Entry Notes
               </span>
               <span>{place.timings}</span>
@@ -119,14 +119,14 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+                class="inline-flex items-center gap-2 rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
               >
                 <span>Arrange Transfer via WhatsApp</span>
                 <span>&rarr;</span>
               </a>
               <a
                 href="/port-blair/nearby"
-                class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#FFFFFF]/5 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#FFFFFF]/5 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
               >
                 <span>&larr; All 18 Places</span>
               </a>
@@ -135,17 +135,17 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
 
           <!-- Right Framed Photo Showcase -->
           <div class="lg:col-span-6">
-            <div class="relative w-full rounded-3xl overflow-hidden border-2 border-[#D6C7B2]/60/50 shadow-2xl aspect-[16/10] bg-[#141A14]">
+            <div class="relative w-full rounded-3xl overflow-hidden border-2 border-[#C9DDF5]/60/50 shadow-2xl aspect-[16/10] bg-[#071734]">
               <img
                 src={heroImg}
                 alt={place.title}
                 class="w-full h-full object-cover object-center"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/75 via-transparent to-transparent"></div>
-              <div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-[#E7E1D6]/95 backdrop-blur-md border border-[#C4BAA8] px-4 py-3 flex items-center justify-between gap-3">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/75 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-[#F3F7FC]/95 backdrop-blur-md border border-[#BFD2EA] px-4 py-3 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#D6CFC2] font-semibold">From Sea Hills Hotel</p>
-                  <p class="text-xs font-semibold text-[#1E261E] mt-0.5">{place.distanceOrAccess}</p>
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#E3ECF7] font-semibold">From Sea Hills Hotel</p>
+                  <p class="text-xs font-semibold text-[#0A2247] mt-0.5">{place.distanceOrAccess}</p>
                 </div>
               </div>
             </div>
@@ -159,24 +159,24 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
       <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Left Guide -->
         <div class="lg:col-span-7 space-y-6">
-          <div data-nearby-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-3">
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+          <div data-nearby-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 shadow-sm space-y-3">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#0B4EA2] font-semibold">
               Destination Overview
             </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247]">
               Visiting {place.title}
             </h2>
-            <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+            <p class="text-sm sm:text-[15px] text-[#1D3354] leading-relaxed">
               {place.description} Staying at Sea Hills Hotels, Subhash Nagar (Shadipur) places you within easy reach of Sri Vijaya Puram’s harbour jetties, beaches, and colonial landmarks.
             </p>
           </div>
 
-          <div data-nearby-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-4">
+          <div data-nearby-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 shadow-sm space-y-4">
             <div>
-              <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#0B4EA2] font-semibold">
                 Helpful Advice
               </p>
-              <h2 class="font-cormorant text-3xl font-semibold text-[#1E261E] mt-0.5">
+              <h2 class="font-cormorant text-3xl font-semibold text-[#0A2247] mt-0.5">
                 Visitor Tips &amp; Planning Notes
               </h2>
             </div>
@@ -186,12 +186,12 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
                 <div
                   data-nearby-stagger
                   style={`--stagger-delay: ${idx * 85}ms;`}
-                  class="nearby-stagger-item rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 flex items-start gap-3"
+                  class="nearby-stagger-item rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] p-4 flex items-start gap-3"
                 >
-                  <span class="w-7 h-7 rounded-full bg-[#1E261E] text-[#354839] text-xs font-semibold flex items-center justify-center flex-shrink-0">
+                  <span class="w-7 h-7 rounded-full bg-[#0A2247] text-[#0B4EA2] text-xs font-semibold flex items-center justify-center flex-shrink-0">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <p class="text-xs sm:text-sm text-[#1E261E] font-medium leading-relaxed">
+                  <p class="text-xs sm:text-sm text-[#0A2247] font-medium leading-relaxed">
                     {tip}
                   </p>
                 </div>
@@ -202,39 +202,39 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
 
         <!-- Right Sticky Essential Info & Concierge -->
         <aside class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-          <div data-nearby-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-4">
-            <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+          <div data-nearby-reveal class="rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-7 shadow-sm space-y-4">
+            <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
               Quick Destination Facts
             </h3>
-            <dl class="divide-y divide-[#C4BAA8] text-xs sm:text-sm">
+            <dl class="divide-y divide-[#BFD2EA] text-xs sm:text-sm">
               <div class="py-3 flex flex-col gap-0.5">
-                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Explorer Zone</dt>
-                <dd class="font-semibold text-[#1E261E]">{place.zone}</dd>
+                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Explorer Zone</dt>
+                <dd class="font-semibold text-[#0A2247]">{place.zone}</dd>
               </div>
               <div class="py-3 flex flex-col gap-0.5">
-                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Distance / Access</dt>
-                <dd class="font-semibold text-[#1E261E]">{place.distanceOrAccess}</dd>
+                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Distance / Access</dt>
+                <dd class="font-semibold text-[#0A2247]">{place.distanceOrAccess}</dd>
               </div>
               <div class="py-3 flex flex-col gap-0.5">
-                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Timings &amp; Permits</dt>
-                <dd class="font-semibold text-[#1E261E]">{place.timings}</dd>
+                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Timings &amp; Permits</dt>
+                <dd class="font-semibold text-[#0A2247]">{place.timings}</dd>
               </div>
               <div class="py-3 flex flex-col gap-0.5">
-                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Hotel Anchor</dt>
-                <dd class="font-semibold text-[#1E261E]">Sea Hills Sri Vijaya Puram (Port Blair)</dd>
+                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Hotel Anchor</dt>
+                <dd class="font-semibold text-[#0A2247]">Sea Hills Sri Vijaya Puram (Port Blair)</dd>
               </div>
             </dl>
           </div>
 
-          <div data-nearby-reveal class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-6 sm:p-7 shadow-md space-y-4">
+          <div data-nearby-reveal class="rounded-3xl bg-[#0A2247] text-[#FFFFFF] border border-[#0B4EA2]/50 p-6 sm:p-7 shadow-md space-y-4">
             <div>
-              <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
+              <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#0B4EA2] font-semibold">
                 24-Hour Travel Desk
               </p>
               <h3 class="font-cormorant text-2xl font-semibold mt-0.5">
                 Seamless Sightseeing from Sea Hills
               </h3>
-              <p class="text-xs text-[#D6CFC2] mt-1 leading-relaxed">
+              <p class="text-xs text-[#E3ECF7] mt-1 leading-relaxed">
                 Let our team arrange private AC cabs, ferry boarding transfers, or bundled island itineraries.
               </p>
             </div>
@@ -243,7 +243,7 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
               >
                 Plan Visit on WhatsApp &rarr;
               </a>
@@ -251,7 +251,7 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
                 href={portBlairBookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#BFD2EA]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
               >
                 Book Stay at Sea Hills
               </a>
@@ -262,20 +262,20 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
     </section>
 
     <!-- More Nearby Places -->
-    <section data-nearby-reveal class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
+    <section data-nearby-reveal class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#E3ECF7] border-t border-[#BFD2EA]">
       <div class="max-w-[1320px] mx-auto space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#0B4EA2] font-semibold">
               Continue Exploring
             </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-0.5">
               More Places Around Port Blair
             </h2>
           </div>
           <a
             href="/port-blair/nearby"
-            class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
+            class="inline-flex items-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
           >
             View All 18 Places &rarr;
           </a>
@@ -287,32 +287,32 @@ const whatsappUrl = 'https://wa.me/919932088851?text=' + encodeURIComponent(what
               href={`/port-blair/nearby/${other.slug}`}
               data-nearby-stagger
               style={`--stagger-delay: ${idx * 90}ms;`}
-              class="nearby-stagger-item group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-md hover:border-[#354839] transition-all duration-300 flex flex-col no-underline"
+              class="nearby-stagger-item group rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] overflow-hidden shadow-sm hover:shadow-md hover:border-[#0B4EA2] transition-all duration-300 flex flex-col no-underline"
             >
-              <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#D6CFC2]">
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#E3ECF7]">
                 <img
                   src={other.resolvedImage}
                   alt={other.title}
                   loading="lazy"
                   class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[10.5px] font-semibold border border-[#C4BAA8]">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#F3F7FC]/95 text-[#0A2247] text-[10.5px] font-semibold border border-[#BFD2EA]">
                   {other.zone}
                 </span>
               </div>
               <div class="p-5 flex-1 flex flex-col justify-between gap-3">
                 <div class="space-y-1">
-                  <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#354839] font-semibold">
+                  <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#0B4EA2] font-semibold">
                     {other.distanceOrAccess}
                   </p>
-                  <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors">
+                  <h3 class="font-cormorant text-2xl font-semibold text-[#0A2247] group-hover:text-[#0B4EA2] transition-colors">
                     {other.title}
                   </h3>
-                  <p class="text-xs text-[#333B32] line-clamp-2">
+                  <p class="text-xs text-[#1D3354] line-clamp-2">
                     {other.description}
                   </p>
                 </div>
-                <span class="text-xs font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors">
+                <span class="text-xs font-semibold text-[#0A2247] group-hover:text-[#0B4EA2] transition-colors">
                   Explore Place &rarr;
                 </span>
               </div>

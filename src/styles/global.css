@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --color-primary: #1E261E;
-    --color-accent: #D6C7B2;
-    --color-background: #E7E1D6;
-    --color-surface: #D6CFC2;
-    --color-text: #333B32;
-    --color-primary-deep: #141A14;
-    --color-primary-soft: #354839;
-    --color-muted: #6D756A;
-    --color-border: #C4BAA8;
+    --color-primary: #0A2247;
+    --color-accent: #C9DDF5;
+    --color-background: #F3F7FC;
+    --color-surface: #E3ECF7;
+    --color-text: #1D3354;
+    --color-primary-deep: #071734;
+    --color-primary-soft: #0B4EA2;
+    --color-muted: #4E6787;
+    --color-border: #BFD2EA;
     --color-white: #FFFFFF;
 
     /* Legacy semantic aliases mapped to Midnight Ocean tokens */
@@ -194,9 +194,9 @@ html.lenis, html.lenis body {
   }
 
   /* Keep light text on dark navy sections crisp without over-thickening */
-  section[class*="bg-[#1E261E]"],
-  section[class*="bg-[#141A14]"],
-  div[class*="bg-[#1E261E]"],
+  section[class*="bg-[#0A2247]"],
+  section[class*="bg-[#071734]"],
+  div[class*="bg-[#0A2247]"],
   footer {
     -webkit-font-smoothing: antialiased;
   }

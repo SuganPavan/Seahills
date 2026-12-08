@@ -2,7 +2,7 @@
 // Hero.astro - SECTION 1: FULL-SCREEN HERO BANNER (No scroll-scrub animation)
 ---
 
-<section id="hero-scrolly" class="relative w-full min-h-[100svh] bg-[#1E261E] overflow-hidden flex flex-col justify-between">
+<section id="hero-scrolly" class="relative w-full min-h-[100svh] bg-[#0A2247] overflow-hidden flex flex-col justify-between">
   <!-- PRIMARY HD HERO VIDEO (Deferred after first paint so poster loads instantly for <1s LCP) -->
   <video
     id="hero-primary-video"
@@ -18,8 +18,8 @@
   ></video>
 
   <!-- REFINED SCENE LIGHTING (Soft bottom & top scrims for crisp legibility) -->
-  <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#141A14]/45 to-transparent pointer-events-none z-10"></div>
-  <div class="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#141A14]/92 via-[#141A14]/62 to-transparent pointer-events-none z-10"></div>
+  <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#071734]/45 to-transparent pointer-events-none z-10"></div>
+  <div class="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#071734]/92 via-[#071734]/62 to-transparent pointer-events-none z-10"></div>
 
   <!-- RIGHT CORNER VIDEO CTA: EXPLORE HOTEL WITH VIDEO -->
   <div class="absolute right-4 sm:right-6 lg:right-10 top-20 sm:top-24 z-30">
@@ -28,18 +28,18 @@
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Explore Hotel with Video on YouTube"
-      class="group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#E7E1D6]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#D6C7B2] pl-2 pr-4 sm:pr-5 py-1.5 sm:py-2 shadow-md transition-all duration-300 no-underline"
+      class="group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#F3F7FC]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#C9DDF5] pl-2 pr-4 sm:pr-5 py-1.5 sm:py-2 shadow-md transition-all duration-300 no-underline"
     >
-      <span class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1E261E] text-[#FFFFFF] group-hover:bg-[#354839] transition-colors duration-300 flex-shrink-0">
+      <span class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0A2247] text-[#FFFFFF] group-hover:bg-[#0B4EA2] transition-colors duration-300 flex-shrink-0">
         <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M8 5.14v14l11-7-11-7z" />
         </svg>
       </span>
       <span class="flex flex-col text-left leading-tight">
-        <span class="text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.22em] text-[#1E261E] font-semibold">
+        <span class="text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.22em] text-[#0A2247] font-semibold">
           Watch Official Tour
         </span>
-        <span class="font-cormorant text-sm sm:text-base font-semibold text-[#1E261E] whitespace-nowrap">
+        <span class="font-cormorant text-sm sm:text-base font-semibold text-[#0A2247] whitespace-nowrap">
           Explore Hotel with Video ↗
         </span>
       </span>
@@ -56,17 +56,17 @@
       <div id="hero-left-group" class="hero-left-group flex flex-col items-center text-center gap-y-2.5">
         <!-- Semantic H1 (Brand-Level SEO + GEO + AEO) -->
         <div class="flex items-center gap-3 mb-0.5">
-          <span class="w-8 h-[1px] bg-[#D6CFC2]/70" aria-hidden="true"></span>
-          <h1 class="text-[10.5px] sm:text-xs tracking-[0.24em] uppercase font-sans font-semibold text-[#D6CFC2]">
+          <span class="w-8 h-[1px] bg-[#E3ECF7]/70" aria-hidden="true"></span>
+          <h1 class="text-[10.5px] sm:text-xs tracking-[0.24em] uppercase font-sans font-semibold text-[#E3ECF7]">
             Discover Sea Hills Hotels &amp; Resorts in the Andaman Islands
           </h1>
-          <span class="hero-kicker-right-line w-8 h-[1px] bg-[#D6CFC2]/70" aria-hidden="true"></span>
+          <span class="hero-kicker-right-line w-8 h-[1px] bg-[#E3ECF7]/70" aria-hidden="true"></span>
         </div>
 
         <!-- Visual Hero Tagline: Playfair Display + Cormorant Italic Pairing -->
-        <p class="font-serif text-[38px] sm:text-6xl lg:text-[72px] font-medium text-[#E7E1D6] leading-[1.0] tracking-[-0.02em] drop-shadow-[0_2px_12px_rgba(30,38,30,0.45)]">
+        <p class="font-serif text-[38px] sm:text-6xl lg:text-[72px] font-medium text-[#F3F7FC] leading-[1.0] tracking-[-0.02em] drop-shadow-[0_2px_12px_rgba(30,38,30,0.45)]">
           Luxury Stays
-          <span class="font-cormorant italic font-normal text-[#D6CFC2] text-[34px] sm:text-5xl lg:text-[56px] tracking-[0.01em] mt-1 block">
+          <span class="font-cormorant italic font-normal text-[#E3ECF7] text-[34px] sm:text-5xl lg:text-[56px] tracking-[0.01em] mt-1 block">
             in Port Blair &amp; Havelock
           </span>
         </p>
@@ -75,7 +75,7 @@
       <!-- RIGHT GROUP (Moves to Right Side once video plays on desktop) -->
       <div id="hero-right-group" class="hero-right-group flex flex-col items-center text-center gap-y-4">
         <!-- Answer-Ready SEO / GEO / AEO Description -->
-        <p class="text-[13px] sm:text-[15.5px] text-[#E7E1D6] font-normal leading-relaxed tracking-[0.015em] max-w-xl">
+        <p class="text-[13px] sm:text-[15.5px] text-[#F3F7FC] font-normal leading-relaxed tracking-[0.015em] max-w-xl">
           Boutique hotels and island resorts in Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock Island) featuring 61 sea-view and bathtub rooms, rooftop dining, and direct best-rate booking.
         </p>
 
@@ -83,14 +83,14 @@
         <div class="hero-actions-row flex flex-wrap items-center justify-center gap-3 sm:gap-4 [text-shadow:none]">
           <a
             href="#rooms-suites-banner"
-            class="hero-action-btn inline-flex items-center justify-center gap-2.5 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] border border-[#D6CFC2]/60 text-[#1E261E] font-semibold px-6 py-2.5 sm:px-7 sm:py-3 text-[11px] sm:text-xs tracking-[0.16em] uppercase shadow-[0_10px_28px_-6px_rgba(214,199,178,0.45)] transition-all no-underline"
+            class="hero-action-btn inline-flex items-center justify-center gap-2.5 rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] border border-[#E3ECF7]/60 text-[#0A2247] font-semibold px-6 py-2.5 sm:px-7 sm:py-3 text-[11px] sm:text-xs tracking-[0.16em] uppercase shadow-[0_10px_28px_-6px_rgba(214,199,178,0.45)] transition-all no-underline"
           >
             <span>Explore Our Resorts</span>
             <span>→</span>
           </a>
           <a
             href="#destinations-section"
-            class="hero-action-btn hidden sm:inline-flex items-center justify-center gap-2 rounded-full border border-[#D6CFC2]/60 bg-[#141A14]/40 hover:bg-[#D6CFC2] text-[#E7E1D6] hover:text-[#1E261E] backdrop-blur-sm font-semibold px-6 py-2.5 sm:px-7 sm:py-3 text-[11px] sm:text-xs tracking-[0.16em] uppercase transition-all no-underline"
+            class="hero-action-btn hidden sm:inline-flex items-center justify-center gap-2 rounded-full border border-[#E3ECF7]/60 bg-[#071734]/40 hover:bg-[#E3ECF7] text-[#F3F7FC] hover:text-[#0A2247] backdrop-blur-sm font-semibold px-6 py-2.5 sm:px-7 sm:py-3 text-[11px] sm:text-xs tracking-[0.16em] uppercase transition-all no-underline"
           >
             <span>Discover Andaman</span>
           </a>
@@ -104,43 +104,43 @@
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-4 sm:pb-6">
       <form
         id="hero-plan-stay-form"
-        class="plan-stay-floating-card relative overflow-hidden rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] px-3.5 py-2.5 sm:px-6 sm:py-3.5 grid grid-cols-2 sm:grid-cols-4 xl:flex xl:items-center xl:justify-between gap-2.5 sm:gap-3 xl:gap-4 shadow-md transition-all duration-300"
+        class="plan-stay-floating-card relative overflow-hidden rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#BFD2EA] px-3.5 py-2.5 sm:px-6 sm:py-3.5 grid grid-cols-2 sm:grid-cols-4 xl:flex xl:items-center xl:justify-between gap-2.5 sm:gap-3 xl:gap-4 shadow-md transition-all duration-300"
       >
         <span
           aria-hidden="true"
-          class="plan-stay-beam-top pointer-events-none absolute top-0 left-0 h-[2px] w-28 bg-gradient-to-r from-transparent via-[#354839] to-transparent z-20"
+          class="plan-stay-beam-top pointer-events-none absolute top-0 left-0 h-[2px] w-28 bg-gradient-to-r from-transparent via-[#0B4EA2] to-transparent z-20"
         ></span>
 
         <!-- Title -->
-        <div class="relative z-10 col-span-2 sm:col-span-4 xl:w-auto flex items-center gap-2.5 xl:border-r xl:border-[#C4BAA8] xl:pr-4 flex-shrink-0">
-          <div class="plan-stay-icon-float relative w-9 h-9 rounded-xl bg-[#D6CFC2] border border-[#C4BAA8] flex items-center justify-center flex-shrink-0 text-[#1E261E]">
+        <div class="relative z-10 col-span-2 sm:col-span-4 xl:w-auto flex items-center gap-2.5 xl:border-r xl:border-[#BFD2EA] xl:pr-4 flex-shrink-0">
+          <div class="plan-stay-icon-float relative w-9 h-9 rounded-xl bg-[#E3ECF7] border border-[#BFD2EA] flex items-center justify-center flex-shrink-0 text-[#0A2247]">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="4" width="18" height="18" rx="2" />
               <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
             </svg>
           </div>
           <div>
-            <p class="font-cormorant text-lg sm:text-xl font-semibold text-[#1E261E] leading-tight whitespace-nowrap">
+            <p class="font-cormorant text-lg sm:text-xl font-semibold text-[#0A2247] leading-tight whitespace-nowrap">
               Plan Your Stay
             </p>
-            <p class="flex items-center gap-1.5 text-[10px] text-[#6D756A] leading-tight whitespace-nowrap font-medium">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#354839] animate-pulse"></span>
+            <p class="flex items-center gap-1.5 text-[10px] text-[#4E6787] leading-tight whitespace-nowrap font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0B4EA2] animate-pulse"></span>
               <span>Check availability instantly</span>
             </p>
           </div>
         </div>
 
         <!-- Destination -->
-        <label class="relative z-10 col-span-2 sm:col-span-1 xl:flex-1 xl:min-w-[140px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer">
-          <svg class="w-4 h-4 text-[#354839] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+        <label class="relative z-10 col-span-2 sm:col-span-1 xl:flex-1 xl:min-w-[140px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#F3F7FC] sm:bg-transparent border border-[#BFD2EA]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#BFD2EA] xl:pr-3 cursor-pointer">
+          <svg class="w-4 h-4 text-[#0B4EA2] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-11a6 6 0 1112 0c0 5.314-6 11-6 11z" />
             <circle cx="12" cy="10" r="2.2" />
           </svg>
           <div class="min-w-0 flex-1">
-            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Destination</span>
+            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Destination</span>
             <select
               id="hero-destination"
-              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none cursor-pointer [&>option]:bg-[#FFFFFF] [&>option]:text-[#333B32]"
+              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#1D3354] focus:outline-none cursor-pointer [&>option]:bg-[#FFFFFF] [&>option]:text-[#1D3354]"
             >
               <option value="Havelock Island">Swaraj Dweep (Havelock)</option>
               <option value="Port Blair">Sri Vijaya Puram (Port Blair)</option>
@@ -149,49 +149,49 @@
         </label>
 
         <!-- Check-in Date -->
-        <label class="relative z-10 col-span-1 xl:flex-1 xl:min-w-[130px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer">
-          <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+        <label class="relative z-10 col-span-1 xl:flex-1 xl:min-w-[130px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#F3F7FC] sm:bg-transparent border border-[#BFD2EA]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#BFD2EA] xl:pr-3 cursor-pointer">
+          <svg class="w-4 h-4 text-[#0B4EA2] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <rect x="3" y="4" width="18" height="18" rx="2" />
             <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
           </svg>
           <div class="min-w-0 flex-1">
-            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Check-in</span>
+            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Check-in</span>
             <input
               id="hero-checkin"
               type="date"
-              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none"
+              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#1D3354] focus:outline-none"
             />
           </div>
         </label>
 
         <!-- Check-out Date -->
-        <label class="relative z-10 col-span-1 xl:flex-1 xl:min-w-[130px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer">
-          <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+        <label class="relative z-10 col-span-1 xl:flex-1 xl:min-w-[130px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#F3F7FC] sm:bg-transparent border border-[#BFD2EA]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#BFD2EA] xl:pr-3 cursor-pointer">
+          <svg class="w-4 h-4 text-[#0B4EA2] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <rect x="3" y="4" width="18" height="18" rx="2" />
             <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
           </svg>
           <div class="min-w-0 flex-1">
-            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Check-out</span>
+            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Check-out</span>
             <input
               id="hero-checkout"
               type="date"
-              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none"
+              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#1D3354] focus:outline-none"
             />
           </div>
         </label>
 
         <!-- Guests -->
-        <label class="relative z-10 col-span-2 sm:col-span-1 xl:w-[115px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 cursor-pointer flex-shrink-0">
-          <svg class="w-4 h-4 text-[#354839] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+        <label class="relative z-10 col-span-2 sm:col-span-1 xl:w-[115px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#F3F7FC] sm:bg-transparent border border-[#BFD2EA]/70 sm:border-0 px-3 py-2 sm:p-0 cursor-pointer flex-shrink-0">
+          <svg class="w-4 h-4 text-[#0B4EA2] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
             <circle cx="9" cy="7" r="3.5" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a3.5 3.5 0 010 6.74" />
           </svg>
           <div class="min-w-0 flex-1">
-            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#6D756A] font-semibold">Guests</span>
+            <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Guests</span>
             <select
               id="hero-guests"
-              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none cursor-pointer [&>option]:bg-[#FFFFFF] [&>option]:text-[#333B32]"
+              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#1D3354] focus:outline-none cursor-pointer [&>option]:bg-[#FFFFFF] [&>option]:text-[#1D3354]"
             >
               <option value="1">1 Adult</option>
               <option value="2" selected>2 Adults</option>
@@ -205,7 +205,7 @@
         <div class="relative z-10 col-span-2 sm:col-span-4 xl:w-auto flex justify-end flex-shrink-0">
           <button
             type="submit"
-            class="plan-stay-cta-btn relative overflow-hidden w-full xl:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] font-semibold text-xs sm:text-[13px] px-5 py-3 sm:py-2.5 shadow-sm transition-all cursor-pointer whitespace-nowrap [text-shadow:none]"
+            class="plan-stay-cta-btn relative overflow-hidden w-full xl:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] font-semibold text-xs sm:text-[13px] px-5 py-3 sm:py-2.5 shadow-sm transition-all cursor-pointer whitespace-nowrap [text-shadow:none]"
           >
             <span>Check Availability</span>
             <span class="plan-stay-arrow inline-block">→</span>

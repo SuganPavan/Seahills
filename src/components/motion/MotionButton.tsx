@@ -21,12 +21,12 @@ export default function MotionButton({
   // Timeless 4-Star International Hotel Palette
   const variants = {
     // Accent Gold with White text
-    gold: "bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] border border-[#354839] shadow-sm font-semibold",
+    gold: "bg-[#0B4EA2] hover:bg-[#0A2247] text-[#FFFFFF] border border-[#0B4EA2] shadow-sm font-semibold",
     // Primary Deep Navy with White text
-    primary: "bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] border border-[#1E261E] shadow-sm font-semibold",
+    primary: "bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] border border-[#0A2247] shadow-sm font-semibold",
     // Warm Linen Glass
-    glass: "bg-[#E7E1D6]/90 hover:bg-[#FFFFFF] text-[#1E261E] backdrop-blur-md border border-[#C4BAA8] shadow-sm font-medium",
-    secondary: "bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] shadow-sm font-semibold"
+    glass: "bg-[#F3F7FC]/90 hover:bg-[#FFFFFF] text-[#0A2247] backdrop-blur-md border border-[#BFD2EA] shadow-sm font-medium",
+    secondary: "bg-[#E3ECF7] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] shadow-sm font-semibold"
   };
 
   const combinedClasses = `${baseStyles} ${variants[variant]} ${className}`;
