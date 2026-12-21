@@ -84,27 +84,27 @@ const roomsListingSchema = {
 >
   <Header />
 
-  <main class="bg-[#F3F7FC] text-[#1D3354] min-h-screen overflow-x-hidden">
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
     <!-- Architectural Navy Header -->
-    <section class="bg-[#0A2247] text-[#FFFFFF] pt-28 sm:pt-32 pb-12 px-4 sm:px-8 lg:px-10 border-b-4 border-[#C9DDF5]/60">
+    <section class="bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-12 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
       <div class="max-w-[1320px] mx-auto space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
-            <nav aria-label="Breadcrumb" class="text-xs text-[#E3ECF7] flex flex-wrap items-center gap-2">
-              <a href="/" class="hover:text-[#E3ECF7] transition-colors no-underline">Home</a>
+            <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+              <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
               <span>/</span>
-              <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#E3ECF7] transition-colors no-underline">Port Blair</a>
+              <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#D6CFC2] transition-colors no-underline">Port Blair</a>
               <span>/</span>
-              <span class="text-[#E3ECF7] font-semibold">Rooms &amp; Suites</span>
+              <span class="text-[#D6CFC2] font-semibold">Rooms &amp; Suites</span>
             </nav>
 
-            <p class="text-[11px] uppercase tracking-[0.28em] text-[#E3ECF7] font-semibold">
+            <p class="text-[11px] uppercase tracking-[0.28em] text-[#D6CFC2] font-semibold">
               Accommodations &bull; Sea Hills Sri Vijaya Puram
             </p>
             <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
               Rooms &amp; Suites at Sea Hills Hotel, Port Blair
             </h1>
-            <p class="text-sm sm:text-base text-[#E3ECF7] leading-relaxed">
+            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
               Explore 21 rooms and suites across 5 distinct categories at Sea Hills Hotels, Sri Vijaya Puram (Port Blair)—from 269 sq. ft. Standard Rooms to Pool View Suites, Sea View Suites, and the 452 sq. ft. VIP Lounge Room with a separate lounge and sea-view balcony.
             </p>
           </div>
@@ -114,14 +114,14 @@ const roomsListingSchema = {
               href={portBlairBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
             >
               <span>Check Availability</span>
               <span>&rarr;</span>
             </a>
             <a
               href="/sri-vijaya-puram-port-blair"
-              class="inline-flex items-center gap-2 rounded-full border border-[#C9DDF5]/60 bg-[#FFFFFF]/5 hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/60 bg-[#FFFFFF]/5 hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>&larr; Port Blair</span>
             </a>
@@ -133,7 +133,7 @@ const roomsListingSchema = {
           {portBlairRooms.map((room) => (
             <a
               href={`#${room.slug}`}
-              class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#FFFFFF]/10 hover:bg-[#0B4EA2] text-[#E3ECF7] hover:text-[#FFFFFF] border border-[#FFFFFF]/20 transition-colors no-underline"
+              class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#FFFFFF]/10 hover:bg-[#354839] text-[#D6CFC2] hover:text-[#FFFFFF] border border-[#FFFFFF]/20 transition-colors no-underline"
             >
               {room.name}
             </a>
@@ -152,11 +152,11 @@ const roomsListingSchema = {
               id={room.slug}
               data-room-card
               data-slide={isReversed ? 'right' : 'left'}
-              class="room-slide-card group rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#0B4EA2] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24"
+              class="room-slide-card group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#354839] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24"
             >
               <!-- Photo Frame -->
               <div
-                class={`relative lg:col-span-5 min-h-[250px] sm:min-h-[320px] bg-[#E3ECF7] overflow-hidden ${
+                class={`relative lg:col-span-5 min-h-[250px] sm:min-h-[320px] bg-[#D6CFC2] overflow-hidden ${
                   isReversed ? 'lg:order-2' : ''
                 }`}
               >
@@ -170,16 +170,16 @@ const roomsListingSchema = {
                   decoding={idx === 0 ? 'sync' : 'async'}
                   class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/75 via-[#0A2247]/15 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/75 via-[#1E261E]/15 to-transparent"></div>
 
-                <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#F3F7FC]/95 text-[#0A2247] text-[11px] font-semibold px-3.5 py-1.5 border border-[#BFD2EA] shadow-sm">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#0B4EA2]"></span>
+                <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[11px] font-semibold px-3.5 py-1.5 border border-[#C4BAA8] shadow-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
                   <span>{room.roomCount}</span>
                 </span>
 
                 <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-[#FFFFFF]">
-                  <span class="rounded-full bg-[#0A2247]/85 backdrop-blur-sm border border-[#0B4EA2]/50 px-3.5 py-1 text-[11px] font-semibold tracking-wide">
-                    {room.size} &bull; {room.occupancy}
+                  <span class="rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#354839]/50 px-3.5 py-1 text-[11px] font-semibold tracking-wide">
+                    {room.occupancy}
                   </span>
                   <span class="font-cormorant text-4xl font-semibold text-[#FFFFFF]/85 leading-none">
                     {String(idx + 1).padStart(2, '0')}
@@ -195,43 +195,39 @@ const roomsListingSchema = {
               >
                 <div class="space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] uppercase tracking-[0.22em] text-[#0B4EA2] font-semibold">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
                       {room.balcony}
                     </span>
-                    <span class="text-xs font-semibold text-[#0A2247] bg-[#F3F7FC] border border-[#BFD2EA] rounded-full px-3 py-1">
+                    <span class="text-xs font-semibold text-[#1E261E] bg-[#E7E1D6] border border-[#C4BAA8] rounded-full px-3 py-1">
                       Check-in 2 PM &bull; Check-out 11 AM
                     </span>
                   </div>
 
-                  <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] leading-[1.08] group-hover:text-[#0B4EA2] transition-colors">
+                  <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-[1.08] group-hover:text-[#354839] transition-colors">
                     {room.name}
                   </h2>
 
-                  <p class="text-xs sm:text-sm text-[#1D3354] leading-relaxed">
+                  <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
                     {room.shortDescription}
                   </p>
 
-                  <!-- 3-Column Specs Strip -->
-                  <div class="grid grid-cols-3 gap-3 rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] p-3.5 text-center sm:text-left">
+                  <!-- 2-Column Specs Strip -->
+                  <div class="grid grid-cols-2 gap-3 rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-3.5 text-center sm:text-left">
                     <div>
-                      <span class="block text-[10px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Room Size</span>
-                      <span class="text-xs sm:text-sm font-semibold text-[#0A2247]">{room.size}</span>
+                      <span class="block text-[10px] uppercase tracking-[0.14em] text-[#4D554B] font-semibold">Bed Type</span>
+                      <span class="text-xs sm:text-sm font-semibold text-[#1E261E]">{room.bedType}</span>
                     </div>
                     <div>
-                      <span class="block text-[10px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Bed Type</span>
-                      <span class="text-xs sm:text-sm font-semibold text-[#0A2247]">{room.bedType}</span>
-                    </div>
-                    <div>
-                      <span class="block text-[10px] uppercase tracking-[0.14em] text-[#4E6787] font-semibold">Occupancy</span>
-                      <span class="text-xs sm:text-sm font-semibold text-[#0A2247]">{room.occupancy}</span>
+                      <span class="block text-[10px] uppercase tracking-[0.14em] text-[#4D554B] font-semibold">Occupancy</span>
+                      <span class="text-xs sm:text-sm font-semibold text-[#1E261E]">{room.occupancy}</span>
                     </div>
                   </div>
 
                   <!-- Highlights -->
                   <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                     {room.highlights.slice(0, 4).map((hl) => (
-                      <li class="flex items-start gap-2 text-xs text-[#1D3354]">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0B4EA2] flex-shrink-0"></span>
+                      <li class="flex items-start gap-2 text-xs text-[#333B32]">
+                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#354839] flex-shrink-0"></span>
                         <span>{hl}</span>
                       </li>
                     ))}
@@ -239,8 +235,8 @@ const roomsListingSchema = {
                 </div>
 
                 <!-- Action Row -->
-                <div class="pt-4 border-t border-[#BFD2EA] flex flex-wrap items-center justify-between gap-3">
-                  <span class="text-xs text-[#4E6787] font-medium">
+                <div class="pt-4 border-t border-[#C4BAA8] flex flex-wrap items-center justify-between gap-3">
+                  <span class="text-xs text-[#4D554B] font-medium">
                     {room.amenities.length} In-Room Amenities
                   </span>
                   <div class="flex flex-wrap items-center gap-2.5">
@@ -248,13 +244,13 @@ const roomsListingSchema = {
                       href={portBlairBookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 rounded-full border border-[#BFD2EA] bg-[#F3F7FC] hover:border-[#0B4EA2] text-[#0A2247] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#C4BAA8] bg-[#E7E1D6] hover:border-[#354839] text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
                     >
                       <span>Book Stay</span>
                     </a>
                     <a
                       href={`/port-blair/rooms/${room.slug}`}
-                      class="inline-flex items-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+                      class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
                     >
                       <span>View {room.name}</span>
                       <span>&rarr;</span>
@@ -269,44 +265,42 @@ const roomsListingSchema = {
     </section>
 
     <!-- At-a-Glance Room Comparison Table -->
-    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#E3ECF7] border-t border-[#BFD2EA]">
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
       <div class="max-w-[1320px] mx-auto space-y-6">
         <div class="text-center">
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
             Quick Comparison
           </p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
             Compare All 5 Room Categories
           </h2>
         </div>
 
-        <div class="rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] overflow-x-auto shadow-sm">
+        <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-x-auto shadow-sm">
           <table class="w-full text-left border-collapse min-w-[680px]">
             <thead>
-              <tr class="bg-[#0A2247] text-[#FFFFFF] text-[11px] uppercase tracking-[0.16em]">
+              <tr class="bg-[#1E261E] text-[#FFFFFF] text-[11px] uppercase tracking-[0.16em]">
                 <th class="py-4 px-5 font-semibold">Room Category</th>
-                <th class="py-4 px-4 font-semibold">Size</th>
                 <th class="py-4 px-4 font-semibold">Inventory</th>
                 <th class="py-4 px-4 font-semibold">Balcony / View</th>
                 <th class="py-4 px-4 font-semibold">Max Guests</th>
                 <th class="py-4 px-5 font-semibold text-right">Details</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#BFD2EA] text-xs sm:text-sm">
+            <tbody class="divide-y divide-[#C4BAA8] text-xs sm:text-sm">
               {portBlairRooms.map((room) => (
-                <tr class="hover:bg-[#F3F7FC]/70 transition-colors">
-                  <td class="py-4 px-5 font-cormorant text-xl font-semibold text-[#0A2247]">
+                <tr class="hover:bg-[#E7E1D6]/70 transition-colors">
+                  <td class="py-4 px-5 font-cormorant text-xl font-semibold text-[#1E261E]">
                     {room.name}
                   </td>
-                  <td class="py-4 px-4 font-medium text-[#1D3354]">{room.size}</td>
-                  <td class="py-4 px-4 font-medium text-[#1D3354]">{room.roomCount}</td>
-                  <td class="py-4 px-4 text-[#1D3354]">{room.balcony}</td>
-                  <td class="py-4 px-4 font-medium text-[#0A2247]">{room.occupancy}</td>
+                  <td class="py-4 px-4 font-medium text-[#333B32]">{room.roomCount}</td>
+                  <td class="py-4 px-4 text-[#333B32]">{room.balcony}</td>
+                  <td class="py-4 px-4 font-medium text-[#1E261E]">{room.occupancy}</td>
                   <td class="py-4 px-5 text-right">
                     <a
                       href={`/port-blair/rooms/${room.slug}`}
                       aria-label={`Explore ${room.name}`}
-                      class="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#0B4EA2] hover:text-[#0A2247] no-underline"
+                      class="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#354839] hover:text-[#1E261E] no-underline"
                     >
                       <span>Explore {room.name}</span>
                       <span>&rarr;</span>
@@ -324,14 +318,14 @@ const roomsListingSchema = {
     <section
       id="pb-rooms-faq"
       aria-labelledby="pb-rooms-faq-heading"
-      class="py-12 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#F3F7FC] border-t border-[#BFD2EA]"
+      class="py-12 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6] border-t border-[#C4BAA8]"
     >
       <div class="max-w-4xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-8">
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
             Accommodation Guide · Sri Vijaya Puram
           </p>
-          <h2 id="pb-rooms-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
+          <h2 id="pb-rooms-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
             Port Blair Rooms Frequently Asked Questions
           </h2>
         </div>
@@ -340,18 +334,18 @@ const roomsListingSchema = {
           {portBlairRoomsListingFaqs.map((item, idx) => (
             <details
               open={idx === 0}
-              class="group rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] px-5 sm:px-6 py-4 shadow-xs transition-colors open:border-[#0B4EA2]"
+              class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] px-5 sm:px-6 py-4 shadow-xs transition-colors open:border-[#354839]"
             >
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.3rem] font-semibold text-[#0A2247] leading-snug">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.3rem] font-semibold text-[#1E261E] leading-snug">
                 <span>{item.question}</span>
                 <span
                   aria-hidden="true"
-                  class="w-7 h-7 rounded-full bg-[#E3ECF7] text-[#0A2247] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#0A2247] group-open:text-[#FFFFFF]"
+                  class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
                 >
                   +
                 </span>
               </summary>
-              <p class="mt-3 pt-3 border-t border-[#E3ECF7] text-xs sm:text-sm text-[#1D3354] leading-relaxed">
+              <p class="mt-3 pt-3 border-t border-[#D6CFC2] text-xs sm:text-sm text-[#333B32] leading-relaxed">
                 {item.answer}
               </p>
             </details>

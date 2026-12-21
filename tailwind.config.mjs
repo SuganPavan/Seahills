@@ -23,8 +23,8 @@ export default {
         'sand-light': '#F8F6F0',
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Fraunces"', 'Georgia', 'serif'],
+        sans: ['"Manrope"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'luxury': '0 20px 40px -15px rgba(6, 32, 49, 0.12)',

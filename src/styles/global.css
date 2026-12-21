@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --color-primary: #0A2247;
-    --color-accent: #C9DDF5;
-    --color-background: #F3F7FC;
-    --color-surface: #E3ECF7;
-    --color-text: #1D3354;
-    --color-primary-deep: #071734;
-    --color-primary-soft: #0B4EA2;
-    --color-muted: #4E6787;
-    --color-border: #BFD2EA;
+    --color-primary: #1E261E;
+    --color-accent: #D6C7B2;
+    --color-background: #E7E1D6;
+    --color-surface: #D6CFC2;
+    --color-text: #333B32;
+    --color-primary-deep: #141A14;
+    --color-primary-soft: #354839;
+    --color-muted: #4D554B;
+    --color-border: #C4BAA8;
     --color-white: #FFFFFF;
 
     /* Legacy semantic aliases mapped to Midnight Ocean tokens */
@@ -36,7 +36,7 @@
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
     color: var(--color-text);
     background-color: var(--color-background);
     overflow-x: clip;
@@ -45,15 +45,18 @@
   }
 
   h1, h2, h3, h4, .font-serif {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
   }
 
   .font-cormorant {
-    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
   }
 
   .font-cinzel {
-    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
   }
 
   img, svg {
@@ -194,9 +197,9 @@ html.lenis, html.lenis body {
   }
 
   /* Keep light text on dark navy sections crisp without over-thickening */
-  section[class*="bg-[#0A2247]"],
-  section[class*="bg-[#071734]"],
-  div[class*="bg-[#0A2247]"],
+  section[class*="bg-[#1E261E]"],
+  section[class*="bg-[#141A14]"],
+  div[class*="bg-[#1E261E]"],
   footer {
     -webkit-font-smoothing: antialiased;
   }

@@ -31,7 +31,7 @@ const splitExperiences = [
     ctaHref:
       'https://wa.me/919933280806?text=Hello%20Sea%20Hills%20Hotel%20Port%20Blair%2C%20I%20would%20like%20to%20reserve%20a%20table%20at%20Cleopatra%20Restaurant.',
     ctaExternal: true,
-    bgClass: 'bg-[#FFFFFF] border-y border-[#BFD2EA]',
+    bgClass: 'bg-[#FFFFFF] border-y border-[#C4BAA8]',
     cards: [
       {
         image: localImg('Restaurant', 'REST 1.JPG'),
@@ -67,7 +67,7 @@ const splitExperiences = [
     ctaLabel: 'Explore Bar & Lounge',
     ctaHref: '/gallery?island=port-blair',
     ctaExternal: false,
-    bgClass: 'bg-[#F3F7FC]',
+    bgClass: 'bg-[#E7E1D6]',
     cards: [
       {
         image: localImg('Bar', 'BAR 1.JPG'),
@@ -103,7 +103,7 @@ const splitExperiences = [
     ctaLabel: 'Book Your Stay',
     ctaHref: '/port-blair/rooms',
     ctaExternal: false,
-    bgClass: 'bg-[#FFFFFF] border-y border-[#BFD2EA]',
+    bgClass: 'bg-[#FFFFFF] border-y border-[#C4BAA8]',
     cards: [
       {
         image: localImg('Swimming Pool', 'Swimming Pool 7.JPG'),
@@ -191,11 +191,11 @@ const offers = [
 >
   <Header />
 
-  <main class="bg-[#F3F7FC] text-[#1D3354] min-h-screen overflow-x-hidden">
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
     <!-- =====================================================================
          1. HERO BANNER — SEA HILLS HOTEL EXTERIOR & ENTRANCE
          ===================================================================== -->
-    <section class="relative w-full min-h-[550px] sm:min-h-[610px] flex items-center pt-36 sm:pt-28 pb-24 overflow-hidden bg-[#0A2247]">
+    <section class="relative w-full min-h-[550px] sm:min-h-[610px] flex items-center pt-36 sm:pt-28 pb-24 overflow-hidden bg-[#1E261E]">
       <img
         src={PORT_BLAIR_HERO_IMAGE}
         alt="Sea Hills Hotels, Sri Vijaya Puram (Port Blair) exterior and entrance at Subhash Nagar, Shadipur"
@@ -216,18 +216,18 @@ const offers = [
           id="pb-open-hotel-video-btn"
           type="button"
           aria-label="Play Sea Hills Hotel Port Blair Tour Video"
-          class="group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#F3F7FC]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#C9DDF5] pl-2 pr-4 sm:pr-5 py-1.5 sm:py-2 shadow-md transition-all duration-300 cursor-pointer"
+          class="group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#E7E1D6]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#D6C7B2] pl-2 pr-4 sm:pr-5 py-1.5 sm:py-2 shadow-md transition-all duration-300 cursor-pointer"
         >
-          <span class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0A2247] text-[#FFFFFF] group-hover:bg-[#0B4EA2] transition-colors duration-300 flex-shrink-0">
+          <span class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1E261E] text-[#FFFFFF] group-hover:bg-[#354839] transition-colors duration-300 flex-shrink-0">
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M8 5.14v14l11-7-11-7z" />
             </svg>
           </span>
           <span class="flex flex-col text-left leading-tight">
-            <span class="text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.22em] text-[#0A2247] font-semibold">
+            <span class="text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.22em] text-[#1E261E] font-semibold">
               Official Tour
             </span>
-            <span class="font-cormorant text-sm sm:text-base font-semibold text-[#0A2247] whitespace-nowrap">
+            <span class="font-cormorant text-sm sm:text-base font-semibold text-[#1E261E] whitespace-nowrap">
               Watch Hotel Tour
             </span>
           </span>
@@ -236,59 +236,48 @@ const offers = [
 
       <div class="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 lg:px-12">
         <div class="max-w-2xl space-y-4">
-          <div class="flex items-center gap-3">
-            <span class="w-8 h-[1px] bg-[#C9DDF5]"></span>
-            <span class="text-[11px] uppercase tracking-[0.26em] text-[#E3ECF7] font-semibold">
-              SEA HILLS HOTELS · SRI VIJAYA PURAM (PORT BLAIR)
-            </span>
-          </div>
-
           <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#FFFFFF] leading-[1.06]">
-            Sea Hills Hotels, Sri Vijaya Puram
-            <span class="block font-normal text-[#F3F7FC]">– Your Stay in Port Blair</span>
+            Sea Hills Hotels, Port Blair
+            <span class="block font-normal text-[#D6C7B2]">(Sri Vijaya Puram)</span>
           </h1>
-
-          <p class="text-sm sm:text-base text-[#E3ECF7] leading-relaxed max-w-xl">
-            Stay at Sea Hills Hotels in Subhash Nagar, Shadipur, Sri Vijaya Puram (Port Blair)—2.7 km from Cellular Jail and 3.9 km from Veer Savarkar Airport—featuring 21 rooms and suites, Cleopatra Multi-Cuisine Restaurant, Anubis Rooftop Lounge Bar, an outdoor swimming pool with baby pool, and 24x7 reception.
-          </p>
 
           <div class="pt-2 flex flex-wrap items-center gap-3">
             <a
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
+              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
             >
               <span>Book Port Blair</span>
               <span>→</span>
             </a>
             <a
               href="#pb-rooms"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#0A2247]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Rooms</span>
             </a>
             <a
               href="#pb-dining"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#0A2247]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Dining</span>
             </a>
             <a
               href="#pb-bar"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#0A2247]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Bar</span>
             </a>
             <a
               href="#pb-pool"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#0A2247]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Pool</span>
             </a>
             <a
               href="#pb-reception"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#0A2247]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Reception</span>
             </a>
@@ -299,7 +288,7 @@ const offers = [
       <!-- Organic Curved Wave Bottom Divider -->
       <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
         <svg viewBox="0 0 1440 70" fill="none" class="w-full h-10 sm:h-14" preserveAspectRatio="none">
-          <path d="M0 32 Q 360 72 720 34 T 1440 28 L 1440 70 L 0 70 Z" fill="#F3F7FC" />
+          <path d="M0 32 Q 360 72 720 34 T 1440 28 L 1440 70 L 0 70 Z" fill="#E7E1D6" />
         </svg>
       </div>
 
@@ -309,13 +298,13 @@ const offers = [
         role="dialog"
         aria-modal="true"
         aria-label="Sea Hills Hotel Port Blair Official Video Tour"
-        class="hidden fixed inset-0 z-[100] bg-[#071734]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+        class="hidden fixed inset-0 z-[100] bg-[#141A14]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
       >
-        <div class="relative w-full max-w-5xl rounded-2xl overflow-hidden bg-[#0A2247] border border-[#E3ECF7]/30 shadow-2xl">
-          <div class="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[#E3ECF7]/15 bg-[#071734]">
+        <div class="relative w-full max-w-5xl rounded-2xl overflow-hidden bg-[#1E261E] border border-[#D6CFC2]/30 shadow-2xl">
+          <div class="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[#D6CFC2]/15 bg-[#141A14]">
             <div class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-[#C9DDF5]"></span>
-              <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#E3ECF7]">
+              <span class="w-2 h-2 rounded-full bg-[#D6C7B2]"></span>
+              <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#D6CFC2]">
                 Sea Hills Hotel · Port Blair Official Tour
               </span>
             </div>
@@ -323,7 +312,7 @@ const offers = [
               id="pb-close-hotel-video-btn"
               type="button"
               aria-label="Close hotel tour video"
-              class="w-8 h-8 rounded-full bg-[#E3ECF7]/15 hover:bg-[#E3ECF7] text-[#E3ECF7] hover:text-[#0A2247] flex items-center justify-center text-lg font-semibold transition-colors cursor-pointer"
+              class="w-8 h-8 rounded-full bg-[#D6CFC2]/15 hover:bg-[#D6CFC2] text-[#D6CFC2] hover:text-[#1E261E] flex items-center justify-center text-lg font-semibold transition-colors cursor-pointer"
             >
               &times;
             </button>
@@ -348,24 +337,18 @@ const offers = [
     <!-- =====================================================================
          2. OUR ROOMS SECTION (5 Categories · 21 Rooms & Suites — Compact Accordion Strip)
          ===================================================================== -->
-    <section id="pb-rooms" class="py-10 sm:py-12 px-4 sm:px-8 lg:px-12 bg-[#F3F7FC]" data-pb-reveal>
+    <section id="pb-rooms" class="py-10 sm:py-12 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-pb-reveal>
       <div class="max-w-[1320px] mx-auto">
         <!-- Compact Single-Line Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <div class="flex items-center gap-2.5 mb-1">
-              <span class="w-6 h-[1px] bg-[#0B4EA2]"></span>
-              <span class="text-[10.5px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
-                21 Rooms &amp; Suites
-              </span>
-            </div>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] leading-none">
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-none">
               21 Coastal Rooms &amp; Suites in Shadipur
             </h2>
           </div>
 
-          <p class="text-xs text-[#4E6787] max-w-xl md:text-right">
-            Unwind in coastal comfort · Free Wi-Fi, 32-inch Flat TV, Noiseless Duct AC, Tea &amp; Coffee Maker, Mini Fridge &amp; Daily Housekeeping
+          <p class="text-xs text-[#4D554B] max-w-xl md:text-right">
+            Free Wi-Fi, 32-inch Flat TV, Noiseless Duct AC, Tea &amp; Coffee Maker, Mini Fridge &amp; Daily Housekeeping
           </p>
         </div>
 
@@ -385,7 +368,7 @@ const offers = [
                 data-active={isFirst ? 'true' : 'false'}
                 tabindex="0"
                 style={`--stagger-delay: ${idx * 70}ms;`}
-                class={`pb-stagger-item pb-acc-panel group relative rounded-2xl overflow-hidden border border-[#BFD2EA] bg-[#0A2247] cursor-pointer transition-all duration-500 ease-out min-h-[220px] lg:min-h-0 ${
+                class={`pb-stagger-item pb-acc-panel group relative rounded-2xl overflow-hidden border border-[#C4BAA8] bg-[#1E261E] cursor-pointer transition-all duration-500 ease-out min-h-[220px] lg:min-h-0 ${
                   isFirst ? 'lg:flex-[2.8]' : 'lg:flex-[0.85]'
                 }`}
               >
@@ -403,18 +386,10 @@ const offers = [
                   style="background: linear-gradient(180deg, rgba(30, 38, 30, 0.25) 0%, rgba(30, 38, 30, 0.30) 45%, rgba(30, 38, 30, 0.92) 100%);"
                 ></div>
 
-                <!-- Top Number & Size Pill -->
+                <!-- Top Number Pill -->
                 <div class="relative z-10 p-3.5 flex items-center justify-between gap-2">
-                  <span class="w-7 h-7 rounded-full bg-[#0A2247]/85 backdrop-blur-sm border border-[#E3ECF7]/30 text-[#E3ECF7] font-mono text-[10.5px] font-semibold flex items-center justify-center">
+                  <span class="w-7 h-7 rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#D6CFC2]/30 text-[#D6CFC2] font-mono text-[10.5px] font-semibold flex items-center justify-center">
                     {numLabel}
-                  </span>
-                  <span
-                    data-pb-acc-size
-                    class={`rounded-full bg-[#F3F7FC]/95 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-[#0A2247] transition-opacity duration-300 ${
-                      isFirst ? 'opacity-100' : 'lg:opacity-0'
-                    }`}
-                  >
-                    {room.size}
                   </span>
                 </div>
 
@@ -425,7 +400,6 @@ const offers = [
                     isFirst ? 'opacity-0 pointer-events-none' : 'opacity-100'
                   }`}
                 >
-                  <span class="text-[10px] font-mono text-[#C9DDF5]">{room.size}</span>
                   <p class="font-cormorant text-lg font-semibold text-[#FFFFFF] leading-tight line-clamp-2">
                     {room.name}
                   </p>
@@ -438,19 +412,16 @@ const offers = [
                     isFirst ? 'lg:opacity-100 lg:translate-y-0' : 'lg:opacity-0 lg:translate-y-3 lg:pointer-events-none'
                   }`}
                 >
-                  <span class="text-[10.5px] uppercase tracking-[0.2em] text-[#C9DDF5] font-semibold block">
+                  <span class="text-[10.5px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold block">
                     {room.shortGuests}
                   </span>
                   <h3 class="font-cormorant text-2xl sm:text-[1.75rem] font-semibold text-[#FFFFFF] leading-tight">
                     {room.name}
                   </h3>
-                  <p class="text-xs text-[#E3ECF7]/90 leading-relaxed line-clamp-2 max-w-md">
-                    {room.shortDescription}
-                  </p>
                   <div class="pt-1.5 flex flex-wrap items-center gap-2">
                     <a
                       href={`/port-blair/rooms/${room.slug}`}
-                      class="inline-flex items-center gap-1.5 rounded-full bg-[#E3ECF7] hover:bg-[#FFFFFF] text-[#0A2247] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                      class="inline-flex items-center gap-1.5 rounded-full bg-[#D6CFC2] hover:bg-[#FFFFFF] text-[#1E261E] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
                     >
                       <span>View Room</span>
                       <span>→</span>
@@ -459,7 +430,7 @@ const offers = [
                       href={bookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 rounded-full bg-[#0B4EA2] hover:bg-[#0A2247] border border-[#E3ECF7]/30 text-[#FFFFFF] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                      class="inline-flex items-center gap-1.5 rounded-full bg-[#354839] hover:bg-[#1E261E] border border-[#D6CFC2]/30 text-[#FFFFFF] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
                     >
                       <span>Book</span>
                       <span>→</span>
@@ -492,12 +463,12 @@ const offers = [
             data-exp-showcase
             class={`max-w-[1320px] mx-auto rounded-3xl overflow-hidden border shadow-md grid grid-cols-1 lg:grid-cols-12 items-stretch ${
               isDark
-                ? 'bg-[#0A2247] text-[#FFFFFF] border-[#0B4EA2]/50'
-                : 'bg-[#FFFFFF] text-[#1D3354] border-[#BFD2EA]'
+                ? 'bg-[#1E261E] text-[#FFFFFF] border-[#354839]/50'
+                : 'bg-[#FFFFFF] text-[#333B32] border-[#C4BAA8]'
             }`}
           >
             <!-- Interactive Stage Photo (7 cols) -->
-            <div class={`lg:col-span-7 relative min-h-[280px] sm:min-h-[420px] bg-[#071734] overflow-hidden pb-slide-left ${isReversed ? 'lg:order-2' : ''}`}>
+            <div class={`lg:col-span-7 relative min-h-[280px] sm:min-h-[420px] bg-[#141A14] overflow-hidden pb-slide-left ${isReversed ? 'lg:order-2' : ''}`}>
               <img
                 data-exp-stage-img
                 src={firstCard.image}
@@ -508,13 +479,13 @@ const offers = [
                 decoding="async"
                 class="w-full h-full object-cover object-center transition-opacity duration-500"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/90 via-[#0A2247]/20 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/90 via-[#1E261E]/20 to-transparent"></div>
 
               <!-- Top Counter & Prev/Next Arrows -->
               <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
                 <span
                   data-exp-counter
-                  class="rounded-full bg-[#0A2247]/85 backdrop-blur-sm text-[#0B4EA2] text-[11px] font-mono font-semibold px-3 py-1 border border-[#0B4EA2]/40"
+                  class="rounded-full bg-[#1E261E]/85 backdrop-blur-sm text-[#354839] text-[11px] font-mono font-semibold px-3 py-1 border border-[#354839]/40"
                 >
                   01 / 0{sec.cards.length}
                 </span>
@@ -523,7 +494,7 @@ const offers = [
                     type="button"
                     data-exp-prev
                     aria-label={`Previous ${sec.title} image`}
-                    class="w-9 h-9 rounded-full bg-[#0A2247]/85 hover:bg-[#0B4EA2] text-[#FFFFFF] border border-[#FFFFFF]/25 flex items-center justify-center transition-colors cursor-pointer text-sm"
+                    class="w-9 h-9 rounded-full bg-[#1E261E]/85 hover:bg-[#354839] text-[#FFFFFF] border border-[#FFFFFF]/25 flex items-center justify-center transition-colors cursor-pointer text-sm"
                   >
                     &larr;
                   </button>
@@ -531,21 +502,18 @@ const offers = [
                     type="button"
                     data-exp-next
                     aria-label={`Next ${sec.title} image`}
-                    class="w-9 h-9 rounded-full bg-[#0A2247]/85 hover:bg-[#0B4EA2] text-[#FFFFFF] border border-[#FFFFFF]/25 flex items-center justify-center transition-colors cursor-pointer text-sm"
+                    class="w-9 h-9 rounded-full bg-[#1E261E]/85 hover:bg-[#354839] text-[#FFFFFF] border border-[#FFFFFF]/25 flex items-center justify-center transition-colors cursor-pointer text-sm"
                   >
                     &rarr;
                   </button>
                 </div>
               </div>
 
-              <!-- Bottom Active Caption -->
-              <div class="absolute bottom-5 left-5 right-5 z-10 text-[#FFFFFF] space-y-1">
+              <!-- Bottom Active Caption (Title Only) -->
+              <div class="absolute bottom-5 left-5 right-5 z-10 text-[#FFFFFF]">
                 <h3 data-exp-stage-title class="font-cormorant text-2xl sm:text-3xl font-semibold leading-tight">
                   {firstCard.title}
                 </h3>
-                <p data-exp-stage-desc class="text-xs sm:text-sm text-[#E3ECF7] leading-relaxed max-w-xl">
-                  {firstCard.description}
-                </p>
               </div>
             </div>
 
@@ -553,24 +521,20 @@ const offers = [
             <div class={`lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 pb-slide-right ${isReversed ? 'lg:order-1' : ''}`}>
               <div class="space-y-4">
                 <div class="flex items-center gap-3">
-                  <span class="w-7 h-[1px] bg-[#0B4EA2]"></span>
-                  <span class="text-[10.5px] uppercase tracking-[0.24em] text-[#0B4EA2] font-semibold">
+                  <span class="w-7 h-[1px] bg-[#354839]"></span>
+                  <span class="text-[10.5px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
                     {sec.eyebrow}
                   </span>
                 </div>
 
-                <h2 class={`font-cormorant text-3xl sm:text-4xl font-semibold leading-[1.08] ${isDark ? 'text-[#FFFFFF]' : 'text-[#0A2247]'}`}>
+                <h2 class={`font-cormorant text-3xl sm:text-4xl font-semibold leading-[1.08] ${isDark ? 'text-[#FFFFFF]' : 'text-[#1E261E]'}`}>
                   {sec.title}
                 </h2>
 
-                <p class={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#E3ECF7]' : 'text-[#1D3354]'}`}>
-                  {sec.summary}
-                </p>
-
                 <ul class="space-y-1.5 pt-1">
                   {sec.highlights.map((hl) => (
-                    <li class={`flex items-start gap-2 text-xs ${isDark ? 'text-[#E3ECF7]' : 'text-[#1D3354]'}`}>
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0B4EA2] flex-shrink-0"></span>
+                    <li class={`flex items-start gap-2 text-xs ${isDark ? 'text-[#D6CFC2]' : 'text-[#333B32]'}`}>
+                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#354839] flex-shrink-0"></span>
                       <span>{hl}</span>
                     </li>
                   ))}
@@ -578,7 +542,7 @@ const offers = [
               </div>
 
               <!-- 3 Clickable / Scroll-Synced Thumbnails + CTA -->
-              <div class="space-y-4 pt-4 border-t border-[#0B4EA2]/30">
+              <div class="space-y-4 pt-4 border-t border-[#354839]/30">
                 <div class="grid grid-cols-3 gap-2.5">
                   {sec.cards.map((card, idx) => (
                     <button
@@ -590,7 +554,7 @@ const offers = [
                       data-desc={card.description}
                       class={`group relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                         idx === 0
-                          ? 'border-[#0B4EA2] ring-2 ring-[#0B4EA2]/30'
+                          ? 'border-[#354839] ring-2 ring-[#354839]/30'
                           : 'border-transparent opacity-70 hover:opacity-100'
                       }`}
                     >
@@ -613,8 +577,8 @@ const offers = [
                   rel={sec.ctaExternal ? 'noopener noreferrer' : undefined}
                   class={`w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] transition-colors no-underline shadow-sm ${
                     isDark
-                      ? 'bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247]'
-                      : 'bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF]'
+                      ? 'bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E]'
+                      : 'bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF]'
                   }`}
                 >
                   <span>{sec.ctaLabel}</span>
@@ -630,21 +594,14 @@ const offers = [
     <!-- =====================================================================
          4. ENTRANCE, RECEPTION & COMMON AREAS
          ===================================================================== -->
-    <section id="pb-reception" class="py-14 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#F3F7FC]" data-pb-reveal>
+    <section id="pb-reception" class="py-14 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-pb-reveal>
       <div class="max-w-[1320px] mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-10">
-          <div class="flex items-center justify-center gap-3 mb-1">
-            <span class="w-7 h-[1px] bg-[#0B4EA2]"></span>
-            <span class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
-              24-Hour Welcome
-            </span>
-            <span class="w-7 h-[1px] bg-[#0B4EA2]"></span>
-          </div>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247]">
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
             24-Hour Welcome Desk in Subhash Nagar
           </h2>
-          <p class="text-sm text-[#4E6787] mt-1">
-            Warm island hospitality from the moment you step through our doors · Check-in 2:00 PM · Check-out 11:00 AM
+          <p class="text-sm text-[#4D554B] mt-1">
+            Check-in 2:00 PM · Check-out 11:00 AM
           </p>
         </div>
 
@@ -653,9 +610,9 @@ const offers = [
             <div
               data-pb-stagger
               style={`--stagger-delay: ${idx * 100}ms;`}
-              class="pb-stagger-item rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#BFD2EA] shadow-sm hover:shadow-lg transition-all duration-300 group"
+              class="pb-stagger-item rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:shadow-lg transition-all duration-300 group"
             >
-              <div class="aspect-[16/10] bg-[#E3ECF7] overflow-hidden relative">
+              <div class="aspect-[16/10] bg-[#D6CFC2] overflow-hidden relative">
                 <img
                   src={space.image}
                   alt={`${space.title} at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)`}
@@ -665,15 +622,14 @@ const offers = [
                   decoding="async"
                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
-                <span class="absolute top-3 right-3 text-[10px] uppercase tracking-[0.14em] font-semibold text-[#FFFFFF] bg-[#0A2247]/85 backdrop-blur-sm px-3 py-1 rounded-full border border-[#0B4EA2]/40">
+                <span class="absolute top-3 right-3 text-[10px] uppercase tracking-[0.14em] font-semibold text-[#FFFFFF] bg-[#1E261E]/85 backdrop-blur-sm px-3 py-1 rounded-full border border-[#354839]/40">
                   {space.badge}
                 </span>
               </div>
               <div class="p-5">
-                <h3 class="font-cormorant text-2xl font-semibold text-[#0A2247] leading-tight">
+                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight">
                   {space.title}
                 </h3>
-                <p class="text-xs sm:text-sm text-[#1D3354] mt-1">{space.caption}</p>
               </div>
             </div>
           ))}
@@ -682,7 +638,7 @@ const offers = [
         <div class="mt-8 text-center">
           <a
             href="/gallery?island=port-blair"
-            class="inline-flex items-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-sm"
+            class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-sm"
           >
             <span>View All Port Blair Gallery</span>
             <span>&rarr;</span>
@@ -694,12 +650,12 @@ const offers = [
     <!-- =====================================================================
          5. HOTEL FACILITIES CIRCULAR ICON MEDALLION ROW
          ===================================================================== -->
-    <section class="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#BFD2EA]" data-pb-reveal>
+    <section class="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#C4BAA8]" data-pb-reveal>
       <div class="max-w-[1200px] mx-auto text-center">
-        <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247]">
+        <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
           Sea Hills Port Blair Amenities &amp; Services
         </h2>
-        <p class="text-sm text-[#4E6787] mt-1 mb-10">
+        <p class="text-sm text-[#4D554B] mt-1 mb-10">
           Everything you need for a comfortable stay · Free Wi-Fi &amp; Airport Shuttle
         </p>
 
@@ -717,14 +673,14 @@ const offers = [
               style={`--stagger-delay: ${idx * 65}ms;`}
               class="pb-stagger-item flex flex-col items-center gap-2.5"
             >
-              <div class="w-14 h-14 rounded-full bg-[#0A2247] text-[#FFFFFF] flex items-center justify-center shadow-sm border border-[#0B4EA2]/50">
-                <svg class="w-6 h-6 text-[#0B4EA2]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <div class="w-14 h-14 rounded-full bg-[#1E261E] text-[#FFFFFF] flex items-center justify-center shadow-sm border border-[#354839]/50">
+                <svg class="w-6 h-6 text-[#354839]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <div>
-                <p class="text-xs font-semibold text-[#0A2247]">{fac.label}</p>
-                <p class="text-[11px] text-[#4E6787]">{fac.sub}</p>
+                <p class="text-xs font-semibold text-[#1E261E]">{fac.label}</p>
+                <p class="text-[11px] text-[#4D554B]">{fac.sub}</p>
               </div>
             </div>
           ))}
@@ -735,25 +691,25 @@ const offers = [
     <!-- =====================================================================
          6. NEARBY PLACES, ACTIVITIES & PORT BLAIR PACKAGES (COMPACT SUMMARIES)
          ===================================================================== -->
-    <section id="pb-nearby" class="py-14 px-4 sm:px-8 lg:px-12 bg-[#E3ECF7] border-t border-[#BFD2EA]">
+    <section id="pb-nearby" class="py-14 px-4 sm:px-8 lg:px-12 bg-[#D6CFC2] border-t border-[#C4BAA8]">
       <div class="max-w-[1320px] mx-auto space-y-12">
         <!-- 6A. Nearby Places Summary -->
         <div data-pb-reveal>
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
             <div>
-              <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+              <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
                 Things to Do in &amp; Around Sri Vijaya Puram
               </p>
-              <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
+              <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
                 Landmarks Around Sri Vijaya Puram (Port Blair)
               </h2>
-              <p class="text-xs sm:text-sm text-[#1D3354] mt-1">
+              <p class="text-xs sm:text-sm text-[#333B32] mt-1">
                 Aberdeen Bazaar 2 Kms · Cellular Jail 2.7 Kms · Phoenix Bay Jetty 3.2 Kms · Veer Savarkar Airport 3.9 Kms
               </p>
             </div>
             <a
               href="/port-blair/nearby"
-              class="inline-flex items-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
+              class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
             >
               <span>View All 18 Nearby Places →</span>
             </a>
@@ -765,7 +721,7 @@ const offers = [
                 href="/port-blair/nearby"
                 data-pb-stagger
                 style={`--stagger-delay: ${idx * 85}ms;`}
-                class="pb-stagger-item relative rounded-2xl overflow-hidden aspect-[4/3] border border-[#BFD2EA] shadow-sm group block no-underline"
+                class="pb-stagger-item relative rounded-2xl overflow-hidden aspect-[4/3] border border-[#C4BAA8] shadow-sm group block no-underline"
               >
                 <img
                   src={resolveNearbyImage(attr.title, attr.image)}
@@ -776,10 +732,10 @@ const offers = [
                   decoding="async"
                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/90 via-[#0A2247]/25 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/90 via-[#1E261E]/25 to-transparent"></div>
                 <div class="absolute bottom-3.5 left-4 right-4 text-[#FFFFFF]">
                   <p class="font-cormorant text-xl font-semibold leading-tight">{attr.title}</p>
-                  <p class="text-[11px] text-[#E3ECF7] mt-0.5">{attr.dist}</p>
+                  <p class="text-[11px] text-[#D6CFC2] mt-0.5">{attr.dist}</p>
                 </div>
               </a>
             ))}
@@ -787,19 +743,19 @@ const offers = [
         </div>
 
         <!-- 6B. Port Blair Activities Summary -->
-        <div id="pb-activities" data-pb-reveal class="rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 shadow-sm">
+        <div id="pb-activities" data-pb-reveal class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+              <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
                 Water Sports &amp; Coastal Adventures
               </p>
-              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247] mt-0.5">
+              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] mt-0.5">
                 Activities in Port Blair
               </h3>
             </div>
             <a
               href="/port-blair/activities"
-              class="inline-flex items-center gap-2 rounded-full bg-[#0B4EA2] hover:bg-[#0A2247] text-[#FFFFFF] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
+              class="inline-flex items-center gap-2 rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
             >
               <span>View All 11 Activities →</span>
             </a>
@@ -811,9 +767,9 @@ const offers = [
                 href={`/port-blair/activities/${act.slug}`}
                 data-pb-stagger
                 style={`--stagger-delay: ${idx * 85}ms;`}
-                class="pb-stagger-item group rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-[#0B4EA2] hover:shadow-md no-underline"
+                class="pb-stagger-item group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-[#354839] hover:shadow-md no-underline"
               >
-                <div class="relative h-36 w-full overflow-hidden bg-[#E3ECF7]">
+                <div class="relative h-36 w-full overflow-hidden bg-[#D6CFC2]">
                   <img
                     src={resolveActivityImage(act.slug, act.image)}
                     alt={`${act.title} in Port Blair, Andaman — near Sea Hills Hotel`}
@@ -823,22 +779,22 @@ const offers = [
                     decoding="async"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/60 via-transparent to-transparent"></div>
-                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#F3F7FC]/95 text-[#0A2247] text-[9.5px] font-semibold uppercase tracking-[0.12em] border border-[#BFD2EA]">
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/60 via-transparent to-transparent"></div>
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[9.5px] font-semibold uppercase tracking-[0.12em] border border-[#C4BAA8]">
                     {act.badge}
                   </span>
                 </div>
                 <div class="p-4 flex flex-col flex-1 justify-between gap-2.5">
                   <div class="space-y-1">
-                    <h4 class="font-cormorant text-xl font-semibold text-[#0A2247] leading-tight group-hover:text-[#0B4EA2] transition-colors">
+                    <h4 class="font-cormorant text-xl font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors">
                       {act.title}
                     </h4>
-                    <p class="text-[11px] font-semibold text-[#1D3354]">{act.location}</p>
-                    <p class="text-[11px] text-[#4E6787] leading-relaxed line-clamp-2">
+                    <p class="text-[11px] font-semibold text-[#333B32]">{act.location}</p>
+                    <p class="text-[11px] text-[#4D554B] leading-relaxed line-clamp-2">
                       {act.description}
                     </p>
                   </div>
-                  <span class="text-[11px] font-semibold text-[#0A2247] group-hover:text-[#0B4EA2] transition-colors">
+                  <span class="text-[11px] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors">
                     Know More &rarr;
                   </span>
                 </div>
@@ -848,19 +804,19 @@ const offers = [
         </div>
 
         <!-- 6C. Port Blair Holiday Packages Summary -->
-        <div id="pb-packages" data-pb-reveal class="rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 shadow-sm">
+        <div id="pb-packages" data-pb-reveal class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+              <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
                 Curated Stays at Sea Hills Port Blair
               </p>
-              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247] mt-0.5">
+              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] mt-0.5">
                 Port Blair Holiday Packages
               </h3>
             </div>
             <a
               href="/port-blair/packages"
-              class="inline-flex items-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
+              class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
             >
               <span>View All 7 Packages →</span>
             </a>
@@ -872,9 +828,9 @@ const offers = [
                 href={`/port-blair/packages/${pkg.slug}`}
                 data-pb-stagger
                 style={`--stagger-delay: ${idx * 100}ms;`}
-                class="pb-stagger-item group rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-[#0B4EA2] hover:shadow-md"
+                class="pb-stagger-item group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-[#354839] hover:shadow-md"
               >
-                <div class="relative h-40 w-full overflow-hidden bg-[#E3ECF7]">
+                <div class="relative h-40 w-full overflow-hidden bg-[#D6CFC2]">
                   <img
                     src={pkg.image}
                     alt={`${pkg.title} — Sea Hills Hotel Port Blair holiday package`}
@@ -884,34 +840,34 @@ const offers = [
                     decoding="async"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/65 via-transparent to-transparent"></div>
-                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#F3F7FC]/95 text-[#0A2247] text-[9.5px] font-semibold uppercase tracking-[0.14em] border border-[#BFD2EA]">
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/65 via-transparent to-transparent"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[9.5px] font-semibold uppercase tracking-[0.14em] border border-[#C4BAA8]">
                     {pkg.badge}
                   </span>
                 </div>
                 <div class="p-4 flex flex-col flex-1 justify-between gap-3">
                   <div class="space-y-1.5">
                     <div class="flex items-center justify-between gap-2 text-[10.5px]">
-                      <span class="uppercase tracking-[0.14em] text-[#0B4EA2] font-semibold">
+                      <span class="uppercase tracking-[0.14em] text-[#354839] font-semibold">
                         {pkg.duration}
                       </span>
-                      <span class="font-semibold text-[#0A2247]">{pkg.portBlairNights}</span>
+                      <span class="font-semibold text-[#1E261E]">{pkg.portBlairNights}</span>
                     </div>
-                    <h4 class="font-cormorant text-xl font-semibold text-[#0A2247] leading-tight group-hover:text-[#0B4EA2] transition-colors">
+                    <h4 class="font-cormorant text-xl font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors">
                       {pkg.title}
                     </h4>
-                    <p class="text-[11px] text-[#1D3354] leading-relaxed line-clamp-2">
+                    <p class="text-[11px] text-[#333B32] leading-relaxed line-clamp-2">
                       {pkg.nightsBreakdown}
                     </p>
                   </div>
-                  <div class="pt-2.5 border-t border-[#BFD2EA] flex items-center justify-between gap-2">
+                  <div class="pt-2.5 border-t border-[#C4BAA8] flex items-center justify-between gap-2">
                     <div>
-                      <span class="block text-[9.5px] uppercase tracking-[0.12em] text-[#4E6787]">2 Adults (Incl. GST)</span>
-                      <span class="font-cormorant text-xl font-semibold text-[#0A2247]">
+                      <span class="block text-[9.5px] uppercase tracking-[0.12em] text-[#4D554B]">2 Adults (Incl. GST)</span>
+                      <span class="font-cormorant text-xl font-semibold text-[#1E261E]">
                         {pkg.priceTwoAdults}/-
                       </span>
                     </div>
-                    <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#0A2247] text-[#F3F7FC] text-[10.5px] font-semibold tracking-wide group-hover:bg-[#0B4EA2] transition-colors">
+                    <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#1E261E] text-[#E7E1D6] text-[10.5px] font-semibold tracking-wide group-hover:bg-[#354839] transition-colors">
                       View Details &rarr;
                     </span>
                   </div>
@@ -923,20 +879,20 @@ const offers = [
 
         <!-- 6D. Location, Contact & Direct Offers -->
         <div id="pb-location" class="grid grid-cols-1 lg:grid-cols-12 gap-6" data-pb-reveal>
-          <div data-pb-stagger style="--stagger-delay: 0ms;" class="pb-stagger-item lg:col-span-5 rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 space-y-3 flex flex-col justify-between">
+          <div data-pb-stagger style="--stagger-delay: 0ms;" class="pb-stagger-item lg:col-span-5 rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 space-y-3 flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="font-cormorant text-2xl font-semibold text-[#0A2247]">Location &amp; Contact</h3>
+                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E]">Location &amp; Contact</h3>
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-[10.5px] font-semibold uppercase tracking-wider text-[#0B4EA2] hover:text-[#0A2247] no-underline shrink-0"
+                  class="text-[10.5px] font-semibold uppercase tracking-wider text-[#354839] hover:text-[#1E261E] no-underline shrink-0"
                 >
                   Open Map &rarr;
                 </a>
               </div>
-              <div class="rounded-xl overflow-hidden border border-[#BFD2EA] h-44 bg-[#E3ECF7]">
+              <div class="rounded-xl overflow-hidden border border-[#C4BAA8] h-44 bg-[#D6CFC2]">
                 <iframe
                   title="Sea Hills Hotel Port Blair Location Map"
                   src="https://www.google.com/maps?q=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman&output=embed"
@@ -945,53 +901,53 @@ const offers = [
                   class="w-full h-full border-0"
                 ></iframe>
               </div>
-              <p class="text-xs text-[#1D3354]">
+              <p class="text-xs text-[#333B32]">
                 <strong>Hotel Name:</strong> Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
               </p>
-              <p class="text-xs text-[#1D3354]">
+              <p class="text-xs text-[#333B32]">
                 <strong>Hotel Address:</strong> Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106, India
               </p>
-              <p class="text-xs text-[#1D3354]">
+              <p class="text-xs text-[#333B32]">
                 <strong>Reservation Office:</strong> Middle Point, Junglighat, Port Blair, South Andaman – 744103
               </p>
-              <p class="text-xs text-[#1D3354]">
+              <p class="text-xs text-[#333B32]">
                 <strong>Check-in / Out:</strong> Check-in 2:00 PM · Check-out 11:00 AM
               </p>
-              <p class="text-xs text-[#1D3354]">
+              <p class="text-xs text-[#333B32]">
                 <strong>Cancellation:</strong> 7+ days prior: Full refund · 5–7 days: 50% charge · Within 5 days / No show: Full charge
               </p>
-              <p class="text-xs text-[#1D3354]">
+              <p class="text-xs text-[#333B32]">
                 <strong>Phone / WhatsApp:</strong>{' '}
-                <a href="tel:+919933280806" class="text-[#0A2247] hover:underline font-medium">+91 99332 80806</a>,{' '}
-                <a href="tel:+918072934782" class="text-[#0A2247] hover:underline font-medium">+91 80729 34782</a>,{' '}
-                <a href="tel:+919840183047" class="text-[#0A2247] hover:underline font-medium">+91 98401 83047</a>
+                <a href="tel:+919933280806" class="text-[#1E261E] hover:underline font-medium">+91 99332 80806</a>,{' '}
+                <a href="tel:+918072934782" class="text-[#1E261E] hover:underline font-medium">+91 80729 34782</a>,{' '}
+                <a href="tel:+919840183047" class="text-[#1E261E] hover:underline font-medium">+91 98401 83047</a>
                 {' '}· <strong>Email:</strong>{' '}
-                <a href="mailto:reservation@seahillshotels.com" class="text-[#0A2247] hover:underline font-medium">reservation@seahillshotels.com</a>
+                <a href="mailto:reservation@seahillshotels.com" class="text-[#1E261E] hover:underline font-medium">reservation@seahillshotels.com</a>
               </p>
             </div>
             <div class="pt-2 flex flex-wrap gap-2">
-              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
                 Book Port Blair &rarr;
               </a>
-              <a href="/port-blair/rooms" class="rounded-full bg-[#E3ECF7] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+              <a href="/port-blair/rooms" class="rounded-full bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
                 All Rooms &rarr;
               </a>
-              <a href="/havelock" class="rounded-full bg-[#E3ECF7] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+              <a href="/havelock" class="rounded-full bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
                 Havelock Resort &rarr;
               </a>
-              <a href="/about-us" class="rounded-full bg-[#F3F7FC] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+              <a href="/about-us" class="rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
                 About &amp; Contact &rarr;
               </a>
             </div>
           </div>
 
-          <div data-pb-stagger style="--stagger-delay: 120ms;" class="pb-stagger-item lg:col-span-7 rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6">
-            <h3 class="font-cormorant text-2xl font-semibold text-[#0A2247] mb-3">Special Offers &amp; Packages</h3>
+          <div data-pb-stagger style="--stagger-delay: 120ms;" class="pb-stagger-item lg:col-span-7 rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6">
+            <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] mb-3">Special Offers &amp; Packages</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {offers.map((o) => (
-                <div class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] p-3">
-                  <p class="text-xs font-bold text-[#0A2247]">{o.title}</p>
-                  <p class="text-[11px] text-[#1D3354] mt-0.5 leading-relaxed">{o.detail}</p>
+                <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
+                  <p class="text-xs font-bold text-[#1E261E]">{o.title}</p>
+                  <p class="text-[11px] text-[#333B32] mt-0.5 leading-relaxed">{o.detail}</p>
                 </div>
               ))}
             </div>
@@ -1006,22 +962,22 @@ const offers = [
     <section
       id="pb-faq"
       aria-labelledby="pb-faq-heading"
-      class="py-14 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#F3F7FC] border-t border-[#BFD2EA]"
+      class="py-14 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6] border-t border-[#C4BAA8]"
       data-pb-reveal
     >
       <div class="max-w-4xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-9">
           <div class="flex items-center justify-center gap-3 mb-1.5">
-            <span class="w-7 h-[1px] bg-[#0B4EA2]"></span>
-            <span class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+            <span class="w-7 h-[1px] bg-[#354839]"></span>
+            <span class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
               Guest Information · Sri Vijaya Puram
             </span>
-            <span class="w-7 h-[1px] bg-[#0B4EA2]"></span>
+            <span class="w-7 h-[1px] bg-[#354839]"></span>
           </div>
-          <h2 id="pb-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247]">
+          <h2 id="pb-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
             Frequently Asked Questions
           </h2>
-          <p class="text-xs sm:text-sm text-[#4E6787] mt-1.5">
+          <p class="text-xs sm:text-sm text-[#4D554B] mt-1.5">
             Essential details about rooms, dining, airport access, parking, and direct booking at Sea Hills Hotels, Sri Vijaya Puram (Port Blair).
           </p>
         </div>
@@ -1030,18 +986,18 @@ const offers = [
           {PORT_BLAIR_FAQS.map((item, idx) => (
             <details
               open={idx === 0}
-              class="group rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] px-5 sm:px-6 py-4 shadow-xs transition-colors open:border-[#0B4EA2]"
+              class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] px-5 sm:px-6 py-4 shadow-xs transition-colors open:border-[#354839]"
             >
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.35rem] font-semibold text-[#0A2247] leading-snug">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.35rem] font-semibold text-[#1E261E] leading-snug">
                 <span>{item.question}</span>
                 <span
                   aria-hidden="true"
-                  class="w-7 h-7 rounded-full bg-[#E3ECF7] text-[#0A2247] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#0A2247] group-open:text-[#FFFFFF]"
+                  class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
                 >
                   +
                 </span>
               </summary>
-              <p class="mt-3 pt-3 border-t border-[#E3ECF7] text-xs sm:text-sm text-[#1D3354] leading-relaxed">
+              <p class="mt-3 pt-3 border-t border-[#D6CFC2] text-xs sm:text-sm text-[#333B32] leading-relaxed">
                 {item.answer}
               </p>
             </details>
@@ -1148,9 +1104,9 @@ const offers = [
 
         thumbs.forEach((btn, i) => {
           const isAct = i === activeIdx;
-          btn.classList.toggle('border-[#0B4EA2]', isAct);
+          btn.classList.toggle('border-[#354839]', isAct);
           btn.classList.toggle('ring-2', isAct);
-          btn.classList.toggle('ring-[#0B4EA2]/30', isAct);
+          btn.classList.toggle('ring-[#354839]/30', isAct);
           btn.classList.toggle('opacity-100', isAct);
           btn.classList.toggle('border-transparent', !isAct);
           btn.classList.toggle('opacity-70', !isAct);

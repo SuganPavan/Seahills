@@ -1,7 +1,7 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
-import { cldList } from '../data/cloudinary';
+import { cldList, cldSrcSet } from '../data/cloudinary';
 
 const publicDir = path.join(process.cwd(), 'public');
 const roomsColDir = path.join(publicDir, 'images', 'rooms-collection');
@@ -82,10 +82,9 @@ function resolveOriginalHotelPhoto(
 
 const visualMoments = [
   {
-    title: 'Bamboo Saa Luxury Room (410 Sq. Ft.)',
+    title: 'Bamboo Saa Luxury Room',
     hotel: 'Sea Hills Havelock Resort',
-    location: 'Havelock Island · Swaraj Dweep',
-    category: 'Resorts & Stays',
+    location: 'Havelock (Swaraj Dweep)',
     image: resolveOriginalHotelPhoto(
       'gal-hl-bamboo',
       'media_1794653654581_5f4f15c8.jpg',
@@ -96,10 +95,9 @@ const visualMoments = [
     ),
   },
   {
-    title: 'VIP Lounge Sea View Suite (452 Sq. Ft.)',
+    title: 'VIP Lounge Sea View Suite',
     hotel: 'Sea Hills Port Blair Hotel',
-    location: 'Port Blair · Sri Vijaya Puram',
-    category: 'Resorts & Stays',
+    location: 'Port Blair (Sri Vijaya Puram)',
     image: resolveOriginalHotelPhoto(
       'gal-pb-vip',
       'media_1794654473317_dace69e9.jpg',
@@ -110,261 +108,91 @@ const visualMoments = [
     ),
   },
   {
-    title: 'La Bougainvillea Room with Bathtub (410 Sq. Ft.)',
-    hotel: 'Sea Hills Havelock Resort',
-    location: 'Havelock Island · Swaraj Dweep',
-    category: 'Island Escapes',
-    image: resolveOriginalHotelPhoto(
-      'gal-hl-bougainvillea',
-      'media_1794653750953_8ecb1a38.jpg',
-      'D:\\Sea_shell\\Havelock_La Bougainvillea Rooms with Bathtub',
-      roomsColDir,
-      'hl-bougainvillea-1',
-      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795775270/sea-hills-andaman/images/rooms-collection/hl-bougainvillea-1.jpg'
-    ),
-  },
-  {
-    title: 'Kramuka & Cleopatra Multi-Cuisine Dining',
-    hotel: 'Sea Hills Havelock & Port Blair',
-    location: 'Havelock Island & Port Blair',
-    category: 'Dining & Lifestyle',
-    image: resolveOriginalHotelPhoto(
-      'gal-dining-orig',
-      null,
-      'D:\\Sea_shell\\Havelock_restarent',
-      diningScrollDir,
-      '02-hl-rest-01',
-      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795775276/sea-hills-andaman/images/rooms-collection/pb-pool-view-1.jpg'
-    ),
-  },
-  {
-    title: 'Premium Sea View Suite with Bathtub',
+    title: 'Welcome Reception & Concierge',
     hotel: 'Sea Hills Port Blair Hotel',
-    location: 'Port Blair · Sri Vijaya Puram',
-    category: 'Resorts & Stays',
-    image: resolveOriginalHotelPhoto(
-      'gal-pb-seaview',
-      'media_1794654058837_91d9267d.jpg',
-      'D:\\Sea_shell\\sea_view',
-      roomsColDir,
-      'pb-sea-view-1',
-      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795775280/sea-hills-andaman/images/rooms-collection/pb-sea-view-1.jpg'
-    ),
+    location: 'Port Blair (Sri Vijaya Puram)',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png',
   },
   {
-    title: 'Celebrate Your Moments · Honeymoon Flower Decor',
-    hotel: 'Sea Hills Havelock & Port Blair',
-    location: 'Havelock Island & Port Blair',
-    category: 'Experiences',
-    image: resolveOriginalHotelPhoto(
-      'gal-special-decor',
-      'media_1794654615610_92d007fa.jpg',
-      'D:\\Sea_shell\\flower_decoration',
-      roomsColDir,
-      'special-flower-decor',
-      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795775289/sea-hills-andaman/images/rooms-collection/special-flower-decor.jpg'
-    ),
+    title: 'Kramuka & Cleopatra Dining',
+    hotel: 'Sea Hills Hotels & Resorts',
+    location: 'Havelock (Swaraj Dweep) & Port Blair (Sri Vijaya Puram)',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795775082/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_1.jpg',
   },
-];
-
-const filters = [
-  'All Moments',
-  'Resorts & Stays',
-  'Island Escapes',
-  'Dining & Lifestyle',
-  'Experiences',
+  {
+    title: 'Anubis Rooftop Lounge Bar',
+    hotel: 'Sea Hills Port Blair Hotel',
+    location: 'Port Blair (Sri Vijaya Puram)',
+    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774726/sea-hills-andaman/images/Bar/BAR_1.png',
+  },
 ];
 ---
 
 <section
   id="gallery"
-  class="relative bg-[#E3ECF7] text-[#0A2247] pt-14 pb-20 px-4 sm:px-8 lg:px-12 overflow-x-hidden"
+  class="relative bg-[#D6CFC2] text-[#1E261E] pt-14 pb-20 px-4 sm:px-8 lg:px-12 overflow-x-hidden"
 >
   <div class="relative z-10 max-w-[1320px] mx-auto">
-    <!-- Top Header + Single-Line Filter Pills -->
-    <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-8 sm:mb-10">
-      <div class="flex-shrink-0">
-        <div class="flex items-center gap-2.5 mb-1.5">
-          <span class="inline-block w-6 h-[1px] bg-[#0B4EA2]"></span>
-          <span class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.28em] text-[#0B4EA2] font-semibold">
-            The Sea Hills Visual Journal
-          </span>
-        </div>
-
-        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-[2.35rem] leading-tight text-[#0A2D5C] font-normal xl:whitespace-nowrap">
-            Postcards from Sea Hills <span class="italic text-[#0B4EA2] font-light">Port Blair &amp; Havelock</span>
-          </h2>
-          <p class="hidden sm:block font-cormorant italic text-sm sm:text-base text-[#1D3354]">
-            Hover over any photo to view full size &amp; location.
-          </p>
-        </div>
-      </div>
-
-      <!-- Filter Pills (Wrapped neatly on mobile, single-line on desktop) -->
-      <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 sm:overflow-x-auto no-scrollbar pb-1 xl:pb-0">
-        {filters.map((cat, idx) => (
-          <button
-            type="button"
-            data-journal-filter={cat}
-            class={`journal-filter-btn flex-shrink-0 rounded-full px-3 sm:px-3.5 py-1.5 text-[10.5px] sm:text-[11px] font-medium tracking-wide border transition-all duration-300 text-center whitespace-nowrap ${
-              idx === 0
-                ? 'bg-[#0A2247] text-[#FFFFFF] border-[#0A2247] font-semibold shadow-sm'
-                : 'bg-[#FFFFFF] text-[#0A2247] border-[#BFD2EA] hover:border-[#0A2247]'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
+    <!-- Top Header (Filters Removed) -->
+    <div class="mb-8 sm:mb-10">
+      <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-[2.35rem] leading-tight text-[#233326] font-normal">
+        Gallery · <span class="italic text-[#354839] font-light">Port Blair (Sri Vijaya Puram) &amp; Havelock (Swaraj Dweep)</span>
+      </h2>
     </div>
 
-    <!-- Fanned & Overlapping Tilted Polaroid Collage (Clean uniform cards on mobile, fanned collage on desktop) -->
-    <div id="gallery-collage-stage" class="relative px-0 sm:px-6 py-2 sm:py-6">
-      <div class="gallery-collage-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-0 items-center">
-        <!-- Left Card (-4deg) -->
-        <a
-          href="/gallery"
-          data-journal-card
-          data-journal-category={visualMoments[0].category}
-          class="journal-photo-card journal-card-tall group lg:col-span-3 relative z-10 hover:z-50 focus-visible:z-50 rounded-2xl overflow-hidden border-2 sm:border-[3px] border-[#F3F7FC]/90 hover:border-[#F3F7FC] bg-[#0A2247] h-[220px] sm:h-[325px] shadow-md lg:shadow-[0_24px_55px_rgba(0,0,0,0.8)] lg:-rotate-[4deg] lg:-mr-3"
-        >
-          <img width="900" height="600" src={visualMoments[0].image} alt={visualMoments[0].title} loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500" />
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#071734]/85 via-[#071734]/35 to-transparent"></div>
-          <div class="pointer-events-none absolute bottom-2.5 left-3 right-3 flex flex-col">
-            <span class="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#E3ECF7] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-              <svg class="w-3 h-3 text-[#E3ECF7] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-              </svg>
-              <span>{visualMoments[0].location} · {visualMoments[0].hotel}</span>
-            </span>
-            <p class="font-cormorant italic text-base sm:text-lg text-white font-semibold leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">{visualMoments[0].title}</p>
-          </div>
-        </a>
-
-        <!-- Center-Left Stack (+2deg & -1.5deg) -->
-        <div class="lg:col-span-3 flex flex-col gap-3 relative z-10 hover:z-50 focus-within:z-50 lg:-mr-3">
+    <!-- Clean 5-Image Gallery Grid -->
+    <div id="gallery-collage-stage" class="relative py-2">
+      <div class="gallery-collage-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {visualMoments.map((item) => (
           <a
             href="/gallery"
-            data-journal-card
-            data-journal-category={visualMoments[1].category}
-            class="journal-photo-card journal-card-compact group relative z-10 hover:z-50 focus-visible:z-50 rounded-2xl overflow-hidden border-[3px] border-[#F3F7FC]/85 hover:border-[#F3F7FC] bg-[#0A2247] h-[195px] shadow-[0_20px_45px_rgba(0,0,0,0.75)] lg:rotate-[2deg]"
+            class="journal-photo-card group relative rounded-2xl overflow-hidden border-2 border-[#E7E1D6]/90 hover:border-[#354839] bg-[#1E261E] h-[240px] sm:h-[280px] shadow-md hover:shadow-xl transition-all duration-300 no-underline"
           >
-            <img width="900" height="600" src={visualMoments[1].image} alt={visualMoments[1].title} loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500" />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#071734]/85 via-[#071734]/30 to-transparent"></div>
-            <div class="pointer-events-none absolute bottom-2 left-2.5 right-2.5 flex flex-col">
-              <span class="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#E3ECF7] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-                <svg class="w-2.5 h-2.5 text-[#E3ECF7] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <img
+              width="900"
+              height="600"
+              src={item.image}
+              srcset={cldSrcSet(item.image, [480, 900])}
+              sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 310px"
+              alt={item.title}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#141A14]/90 via-[#141A14]/45 to-transparent"></div>
+            <div class="pointer-events-none absolute bottom-3 left-3.5 right-3.5 flex flex-col">
+              <span class="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#D6CFC2]">
+                <svg class="w-3 h-3 text-[#D6CFC2] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
                   <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
                 </svg>
-                <span>{visualMoments[1].location}</span>
+                <span>{item.location}</span>
               </span>
-              <p class="font-cormorant text-sm sm:text-base text-white font-semibold leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">{visualMoments[1].title}</p>
+              <p class="font-cormorant text-lg text-[#FFFFFF] font-semibold leading-tight mt-0.5">{item.title}</p>
             </div>
           </a>
-
-          <a
-            href="/gallery"
-            data-journal-card
-            data-journal-category={visualMoments[5].category}
-            class="journal-photo-card journal-card-compact group relative z-10 hover:z-50 focus-visible:z-50 rounded-2xl overflow-hidden border-[3px] border-[#F3F7FC]/85 hover:border-[#F3F7FC] bg-[#0A2247] h-[168px] shadow-[0_18px_40px_rgba(0,0,0,0.75)] lg:-rotate-[1.5deg]"
-          >
-            <img width="900" height="600" src={visualMoments[5].image} alt={visualMoments[5].title} loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500" />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#071734]/85 via-[#071734]/30 to-transparent"></div>
-            <div class="pointer-events-none absolute bottom-2 left-2.5 right-2.5 flex flex-col">
-              <span class="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#E3ECF7] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-                <svg class="w-2.5 h-2.5 text-[#E3ECF7] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-                </svg>
-                <span>{visualMoments[5].location}</span>
-              </span>
-              <p class="font-cormorant text-sm text-white font-semibold leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">{visualMoments[5].title}</p>
-            </div>
-          </a>
-        </div>
-
-        <!-- Center Hero Spotlight Card (Largest, z-20, expands to z-50 on hover) -->
-        <a
-          href="/gallery"
-          data-journal-card
-          data-journal-category={visualMoments[2].category}
-          class="journal-photo-card journal-card-tall group lg:col-span-3 relative z-20 hover:z-50 focus-visible:z-50 rounded-2xl overflow-hidden border-[3px] border-[#E3ECF7] hover:border-[#F3F7FC] bg-[#0A2247] h-[345px] sm:h-[375px] shadow-[0_28px_70px_rgba(0,0,0,0.85),0_0_32px_rgba(214, 199, 178,0.22)] lg:-rotate-[1.2deg]"
-        >
-          <img width="900" height="600" src={visualMoments[2].image} alt={visualMoments[2].title} loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500" />
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#071734]/85 via-[#071734]/35 to-transparent"></div>
-          <div class="pointer-events-none absolute bottom-3 left-3.5 right-3.5 flex flex-col">
-            <span class="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#E3ECF7] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-              <svg class="w-3 h-3 text-[#E3ECF7] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-              </svg>
-              <span>{visualMoments[2].location} · {visualMoments[2].hotel}</span>
-            </span>
-            <p class="font-cormorant text-lg sm:text-xl text-white font-semibold leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">{visualMoments[2].title}</p>
-          </div>
-        </a>
-
-        <!-- Right Stack (+2.5deg & -2deg) -->
-        <div class="lg:col-span-3 flex flex-col gap-3 relative z-10 hover:z-50 focus-within:z-50 lg:-ml-3">
-          <a
-            href="/gallery"
-            data-journal-card
-            data-journal-category={visualMoments[3].category}
-            class="journal-photo-card journal-card-compact group relative z-10 hover:z-50 focus-visible:z-50 rounded-2xl overflow-hidden border-[3px] border-[#F3F7FC]/85 hover:border-[#F3F7FC] bg-[#0A2247] h-[178px] shadow-[0_20px_45px_rgba(0,0,0,0.75)] lg:rotate-[2.5deg]"
-          >
-            <img width="900" height="600" src={visualMoments[3].image} alt={visualMoments[3].title} loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500" />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#071734]/85 via-[#071734]/30 to-transparent"></div>
-            <div class="pointer-events-none absolute bottom-2 left-2.5 right-2.5 flex flex-col">
-              <span class="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#E3ECF7] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-                <svg class="w-2.5 h-2.5 text-[#E3ECF7] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-                </svg>
-                <span>{visualMoments[3].location}</span>
-              </span>
-              <p class="font-cormorant text-sm text-white font-semibold leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">{visualMoments[3].title}</p>
-            </div>
-          </a>
-
-          <a
-            href="/gallery"
-            data-journal-card
-            data-journal-category={visualMoments[4].category}
-            class="journal-photo-card journal-card-compact group relative z-10 hover:z-50 focus-visible:z-50 rounded-2xl overflow-hidden border-[3px] border-[#F3F7FC]/85 hover:border-[#F3F7FC] bg-[#0A2247] h-[192px] shadow-[0_20px_45px_rgba(0,0,0,0.75)] lg:-rotate-[2deg]"
-          >
-            <img width="900" height="600" src={visualMoments[4].image} alt={visualMoments[4].title} loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500" />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#071734]/85 via-[#071734]/30 to-transparent"></div>
-            <div class="pointer-events-none absolute bottom-2 left-2.5 right-2.5 flex flex-col">
-              <span class="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#E3ECF7] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-                <svg class="w-2.5 h-2.5 text-[#E3ECF7] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-                </svg>
-                <span>{visualMoments[4].location}</span>
-              </span>
-              <p class="font-cormorant text-sm sm:text-base text-white font-semibold leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">{visualMoments[4].title}</p>
-            </div>
-          </a>
-        </div>
+        ))}
       </div>
     </div>
 
     <!-- Bottom Centered Explore Gallery CTA + Golden Wave Shell Emblem -->
     <div class="mt-10 flex flex-col items-center gap-4">
       <div class="flex items-center justify-center gap-4 w-full max-w-lg">
-        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#C9DDF5]/60"></span>
+        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D6C7B2]/60"></span>
         <a
           id="view-full-gallery-btn"
           href="/gallery"
-          class="inline-flex items-center gap-2.5 rounded-full border border-[#C9DDF5] bg-[#071734]/85 hover:bg-[#C9DDF5] text-[#E3ECF7] hover:text-[#071734] px-7 py-2.5 text-xs uppercase tracking-[0.18em] font-semibold shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-all duration-300"
+          class="inline-flex items-center gap-2.5 rounded-full border border-[#D6C7B2] bg-[#141A14]/85 hover:bg-[#D6C7B2] text-[#D6CFC2] hover:text-[#141A14] px-7 py-2.5 text-xs uppercase tracking-[0.18em] font-semibold shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-all duration-300"
         >
           <span>Explore Gallery</span>
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
         </a>
-        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#C9DDF5]/60"></span>
+        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#D6C7B2]/60"></span>
       </div>
 
       <!-- Golden Scallop Shell Emblem -->
-      <svg class="w-6 h-6 text-[#C9DDF5]/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <svg class="w-6 h-6 text-[#D6C7B2]/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <path d="M12 20c4.5 0 8-3.2 8-7.5C20 8.5 16.5 5 12 5S4 8.5 4 12.5C4 16.8 7.5 20 12 20z" />
         <path d="M12 5v15M8 7l4 13M16 7l-4 13" stroke-linecap="round" />
       </svg>
@@ -407,32 +235,3 @@ const filters = [
     }
   }
 </style>
-
-<script>
-  const filterBtns = Array.from(document.querySelectorAll('.journal-filter-btn')) as HTMLElement[];
-  const photoCards = Array.from(document.querySelectorAll('.journal-photo-card')) as HTMLElement[];
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.journalFilter || 'All Moments';
-
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('bg-[#071734]', active);
-        b.classList.toggle('text-[#F3F7FC]', active);
-        b.classList.toggle('border-[#071734]', active);
-        b.classList.toggle('font-semibold', active);
-        b.classList.toggle('bg-[#F3F7FC]', !active);
-        b.classList.toggle('text-[#071734]', !active);
-        b.classList.toggle('border-[#0A2247]/35', !active);
-      });
-
-      photoCards.forEach((card) => {
-        const cat = card.dataset.journalCategory;
-        const match = target === 'All Moments' || cat === target;
-        card.style.opacity = match ? '' : '0.28';
-        card.style.filter = match ? '' : 'grayscale(65%)';
-      });
-    });
-  });
-</script>

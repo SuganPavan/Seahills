@@ -91,22 +91,16 @@ const categories = [
           <span class="text-[#FFFFFF] font-semibold">Holiday Packages</span>
         </nav>
 
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
-          <div class="space-y-2.5 sm:space-y-3 max-w-2xl">
-            <div class="flex items-center gap-2.5 sm:gap-3">
-              <span class="w-6 sm:w-8 h-[1px] bg-[#D6C7B2]"></span>
-              <span class="text-xs uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#D6C7B2] font-semibold">
-                Port Blair, Havelock &amp; Neil Island
-              </span>
-            </div>
-            <h1 class="font-cormorant text-[2.35rem] sm:text-5xl lg:text-[3.6rem] font-semibold leading-[1.06] sm:leading-[1.05]">
-              Sea Hills Andaman Packages <span class="italic font-normal text-[#E7E1D6]">— All Official &amp; Resort Itineraries</span>
-            </h1>
+        <div class="space-y-2.5 sm:space-y-3 max-w-3xl">
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="w-6 sm:w-8 h-[1px] bg-[#D6C7B2]"></span>
+            <span class="text-xs uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#D6C7B2] font-semibold">
+              Port Blair (Sri Vijaya Puram), Havelock (Swaraj Dweep) &amp; Neil Island
+            </span>
           </div>
-
-          <p class="text-sm sm:text-base text-[#E7E1D6]/95 leading-relaxed max-w-xl">
-            Compare all {OFFICIAL_HOLIDAY_PACKAGES.length} official Sea Hills Andaman holiday packages (3N/4D to 6N/7D across Port Blair, Havelock &amp; Neil Island) alongside {RESORT_PACKAGES.length} tailored resort stay itineraries with private AC transfers, ferries, and daily breakfast.
-          </p>
+          <h1 class="font-cormorant text-[2.35rem] sm:text-5xl lg:text-[3.6rem] font-semibold leading-[1.06] sm:leading-[1.05]">
+            Sea Hills Andaman Packages <span class="italic font-normal text-[#E7E1D6]">— All-Inclusive Resort Itineraries</span>
+          </h1>
         </div>
       </div>
 
@@ -129,6 +123,8 @@ const categories = [
           {categories.map((cat, idx) => (
             <button
               type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
               data-pkg-filter={cat}
               class={`pkg-filter-btn whitespace-nowrap flex-shrink-0 rounded-full px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.1em] border transition-all duration-200 cursor-pointer shadow-sm ${
                 idx === 0
@@ -225,10 +221,6 @@ const categories = [
                           <p class="sm:hidden text-xs font-semibold text-[#354839] mt-1">
                             {pkg.destinations}
                           </p>
-                        </div>
-                        <div class="flex items-baseline justify-between sm:block sm:text-right sm:max-w-[235px] shrink-0 rounded-xl sm:rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] px-3.5 sm:px-4 py-2">
-                          <p class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] leading-none">{pkg.price}</p>
-                          <p class="text-[11.5px] sm:text-xs text-[#333B32] font-medium sm:mt-1">{pkg.priceNote}</p>
                         </div>
                       </div>
 
@@ -350,10 +342,6 @@ const categories = [
                           <p class="sm:hidden text-xs font-semibold text-[#354839] mt-1">
                             {pkg.destinations}
                           </p>
-                        </div>
-                        <div class="flex items-baseline justify-between sm:block sm:text-right sm:max-w-[235px] shrink-0 rounded-xl sm:rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] px-3.5 sm:px-4 py-2">
-                          <p class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] leading-none">{pkg.price}</p>
-                          <p class="text-[11.5px] sm:text-xs text-[#333B32] font-medium sm:mt-1">{pkg.priceNote}</p>
                         </div>
                       </div>
 
@@ -514,6 +502,7 @@ const categories = [
 
       filterBtns.forEach((b) => {
         const isActive = b === btn;
+        b.setAttribute('aria-selected', String(isActive));
         b.classList.toggle('bg-[#1E261E]', isActive);
         b.classList.toggle('text-[#FFFFFF]', isActive);
         b.classList.toggle('border-[#1E261E]', isActive);

@@ -2,35 +2,27 @@
 // TwoIslandsDestinations.astro - SECTION 2: TWO ISLANDS. TWO DISTINCT EXPERIENCES.
 // Crystal-clear unobstructed 16:9 Golden-Framed Panoramic Stage (public/frames/Destination)
 // Paired with two sleek symmetrical luxury destination cards cleanly positioned below the panorama
-// Palette: Champagne Gold (#C9DDF5), Luminous Gold (#E3ECF7), Midnight Black (#071734), Soft Ivory (#F3F7FC)
-import { cldList } from '../data/cloudinary';
+// Palette: Champagne Gold (#D6C7B2), Luminous Gold (#D6CFC2), Midnight Black (#141A14), Soft Ivory (#E7E1D6)
+import { cldList, cldSrcSet } from '../data/cloudinary';
 
 const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp$/i).map((e) => e.url);
 ---
 
-<section id="destinations-section" class="relative w-full bg-[#F3F7FC] py-12 sm:py-16 overflow-x-hidden">
+<section id="destinations-section" class="relative w-full bg-[#E7E1D6] py-12 sm:py-16 overflow-x-hidden">
 
   <!-- Natural Full-Width Stage (No sticky scroll pinning) -->
   <div class="relative w-full overflow-hidden flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8">
 
     <!-- SECTION HEADER -->
     <header class="relative z-30 w-full max-w-[1200px] text-center mb-4 select-none">
-      <div class="flex items-center justify-center gap-3 sm:gap-5">
-        <span class="w-10 sm:w-20 lg:w-28 h-[1px] bg-[#0B4EA2]"></span>
-        <span class="text-[11px] sm:text-xs tracking-[0.28em] uppercase font-sans font-semibold text-[#0B4EA2]">
-          TWO ISLANDS. TWO DISTINCT EXPERIENCES.
-        </span>
-        <span class="w-10 sm:w-20 lg:w-28 h-[1px] bg-[#0B4EA2]"></span>
-      </div>
-
-      <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-4xl font-normal text-[#0A2D5C] mt-1.5">
-        Shadipur’s Harbor Views to Shyam Nagar’s Forest Canopy
+      <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-4xl font-normal text-[#233326]">
+        Port Blair (Sri Vijaya Puram) &amp; Havelock (Swaraj Dweep)
       </h2>
 
       <!-- Center Ferry Cruise Status Badge -->
-      <div class="mt-2.5 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#FFFFFF] border border-[#BFD2EA] shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-[#0A2247] animate-pulse"></span>
-        <span id="ferry-status-text" class="text-[9.5px] sm:text-[10.5px] tracking-[0.18em] uppercase font-sans font-semibold text-[#1D3354]">
+      <div class="mt-2.5 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-[#1E261E] animate-pulse"></span>
+        <span id="ferry-status-text" class="text-[9.5px] sm:text-[10.5px] tracking-[0.18em] uppercase font-sans font-semibold text-[#333B32]">
           Departing Port Blair Harbor · Boarding Sea Hills Ferry
         </span>
       </div>
@@ -39,7 +31,7 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
     <!-- UNOBSTRUCTED CRYSTAL-CLEAR 16:9 PANORAMIC STAGE -->
     <div
       id="dest-stage-frame"
-      class="relative z-20 w-full max-w-[1160px] aspect-[16/9] max-h-[44vh] rounded-2xl sm:rounded-[24px] overflow-hidden border border-[#BFD2EA] shadow-[0_20px_50px_rgba(30, 38, 30,0.12)] bg-[#E3ECF7]"
+      class="relative z-20 w-full max-w-[1160px] aspect-[16/9] max-h-[44vh] rounded-2xl sm:rounded-[24px] overflow-hidden border border-[#C4BAA8] shadow-[0_20px_50px_rgba(30, 38, 30,0.12)] bg-[#D6CFC2]"
     >
       <!-- High-DPI Canvas for Crisp 60fps Frame Scrubbing -->
       <canvas
@@ -52,18 +44,19 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
       <img width="900" height="600"
         id="dest-fallback"
         src={destFrameUrls[0] || 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795774688/sea-hills-andaman/frames/Destination/frame_0001.webp'}
+        srcset={cldSrcSet(destFrameUrls[0] || 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795774688/sea-hills-andaman/frames/Destination/frame_0001.webp', [480, 900])}
+        sizes="(max-width: 1023px) 94vw, 1280px"
         alt="Aerial view of Andaman Islands connecting Port Blair and Havelock Island"
         class="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none transition-opacity duration-300"
         loading="lazy"
-        fetchpriority="high"
-        decoding="sync"
+        decoding="async"
       />
 
       <!-- Subtle Luxury Hairline Inset Frame -->
       <div class="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-xl sm:rounded-2xl border border-[#FFFFFF]/45 z-10"></div>
 
       <!-- Minimal Bottom Vignette for Progress Track Legibility Only -->
-      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0A2247]/80 to-transparent pointer-events-none z-10"></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#1E261E]/80 to-transparent pointer-events-none z-10"></div>
 
       <!-- LEFT ISLAND LOCATION PIN: SEA HILLS PORT BLAIR HOTEL -->
       <a
@@ -71,24 +64,24 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
         id="pin-port-blair"
         class="absolute top-[14%] sm:top-[20%] left-[4%] sm:left-[12%] z-20 flex flex-col items-center group/pin-pb select-none"
       >
-        <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#BFD2EA] group-hover/pin-pb:border-[#0A2247] shadow-md transition-all duration-300 group-hover/pin-pb:-translate-y-0.5">
+        <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] group-hover/pin-pb:border-[#1E261E] shadow-md transition-all duration-300 group-hover/pin-pb:-translate-y-0.5">
           <span class="relative flex items-center justify-center flex-shrink-0">
-            <span class="absolute -inset-1 rounded-full bg-[#0A2247]/25 animate-ping"></span>
-            <svg class="relative w-3.5 h-3.5 text-[#0A2247]" viewBox="0 0 24 24" fill="currentColor">
+            <span class="absolute -inset-1 rounded-full bg-[#1E261E]/25 animate-ping"></span>
+            <svg class="relative w-3.5 h-3.5 text-[#1E261E]" viewBox="0 0 24 24" fill="currentColor">
               <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
             </svg>
           </span>
           <span class="flex flex-col text-left leading-tight">
-            <span class="text-[9.5px] sm:text-[11px] font-sans font-bold tracking-[0.08em] uppercase text-[#0A2247]">
+            <span class="text-[9.5px] sm:text-[11px] font-sans font-bold tracking-[0.08em] uppercase text-[#1E261E]">
               Sea Hills Hotels
             </span>
-            <span class="text-[8.5px] sm:text-[9.5px] font-sans font-medium tracking-[0.06em] text-[#1D3354]">
+            <span class="text-[8.5px] sm:text-[9.5px] font-sans font-medium tracking-[0.06em] text-[#333B32]">
               Port Blair <span class="hidden lg:inline">· Sri Vijaya Puram</span>
             </span>
           </span>
         </div>
-        <div class="w-[1.5px] h-3 sm:h-5 bg-gradient-to-b from-[#0B4EA2] to-transparent"></div>
-        <span class="w-2 h-2 rounded-full bg-[#0B4EA2] ring-4 ring-[#FFFFFF]/70 shadow-sm"></span>
+        <div class="w-[1.5px] h-3 sm:h-5 bg-gradient-to-b from-[#354839] to-transparent"></div>
+        <span class="w-2 h-2 rounded-full bg-[#354839] ring-4 ring-[#FFFFFF]/70 shadow-sm"></span>
       </a>
 
       <!-- RIGHT ISLAND LOCATION PIN: SEA HILLS HAVELOCK RESORT -->
@@ -97,40 +90,40 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
         id="pin-havelock"
         class="absolute top-[14%] sm:top-[18%] right-[4%] sm:right-[12%] z-20 flex flex-col items-center group/pin-hl select-none"
       >
-        <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#BFD2EA] group-hover/pin-hl:border-[#0A2247] shadow-md transition-all duration-300 group-hover/pin-hl:-translate-y-0.5">
+        <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] group-hover/pin-hl:border-[#1E261E] shadow-md transition-all duration-300 group-hover/pin-hl:-translate-y-0.5">
           <span class="relative flex items-center justify-center flex-shrink-0">
-            <span class="absolute -inset-1 rounded-full bg-[#0A2247]/25 animate-ping"></span>
-            <svg class="relative w-3.5 h-3.5 text-[#0B4EA2]" viewBox="0 0 24 24" fill="currentColor">
+            <span class="absolute -inset-1 rounded-full bg-[#1E261E]/25 animate-ping"></span>
+            <svg class="relative w-3.5 h-3.5 text-[#354839]" viewBox="0 0 24 24" fill="currentColor">
               <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
             </svg>
           </span>
           <span class="flex flex-col text-left leading-tight">
-            <span class="text-[9.5px] sm:text-[11px] font-sans font-bold tracking-[0.08em] uppercase text-[#0A2247]">
+            <span class="text-[9.5px] sm:text-[11px] font-sans font-bold tracking-[0.08em] uppercase text-[#1E261E]">
               Sea Hills Resort
             </span>
-            <span class="text-[8.5px] sm:text-[9.5px] font-sans font-medium tracking-[0.06em] text-[#1D3354]">
+            <span class="text-[8.5px] sm:text-[9.5px] font-sans font-medium tracking-[0.06em] text-[#333B32]">
               Havelock <span class="hidden lg:inline">· Swaraj Dweep</span>
             </span>
           </span>
         </div>
-        <div class="w-[1.5px] h-3 sm:h-5 bg-gradient-to-b from-[#0B4EA2] to-transparent"></div>
-        <span class="w-2 h-2 rounded-full bg-[#0B4EA2] ring-4 ring-[#FFFFFF]/70 shadow-sm"></span>
+        <div class="w-[1.5px] h-3 sm:h-5 bg-gradient-to-b from-[#354839] to-transparent"></div>
+        <span class="w-2 h-2 rounded-full bg-[#354839] ring-4 ring-[#FFFFFF]/70 shadow-sm"></span>
       </a>
 
       <!-- Subtle Progress Track Inside Bottom Edge -->
       <div class="absolute inset-x-4 sm:inset-x-7 bottom-2.5 sm:bottom-3.5 z-20 flex items-center justify-between gap-4 text-[#FFFFFF] text-[9.5px] sm:text-[10px] tracking-[0.2em] uppercase select-none">
-        <span class="flex items-center gap-1.5 font-semibold text-[#F3F7FC] whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#0B4EA2]"></span>
+        <span class="flex items-center gap-1.5 font-semibold text-[#E7E1D6] whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
           <span>Port Blair</span>
         </span>
 
         <div class="flex-1 max-w-md h-[3px] bg-[#FFFFFF]/25 rounded-full overflow-hidden">
-          <div id="dest-progress-bar" class="h-full bg-[#0B4EA2] rounded-full" style="width: 5%;"></div>
+          <div id="dest-progress-bar" class="h-full bg-[#354839] rounded-full" style="width: 5%;"></div>
         </div>
 
-        <span class="flex items-center gap-1.5 font-semibold text-[#F3F7FC] whitespace-nowrap">
+        <span class="flex items-center gap-1.5 font-semibold text-[#E7E1D6] whitespace-nowrap">
           <span>Havelock</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-[#0B4EA2]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
         </span>
       </div>
     </div>
@@ -142,26 +135,28 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
       <article
         id="card-port-blair"
         data-href="/sri-vijaya-puram-port-blair"
-        class="group/port relative h-full overflow-hidden rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] hover:border-[#0B4EA2] shadow-[0_10px_30px_rgba(30, 38, 30,0.08)] hover:shadow-[0_22px_50px_rgba(214, 199, 178,0.28)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col sm:flex-row items-stretch cursor-pointer"
+        class="group/port relative h-full overflow-hidden rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] shadow-[0_10px_30px_rgba(30, 38, 30,0.08)] hover:shadow-[0_22px_50px_rgba(214, 199, 178,0.28)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col sm:flex-row items-stretch cursor-pointer"
       >
         <!-- Hover Sheen Sweep -->
         <span
           aria-hidden="true"
-          class="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 z-20 bg-gradient-to-r from-transparent via-[#0B4EA2]/25 to-transparent skew-x-[-20deg] translate-x-[-140%] group-hover/port:translate-x-[460%] transition-transform duration-700 ease-out"
+          class="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 z-20 bg-gradient-to-r from-transparent via-[#354839]/25 to-transparent skew-x-[-20deg] translate-x-[-140%] group-hover/port:translate-x-[460%] transition-transform duration-700 ease-out"
         ></span>
         <!-- Property Photo Left -->
-        <div class="relative w-full sm:w-48 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#0A2247]">
+        <div class="relative w-full sm:w-48 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#1E261E]">
           <img width="900" height="600"
             src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795774717/sea-hills-andaman/images/about-port-blair.jpg"
+            srcset={cldSrcSet('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795774717/sea-hills-andaman/images/about-port-blair.jpg', [480, 900])}
+            sizes="(max-width: 639px) 92vw, 240px"
             alt="Sea Hills Hotel Port Blair Sri Vijaya Puram"
             loading="lazy"
             class="w-full h-full object-cover object-center group-hover/port:scale-105 transition-transform duration-500"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/85 via-[#0A2247]/20 to-transparent"></div>
-          <span class="absolute top-3 left-3 rounded-full bg-[#0A2247]/90 backdrop-blur-sm border border-[#E3ECF7]/30 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/85 via-[#1E261E]/20 to-transparent"></div>
+          <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/90 backdrop-blur-sm border border-[#D6CFC2]/30 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
             21 Suites
           </span>
-          <span class="absolute bottom-2.5 left-3 right-3 text-[10px] uppercase tracking-[0.16em] text-[#E3ECF7] font-semibold">
+          <span class="absolute bottom-2.5 left-3 right-3 text-[10px] uppercase tracking-[0.16em] text-[#D6CFC2] font-semibold">
             3.9 km · Airport
           </span>
         </div>
@@ -169,29 +164,22 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
         <!-- Editorial Content Right -->
         <div class="p-5 flex flex-col justify-between gap-3 flex-1 min-w-0">
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] uppercase tracking-[0.18em] text-[#0B4EA2] font-semibold truncate">
-                Sri Vijaya Puram &bull; Harbor
-              </span>
-              <span class="text-[10px] text-[#4E6787] font-medium whitespace-nowrap shrink-0">269–452 sq. ft.</span>
-            </div>
-
-            <h3 class="font-cormorant font-semibold text-2xl text-[#0A2247] group-hover/port:text-[#0B4EA2] leading-tight transition-colors">
+            <h3 class="font-cormorant font-semibold text-2xl text-[#1E261E] group-hover/port:text-[#354839] leading-tight transition-colors">
               Sea Hills Hotel Port Blair
             </h3>
 
-            <p class="text-xs text-[#1D3354] leading-relaxed line-clamp-2 min-h-[2.4rem]">
-              Bathtub rooms &amp; VIP sea-view suites with Cleopatra dining, Anubis Rooftop Bar &amp; pool—minutes from Cellular Jail &amp; Jetty.
+            <p class="text-xs text-[#333B32] leading-relaxed line-clamp-1">
+              21 sea-view &amp; bathtub suites near Airport &amp; Jetty.
             </p>
           </div>
 
-          <div class="mt-auto pt-3 border-t border-[#BFD2EA]/80 flex items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0A2247] group-hover/port:text-[#0B4EA2] transition-colors whitespace-nowrap">
+          <div class="mt-auto pt-3 border-t border-[#C4BAA8]/80 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#1E261E] group-hover/port:text-[#354839] transition-colors whitespace-nowrap">
               Explore Port Blair &rarr;
             </span>
             <a
               href="#book-now"
-              class="inline-flex items-center gap-1.5 bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] text-[10px] font-semibold tracking-[0.14em] uppercase px-4 py-1.5 rounded-full transition-colors no-underline shrink-0"
+              class="inline-flex items-center gap-1.5 bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] text-[10px] font-semibold tracking-[0.14em] uppercase px-4 py-1.5 rounded-full transition-colors no-underline shrink-0"
             >
               <span>Book Now</span>
             </a>
@@ -203,26 +191,28 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
       <article
         id="card-havelock"
         data-href="/havelock"
-        class="group/havelock relative h-full overflow-hidden rounded-2xl bg-[#0A2247] text-[#FFFFFF] border border-[#0B4EA2]/50 hover:border-[#C9DDF5]/70 shadow-[0_12px_34px_rgba(30, 38, 30,0.18)] hover:shadow-[0_24px_54px_rgba(214, 199, 178,0.34)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col sm:flex-row items-stretch cursor-pointer"
+        class="group/havelock relative h-full overflow-hidden rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] shadow-[0_10px_30px_rgba(30, 38, 30,0.08)] hover:shadow-[0_22px_50px_rgba(214, 199, 178,0.28)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col sm:flex-row items-stretch cursor-pointer"
       >
         <!-- Hover Sheen Sweep -->
         <span
           aria-hidden="true"
-          class="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 z-20 bg-gradient-to-r from-transparent via-[#0B4EA2]/30 to-transparent skew-x-[-20deg] translate-x-[-140%] group-hover/havelock:translate-x-[460%] transition-transform duration-700 ease-out"
+          class="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 z-20 bg-gradient-to-r from-transparent via-[#354839]/25 to-transparent skew-x-[-20deg] translate-x-[-140%] group-hover/havelock:translate-x-[460%] transition-transform duration-700 ease-out"
         ></span>
         <!-- Property Photo Left -->
-        <div class="relative w-full sm:w-48 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#071734]">
+        <div class="relative w-full sm:w-48 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#1E261E]">
           <img width="900" height="600"
             src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg"
+            srcset={cldSrcSet('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg', [480, 900])}
+            sizes="(max-width: 639px) 92vw, 240px"
             alt="Sea Hills Resort Havelock Swaraj Dweep"
             loading="lazy"
             class="w-full h-full object-cover object-center group-hover/havelock:scale-105 transition-transform duration-500"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/85 via-[#0A2247]/20 to-transparent"></div>
-          <span class="absolute top-3 left-3 rounded-full bg-[#0A2247]/90 backdrop-blur-sm border border-[#E3ECF7]/30 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/85 via-[#1E261E]/20 to-transparent"></div>
+          <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/90 backdrop-blur-sm border border-[#D6CFC2]/30 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
             40 Rooms
           </span>
-          <span class="absolute bottom-2.5 left-3 right-3 text-[10px] uppercase tracking-[0.16em] text-[#E3ECF7] font-semibold">
+          <span class="absolute bottom-2.5 left-3 right-3 text-[10px] uppercase tracking-[0.16em] text-[#D6CFC2] font-semibold">
             1.5 hr · Ferry
           </span>
         </div>
@@ -230,29 +220,22 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
         <!-- Editorial Content Right -->
         <div class="p-5 flex flex-col justify-between gap-3 flex-1 min-w-0">
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] uppercase tracking-[0.18em] text-[#E3ECF7] font-semibold truncate">
-                Swaraj Dweep &bull; Rainforest
-              </span>
-              <span class="text-[10px] text-[#E3ECF7]/80 font-medium whitespace-nowrap shrink-0">All 410 sq. ft.</span>
-            </div>
-
-            <h3 class="font-cormorant font-semibold text-2xl text-[#FFFFFF] group-hover/havelock:text-[#E3ECF7] leading-tight transition-colors">
+            <h3 class="font-cormorant font-semibold text-2xl text-[#1E261E] group-hover/havelock:text-[#354839] leading-tight transition-colors">
               Sea Hills Resort Havelock
             </h3>
 
-            <p class="text-xs text-[#E3ECF7] leading-relaxed line-clamp-2 min-h-[2.4rem]">
-              Bamboo Saa &amp; La Bougainvillea bathtub rooms, Kramuka Forest dining, Zriya hall &amp; pool near Radhanagar &amp; Elephant Beach.
+            <p class="text-xs text-[#333B32] leading-relaxed line-clamp-1">
+              40 forest &amp; pool-view rooms near Radhanagar Beach.
             </p>
           </div>
 
-          <div class="mt-auto pt-3 border-t border-[#FFFFFF]/15 flex items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#E3ECF7] group-hover/havelock:text-[#E3ECF7] transition-colors whitespace-nowrap">
+          <div class="mt-auto pt-3 border-t border-[#C4BAA8]/80 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#1E261E] group-hover/havelock:text-[#354839] transition-colors whitespace-nowrap">
               Explore Havelock &rarr;
             </span>
             <a
               href="#book-now"
-              class="inline-flex items-center gap-1.5 bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] text-[10px] font-semibold tracking-[0.14em] uppercase px-4 py-1.5 rounded-full transition-colors no-underline shrink-0"
+              class="inline-flex items-center gap-1.5 bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] text-[10px] font-semibold tracking-[0.14em] uppercase px-4 py-1.5 rounded-full transition-colors no-underline shrink-0"
             >
               <span>Book Now</span>
             </a>
@@ -265,20 +248,24 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
   </div>
 </section>
 
+<style>
+  @keyframes destPinFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  #pin-port-blair { animation: destPinFloat 2.4s ease-in-out infinite; }
+  #pin-havelock { animation: destPinFloat 2.6s ease-in-out 0.6s infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    #pin-port-blair, #pin-havelock { animation: none; }
+  }
+</style>
+
 <script>
-  import { loadGsap, onAfterFirstPaint } from '../utils/loadGsap';
-
-  onAfterFirstPaint(async () => {
-    const { gsap, ScrollTrigger } = await loadGsap();
-
   function initDestinationSection() {
-
     const section = document.getElementById('destinations-section');
     const progressBar = document.getElementById('dest-progress-bar');
     const portCard = document.getElementById('card-port-blair');
     const havelockCard = document.getElementById('card-havelock');
-    const pinPortBlair = document.getElementById('pin-port-blair');
-    const pinHavelock = document.getElementById('pin-havelock');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!section) return;
@@ -293,78 +280,45 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
       });
     });
 
-    if (reducedMotion) {
+    if (reducedMotion || !('IntersectionObserver' in window)) {
       if (progressBar) progressBar.style.width = '100%';
       return;
     }
 
-    // Gentle floating motion on map pins
-    if (pinPortBlair) {
-      gsap.to(pinPortBlair, { y: -5, duration: 2.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-    }
-    if (pinHavelock) {
-      gsap.to(pinHavelock, { y: -5, duration: 2.6, delay: 0.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-    }
-
-    // Single sequential one-shot scroll reveal: Port Blair first, then Havelock (clears transform to exact 0px)
     if (portCard && havelockCard) {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 82%',
-          once: true,
-        },
-      });
+      portCard.style.opacity = '0';
+      portCard.style.transform = 'translate3d(-32px, 0, 0)';
+      portCard.style.transition = 'opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
 
-      tl.fromTo(
-        portCard,
-        { x: -48, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.65,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        }
-      );
+      havelockCard.style.opacity = '0';
+      havelockCard.style.transform = 'translate3d(32px, 0, 0)';
+      havelockCard.style.transition = 'opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 180ms, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 180ms';
 
       if (progressBar) {
-        tl.fromTo(
-          progressBar,
-          { width: '8%' },
-          { width: '50%', duration: 0.55, ease: 'power2.out' },
-          '<'
-        );
+        progressBar.style.width = '8%';
+        progressBar.style.transition = 'width 0.9s ease-out';
       }
 
-      tl.fromTo(
-        havelockCard,
-        { x: 48, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.65,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            portCard.style.opacity = '1';
+            portCard.style.transform = 'none';
+            havelockCard.style.opacity = '1';
+            havelockCard.style.transform = 'none';
+            if (progressBar) progressBar.style.width = '100%';
+            io.disconnect();
+          }
         },
-        '+=0.15'
+        { threshold: 0.08 }
       );
-
-      if (progressBar) {
-        tl.to(
-          progressBar,
-          { width: '100%', duration: 0.55, ease: 'power2.out' },
-          '<'
-        );
-      }
+      io.observe(section);
     }
   }
 
   if (document.readyState === 'loading') {
-    initDestinationSection();
+    document.addEventListener('DOMContentLoaded', initDestinationSection, { once: true });
   } else {
     initDestinationSection();
   }
-
-  });
 </script>

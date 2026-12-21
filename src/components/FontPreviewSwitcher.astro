@@ -1,0 +1,101 @@
+---
+// Temporary client font preview dropdown (top-left corner on Homepage)
+// Remove once the client selects their preferred font pairing.
+---
+
+<div
+  id="font-preview-widget"
+  class="fixed top-[74px] sm:top-[86px] left-3 sm:left-6 z-40 inline-flex items-center gap-2 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] pl-3 pr-2.5 py-1.5 shadow-lg"
+>
+  <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#354839] whitespace-nowrap">
+    Font
+  </span>
+  <label for="font-preview-select" class="sr-only">Preview Font Pairing</label>
+  <select
+    id="font-preview-select"
+    class="bg-transparent text-xs font-semibold text-[#1E261E] focus:outline-none cursor-pointer pr-1 [&>option]:bg-[#FFFFFF] [&>option]:text-[#1E261E]"
+  >
+    <option value="fraunces" selected>1. Fraunces + Manrope (Soft Luxury)</option>
+    <option value="bodoni">2. Bodoni Moda + Jakarta (High Fashion)</option>
+    <option value="instrument">3. Instrument Serif + DM Sans (Boutique)</option>
+    <option value="lora">4. Lora + Outfit (Coastal Clean)</option>
+  </select>
+</div>
+
+<script>
+  const FONT_PRESETS: Record<
+    string,
+    { serif: string; sans: string; href: string }
+  > = {
+    fraunces: {
+      serif: "'Fraunces', Georgia, serif",
+      sans: "'Manrope', system-ui, -apple-system, sans-serif",
+      href: '',
+    },
+    bodoni: {
+      serif: "'Bodoni Moda', Georgia, serif",
+      sans: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+      href: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+    },
+    instrument: {
+      serif: "'Instrument Serif', Georgia, serif",
+      sans: "'DM Sans', system-ui, -apple-system, sans-serif",
+      href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap',
+    },
+    lora: {
+      serif: "'Lora', Georgia, serif",
+      sans: "'Outfit', system-ui, -apple-system, sans-serif",
+      href: 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700&display=swap',
+    },
+  };
+
+  function applyFontPreset(key: string) {
+    const preset = FONT_PRESETS[key] || FONT_PRESETS.fraunces;
+
+    if (preset.href && !document.querySelector(`link[data-font-preset="${key}"]`)) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = preset.href;
+      link.setAttribute('data-font-preset', key);
+      document.head.appendChild(link);
+    }
+
+    let styleEl = document.getElementById('font-preview-override') as HTMLStyleElement | null;
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'font-preview-override';
+      document.head.appendChild(styleEl);
+    }
+
+    styleEl.textContent = `
+      body, .font-sans { font-family: ${preset.sans} !important; }
+      h1, h2, h3, h4, .font-serif, .font-cormorant, .font-cinzel {
+        font-family: ${preset.serif} !important;
+        font-optical-sizing: auto;
+      }
+    `;
+  }
+
+  function initFontPreview() {
+    const select = document.getElementById('font-preview-select') as HTMLSelectElement | null;
+    if (!select) return;
+
+    const saved = localStorage.getItem('sh_font_preview');
+    if (saved && FONT_PRESETS[saved]) {
+      select.value = saved;
+      applyFontPreset(saved);
+    }
+
+    select.addEventListener('change', () => {
+      const val = select.value;
+      localStorage.setItem('sh_font_preview', val);
+      applyFontPreset(val);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFontPreview, { once: true });
+  } else {
+    initFontPreview();
+  }
+</script>

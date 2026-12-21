@@ -12,6 +12,7 @@ import FaqSection from '../components/FaqSection.astro';
 import BookingSection from '../components/BookingSection.astro';
 import Footer from '../components/Footer.astro';
 import OfferScrollCard from '../components/OfferScrollCard.astro';
+import FontPreviewSwitcher from '../components/FontPreviewSwitcher.astro';
 import { HOMEPAGE_SCHEMA } from '../data/seoSchema';
 ---
 
@@ -23,6 +24,9 @@ import { HOMEPAGE_SCHEMA } from '../data/seoSchema';
 >
   <!-- Navigation Header -->
   <Header />
+
+  <!-- Temporary Client Font Preview Dropdown (Top-Left Corner) -->
+  <FontPreviewSwitcher />
 
   <main>
     <!-- SECTION 1: CINEMATIC RESORT JOURNEY (Hero Section) -->

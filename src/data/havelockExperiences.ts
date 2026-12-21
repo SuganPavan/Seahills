@@ -67,7 +67,7 @@ export const havelockActivities: HavelockActivity[] = [
     duration: 'Varies by dive operator & programme',
     bestTime: 'Daytime · Subject to sea & weather conditions',
     suitability: 'External dive operators · Confirm medical & age rules',
-    distanceFromHotel: 'Approx. 3.5 km to Scuba Diving Spot (Fact Sheet)',
+    distanceFromHotel: 'Approx. 3.5 km to Scuba Diving Spot',
     description:
       'Discover underwater coral reefs off Swaraj Dweep with independent local scuba diving centres located approximately 3.5 km from Sea Hills Resort.',
     overview:

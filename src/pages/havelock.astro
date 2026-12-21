@@ -316,19 +316,19 @@ const havelockSchema = {
 >
   <Header />
 
-  <main class="bg-[#F3F7FC] text-[#1D3354] min-h-screen overflow-x-hidden">
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
     <!-- =====================================================================
          1. FULL-WIDTH HERO BANNER WITH CURVED WAVE BOTTOM DIVIDER
          ===================================================================== -->
     <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
       <div
         id="hl-scroll-progress"
-        class="h-full w-full origin-left bg-[#C9DDF5]"
+        class="h-full w-full origin-left bg-[#D6C7B2]"
         style="transform: scaleX(0); will-change: transform;"
       ></div>
     </div>
 
-    <section class="relative w-full min-h-[540px] sm:min-h-[600px] flex items-center pt-28 pb-24 overflow-hidden bg-[#0A2247]">
+    <section class="relative w-full min-h-[540px] sm:min-h-[600px] flex items-center pt-28 pb-24 overflow-hidden bg-[#1E261E]">
       <img
         id="hl-hero-bg"
         src={heroImage}
@@ -346,64 +346,54 @@ const havelockSchema = {
 
       <div class="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 lg:px-12">
         <div class="max-w-2xl space-y-4">
-          <nav aria-label="Breadcrumb" class="text-xs text-[#E3ECF7] flex flex-wrap items-center gap-2">
-            <a href="/" class="hover:text-[#C9DDF5] transition-colors no-underline">Home</a>
+          <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
             <span aria-hidden="true">/</span>
             <span class="text-[#FFFFFF] font-semibold" aria-current="page">Swaraj Dweep (Havelock Island)</span>
           </nav>
 
-          <div class="flex items-center gap-3">
-            <span class="w-8 h-[1px] bg-[#C9DDF5]"></span>
-            <span class="text-[11px] uppercase tracking-[0.26em] text-[#C9DDF5] font-semibold">
-              SEA HILLS HOTELS &amp; RESORTS &bull; SHYAM NAGAR, SWARAJ DWEEP
-            </span>
-          </div>
-
           <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#FFFFFF] leading-[1.06]">
-            Sea Hills Resort, Havelock Island – A Nature-Inspired Stay in Swaraj Dweep
+            Sea Hills Resort, Havelock
+            <span class="block font-normal text-[#D6C7B2]">(Swaraj Dweep)</span>
           </h1>
-
-          <p class="text-sm sm:text-base text-[#E3ECF7] leading-relaxed">
-            Set in Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands—offering 40 spacious 410 sq. ft. rooms with private balconies, 15 private bathtub rooms, Kramuka Restaurant, an outdoor swimming pool, and Zriya Banquet Hall.
-          </p>
 
           <div class="pt-2 flex flex-wrap items-center gap-3">
             <a
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
+              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
             >
               <span>Book Sea Hills Havelock</span>
               <span>&rarr;</span>
             </a>
             <a
               href="#hl-rooms"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#0A2247]/75 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/75 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Rooms (40)</span>
             </a>
             <a
               href="#hl-dining"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#0A2247]/75 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/75 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Kramuka Dining</span>
             </a>
             <a
               href="#hl-events"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#0A2247]/75 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/75 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Zriya Banquet Hall</span>
             </a>
             <a
               href="#hl-how-to-reach"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#0A2247]/75 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/75 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>How to Reach</span>
             </a>
             <a
               href="#hl-facilities"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 bg-[#0A2247]/75 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/75 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Facilities</span>
             </a>
@@ -414,7 +404,7 @@ const havelockSchema = {
       <!-- Organic Curved Wave Bottom Divider -->
       <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
         <svg viewBox="0 0 1440 70" fill="none" class="w-full h-10 sm:h-14" preserveAspectRatio="none">
-          <path d="M0 32 Q 360 72 720 34 T 1440 28 L 1440 70 L 0 70 Z" fill="#F3F7FC" />
+          <path d="M0 32 Q 360 72 720 34 T 1440 28 L 1440 70 L 0 70 Z" fill="#E7E1D6" />
         </svg>
       </div>
     </section>
@@ -422,18 +412,12 @@ const havelockSchema = {
     <!-- =====================================================================
          2. OUR ROOMS SECTION (40 Rooms · 410 sq. ft. Collections)
          ===================================================================== -->
-    <section id="hl-rooms" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#F3F7FC]" data-hl-reveal>
+    <section id="hl-rooms" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-hl-reveal>
       <div class="max-w-[1320px] mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-10">
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
-            Havelock Island Accommodation &bull; 40 Rooms
-          </p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#0A2247] mt-1">
-            40 Spacious 410 Sq. Ft. Rooms in Swaraj Dweep
+          <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#1E261E]">
+            40 Luxury Rooms in Havelock (Swaraj Dweep)
           </h2>
-          <p class="text-sm text-[#4E6787] mt-1.5">
-            25 Bamboo Saa Rooms &amp; 15 La Bougainvillea Rooms with Bathtub &bull; Forest or Swimming Pool View (subject to availability and floor allocation) &bull; Extra mattress at additional charge
-          </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
@@ -441,61 +425,58 @@ const havelockSchema = {
             <article
               data-hl-stagger
               style={`--stagger-delay: ${idx * 100}ms;`}
-              class="hl-stagger-item group rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#BFD2EA] shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-[#0B4EA2] transition-all duration-500 flex flex-col justify-between"
+              class="hl-stagger-item group rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-[#354839] transition-all duration-500 flex flex-col justify-between"
             >
               <div>
-                <div class="px-6 py-4 bg-[#FFFFFF] border-b border-[#BFD2EA] flex items-center justify-between gap-3">
-                  <a href={`/havelock/rooms/${room.slug}`} class="no-underline group">
-                    <h3 class="font-cormorant text-2xl sm:text-[1.65rem] font-semibold text-[#0A2247] group-hover:text-[#0B4EA2] transition-colors leading-tight">
+                <div class="px-5 sm:px-6 py-3.5 sm:py-4 bg-[#FFFFFF] border-b border-[#C4BAA8] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                  <a href={`/havelock/rooms/${room.slug}`} class="no-underline group min-w-0">
+                    <h3 class="font-cormorant text-xl sm:text-[1.65rem] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight">
                       {room.name}
                     </h3>
                   </a>
                   <a
                     href={`/havelock/rooms/${room.slug}`}
-                    class="text-[11px] font-mono font-semibold text-[#0B4EA2] hover:text-[#FFFFFF] hover:bg-[#0B4EA2] border border-[#0B4EA2]/40 rounded-full px-3 py-1 uppercase tracking-[0.12em] flex-shrink-0 transition-colors no-underline"
+                    class="self-start sm:self-auto text-[10.5px] sm:text-[11px] font-mono font-semibold text-[#354839] hover:text-[#FFFFFF] hover:bg-[#354839] border border-[#354839]/40 rounded-full px-3 py-0.5 sm:py-1 uppercase tracking-[0.12em] flex-shrink-0 transition-colors no-underline"
                   >
                     {room.roomCount}
                   </a>
                 </div>
-                <a href={`/havelock/rooms/${room.slug}`} class="block aspect-[16/10] bg-[#E3ECF7] overflow-hidden relative group">
+                <a href={`/havelock/rooms/${room.slug}`} class="block aspect-[16/10] bg-[#D6CFC2] overflow-hidden relative group">
                   <img
                     src={room.heroImage}
-                    alt={`${room.name} (${room.size}) at Sea Hills Resort, Swaraj Dweep (Havelock Island)`}
+                    alt={`${room.name} at Sea Hills Resort, Swaraj Dweep (Havelock Island)`}
                     width="800"
                     height="500"
                     loading="lazy"
                     decoding="async"
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span class="absolute top-3 left-3 text-[11px] font-mono font-semibold text-[#FFFFFF] bg-[#0A2247]/85 px-3 py-1 rounded-full border border-[#C9DDF5]/40">
-                    {room.size}
-                  </span>
                 </a>
                 <div class="p-6 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-semibold text-[#0B4EA2]">{room.guests}</span>
-                    <span class="text-[11px] text-[#4E6787]">{room.subtitle}</span>
+                    <span class="text-xs font-semibold text-[#354839]">{room.guests}</span>
+                    <span class="text-[11px] text-[#4D554B]">{room.subtitle}</span>
                   </div>
-                  <p class="text-xs sm:text-sm text-[#1D3354] leading-relaxed">
-                    {room.description}
-                  </p>
                   <div class="flex flex-wrap gap-1.5 pt-1">
-                    {room.highlights.map((h) => (
-                      <span class="text-[10.5px] px-2.5 py-0.5 rounded-full bg-[#F3F7FC] border border-[#BFD2EA] text-[#1D3354]">
-                        {h}
-                      </span>
-                    ))}
+                    {room.highlights.map((h) => {
+                      const cleanH = h.replace(/\b\d+(?:–\d+)?\s*sq\.?\s*ft\.?\s*/gi, '').trim();
+                      return cleanH ? (
+                        <span class="text-[10.5px] px-2.5 py-0.5 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] text-[#333B32]">
+                          {cleanH}
+                        </span>
+                      ) : null;
+                    })}
                   </div>
 
                   <details class="pt-2">
-                    <summary class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B4EA2] hover:text-[#0A2247] cursor-pointer select-none list-none inline-flex items-center gap-1.5">
+                    <summary class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] cursor-pointer select-none list-none inline-flex items-center gap-1.5">
                       <span>View All {room.amenities.length} Verified Room Amenities</span>
                       <span>+</span>
                     </summary>
                     <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       {room.amenities.map((a) => (
-                        <div class="flex items-center gap-2 rounded-lg bg-[#F3F7FC] border border-[#BFD2EA] px-2.5 py-1.5 text-[11px] text-[#0A2247]">
-                          <span class="w-1.5 h-1.5 rounded-full bg-[#0B4EA2] flex-shrink-0"></span>
+                        <div class="flex items-center gap-2 rounded-lg bg-[#E7E1D6] border border-[#C4BAA8] px-2.5 py-1.5 text-[11px] text-[#1E261E]">
+                          <span class="w-1.5 h-1.5 rounded-full bg-[#354839] flex-shrink-0"></span>
                           <span>{a}</span>
                         </div>
                       ))}
@@ -504,14 +485,14 @@ const havelockSchema = {
                 </div>
               </div>
 
-              <div class="px-6 py-4 bg-[#FFFFFF] border-t border-[#BFD2EA] flex flex-wrap items-center justify-between gap-3">
-                <p class="text-xs text-[#4E6787]">*View &amp; floor subject to availability</p>
-                <div class="flex flex-wrap items-center gap-2">
+              <div class="px-5 sm:px-6 py-4 bg-[#FFFFFF] border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-xs text-[#4D554B]">*View &amp; floor subject to availability</p>
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                   <a
                     href={`/havelock/rooms/${room.slug}`}
-                    class="inline-flex items-center gap-1.5 rounded-full border border-[#BFD2EA] bg-[#F3F7FC] hover:border-[#0B4EA2] text-[#0A2247] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#C4BAA8] bg-[#E7E1D6] hover:border-[#354839] text-[#1E261E] px-3 sm:px-4 py-2.5 sm:py-2 text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] transition-colors no-underline whitespace-nowrap"
                   >
-                    <span>Explore {room.name.split(' ')[0]} Room</span>
+                    <span>View Room</span>
                     <span>&rarr;</span>
                   </a>
                   <a
@@ -519,7 +500,7 @@ const havelockSchema = {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Book ${room.name}`}
-                    class="inline-flex items-center gap-2 rounded-full bg-[#0B4EA2] hover:bg-[#0A2247] text-[#FFFFFF] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] flex-shrink-0 transition-colors no-underline shadow-sm"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-3 sm:px-5 py-2.5 sm:py-2 text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] flex-shrink-0 transition-colors no-underline shadow-sm whitespace-nowrap"
                   >
                     <span>Book Now</span>
                     <span>&rarr;</span>
@@ -535,41 +516,38 @@ const havelockSchema = {
     <!-- =====================================================================
          3A. KRAMUKA RESTAURANT · DINING SECTION (Fact Sheet Page 6)
          ===================================================================== -->
-    <section id="hl-dining" class="relative bg-[#FFFFFF] border-y border-[#BFD2EA] overflow-x-clip" data-hl-reveal>
+    <section id="hl-dining" class="relative bg-[#FFFFFF] border-y border-[#C4BAA8] overflow-x-clip" data-hl-reveal>
       <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div
           data-hl-stagger
           class="hl-slide-left lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center space-y-5"
         >
           <div>
-            <p class="text-[10.5px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+            <p class="text-[10.5px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
               Multi-Cuisine In-House Restaurant &bull; 50–80 Guests
             </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-[#0A2247] leading-tight mt-1">
-              Kramuka Restaurant in Havelock Island
+            <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-[#1E261E] leading-tight mt-1">
+              Kramuka Restaurant in Havelock (Swaraj Dweep)
             </h2>
-            <p class="text-sm text-[#1D3354] leading-relaxed mt-3">
-              At <strong class="text-[#0A2247]">Kramuka</strong>, Sea Hills Resort’s in-house multi-cuisine restaurant in Swaraj Dweep, guests enjoy freshly prepared <strong class="text-[#0A2247]">Indian, Continental, and Chinese</strong> dishes alongside local Andaman flavours—suited to leisurely family meals, romantic dinners, and group gatherings.
-            </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] p-3.5">
-              <p class="font-semibold text-[#0A2247]">Cuisines Served</p>
-              <p class="text-[#4E6787] mt-1">Indian, Continental &amp; Chinese</p>
-              <p class="text-[#4E6787]">Local Andaman &amp; International Flavours</p>
+            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3.5">
+              <p class="font-semibold text-[#1E261E]">Cuisines Served</p>
+              <p class="text-[#4D554B] mt-1">Indian, Continental &amp; Chinese</p>
+              <p class="text-[#4D554B]">Local Andaman &amp; International Flavours</p>
             </div>
-            <div class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] p-3.5">
-              <p class="font-semibold text-[#0A2247]">Seating &amp; Service</p>
-              <p class="text-[#4E6787] mt-1">Capacity: 50–80 Guests (Fact Sheet)</p>
-              <p class="text-[#4E6787]">In-Room Dining Available</p>
+            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3.5">
+              <p class="font-semibold text-[#1E261E]">Seating &amp; Service</p>
+              <p class="text-[#4D554B] mt-1">Capacity: 50–80 Guests</p>
+              <p class="text-[#4D554B]">In-Room Dining Available</p>
             </div>
           </div>
 
           <div class="flex flex-wrap gap-3">
             <a
               href="/havelock/dining"
-              class="inline-flex items-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Explore Havelock Dining</span>
               <span>&rarr;</span>
@@ -578,7 +556,7 @@ const havelockSchema = {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA] bg-[#F3F7FC] hover:border-[#0B4EA2] text-[#0A2247] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8] bg-[#E7E1D6] hover:border-[#354839] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Dining Enquiry</span>
             </a>
@@ -587,7 +565,7 @@ const havelockSchema = {
 
         <div
           data-hl-stagger
-          class="hl-slide-right lg:col-span-7 min-h-[280px] sm:min-h-[400px] bg-[#E3ECF7]"
+          class="hl-slide-right lg:col-span-7 min-h-[280px] sm:min-h-[400px] bg-[#D6CFC2]"
         >
           <img
             src={encodeURI('https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795775082/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_1.jpg')}
@@ -605,11 +583,11 @@ const havelockSchema = {
     <!-- =====================================================================
          3B. ZRIYA BANQUET HALL · MEETINGS & EVENTS (Fact Sheet Page 6)
          ===================================================================== -->
-    <section id="hl-events" class="relative bg-[#0A2247] text-[#FFFFFF] border-b border-[#0B4EA2]/40 overflow-x-clip" data-hl-reveal>
+    <section id="hl-events" class="relative bg-[#1E261E] text-[#FFFFFF] border-b border-[#354839]/40 overflow-x-clip" data-hl-reveal>
       <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div
           data-hl-stagger
-          class="hl-slide-left lg:col-span-7 min-h-[280px] sm:min-h-[400px] bg-[#071734]"
+          class="hl-slide-left lg:col-span-7 min-h-[280px] sm:min-h-[400px] bg-[#141A14]"
         >
           <img
             src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774942/sea-hills-andaman/images/facilities/events.jpg"
@@ -627,21 +605,18 @@ const havelockSchema = {
           class="hl-slide-right lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center space-y-5"
         >
           <div>
-            <p class="text-[10.5px] uppercase tracking-[0.26em] text-[#C9DDF5] font-semibold">
-              Zriya Banquet Hall &bull; 1,150 Sq. Ft. (15 m &times; 8 m)
+            <p class="text-[10.5px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">
+              Zriya Banquet Hall &bull; Up to 80 Guests
             </p>
             <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-[#FFFFFF] leading-tight mt-1">
               Zriya Hall — Meetings, Conferences &amp; Celebrations
             </h2>
-            <p class="text-sm text-[#E3ECF7] leading-relaxed mt-3">
-              Host corporate meetings, conferences, private celebrations, and family gatherings at <strong class="text-[#FFFFFF]">Zriya Banquet Hall</strong> in Swaraj Dweep. Spanning <strong class="text-[#FFFFFF]">1,150 sq. ft. (15 m length &times; 8 m breadth)</strong>, Zriya adapts to four seating formats. Conference equipment (microphones, projector screen, speakers, and stationery) is available on request at an additional charge.
-            </p>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             {zriyaSeating.map((seat) => (
               <div class="rounded-xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/15 p-3">
-                <p class="font-semibold text-[#C9DDF5]">{seat.style}</p>
+                <p class="font-semibold text-[#D6C7B2]">{seat.style}</p>
                 <p class="text-[#FFFFFF] font-medium mt-0.5">{seat.capacity}</p>
               </div>
             ))}
@@ -650,7 +625,7 @@ const havelockSchema = {
           <div class="flex flex-wrap gap-3">
             <a
               href="/havelock/meetings-events"
-              class="inline-flex items-center gap-2 rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Explore Havelock Meetings &amp; Events</span>
               <span>&rarr;</span>
@@ -659,7 +634,7 @@ const havelockSchema = {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full border border-[#BFD2EA]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               <span>Event Enquiry</span>
             </a>
@@ -671,50 +646,50 @@ const havelockSchema = {
     <!-- =====================================================================
          3C. HOW TO REACH HAVELOCK ISLAND (Fact Sheet Page 1)
          ===================================================================== -->
-    <section id="hl-how-to-reach" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E3ECF7] border-b border-[#BFD2EA]" data-hl-reveal>
+    <section id="hl-how-to-reach" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#D6CFC2] border-b border-[#C4BAA8]" data-hl-reveal>
       <div class="max-w-[1320px] mx-auto space-y-8">
         <div class="text-center max-w-2xl mx-auto">
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
             Port Blair to Swaraj Dweep Ferry Guide
           </p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
             How to Reach Sea Hills Resort, Havelock Island
           </h2>
-          <p class="text-sm text-[#1D3354] mt-1.5">
-            Havelock Island (Swaraj Dweep) is connected by sea from <a href="/sri-vijaya-puram-port-blair" class="text-[#0B4EA2] font-semibold hover:underline">Port Blair (Sri Vijaya Puram)</a> via government and private passenger ferries.
+          <p class="text-sm text-[#333B32] mt-1.5">
+            Havelock Island (Swaraj Dweep) is connected by sea from <a href="/sri-vijaya-puram-port-blair" class="text-[#354839] font-semibold hover:underline">Port Blair (Sri Vijaya Puram)</a> via government and private passenger ferries.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div data-hl-stagger style="--stagger-delay: 0ms;" class="hl-stagger-item rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-7 space-y-3 shadow-sm">
+          <div data-hl-stagger style="--stagger-delay: 0ms;" class="hl-stagger-item rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 space-y-3 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] uppercase tracking-[0.2em] text-[#0B4EA2] font-semibold">Budget-Friendly Option</span>
-              <span class="rounded-full bg-[#F3F7FC] border border-[#BFD2EA] px-3 py-1 text-xs font-semibold text-[#0A2247]">Approx. 2.5 Hours</span>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-[#354839] font-semibold">Budget-Friendly Option</span>
+              <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-xs font-semibold text-[#1E261E]">Approx. 2.5 Hours</span>
             </div>
-            <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">Government Ferry</h3>
-            <p class="text-xs sm:text-sm text-[#1D3354] leading-relaxed">
+            <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">Government Ferry</h3>
+            <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
               Morning ferry services generally operate until around 2:00 PM according to the resort fact sheet, with an approximate crossing time of 2.5 hours from Port Blair to Havelock Jetty.
             </p>
           </div>
 
-          <div data-hl-stagger style="--stagger-delay: 90ms;" class="hl-stagger-item rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-7 space-y-3 shadow-sm">
+          <div data-hl-stagger style="--stagger-delay: 90ms;" class="hl-stagger-item rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 space-y-3 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] uppercase tracking-[0.2em] text-[#0B4EA2] font-semibold">Faster Travel Option</span>
-              <span class="rounded-full bg-[#0A2247] text-[#FFFFFF] px-3 py-1 text-xs font-semibold">Approx. 1.5 Hours</span>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-[#354839] font-semibold">Faster Travel Option</span>
+              <span class="rounded-full bg-[#1E261E] text-[#FFFFFF] px-3 py-1 text-xs font-semibold">Approx. 1.5 Hours</span>
             </div>
-            <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">Private Ferries (Makruzz, Green Ocean, Nautika)</h3>
-            <p class="text-xs sm:text-sm text-[#1D3354] leading-relaxed">
+            <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">Private Ferries (Makruzz, Green Ocean, Nautika)</h3>
+            <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
               Private high-speed ferries—including Makruzz, Green Ocean, and Nautika—offer a faster, comfortable crossing of approximately 1.5 hours between Port Blair and Havelock Island.
             </p>
           </div>
         </div>
 
-        <div class="rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-5 sm:p-6 space-y-2 text-xs sm:text-sm text-[#1D3354]">
+        <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 sm:p-6 space-y-2 text-xs sm:text-sm text-[#333B32]">
           <p>
-            <strong class="text-[#0A2247]">Local Jetty Transfers:</strong> Sea Hills Resort is located approximately 4.5–5 km from Havelock Jetty. Please note that Sea Hills Resort does not have logistics partner tie-ups; however, taxis and local cabs are readily available outside the Havelock Jetty points.
+            <strong class="text-[#1E261E]">Local Jetty Transfers:</strong> Sea Hills Resort is located approximately 4.5–5 km from Havelock Jetty. Please note that Sea Hills Resort does not have logistics partner tie-ups; however, taxis and local cabs are readily available outside the Havelock Jetty points.
           </p>
-          <p class="text-[#4E6787]">
-            <strong class="text-[#0A2247]">Travel Disclaimer:</strong> Ferry schedules, journey times, and seat availability are subject to weather conditions and operator schedules. Guests should verify current ferry timings and local cab charges before travel.
+          <p class="text-[#4D554B]">
+            <strong class="text-[#1E261E]">Travel Disclaimer:</strong> Ferry schedules, journey times, and seat availability are subject to weather conditions and operator schedules. Guests should verify current ferry timings and local cab charges before travel.
           </p>
         </div>
       </div>
@@ -723,18 +698,12 @@ const havelockSchema = {
     <!-- =====================================================================
          3D. ENTRANCE & ARRIVAL SPACES
          ===================================================================== -->
-    <section id="hl-arrival" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#F3F7FC] border-b border-[#BFD2EA]" data-hl-reveal>
+    <section id="hl-arrival" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6] border-b border-[#C4BAA8]" data-hl-reveal>
       <div class="max-w-[1320px] mx-auto space-y-8">
         <div class="text-center max-w-2xl mx-auto">
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
-            First Impressions &amp; Arrival
-          </p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
             Shyam Nagar Resort Spaces &amp; Travel Desk
           </h2>
-          <p class="text-sm text-[#4E6787] mt-1">
-            Thoughtfully landscaped grounds surrounded by the tropical calm of Swaraj Dweep
-          </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -742,9 +711,9 @@ const havelockSchema = {
             <div
               data-hl-stagger
               style={`--stagger-delay: ${idx * 100}ms;`}
-              class="hl-stagger-item rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#BFD2EA] shadow-sm hover:shadow-lg transition-all duration-300 group"
+              class="hl-stagger-item rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:shadow-lg transition-all duration-300 group"
             >
-              <div class="aspect-[16/10] bg-[#E3ECF7] overflow-hidden relative">
+              <div class="aspect-[16/10] bg-[#D6CFC2] overflow-hidden relative">
                 <img
                   src={space.image}
                   alt={`${space.title} at Sea Hills Resort, Shyam Nagar, Havelock Island`}
@@ -754,15 +723,14 @@ const havelockSchema = {
                   decoding="async"
                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
-                <span class="absolute top-3 right-3 text-[10px] uppercase tracking-[0.14em] font-semibold text-[#FFFFFF] bg-[#0A2247]/85 px-3 py-1 rounded-full border border-[#C9DDF5]/40">
+                <span class="absolute top-3 right-3 text-[10px] uppercase tracking-[0.14em] font-semibold text-[#FFFFFF] bg-[#1E261E]/85 px-3 py-1 rounded-full border border-[#D6C7B2]/40">
                   {space.badge}
                 </span>
               </div>
               <div class="p-5">
-                <h3 class="font-cormorant text-2xl font-semibold text-[#0A2247] leading-tight">
+                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight">
                   {space.title}
                 </h3>
-                <p class="text-xs sm:text-sm text-[#1D3354] mt-1">{space.caption}</p>
               </div>
             </div>
           ))}
@@ -773,34 +741,34 @@ const havelockSchema = {
     <!-- =====================================================================
          4. RESORT FACILITIES (Fact Sheet Page 2: Indoor, Outdoor & Coming Soon)
          ===================================================================== -->
-    <section id="hl-facilities" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#F3F7FC]" data-hl-reveal>
+    <section id="hl-facilities" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-hl-reveal>
       <div class="max-w-[1320px] mx-auto space-y-10">
         <div class="text-center max-w-2xl mx-auto">
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
             Verified Resort Amenities
           </p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
             Sea Hills Resort Havelock Facilities
           </h2>
-          <p class="text-sm text-[#4E6787] mt-1">
+          <p class="text-sm text-[#4D554B] mt-1">
             Indoor conveniences, outdoor leisure areas, and upcoming additions at our Shyam Nagar resort
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <!-- Indoor Facilities -->
-          <div data-hl-stagger style="--stagger-delay: 0ms;" class="hl-stagger-item rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 space-y-5 shadow-sm">
-            <div class="flex items-center justify-between border-b border-[#BFD2EA] pb-3">
-              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">Indoor Facilities</h3>
-              <span class="rounded-full bg-[#F3F7FC] border border-[#BFD2EA] px-3 py-1 text-xs font-semibold text-[#0B4EA2]">8 Available</span>
+          <div data-hl-stagger style="--stagger-delay: 0ms;" class="hl-stagger-item rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 space-y-5 shadow-sm">
+            <div class="flex items-center justify-between border-b border-[#C4BAA8] pb-3">
+              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">Indoor Facilities</h3>
+              <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-xs font-semibold text-[#354839]">8 Available</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {indoorFacilities.map((fac) => (
-                <div class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] p-3.5 flex items-start gap-3">
-                  <span class="w-6 h-6 rounded-full bg-[#0A2247] text-[#C9DDF5] flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
+                <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3.5 flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-[#1E261E] text-[#D6C7B2] flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
                   <div>
-                    <p class="text-xs sm:text-sm font-semibold text-[#0A2247]">{fac.label}</p>
-                    <p class="text-[11px] text-[#4E6787] mt-0.5">{fac.sub}</p>
+                    <p class="text-xs sm:text-sm font-semibold text-[#1E261E]">{fac.label}</p>
+                    <p class="text-[11px] text-[#4D554B] mt-0.5">{fac.sub}</p>
                   </div>
                 </div>
               ))}
@@ -808,18 +776,18 @@ const havelockSchema = {
           </div>
 
           <!-- Outdoor Facilities -->
-          <div data-hl-stagger style="--stagger-delay: 90ms;" class="hl-stagger-item rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 space-y-5 shadow-sm">
-            <div class="flex items-center justify-between border-b border-[#BFD2EA] pb-3">
-              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">Outdoor Facilities</h3>
-              <span class="rounded-full bg-[#F3F7FC] border border-[#BFD2EA] px-3 py-1 text-xs font-semibold text-[#0B4EA2]">7 Available</span>
+          <div data-hl-stagger style="--stagger-delay: 90ms;" class="hl-stagger-item rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 space-y-5 shadow-sm">
+            <div class="flex items-center justify-between border-b border-[#C4BAA8] pb-3">
+              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">Outdoor Facilities</h3>
+              <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-xs font-semibold text-[#354839]">7 Available</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {outdoorFacilities.map((fac) => (
-                <div class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] p-3.5 flex items-start gap-3">
-                  <span class="w-6 h-6 rounded-full bg-[#0A2247] text-[#C9DDF5] flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
+                <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3.5 flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-[#1E261E] text-[#D6C7B2] flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
                   <div>
-                    <p class="text-xs sm:text-sm font-semibold text-[#0A2247]">{fac.label}</p>
-                    <p class="text-[11px] text-[#4E6787] mt-0.5">{fac.sub}</p>
+                    <p class="text-xs sm:text-sm font-semibold text-[#1E261E]">{fac.label}</p>
+                    <p class="text-[11px] text-[#4D554B] mt-0.5">{fac.sub}</p>
                   </div>
                 </div>
               ))}
@@ -828,11 +796,11 @@ const havelockSchema = {
         </div>
 
         <!-- Coming Soon Facility Clearly Separated -->
-        <div class="rounded-2xl bg-[#E3ECF7] border border-[#BFD2EA] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
-          <p class="text-[#0A2247]">
+        <div class="rounded-2xl bg-[#D6CFC2] border border-[#C4BAA8] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+          <p class="text-[#1E261E]">
             <strong>Coming Soon Facility:</strong> Outdoor Bar / Lounge Pavilion is planned as an upcoming addition and is not currently operational.
           </p>
-          <span class="rounded-full bg-[#0A2247] text-[#C9DDF5] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider shrink-0 self-start sm:self-auto">
+          <span class="rounded-full bg-[#1E261E] text-[#D6C7B2] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider shrink-0 self-start sm:self-auto">
             Coming Soon
           </span>
         </div>
@@ -842,23 +810,23 @@ const havelockSchema = {
     <!-- =====================================================================
          4B. HAVELOCK RESORT GALLERY
          ===================================================================== -->
-    <section id="hl-gallery" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#BFD2EA]" data-hl-reveal>
+    <section id="hl-gallery" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#C4BAA8]" data-hl-reveal>
       <div class="max-w-[1320px] mx-auto space-y-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="max-w-2xl">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
               Inside Sea Hills Swaraj Dweep
             </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
               Photo Gallery — Sea Hills Resort, Havelock
             </h2>
-            <p class="text-sm text-[#4E6787] mt-1">
+            <p class="text-sm text-[#4D554B] mt-1">
               Hillside resort views, outdoor swimming pool, Kramuka dining, and courtyard gardens
             </p>
           </div>
           <a
             href="/gallery?island=havelock"
-            class="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0"
+            class="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0"
           >
             View Havelock Photo Gallery &rarr;
           </a>
@@ -869,7 +837,7 @@ const havelockSchema = {
             <div
               data-hl-stagger
               style={`--stagger-delay: ${(idx % 3) * 85}ms;`}
-              class="hl-stagger-item group relative rounded-2xl overflow-hidden aspect-[4/3] border border-[#BFD2EA] bg-[#0A2247] shadow-sm"
+              class="hl-stagger-item group relative rounded-2xl overflow-hidden aspect-[4/3] border border-[#C4BAA8] bg-[#1E261E] shadow-sm"
             >
               <img
                 src={item.image}
@@ -880,8 +848,8 @@ const havelockSchema = {
                 decoding="async"
                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/85 via-[#0A2247]/15 to-transparent"></div>
-              <span class="absolute top-3 left-3 rounded-full bg-[#0A2247]/85 border border-[#C9DDF5]/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/85 via-[#1E261E]/15 to-transparent"></div>
+              <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/85 border border-[#D6C7B2]/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
                 {item.category}
               </span>
               <div class="absolute bottom-3.5 left-4 right-4 text-[#FFFFFF]">
@@ -896,23 +864,23 @@ const havelockSchema = {
     <!-- =====================================================================
          5. NEARBY PLACES, DISTANCES & ACTIVITIES (Fact Sheet Pages 2, 7, 8 & 9)
          ===================================================================== -->
-    <section id="hl-explore" class="py-14 px-4 sm:px-8 lg:px-12 bg-[#E3ECF7] border-t border-[#BFD2EA]" data-hl-reveal>
+    <section id="hl-explore" class="py-14 px-4 sm:px-8 lg:px-12 bg-[#D6CFC2] border-t border-[#C4BAA8]" data-hl-reveal>
       <div class="max-w-[1320px] mx-auto space-y-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="max-w-2xl">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
               Swaraj Dweep Sightseeing &amp; Approximate Distances
             </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
               Nearby Beaches &amp; Local Landmarks
             </h2>
-            <p class="text-sm text-[#1D3354] mt-1">
+            <p class="text-sm text-[#333B32] mt-1">
               Approximate road distances from Sea Hills Resort, Shyam Nagar (actual travel times vary by route and local traffic).
             </p>
           </div>
           <a
             href="/havelock/nearby"
-            class="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0"
+            class="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0"
           >
             Explore All {havelockNearbyPlaces.length} Havelock Nearby Places &rarr;
           </a>
@@ -921,10 +889,10 @@ const havelockSchema = {
         <!-- Fact Sheet Distance Reference Table -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {factSheetDistances.map((item) => (
-            <div class="rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-4 space-y-1 shadow-sm">
-              <p class="text-xs font-semibold text-[#0B4EA2]">{item.distance}</p>
-              <p class="font-cormorant text-xl font-semibold text-[#0A2247] leading-tight">{item.place}</p>
-              <p class="text-[11px] text-[#4E6787] leading-snug">{item.note}</p>
+            <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 space-y-1 shadow-sm">
+              <p class="text-xs font-semibold text-[#354839]">{item.distance}</p>
+              <p class="font-cormorant text-xl font-semibold text-[#1E261E] leading-tight">{item.place}</p>
+              <p class="text-[11px] text-[#4D554B] leading-snug">{item.note}</p>
             </div>
           ))}
         </div>
@@ -935,7 +903,7 @@ const havelockSchema = {
               href={`/havelock/nearby/${place.slug}`}
               data-hl-stagger
               style={`--stagger-delay: ${idx * 85}ms;`}
-              class="hl-stagger-item relative rounded-2xl overflow-hidden aspect-[4/3] border border-[#BFD2EA] shadow-sm group block no-underline"
+              class="hl-stagger-item relative rounded-2xl overflow-hidden aspect-[4/3] border border-[#C4BAA8] shadow-sm group block no-underline"
             >
               <img
                 src={place.image}
@@ -946,35 +914,35 @@ const havelockSchema = {
                 decoding="async"
                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/92 via-[#0A2247]/30 to-transparent"></div>
-              <span class="absolute top-3 left-3 rounded-full bg-[#0A2247]/85 border border-[#C9DDF5]/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/92 via-[#1E261E]/30 to-transparent"></div>
+              <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/85 border border-[#D6C7B2]/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
                 {place.zone}
               </span>
               <div class="absolute bottom-3.5 left-4 right-4 text-[#FFFFFF]">
                 <p class="font-cormorant text-xl font-semibold leading-tight">{place.title}</p>
-                <p class="text-[11px] text-[#E3ECF7] mt-0.5">{place.distanceOrAccess}</p>
+                <p class="text-[11px] text-[#D6CFC2] mt-0.5">{place.distanceOrAccess}</p>
               </div>
             </a>
           ))}
         </div>
 
         <!-- Separated Resort Activities vs External Island Water Sports -->
-        <div id="hl-activities" class="rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 sm:p-8 space-y-6 shadow-sm">
+        <div id="hl-activities" class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 space-y-6 shadow-sm">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="max-w-2xl">
-              <p class="text-[11px] uppercase tracking-[0.24em] text-[#0B4EA2] font-semibold">
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
                 Resort Leisure &amp; External Water Sports
               </p>
-              <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247] mt-0.5">
+              <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] mt-0.5">
                 Activities &amp; Water Sports in Havelock Island
               </h2>
-              <p class="text-xs sm:text-sm text-[#4E6787] mt-1">
+              <p class="text-xs sm:text-sm text-[#4D554B] mt-1">
                 Enjoy on-site leisure at Sea Hills Resort or plan external marine adventures across Swaraj Dweep through local island operators.
               </p>
             </div>
             <a
               href="/havelock/activities"
-              class="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0"
+              class="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline shrink-0"
             >
               Explore All {havelockActivities.length} Havelock Activities &rarr;
             </a>
@@ -982,30 +950,30 @@ const havelockSchema = {
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <!-- A. On-Site Resort Activities -->
-            <div class="rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] p-5 space-y-3">
-              <p class="text-[11px] uppercase tracking-[0.2em] text-[#0B4EA2] font-semibold">A. On-Site Resort Activities</p>
+            <div class="rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-5 space-y-3">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#354839] font-semibold">A. On-Site Resort Activities</p>
               <div class="space-y-2.5">
                 {resortActivitiesList.map((act) => (
-                  <div class="rounded-xl bg-[#FFFFFF] border border-[#BFD2EA] p-3.5">
-                    <h3 class="font-cormorant text-xl font-semibold text-[#0A2247]">{act.title}</h3>
-                    <p class="text-xs text-[#1D3354] mt-0.5">{act.detail}</p>
+                  <div class="rounded-xl bg-[#FFFFFF] border border-[#C4BAA8] p-3.5">
+                    <h3 class="font-cormorant text-xl font-semibold text-[#1E261E]">{act.title}</h3>
+                    <p class="text-xs text-[#333B32] mt-0.5">{act.detail}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <!-- B. External Island Water Sports -->
-            <div class="rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] p-5 space-y-3.5">
-              <p class="text-[11px] uppercase tracking-[0.2em] text-[#0B4EA2] font-semibold">B. External Island Water Sports (Third-Party Operators)</p>
+            <div class="rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] p-5 space-y-3.5">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#354839] font-semibold">B. External Island Water Sports (Third-Party Operators)</p>
               <div class="flex flex-wrap gap-2">
                 {externalWaterSportsList.map((ws) => (
-                  <span class="rounded-full bg-[#FFFFFF] border border-[#BFD2EA] px-3.5 py-1.5 text-xs font-semibold text-[#0A2247]">
+                  <span class="rounded-full bg-[#FFFFFF] border border-[#C4BAA8] px-3.5 py-1.5 text-xs font-semibold text-[#1E261E]">
                     {ws}
                   </span>
                 ))}
               </div>
-              <div class="rounded-xl bg-[#FFFFFF] border border-[#BFD2EA] p-4 space-y-1 text-xs text-[#1D3354]">
-                <p class="font-semibold text-[#0A2247]">Important Safety &amp; Booking Guidelines:</p>
+              <div class="rounded-xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 space-y-1 text-xs text-[#333B32]">
+                <p class="font-semibold text-[#1E261E]">Important Safety &amp; Booking Guidelines:</p>
                 <ul class="list-disc pl-4 space-y-1">
                   <li><strong>Life jackets are compulsory</strong> for all water-sports activities.</li>
                   <li>External water sports are subject to weather and sea conditions.</li>
@@ -1020,10 +988,10 @@ const havelockSchema = {
             {featuredActivities.map((act) => (
               <a
                 href={`/havelock/activities/${act.slug}`}
-                class="group rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#0B4EA2] transition-colors no-underline"
+                class="group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#354839] transition-colors no-underline"
               >
                 <div>
-                  <div class="relative aspect-[16/10] overflow-hidden bg-[#0A2247]">
+                  <div class="relative aspect-[16/10] overflow-hidden bg-[#1E261E]">
                     <img
                       src={act.image}
                       alt={`${act.title} in Havelock Island (Swaraj Dweep)`}
@@ -1033,19 +1001,19 @@ const havelockSchema = {
                       decoding="async"
                       class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span class="absolute top-2.5 left-2.5 rounded-full bg-[#0A2247]/85 border border-[#C9DDF5]/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
+                    <span class="absolute top-2.5 left-2.5 rounded-full bg-[#1E261E]/85 border border-[#D6C7B2]/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
                       {act.badge}
                     </span>
                   </div>
                   <div class="p-4 space-y-1.5">
-                    <h3 class="font-cormorant text-xl font-semibold text-[#0A2247] group-hover:text-[#0B4EA2] transition-colors leading-tight">
+                    <h3 class="font-cormorant text-xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight">
                       {act.title}
                     </h3>
-                    <p class="text-[11px] text-[#4E6787] font-medium">{act.location}</p>
-                    <p class="text-xs text-[#1D3354] line-clamp-2">{act.description}</p>
+                    <p class="text-[11px] text-[#4D554B] font-medium">{act.location}</p>
+                    <p class="text-xs text-[#333B32] line-clamp-2">{act.description}</p>
                   </div>
                 </div>
-                <div class="px-4 pb-4 pt-2 border-t border-[#BFD2EA]/60 flex items-center justify-between text-[11px] font-semibold text-[#0A2247] group-hover:text-[#0B4EA2] transition-colors">
+                <div class="px-4 pb-4 pt-2 border-t border-[#C4BAA8]/60 flex items-center justify-between text-[11px] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors">
                   <span>{act.duration}</span>
                   <span>Explore Activity &rarr;</span>
                 </div>
@@ -1056,20 +1024,20 @@ const havelockSchema = {
 
         <!-- Location, Verified Contact & Connected Brand Links -->
         <div id="hl-location" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-6 rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 space-y-3.5 flex flex-col justify-between">
+          <div class="lg:col-span-6 rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 space-y-3.5 flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">Location &amp; Reservation Contact</h2>
+                <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">Location &amp; Reservation Contact</h2>
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=Sea+Hills+Resort+Shyam+Nagar+Havelock+Island+Andaman"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs font-semibold uppercase tracking-wider text-[#0B4EA2] hover:text-[#0A2247] no-underline shrink-0"
+                  class="text-xs font-semibold uppercase tracking-wider text-[#354839] hover:text-[#1E261E] no-underline shrink-0"
                 >
                   Open Google Maps &rarr;
                 </a>
               </div>
-              <div class="rounded-xl overflow-hidden border border-[#BFD2EA] h-48 bg-[#E3ECF7]">
+              <div class="rounded-xl overflow-hidden border border-[#C4BAA8] h-48 bg-[#D6CFC2]">
                 <iframe
                   title="Sea Hills Resort Shyam Nagar Havelock Island Location Map"
                   src="https://www.google.com/maps?q=Sea+Hills+Resort+Shyam+Nagar+Havelock+Island+Andaman&output=embed"
@@ -1078,65 +1046,65 @@ const havelockSchema = {
                   class="w-full h-full border-0"
                 ></iframe>
               </div>
-              <p class="text-xs sm:text-sm text-[#1D3354]">
+              <p class="text-xs sm:text-sm text-[#333B32]">
                 <strong>Property Address:</strong> Sea Hills Resort, Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands, India
               </p>
-              <p class="text-xs sm:text-sm text-[#1D3354]">
+              <p class="text-xs sm:text-sm text-[#333B32]">
                 <strong>Reservation Phones:</strong>{' '}
-                <a href="tel:+919933280806" class="text-[#0B4EA2] hover:underline">+91 99332 80806</a> &bull;{' '}
-                <a href="tel:+918072934782" class="text-[#0B4EA2] hover:underline">+91 80729 34782</a> &bull;{' '}
-                <a href="tel:+919840183047" class="text-[#0B4EA2] hover:underline">+91 98401 83047</a>
+                <a href="tel:+919933280806" class="text-[#354839] hover:underline">+91 99332 80806</a> &bull;{' '}
+                <a href="tel:+918072934782" class="text-[#354839] hover:underline">+91 80729 34782</a> &bull;{' '}
+                <a href="tel:+919840183047" class="text-[#354839] hover:underline">+91 98401 83047</a>
               </p>
-              <p class="text-xs sm:text-sm text-[#1D3354]">
+              <p class="text-xs sm:text-sm text-[#333B32]">
                 <strong>Email:</strong>{' '}
-                <a href="mailto:reservation@seahillshotels.com" class="text-[#0B4EA2] hover:underline">reservation@seahillshotels.com</a>
+                <a href="mailto:reservation@seahillshotels.com" class="text-[#354839] hover:underline">reservation@seahillshotels.com</a>
               </p>
             </div>
             <div class="pt-2 flex flex-wrap gap-2.5">
-              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline">
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline">
                 Book Sea Hills Havelock &rarr;
               </a>
-              <a href="/#contact" class="rounded-full bg-[#E3ECF7] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline">
+              <a href="/#contact" class="rounded-full bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline">
                 Contact Reservation Desk
               </a>
             </div>
           </div>
 
-          <div class="lg:col-span-6 rounded-2xl bg-[#FFFFFF] border border-[#BFD2EA] p-6 space-y-4 flex flex-col justify-between">
+          <div class="lg:col-span-6 rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 space-y-4 flex flex-col justify-between">
             <div class="space-y-3">
-              <p class="text-[11px] uppercase tracking-[0.22em] text-[#0B4EA2] font-semibold">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
                 Part of Sea Hills Hotels &amp; Resorts
               </p>
-              <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
+              <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
                 Plan Your Complete Andaman Journey
               </h2>
-              <p class="text-xs sm:text-sm text-[#1D3354] leading-relaxed">
+              <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
                 Pair your stay at <strong>Sea Hills Resort, Swaraj Dweep (Havelock Island)</strong> with our sister city property in Sri Vijaya Puram (Port Blair), curated multi-island holiday packages, direct stay offers, and verified guest stories.
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                <a href="/sri-vijaya-puram-port-blair" class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] hover:border-[#0B4EA2] p-3.5 transition-colors no-underline">
-                  <p class="text-xs font-semibold text-[#0A2247]">Sea Hills Hotels, Port Blair &rarr;</p>
-                  <p class="text-[11px] text-[#4E6787] mt-0.5">Our Sri Vijaya Puram city hotel</p>
+                <a href="/sri-vijaya-puram-port-blair" class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] hover:border-[#354839] p-3.5 transition-colors no-underline">
+                  <p class="text-xs font-semibold text-[#1E261E]">Sea Hills Hotels, Port Blair &rarr;</p>
+                  <p class="text-[11px] text-[#4D554B] mt-0.5">Our Sri Vijaya Puram city hotel</p>
                 </a>
-                <a href="/packages" class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] hover:border-[#0B4EA2] p-3.5 transition-colors no-underline">
-                  <p class="text-xs font-semibold text-[#0A2247]">Andaman Holiday Packages &rarr;</p>
-                  <p class="text-[11px] text-[#4E6787] mt-0.5">All 7 official multi-island itineraries</p>
+                <a href="/packages" class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] hover:border-[#354839] p-3.5 transition-colors no-underline">
+                  <p class="text-xs font-semibold text-[#1E261E]">Andaman Holiday Packages &rarr;</p>
+                  <p class="text-[11px] text-[#4D554B] mt-0.5">All 7 official multi-island itineraries</p>
                 </a>
-                <a href="/#rooms-suites-banner" class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] hover:border-[#0B4EA2] p-3.5 transition-colors no-underline">
-                  <p class="text-xs font-semibold text-[#0A2247]">Direct Stay Offers &rarr;</p>
-                  <p class="text-[11px] text-[#4E6787] mt-0.5">Explore current resort offers</p>
+                <a href="/#rooms-suites-banner" class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] hover:border-[#354839] p-3.5 transition-colors no-underline">
+                  <p class="text-xs font-semibold text-[#1E261E]">Direct Stay Offers &rarr;</p>
+                  <p class="text-[11px] text-[#4D554B] mt-0.5">Explore current resort offers</p>
                 </a>
-                <a href="/#reviews" class="rounded-xl bg-[#F3F7FC] border border-[#BFD2EA] hover:border-[#0B4EA2] p-3.5 transition-colors no-underline">
-                  <p class="text-xs font-semibold text-[#0A2247]">Guest Reviews &rarr;</p>
-                  <p class="text-[11px] text-[#4E6787] mt-0.5">Stories from Andaman travellers</p>
+                <a href="/#reviews" class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] hover:border-[#354839] p-3.5 transition-colors no-underline">
+                  <p class="text-xs font-semibold text-[#1E261E]">Guest Reviews &rarr;</p>
+                  <p class="text-[11px] text-[#4D554B] mt-0.5">Stories from Andaman travellers</p>
                 </a>
               </div>
             </div>
             <div class="pt-2 flex flex-wrap gap-2.5">
-              <a href="/about-us" class="rounded-full border border-[#BFD2EA] hover:border-[#0B4EA2] text-[#0A2247] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline">
+              <a href="/about-us" class="rounded-full border border-[#C4BAA8] hover:border-[#354839] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline">
                 About Sea Hills Brand
               </a>
-              <a href="/havelock/dining" class="rounded-full border border-[#BFD2EA] hover:border-[#0B4EA2] text-[#0A2247] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline">
+              <a href="/havelock/dining" class="rounded-full border border-[#C4BAA8] hover:border-[#354839] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline">
                 Kramuka Dining Guide
               </a>
             </div>
@@ -1152,17 +1120,17 @@ const havelockSchema = {
       id="hl-faq"
       aria-labelledby="hl-faq-heading"
       data-hl-reveal
-      class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#BFD2EA]"
+      class="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#C4BAA8]"
     >
       <div class="max-w-4xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-8">
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
             Swaraj Dweep Resort Guide &bull; Quick Answers
           </p>
-          <h2 id="hl-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
+          <h2 id="hl-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
             Frequently Asked Questions About Sea Hills Resort, Havelock
           </h2>
-          <p class="text-xs sm:text-sm text-[#4E6787] mt-1.5">
+          <p class="text-xs sm:text-sm text-[#4D554B] mt-1.5">
             Direct, fact-checked answers on room categories, Kramuka Restaurant, Zriya Banquet Hall, ferry access, beaches, and island activities.
           </p>
         </div>
@@ -1171,18 +1139,18 @@ const havelockSchema = {
           {havelockFaqs.map((item, idx) => (
             <details
               open={idx === 0}
-              class="group rounded-2xl bg-[#F3F7FC] border border-[#BFD2EA] px-5 sm:px-6 py-4 transition-colors open:border-[#0B4EA2]"
+              class="group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] px-5 sm:px-6 py-4 transition-colors open:border-[#354839]"
             >
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.3rem] font-semibold text-[#0A2247] leading-snug">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-cormorant text-xl sm:text-[1.3rem] font-semibold text-[#1E261E] leading-snug">
                 <span>{item.question}</span>
                 <span
                   aria-hidden="true"
-                  class="w-7 h-7 rounded-full bg-[#E3ECF7] text-[#0A2247] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#0A2247] group-open:text-[#FFFFFF]"
+                  class="w-7 h-7 rounded-full bg-[#D6CFC2] text-[#1E261E] flex items-center justify-center text-sm font-sans flex-shrink-0 transition-transform duration-300 group-open:rotate-45 group-open:bg-[#1E261E] group-open:text-[#FFFFFF]"
                 >
                   +
                 </span>
               </summary>
-              <p class="mt-3 pt-3 border-t border-[#BFD2EA]/70 text-xs sm:text-sm text-[#1D3354] leading-relaxed">
+              <p class="mt-3 pt-3 border-t border-[#C4BAA8]/70 text-xs sm:text-sm text-[#333B32] leading-relaxed">
                 {item.answer}
               </p>
             </details>

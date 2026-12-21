@@ -286,9 +286,9 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
     <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.seahillshotels.com/#organization", "name": "Sea Hills Hotels & Resorts", "url": "https://www.seahillshotels.com"}, {"@type": "ImageGallery", "name": "Sea Hills Hotels & Resorts Photo Gallery – Port Blair & Havelock", "publisher": {"@id": "https://www.seahillshotels.com/#organization"}}]})} />
   <Header />
 
-  <main class="bg-[#F3F7FC] text-[#1D3354] min-h-screen overflow-x-clip">
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
     <!-- Hero Banner -->
-    <section class="relative bg-[#0A2247] text-[#FFFFFF] pt-28 sm:pt-32 pb-20 px-4 sm:px-8 lg:px-10 overflow-hidden">
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-20 px-4 sm:px-8 lg:px-10 overflow-hidden">
       <div
         aria-hidden="true"
         class="absolute inset-0 opacity-20"
@@ -296,24 +296,24 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
       ></div>
 
       <div class="relative z-10 max-w-[1320px] mx-auto space-y-6">
-        <nav aria-label="Breadcrumb" class="text-xs text-[#E3ECF7] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#E3ECF7] transition-colors no-underline">Home</a>
+        <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
           <span>/</span>
-          <span id="gallery-breadcrumb-label" class="text-[#E3ECF7] font-semibold">Gallery</span>
+          <span id="gallery-breadcrumb-label" class="text-[#D6CFC2] font-semibold">Gallery</span>
         </nav>
 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-[1px] bg-[#C9DDF5]"></span>
-              <span id="gallery-eyebrow" class="text-[11px] uppercase tracking-[0.28em] text-[#E3ECF7] font-semibold">
+              <span class="w-8 h-[1px] bg-[#D6C7B2]"></span>
+              <span id="gallery-eyebrow" class="text-[11px] uppercase tracking-[0.28em] text-[#D6CFC2] font-semibold">
                 Visual Chronicle &bull; Port Blair &amp; Havelock
               </span>
             </div>
-            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05]">Inside Sea Hills <span class="italic font-normal text-[#F3F7FC]">— Port Blair &amp; Havelock Gallery</span></h1>
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05]">Inside Sea Hills <span class="italic font-normal text-[#E7E1D6]">— Port Blair &amp; Havelock Gallery</span></h1>
           </div>
 
-          <p id="gallery-subtitle" class="text-sm sm:text-[15px] text-[#E3ECF7] leading-relaxed max-w-xl">
+          <p id="gallery-subtitle" class="text-sm sm:text-[15px] text-[#D6CFC2] leading-relaxed max-w-xl">
             Explore every corner of Sea Hills Hotels &amp; Resorts across Havelock Island and Port Blair—filter by island or space, and click any photograph to enlarge.
           </p>
         </div>
@@ -322,34 +322,34 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
       <!-- Curved Wave Bottom Divider -->
       <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
         <svg viewBox="0 0 1440 64" fill="none" class="w-full h-9 sm:h-12" preserveAspectRatio="none">
-          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#F3F7FC" />
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
         </svg>
       </div>
     </section>
 
     <!-- Sticky Dual Filter Bar (Island + Category) -->
-    <section class="sticky top-[68px] sm:top-[76px] z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#BFD2EA] px-4 sm:px-8 lg:px-10 py-3.5 shadow-sm">
+    <section class="sticky top-[68px] sm:top-[76px] z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#C4BAA8] px-4 sm:px-8 lg:px-10 py-3.5 shadow-sm">
       <div class="max-w-[1320px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <!-- Island Filter Tabs -->
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter gallery by island">
           <button
             type="button"
             data-island-filter="all"
-            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#0A2247] text-[#FFFFFF] border border-[#0A2247] transition-colors cursor-pointer"
+            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#1E261E] text-[#FFFFFF] border border-[#1E261E] transition-colors cursor-pointer"
           >
             All Islands ({galleryItems.length})
           </button>
           <button
             type="button"
             data-island-filter="havelock"
-            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#F3F7FC] text-[#0A2247] border border-[#BFD2EA] hover:border-[#0B4EA2] transition-colors cursor-pointer"
+            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#E7E1D6] text-[#1E261E] border border-[#C4BAA8] hover:border-[#354839] transition-colors cursor-pointer"
           >
             Havelock ({havelockCount})
           </button>
           <button
             type="button"
             data-island-filter="port-blair"
-            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#F3F7FC] text-[#0A2247] border border-[#BFD2EA] hover:border-[#0B4EA2] transition-colors cursor-pointer"
+            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#E7E1D6] text-[#1E261E] border border-[#C4BAA8] hover:border-[#354839] transition-colors cursor-pointer"
           >
             Port Blair ({portBlairCount})
           </button>
@@ -363,8 +363,8 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
               data-gallery-filter={cat}
               class={`gallery-filter-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
                 idx === 0
-                  ? 'bg-[#0B4EA2] text-[#FFFFFF] border-[#0B4EA2]'
-                  : 'bg-[#F3F7FC] text-[#0A2247] border-[#BFD2EA] hover:border-[#0B4EA2]'
+                  ? 'bg-[#354839] text-[#FFFFFF] border-[#354839]'
+                  : 'bg-[#E7E1D6] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839]'
               }`}
             >
               {cat}
@@ -378,15 +378,15 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
     <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
       <div class="max-w-[1320px] mx-auto space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <p class="text-xs uppercase tracking-[0.2em] text-[#4E6787] font-semibold">
-            Showing <span id="gallery-visible-count" class="text-[#0A2247]">{galleryItems.length}</span> Photographs
+          <p class="text-xs uppercase tracking-[0.2em] text-[#4D554B] font-semibold">
+            Showing <span id="gallery-visible-count" class="text-[#1E261E]">{galleryItems.length}</span> Photographs
           </p>
           <div class="flex flex-wrap gap-2">
-            <a href="/havelock" class="text-xs font-semibold text-[#0A2247] hover:text-[#0B4EA2] no-underline">
+            <a href="/havelock" class="text-xs font-semibold text-[#1E261E] hover:text-[#354839] no-underline">
               Havelock Resort &rarr;
             </a>
-            <span class="text-[#BFD2EA]">|</span>
-            <a href="/sri-vijaya-puram-port-blair" class="text-xs font-semibold text-[#0A2247] hover:text-[#0B4EA2] no-underline">
+            <span class="text-[#C4BAA8]">|</span>
+            <a href="/sri-vijaya-puram-port-blair" class="text-xs font-semibold text-[#1E261E] hover:text-[#354839] no-underline">
               Port Blair Hotel &rarr;
             </a>
           </div>
@@ -402,7 +402,7 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
               data-src={item.image}
               data-title={item.title}
               data-location={item.location}
-              class="gallery-item-card group relative text-left rounded-2xl overflow-hidden border border-[#BFD2EA] hover:border-[#0B4EA2] bg-[#0A2247] aspect-[4/3] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
+              class="gallery-item-card group relative text-left rounded-2xl overflow-hidden border border-[#C4BAA8] hover:border-[#354839] bg-[#1E261E] aspect-[4/3] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
             >
               <img width="1000" height="667"
                 src={item.image}
@@ -410,25 +410,25 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
                 loading="lazy"
                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/92 via-[#0A2247]/20 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/92 via-[#1E261E]/20 to-transparent"></div>
 
               <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                 <span
                   class={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF] ${
                     item.island === 'havelock'
-                      ? 'bg-[#0B4EA2]'
-                      : 'bg-[#0A2247]/90 border border-[#0B4EA2]/50'
+                      ? 'bg-[#354839]'
+                      : 'bg-[#1E261E]/90 border border-[#354839]/50'
                   }`}
                 >
                   {item.islandLabel}
                 </span>
-                <span class="rounded-full bg-[#0A2247]/80 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-medium text-[#E3ECF7]">
+                <span class="rounded-full bg-[#1E261E]/80 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-medium text-[#D6CFC2]">
                   {item.category}
                 </span>
               </div>
 
               <div class="pointer-events-none absolute bottom-3.5 left-4 right-4">
-                <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#E3ECF7] font-medium">
+                <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#D6CFC2] font-medium">
                   {item.location}
                 </p>
                 <h2 class="font-cormorant text-xl sm:text-2xl text-[#FFFFFF] font-semibold leading-tight mt-0.5">
@@ -443,9 +443,9 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
 
     <!-- Direct Booking CTA -->
     <section class="pb-12 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1320px] mx-auto rounded-3xl bg-[#0A2247] text-[#FFFFFF] border border-[#0B4EA2]/50 p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div class="max-w-[1320px] mx-auto rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-5">
         <div class="space-y-1 text-center md:text-left">
-          <p class="text-[11px] uppercase tracking-[0.24em] text-[#0B4EA2] font-semibold">Reserve Your Island Sanctuary</p>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">Reserve Your Island Sanctuary</p>
           <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold">Stay at Sea Hills Port Blair &amp; Havelock</h2>
         </div>
         <div class="flex flex-wrap justify-center gap-3 shrink-0">
@@ -453,7 +453,7 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
             href="https://letsbook.me/booking/seahillsresorthavelock"
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
           >
             Book Havelock &rarr;
           </a>
@@ -461,7 +461,7 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
             href="https://letsbook.me/booking/seahillshotelsportblair"
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-full border border-[#BFD2EA]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
           >
             Book Port Blair &rarr;
           </a>
@@ -472,13 +472,13 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
     <!-- Lightbox Modal -->
     <div
       id="gallery-lightbox"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-[#071734]/92 backdrop-blur-xl p-4 sm:p-8"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-[#141A14]/92 backdrop-blur-xl p-4 sm:p-8"
     >
       <button
         type="button"
         id="lightbox-close"
         aria-label="Close Lightbox"
-        class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-[#0B4EA2] text-[#FFFFFF] flex items-center justify-center transition-colors cursor-pointer"
+        class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-[#354839] text-[#FFFFFF] flex items-center justify-center transition-colors cursor-pointer"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -490,11 +490,11 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
           id="lightbox-img"
           src=""
           alt=""
-          class="w-full max-h-[75vh] object-contain rounded-2xl border border-[#0B4EA2]/40 shadow-2xl"
+          class="w-full max-h-[75vh] object-contain rounded-2xl border border-[#354839]/40 shadow-2xl"
         />
         <div class="mt-4 flex items-center justify-between text-[#FFFFFF]">
           <div>
-            <p id="lightbox-location" class="text-[11px] uppercase tracking-[0.22em] text-[#0B4EA2] font-semibold"></p>
+            <p id="lightbox-location" class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold"></p>
             <h3 id="lightbox-title" class="font-cormorant text-2xl sm:text-3xl mt-0.5"></h3>
           </div>
         </div>
@@ -552,22 +552,22 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
 
     islandBtns.forEach((b) => {
       const isActive = b.dataset.islandFilter === activeIsland;
-      b.classList.toggle('bg-[#0A2247]', isActive);
+      b.classList.toggle('bg-[#1E261E]', isActive);
       b.classList.toggle('text-[#FFFFFF]', isActive);
-      b.classList.toggle('border-[#0A2247]', isActive);
-      b.classList.toggle('bg-[#F3F7FC]', !isActive);
-      b.classList.toggle('text-[#0A2247]', !isActive);
-      b.classList.toggle('border-[#BFD2EA]', !isActive);
+      b.classList.toggle('border-[#1E261E]', isActive);
+      b.classList.toggle('bg-[#E7E1D6]', !isActive);
+      b.classList.toggle('text-[#1E261E]', !isActive);
+      b.classList.toggle('border-[#C4BAA8]', !isActive);
     });
 
     catBtns.forEach((b) => {
       const isActive = b.dataset.galleryFilter === activeCat;
-      b.classList.toggle('bg-[#0B4EA2]', isActive);
+      b.classList.toggle('bg-[#354839]', isActive);
       b.classList.toggle('text-[#FFFFFF]', isActive);
-      b.classList.toggle('border-[#0B4EA2]', isActive);
-      b.classList.toggle('bg-[#F3F7FC]', !isActive);
-      b.classList.toggle('text-[#0A2247]', !isActive);
-      b.classList.toggle('border-[#BFD2EA]', !isActive);
+      b.classList.toggle('border-[#354839]', isActive);
+      b.classList.toggle('bg-[#E7E1D6]', !isActive);
+      b.classList.toggle('text-[#1E261E]', !isActive);
+      b.classList.toggle('border-[#C4BAA8]', !isActive);
     });
   }
 

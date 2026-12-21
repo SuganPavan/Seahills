@@ -27,28 +27,28 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
     <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.seahillshotels.com/#organization", "name": "Sea Hills Hotels & Resorts", "url": "https://www.seahillshotels.com"}, {"@type": "Hotel", "name": "Sea Hills Hotel, Sri Vijaya Puram (Port Blair)", "url": "https://www.seahillshotels.com/sri-vijaya-puram-port-blair", "parentOrganization": {"@id": "https://www.seahillshotels.com/#organization"}}, {"@type": "Hotel", "name": "Sea Hills Resort, Swaraj Dweep (Havelock Island)", "url": "https://www.seahillshotels.com/resort-swaraj-dweep/", "parentOrganization": {"@id": "https://www.seahillshotels.com/#organization"}}, {"@type": "ItemList", "name": "Sea Hills Rooms & Suites across Port Blair and Havelock", "numberOfItems": 7}]})} />
   <Header />
 
-  <main class="bg-[#F3F7FC] text-[#1D3354] min-h-screen overflow-x-clip">
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
     <!-- Hero Banner -->
-    <section class="relative bg-[#0A2247] text-[#FFFFFF] pt-28 sm:pt-32 pb-16 px-4 sm:px-8 lg:px-10 border-b-4 border-[#C9DDF5]/60">
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-16 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
       <div class="max-w-[1320px] mx-auto space-y-6">
-        <nav aria-label="Breadcrumb" class="text-xs text-[#E3ECF7] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#E3ECF7] transition-colors no-underline">Home</a>
+        <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#D6CFC2] transition-colors no-underline">Home</a>
           <span>/</span>
-          <span class="text-[#E3ECF7] font-semibold">All Rooms &amp; Suites</span>
+          <span class="text-[#D6CFC2] font-semibold">All Rooms &amp; Suites</span>
         </nav>
 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-[1px] bg-[#C9DDF5]"></span>
-              <span class="text-[11px] uppercase tracking-[0.28em] text-[#E3ECF7] font-semibold">
+              <span class="w-8 h-[1px] bg-[#D6C7B2]"></span>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-[#D6CFC2] font-semibold">
                 Port Blair (21 Rooms) &bull; Havelock (40 Rooms)
               </span>
             </div>
             <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
               Sea Hills Rooms &amp; Suites — Port Blair &amp; Havelock
             </h1>
-            <p class="text-sm sm:text-base text-[#E3ECF7] leading-relaxed">
+            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
               Explore all <strong class="text-[#FFFFFF]">{totalRoomsCount} signature room categories</strong> across Sea Hills Resort in Swaraj Dweep (Havelock) and Sea Hills Hotel in Sri Vijaya Puram (Port Blair).
             </p>
           </div>
@@ -58,7 +58,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
               href={havelockBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full bg-[#C9DDF5] hover:bg-[#E3ECF7] text-[#0A2247] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
+              class="rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
             >
               Book Havelock &rarr;
             </a>
@@ -66,7 +66,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
               href={portBlairBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full border border-[#BFD2EA]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#0A2247] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+              class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
             >
               Book Port Blair &rarr;
             </a>
@@ -76,36 +76,36 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
     </section>
 
     <!-- Sticky Island Filter Bar -->
-    <section class="sticky top-[68px] sm:top-[76px] z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#BFD2EA] px-4 sm:px-8 lg:px-10 py-3 shadow-sm">
+    <section class="sticky top-[68px] sm:top-[76px] z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#C4BAA8] px-4 sm:px-8 lg:px-10 py-3 shadow-sm">
       <div class="max-w-[1320px] mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div class="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#F3F7FC] border border-[#BFD2EA] p-1" role="group" aria-label="Filter rooms by island">
-          <span class="hidden sm:inline-block pl-3 pr-1.5 text-[10px] uppercase tracking-[0.2em] text-[#4E6787] font-semibold">
+        <div class="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] p-1" role="group" aria-label="Filter rooms by island">
+          <span class="hidden sm:inline-block pl-3 pr-1.5 text-[10px] uppercase tracking-[0.2em] text-[#4D554B] font-semibold">
             Island
           </span>
           <button
             type="button"
             data-room-island="all"
-            class="room-island-btn rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-wide bg-[#0A2247] text-[#FFFFFF] shadow-sm transition-all cursor-pointer"
+            class="room-island-btn rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-wide bg-[#1E261E] text-[#FFFFFF] shadow-sm transition-all cursor-pointer"
           >
             All Rooms ({totalRoomsCount})
           </button>
           <button
             type="button"
             data-room-island="havelock"
-            class="room-island-btn rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-wide text-[#1D3354] hover:text-[#0A2247] transition-all cursor-pointer"
+            class="room-island-btn rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-wide text-[#333B32] hover:text-[#1E261E] transition-all cursor-pointer"
           >
             Havelock ({havelockRooms.length})
           </button>
           <button
             type="button"
             data-room-island="port-blair"
-            class="room-island-btn rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-wide text-[#1D3354] hover:text-[#0A2247] transition-all cursor-pointer"
+            class="room-island-btn rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-wide text-[#333B32] hover:text-[#1E261E] transition-all cursor-pointer"
           >
             Port Blair ({portBlairRooms.length})
           </button>
         </div>
 
-        <p class="text-xs text-[#4E6787] font-medium">
+        <p class="text-xs text-[#4D554B] font-medium">
           Check-in 2:00 PM &bull; Check-out 11:00 AM &bull; Free Wi-Fi
         </p>
       </div>
@@ -114,18 +114,18 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
     <!-- 1. HAVELOCK ISLAND ROOMS -->
     <section data-room-section="havelock" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10">
       <div class="max-w-[1320px] mx-auto space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#BFD2EA] pb-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#C4BAA8] pb-4">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
-              Swaraj Dweep (Havelock Island) &bull; 40 Luxury Rooms
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+              Havelock (Swaraj Dweep) &bull; 40 Luxury Rooms
             </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
-              Sea Hills Resort, Shyam Nagar · 40 Havelock Rooms
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
+              Sea Hills Resort, Havelock (Swaraj Dweep)
             </h2>
           </div>
           <a
             href="/havelock"
-            class="self-start md:self-auto rounded-full bg-[#FFFFFF] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
+            class="self-start md:self-auto rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
           >
             Explore Havelock Resort &rarr;
           </a>
@@ -133,35 +133,32 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {havelockRooms.map((room) => (
-            <article class="group rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] overflow-hidden shadow-sm hover:border-[#0B4EA2] hover:shadow-lg transition-all flex flex-col justify-between">
+            <article class="group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm hover:border-[#354839] hover:shadow-lg transition-all flex flex-col justify-between">
               <div>
-                <div class="relative aspect-[16/10] overflow-hidden bg-[#0A2247]">
+                <div class="relative aspect-[16/10] overflow-hidden bg-[#1E261E]">
                   <img width="1000" height="667"
                     src={room.image}
                     alt={`${room.name} at Sea Hills Resort Havelock`}
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                   <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                    <span class="rounded-full bg-[#0B4EA2] text-[#FFFFFF] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider">
-                      Havelock &bull; {room.roomCount}
-                    </span>
-                    <span class="rounded-full bg-[#0A2247]/90 backdrop-blur-sm border border-[#0B4EA2]/50 px-3 py-1 text-[10px] font-semibold text-[#FFFFFF]">
-                      {room.size}
+                    <span class="rounded-full bg-[#354839] text-[#FFFFFF] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider">
+                      Havelock (Swaraj Dweep) &bull; {room.roomCount}
                     </span>
                   </div>
                 </div>
 
                 <div class="p-6 space-y-3">
-                  <p class="text-[11px] text-[#4E6787] font-medium">{room.shortGuests}</p>
-                  <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#0A2247]">
+                  <p class="text-[11px] text-[#4D554B] font-medium">{room.shortGuests}</p>
+                  <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
                     {room.name}
                   </h3>
-                  <p class="text-xs sm:text-sm text-[#1D3354] leading-relaxed">
+                  <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
                     {room.shortDescription}
                   </p>
                   <div class="flex flex-wrap gap-1.5 pt-1">
                     {room.highlights.map((h) => (
-                      <span class="rounded-full bg-[#F3F7FC] border border-[#BFD2EA] px-3 py-1 text-[11px] font-medium text-[#0A2247]">
+                      <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-[11px] font-medium text-[#1E261E]">
                         {h}
                       </span>
                     ))}
@@ -169,10 +166,10 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
                 </div>
               </div>
 
-              <div class="px-6 py-4 bg-[#F3F7FC]/70 border-t border-[#BFD2EA] flex flex-wrap items-center justify-between gap-3">
+              <div class="px-6 py-4 bg-[#E7E1D6]/70 border-t border-[#C4BAA8] flex flex-wrap items-center justify-between gap-3">
                 <a
                   href={room.href}
-                  class="text-xs font-semibold uppercase tracking-wider text-[#0A2247] hover:text-[#0B4EA2] no-underline"
+                  class="text-xs font-semibold uppercase tracking-wider text-[#1E261E] hover:text-[#354839] no-underline"
                 >
                   View Room Amenities &rarr;
                 </a>
@@ -180,7 +177,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
                   href={havelockBookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
+                  class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
                 >
                   Book Havelock &rarr;
                 </a>
@@ -192,20 +189,20 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
     </section>
 
     <!-- 2. PORT BLAIR ROOMS & SUITES -->
-    <section data-room-section="port-blair" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#E3ECF7] border-t border-[#BFD2EA]">
+    <section data-room-section="port-blair" class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
       <div class="max-w-[1320px] mx-auto space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#BFD2EA] pb-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#C4BAA8] pb-4">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#0B4EA2] font-semibold">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
               Sri Vijaya Puram (Port Blair) &bull; 21 Boutique Rooms &amp; Suites
             </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#0A2247] mt-1">
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
               Sea Hills Hotel, Shadipur · 21 Port Blair Rooms &amp; Suites
             </h2>
           </div>
           <a
             href="/sri-vijaya-puram-port-blair"
-            class="self-start md:self-auto rounded-full bg-[#FFFFFF] hover:bg-[#0A2247] text-[#0A2247] hover:text-[#FFFFFF] border border-[#BFD2EA] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
+            class="self-start md:self-auto rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline"
           >
             Explore Port Blair Hotel &rarr;
           </a>
@@ -217,32 +214,32 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
             <!-- Left: Active Suite Stage (7 cols, sticky on desktop) -->
             <article
               id="pb-suite-stage"
-              class="lg:col-span-7 lg:sticky lg:top-[156px] rounded-3xl bg-[#FFFFFF] border border-[#BFD2EA] overflow-hidden shadow-lg"
+              class="lg:col-span-7 lg:sticky lg:top-[156px] rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-lg"
             >
-              <div class="relative aspect-[16/10] overflow-hidden bg-[#0A2247]">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#1E261E]">
                 <img width="1000" height="667"
                   id="pb-stage-img"
                   src={portBlairRooms[0].heroImage}
                   alt={portBlairRooms[0].name}
                   class="w-full h-full object-cover object-center transition-opacity duration-300"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0A2247]/80 via-[#0A2247]/15 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/80 via-[#1E261E]/15 to-transparent"></div>
                 <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
                   <span
                     id="pb-stage-count"
-                    class="rounded-full bg-[#0A2247]/90 backdrop-blur-sm border border-[#0B4EA2]/60 text-[#FFFFFF] px-3.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider"
+                    class="rounded-full bg-[#1E261E]/90 backdrop-blur-sm border border-[#354839]/60 text-[#FFFFFF] px-3.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider"
                   >
                     Port Blair &bull; {portBlairRooms[0].roomCount}
                   </span>
                   <span
                     id="pb-stage-size"
-                    class="rounded-full bg-[#0B4EA2] px-3.5 py-1 text-[10.5px] font-semibold text-[#FFFFFF]"
+                    class="rounded-full bg-[#354839] px-3.5 py-1 text-[10.5px] font-semibold text-[#FFFFFF]"
                   >
                     {portBlairRooms[0].size}
                   </span>
                 </div>
                 <div class="absolute bottom-4 left-5 right-5 text-[#FFFFFF]">
-                  <p id="pb-stage-meta" class="text-[11px] uppercase tracking-[0.18em] text-[#E3ECF7] font-medium">
+                  <p id="pb-stage-meta" class="text-[11px] uppercase tracking-[0.18em] text-[#D6CFC2] font-medium">
                     {portBlairRooms[0].shortGuests}
                   </p>
                   <h3 id="pb-stage-name" class="font-cormorant text-3xl sm:text-4xl font-semibold leading-tight mt-0.5">
@@ -252,23 +249,23 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
               </div>
 
               <div class="p-6 sm:p-8 space-y-4">
-                <p id="pb-stage-desc" class="text-sm text-[#1D3354] leading-relaxed">
+                <p id="pb-stage-desc" class="text-sm text-[#333B32] leading-relaxed">
                   {portBlairRooms[0].shortDescription}
                 </p>
 
                 <div id="pb-stage-highlights" class="flex flex-wrap gap-2">
                   {portBlairRooms[0].highlights.slice(0, 4).map((h) => (
-                    <span class="rounded-full bg-[#F3F7FC] border border-[#BFD2EA] px-3 py-1 text-xs font-medium text-[#0A2247]">
+                    <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-xs font-medium text-[#1E261E]">
                       {h}
                     </span>
                   ))}
                 </div>
 
-                <div class="pt-4 border-t border-[#BFD2EA] flex flex-wrap items-center justify-between gap-3">
+                <div class="pt-4 border-t border-[#C4BAA8] flex flex-wrap items-center justify-between gap-3">
                   <a
                     id="pb-stage-details"
                     href={`/port-blair/rooms/${portBlairRooms[0].slug}`}
-                    class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0A2247] hover:text-[#0B4EA2] no-underline"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#1E261E] hover:text-[#354839] no-underline"
                   >
                     <span>View Full Room Details</span>
                     <span>&rarr;</span>
@@ -277,7 +274,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
                     href={portBlairBookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="rounded-full bg-[#0A2247] hover:bg-[#0B4EA2] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                    class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
                   >
                     Book Port Blair &rarr;
                   </a>
@@ -302,22 +299,22 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
                   tabindex="0"
                   class={`pb-suite-row rounded-2xl border p-3.5 sm:p-4 transition-all cursor-pointer flex items-center gap-3.5 ${
                     idx === 0
-                      ? 'bg-[#0A2247] text-[#FFFFFF] border-[#0B4EA2] shadow-md'
-                      : 'bg-[#FFFFFF] text-[#0A2247] border-[#BFD2EA] hover:border-[#0B4EA2] shadow-sm'
+                      ? 'bg-[#1E261E] text-[#FFFFFF] border-[#354839] shadow-md'
+                      : 'bg-[#FFFFFF] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839] shadow-sm'
                   }`}
                 >
                   <img loading="lazy" decoding="async" width="1000" height="667"
                     src={room.heroImage}
                     alt={room.name}
-                    class="w-20 h-16 rounded-xl object-cover shrink-0 border border-[#0B4EA2]/40"
+                    class="w-20 h-16 rounded-xl object-cover shrink-0 border border-[#354839]/40"
                   />
                   <div class="min-w-0 flex-1 space-y-0.5">
                     <div class="flex items-center gap-2">
-                      <span class="text-[10px] font-mono font-bold text-[#0B4EA2]">
+                      <span class="text-[10px] font-mono font-bold text-[#354839]">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span class="text-[10px] uppercase tracking-wider opacity-80 truncate">
-                        {room.roomCount} &bull; {room.size}
+                        {room.roomCount} &bull; {room.occupancy}
                       </span>
                     </div>
                     <h4 class="font-cormorant text-xl font-semibold leading-tight truncate">
@@ -327,7 +324,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
                   <a
                     href={`/port-blair/rooms/${room.slug}`}
                     aria-label={`View ${room.name} details`}
-                    class="rounded-full border border-[#0B4EA2]/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider shrink-0 no-underline hover:bg-[#0B4EA2] hover:text-[#FFFFFF] transition-colors"
+                    class="rounded-full border border-[#354839]/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider shrink-0 no-underline hover:bg-[#354839] hover:text-[#FFFFFF] transition-colors"
                   >
                     Details &rarr;
                   </a>
@@ -357,10 +354,10 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
 
       btns.forEach(function (btn) {
         var isSel = btn.getAttribute('data-room-island') === active;
-        btn.classList.toggle('bg-[#0A2247]', isSel);
+        btn.classList.toggle('bg-[#1E261E]', isSel);
         btn.classList.toggle('text-[#FFFFFF]', isSel);
         btn.classList.toggle('shadow-sm', isSel);
-        btn.classList.toggle('text-[#1D3354]', !isSel);
+        btn.classList.toggle('text-[#333B32]', !isSel);
       });
     }
 
@@ -402,7 +399,7 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
           stHighlights.innerHTML = '';
           list.forEach(function (item) {
             var span = document.createElement('span');
-            span.className = 'rounded-full bg-[#F3F7FC] border border-[#BFD2EA] px-3 py-1 text-xs font-medium text-[#0A2247]';
+            span.className = 'rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-xs font-medium text-[#1E261E]';
             span.textContent = item;
             stHighlights.appendChild(span);
           });
@@ -411,13 +408,13 @@ const totalRoomsCount = havelockRooms.length + portBlairRooms.length;
 
       suiteRows.forEach(function (r) {
         var isSel = r === row;
-        r.classList.toggle('bg-[#0A2247]', isSel);
+        r.classList.toggle('bg-[#1E261E]', isSel);
         r.classList.toggle('text-[#FFFFFF]', isSel);
-        r.classList.toggle('border-[#0B4EA2]', isSel);
+        r.classList.toggle('border-[#354839]', isSel);
         r.classList.toggle('shadow-md', isSel);
         r.classList.toggle('bg-[#FFFFFF]', !isSel);
-        r.classList.toggle('text-[#0A2247]', !isSel);
-        r.classList.toggle('border-[#BFD2EA]', !isSel);
+        r.classList.toggle('text-[#1E261E]', !isSel);
+        r.classList.toggle('border-[#C4BAA8]', !isSel);
       });
     }
 

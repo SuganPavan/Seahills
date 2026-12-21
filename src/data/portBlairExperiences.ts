@@ -494,7 +494,7 @@ export const portBlairNearbyPlaces: PortBlairNearbyPlace[] = [
     slug: 'chidiya-tapu-mundapahar-beach',
     title: 'Chidiya Tapu (Chidiyatapu) & Mundapahar Beach',
     zone: 'In & Around City',
-    distanceOrAccess: 'Approx. 23.3 km by road (fact-sheet ref.; ~30 km from city centre)',
+    distanceOrAccess: 'Approx. 23.3 km by road (~30 km from city centre)',
     timings: 'Daytime & sunset visits · Check local dusk closing advisories',
     description:
       'Southernmost coastal viewpoint of South Andaman, known for sunset views over the sea, coastal forest trails, Mundapahar Beach, and seasonal birdwatching opportunities.',
