@@ -108,7 +108,7 @@ const keyAmenityIcons = [
 >
   <Header />
 
-  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
     <!-- =====================================================================
          1. COMPACT BREADCRUMB & TITLE BAR (Hero Banner Removed)
          ===================================================================== -->
@@ -418,7 +418,7 @@ const keyAmenityIcons = [
           <p class="font-cormorant italic text-3xl sm:text-4xl text-[#FFFFFF]">
             Experience the Best of Andaman
           </p>
-          <p class="text-xs uppercase tracking-[0.26em] text-[#354839] font-semibold">
+          <p class="text-xs uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">
             Relax · Unwind · Explore
           </p>
         </div>
@@ -434,7 +434,7 @@ const keyAmenityIcons = [
             <span>→</span>
           </a>
           <p class="text-xs text-[#D6CFC2]">
-            +91 99 3328 0806 · <span class="text-[#4D554B]">Our team is here to assist you</span>
+            Our team is here to assist you
           </p>
         </div>
       </div>
@@ -621,6 +621,26 @@ const keyAmenityIcons = [
 
     prevBtn?.addEventListener('click', () => showPhotoAt(activeIdx - 1));
     nextBtn?.addEventListener('click', () => showPhotoAt(activeIdx + 1));
+
+    // Mobile-only horizontal hand-swipe on Room Photo Stage
+    const stageWrap = stagePhoto?.parentElement;
+    if (stageWrap) {
+      let sTouchX = 0;
+      let sTouchY = 0;
+      stageWrap.addEventListener('touchstart', (e) => {
+        if (window.innerWidth >= 768) return;
+        sTouchX = e.touches[0].clientX;
+        sTouchY = e.touches[0].clientY;
+      }, { passive: true });
+      stageWrap.addEventListener('touchend', (e) => {
+        if (window.innerWidth >= 768) return;
+        const dx = e.changedTouches[0].clientX - sTouchX;
+        const dy = e.changedTouches[0].clientY - sTouchY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          showPhotoAt(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+        }
+      }, { passive: true });
+    }
 
     // Scroll-reveal animations for Room Details, Amenities, CTA & Other Rooms
     const revealSections = Array.from(document.querySelectorAll<HTMLElement>('[data-room-reveal]'));

@@ -90,9 +90,9 @@ export const HOMEPAGE_SCHEMA = {
       '@type': 'WebPage',
       '@id': `${SITE_URL}/#webpage`,
       url: `${SITE_URL}/`,
-      name: 'Sea Hills Hotels & Resorts | Hotels in Andaman Islands',
+      name: 'Sea Hills Havelock Resort and Port Blair Hotel',
       description:
-        'Discover Sea Hills Hotels & Resorts in the Andaman Islands. Explore our properties in Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock) and plan your island getaway.',
+        'Sea Hills Havelock Resort and Port Blair Hotel. Explore our properties in Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock) and plan your island getaway.',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: [
         { '@id': `${SITE_URL}/#organization` },

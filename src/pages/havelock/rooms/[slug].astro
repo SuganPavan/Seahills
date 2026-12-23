@@ -689,8 +689,8 @@ const roomSchema = {
             <span>Check Availability</span>
             <span>&rarr;</span>
           </a>
-          <p class="text-xs text-[#D6CFC2]">
-            +91 99 3328 0806 · <span class="text-[#D6CFC2]/80">Our team is here to assist you</span>
+          <p class="text-xs text-[#D6CFC2]/90">
+            Our team is here to assist you
           </p>
         </div>
       </div>
@@ -894,6 +894,26 @@ const roomSchema = {
       nextBtn.addEventListener('click', function () {
         showSlide(currentIdx + 1);
       });
+    }
+
+    // Mobile-only horizontal hand-swipe on Havelock Room Photo Stage
+    var hlStageWrap = stageImg && stageImg.parentElement;
+    if (hlStageWrap) {
+      var hTouchX = 0;
+      var hTouchY = 0;
+      hlStageWrap.addEventListener('touchstart', function (e) {
+        if (window.innerWidth >= 768) return;
+        hTouchX = e.touches[0].clientX;
+        hTouchY = e.touches[0].clientY;
+      }, { passive: true });
+      hlStageWrap.addEventListener('touchend', function (e) {
+        if (window.innerWidth >= 768) return;
+        var dx = e.changedTouches[0].clientX - hTouchX;
+        var dy = e.changedTouches[0].clientY - hTouchY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          showSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+        }
+      }, { passive: true });
     }
   })();
 </script>

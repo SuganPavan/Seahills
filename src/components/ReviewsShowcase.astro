@@ -111,8 +111,7 @@ const googleReviews = {
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
       <div class="text-left">
         <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-[2.15rem] text-[#233326] font-normal leading-tight">
-          Guest Reviews ·
-          <span class="text-[#354839] italic ml-1">Port Blair (Sri Vijaya Puram) &amp; Havelock (Swaraj Dweep)</span>
+          Guest Reviews
         </h2>
       </div>
 
@@ -318,6 +317,28 @@ const googleReviews = {
             >
               Your browser does not support the video tag.
             </video>
+
+            <!-- Prev / Next Arrows Inside Video/Poster Stage -->
+            <button
+              type="button"
+              id="video-prev-btn"
+              aria-label="Previous Video Review"
+              class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#1E261E]/85 hover:bg-[#354839] active:scale-95 text-[#FFFFFF] border border-[#C4BAA8]/70 flex items-center justify-center backdrop-blur-md transition-all shadow-lg cursor-pointer"
+            >
+              <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="video-next-btn"
+              aria-label="Next Video Review"
+              class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#1E261E]/85 hover:bg-[#354839] active:scale-95 text-[#FFFFFF] border border-[#C4BAA8]/70 flex items-center justify-center backdrop-blur-md transition-all shadow-lg cursor-pointer"
+            >
+              <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
 
           <!-- Bottom Carousel Controls & Dots -->
@@ -331,44 +352,22 @@ const googleReviews = {
               </p>
             </div>
 
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <div class="flex items-center gap-0.5 mr-1">
-                {videoReviews.map((vid, idx) => (
-                  <button
-                    type="button"
-                    data-video-idx={idx}
-                    aria-label={`Play ${vid.title}`}
-                    class="video-dot-btn min-w-[28px] min-h-[28px] inline-flex items-center justify-center rounded-full cursor-pointer"
-                  >
-                    <span
-                      class:list={[
-                        'video-dot-pill h-2 rounded-full transition-all pointer-events-none',
-                        idx === 0 ? 'w-5 bg-[#1E261E]' : 'w-2 bg-[#C4BAA8] hover:bg-[#354839]',
-                      ]}
-                    />
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                id="video-prev-btn"
-                aria-label="Previous Video Review"
-                class="w-8 h-8 rounded-full border border-[#C4BAA8] bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] flex items-center justify-center transition-colors"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                id="video-next-btn"
-                aria-label="Next Video Review"
-                class="w-8 h-8 rounded-full border border-[#C4BAA8] bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] flex items-center justify-center transition-colors"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
+            <div class="flex items-center gap-0.5 flex-shrink-0">
+              {videoReviews.map((vid, idx) => (
+                <button
+                  type="button"
+                  data-video-idx={idx}
+                  aria-label={`Play ${vid.title}`}
+                  class="video-dot-btn min-w-[28px] min-h-[28px] inline-flex items-center justify-center rounded-full cursor-pointer"
+                >
+                  <span
+                    class:list={[
+                      'video-dot-pill h-2 rounded-full transition-all pointer-events-none',
+                      idx === 0 ? 'w-5 bg-[#1E261E]' : 'w-2 bg-[#C4BAA8] hover:bg-[#354839]',
+                    ]}
+                  />
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -453,6 +452,27 @@ const googleReviews = {
     renderReviews();
   });
 
+  // Mobile-only horizontal hand-swipe on Featured Google Review Card
+  if (featuredCard) {
+    let rTouchX = 0;
+    let rTouchY = 0;
+    featuredCard.addEventListener('touchstart', (e) => {
+      if (window.innerWidth >= 768) return;
+      rTouchX = e.touches[0].clientX;
+      rTouchY = e.touches[0].clientY;
+    }, { passive: true });
+    featuredCard.addEventListener('touchend', (e) => {
+      if (window.innerWidth >= 768) return;
+      const dx = e.changedTouches[0].clientX - rTouchX;
+      const dy = e.changedTouches[0].clientY - rTouchY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        const len = (reviewsData[activeIsland] || []).length || 1;
+        activeIdx = dx < 0 ? (activeIdx + 1) % len : (activeIdx - 1 + len) % len;
+        renderReviews();
+      }
+    }, { passive: true });
+  }
+
   renderReviews();
 
   // Single Video Guest Review Auto-Carousel
@@ -502,6 +522,25 @@ const googleReviews = {
   document.getElementById('video-next-btn')?.addEventListener('click', () => {
     renderVideo(activeVideoIdx + 1);
   });
+
+  // Mobile-only horizontal hand-swipe on Guest Video Story Stage
+  if (videoCarousel) {
+    let vTouchX = 0;
+    let vTouchY = 0;
+    videoCarousel.addEventListener('touchstart', (e) => {
+      if (window.innerWidth >= 768) return;
+      vTouchX = e.touches[0].clientX;
+      vTouchY = e.touches[0].clientY;
+    }, { passive: true });
+    videoCarousel.addEventListener('touchend', (e) => {
+      if (window.innerWidth >= 768) return;
+      const dx = e.changedTouches[0].clientX - vTouchX;
+      const dy = e.changedTouches[0].clientY - vTouchY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        renderVideo(dx < 0 ? activeVideoIdx + 1 : activeVideoIdx - 1);
+      }
+    }, { passive: true });
+  }
 
   videoDots.forEach((dot) => {
     dot.addEventListener('click', () => {

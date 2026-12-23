@@ -84,7 +84,7 @@ const roomsListingSchema = {
 >
   <Header />
 
-  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-hidden">
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
     <!-- Architectural Navy Header -->
     <section class="bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-12 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
       <div class="max-w-[1320px] mx-auto space-y-6">
@@ -144,7 +144,7 @@ const roomsListingSchema = {
 
     <!-- All 5 Rooms Alternating Editorial Showcase -->
     <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1320px] mx-auto space-y-8 sm:space-y-10 overflow-x-hidden">
+      <div class="max-w-[1320px] mx-auto space-y-8 sm:space-y-10 overflow-x-clip">
         {portBlairRooms.map((room, idx) => {
           const isReversed = idx % 2 === 1;
           return (

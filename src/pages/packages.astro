@@ -162,7 +162,6 @@ const categories = [
           <div class="space-y-5 sm:space-y-6" id="official-packages-list">
             {OFFICIAL_HOLIDAY_PACKAGES.map((pkg, idx) => {
               const isReversed = idx % 2 === 1;
-              const numLabel = String(idx + 1).padStart(2, '0');
               return (
                 <a
                   href={pkg.href}
@@ -173,83 +172,48 @@ const categories = [
                   style={`--pkg-delay: ${(idx % 3) * 70}ms;`}
                   class="pkg-detail-card pkg-reveal-item group rounded-[22px] sm:rounded-3xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-[0_10px_28px_rgba(30,38,30,0.08)] sm:shadow-sm hover:border-[#354839] hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 items-stretch no-underline"
                 >
-                  <!-- Photo Stage (5 cols, alternating left/right — clean & unobstructed on mobile) -->
-                  <div class={`relative lg:col-span-5 aspect-[16/10] md:aspect-[16/9] lg:aspect-auto lg:min-h-[300px] overflow-hidden bg-[#1E261E] ${isReversed ? 'lg:order-2' : ''}`}>
+                  <!-- Photo Stage (5 cols, alternating left/right) -->
+                  <div class={`relative lg:col-span-5 aspect-[16/10] md:aspect-[16/9] lg:aspect-auto lg:min-h-[245px] overflow-hidden bg-[#1E261E] ${isReversed ? 'lg:order-2' : ''}`}>
                     <img width="1000" height="667"
                       src={pkg.image}
                       alt={`${pkg.title} — ${pkg.duration} Andaman Holiday Package`}
                       loading={idx < 2 ? 'eager' : 'lazy'}
-                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      class="w-full h-full lg:absolute lg:inset-0 object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#141A14]/55 via-transparent to-transparent sm:from-[#141A14]/90 sm:via-[#141A14]/25"></div>
-
-                    <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
-                      <span class="rounded-full bg-[#1E261E]/95 border border-[#D6C7B2]/45 px-2.5 sm:px-3 py-0.5 sm:py-1 font-cormorant text-xs sm:text-base font-semibold text-[#FFFFFF]">
-                        {numLabel} &bull; {pkg.badge}
-                      </span>
-                      <span class="rounded-full bg-[#D6C7B2] sm:bg-[#354839] text-[#1E261E] sm:text-[#FFFFFF] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[10.5px] font-bold sm:font-semibold uppercase tracking-wider">
-                        {pkg.duration}
-                      </span>
-                    </div>
-
-                    <!-- Bottom Photo Overlay (sm+ only; moved into card body on mobile so photo stays 100% clear) -->
-                    <div class="hidden sm:block absolute bottom-4 left-4 right-4 space-y-1.5">
-                      <p class="text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF] font-semibold drop-shadow">
-                        {pkg.destinations}
-                      </p>
-                      <div class="flex flex-wrap gap-1.5">
-                        {pkg.stays.map((stay) => (
-                          <span class="rounded-full bg-[#141A14]/95 border border-[#FFFFFF]/25 px-2.5 py-0.5 text-[10.5px] font-medium text-[#FFFFFF]">
-                            {stay}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
                   </div>
 
-                  <!-- Editorial Content & Itinerary Preview (7 cols) -->
-                  <div class={`lg:col-span-7 p-4 sm:p-8 flex flex-col justify-between gap-3.5 sm:gap-5 ${isReversed ? 'lg:order-1' : ''}`}>
-                    <div class="space-y-3 sm:space-y-4">
-                      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-4">
-                        <div class="min-w-0 flex-1">
-                          <p class="text-[11px] uppercase tracking-[0.16em] text-[#354839] font-semibold">
-                            Official Package &bull; {pkg.category}
-                          </p>
-                          <h3 class="font-cormorant text-[1.6rem] sm:text-[2.15rem] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight mt-0.5">
-                            {pkg.title}
-                          </h3>
-                          <p class="sm:hidden text-xs font-semibold text-[#354839] mt-1">
+                  <!-- Editorial Content (7 cols) -->
+                  <div class={`lg:col-span-7 p-5 sm:p-8 flex flex-col justify-center gap-4 sm:gap-5 text-center sm:text-left ${isReversed ? 'lg:order-1' : ''}`}>
+                    <div class="space-y-3 sm:space-y-3.5">
+                      <div>
+                        <p class="text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] text-[#354839] font-semibold">
+                          Official Package &bull; {pkg.category}
+                        </p>
+                        <h3 class="font-cormorant text-[1.6rem] sm:text-[2.15rem] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight mt-0.5 sm:mt-1">
+                          {pkg.title}
+                        </h3>
+                        <div class="mt-2.5 sm:mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2.5">
+                          <span class="inline-flex items-center rounded-lg bg-[#1E261E] px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-[13px] font-bold tracking-wide text-[#D6C7B2] shadow-sm whitespace-nowrap">
+                            {pkg.duration}
+                          </span>
+                          <span class="inline-flex items-center rounded-lg bg-[#E7E1D6] border border-[#354839]/40 px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-[13px] font-bold tracking-wide text-[#1E261E]">
                             {pkg.destinations}
-                          </p>
+                          </span>
                         </div>
                       </div>
 
-                      <p class="text-[13.5px] sm:text-sm text-[#333B32] leading-relaxed line-clamp-3 sm:line-clamp-none">
-                        {pkg.summary}
-                      </p>
-
                       <!-- Highlights -->
-                      <div class="flex flex-wrap gap-2">
+                      <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 sm:gap-2 pt-0.5">
                         {pkg.highlights.map((h, hIdx) => (
-                          <span class={`${hIdx >= 3 ? 'hidden sm:inline-block' : 'inline-block'} rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-xs font-medium text-[#1E261E]`}>
+                          <span class={`${hIdx >= 3 ? 'hidden sm:inline-block' : 'inline-block'} rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs font-medium text-[#1E261E]`}>
                             {h}
                           </span>
                         ))}
                       </div>
-
-                      <!-- Compact Route Milestone Strip (sm+ only to keep mobile cards crisp) -->
-                      <div class="hidden sm:grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                        {pkg.itinerary.slice(0, 2).map((step) => (
-                          <div class="rounded-xl bg-[#E7E1D6]/85 border border-[#C4BAA8] px-3.5 py-2.5">
-                            <p class="text-[11px] uppercase tracking-[0.16em] text-[#354839] font-semibold">{step.day}</p>
-                            <p class="text-[13px] text-[#333B32] line-clamp-2 mt-0.5 leading-snug">{step.detail}</p>
-                          </div>
-                        ))}
-                      </div>
                     </div>
 
-                    <div class="pt-4 border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
-                      <span class="text-xs sm:text-[13px] text-[#333B32] font-medium">
+                    <div class="pt-4 border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3">
+                      <span class="hidden sm:inline text-[13px] text-[#333B32] font-medium">
                         Includes {pkg.itinerary.length}-day curated itinerary &amp; private AC transfers
                       </span>
                       <span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] group-hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors shrink-0">
@@ -283,7 +247,6 @@ const categories = [
           <div class="space-y-5 sm:space-y-6" id="packages-list">
             {RESORT_PACKAGES.map((pkg, idx) => {
               const isReversed = idx % 2 === 1;
-              const numLabel = String(OFFICIAL_HOLIDAY_PACKAGES.length + idx + 1).padStart(2, '0');
               return (
                 <a
                   href={`/packages/${pkg.slug}`}
@@ -294,83 +257,48 @@ const categories = [
                   style={`--pkg-delay: ${(idx % 3) * 70}ms;`}
                   class="pkg-detail-card pkg-reveal-item group rounded-[22px] sm:rounded-3xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-[0_10px_28px_rgba(30,38,30,0.08)] sm:shadow-sm hover:border-[#354839] hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 items-stretch no-underline"
                 >
-                  <!-- Photo Stage (5 cols, alternating left/right — clean & unobstructed on mobile) -->
-                  <div class={`relative lg:col-span-5 aspect-[16/10] md:aspect-[16/9] lg:aspect-auto lg:min-h-[300px] overflow-hidden bg-[#1E261E] ${isReversed ? 'lg:order-2' : ''}`}>
+                  <!-- Photo Stage (5 cols, alternating left/right) -->
+                  <div class={`relative lg:col-span-5 aspect-[16/10] md:aspect-[16/9] lg:aspect-auto lg:min-h-[245px] overflow-hidden bg-[#1E261E] ${isReversed ? 'lg:order-2' : ''}`}>
                     <img width="1000" height="667"
                       src={pkg.image}
                       alt={pkg.title}
                       loading="lazy"
-                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      class="w-full h-full lg:absolute lg:inset-0 object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#141A14]/55 via-transparent to-transparent sm:from-[#141A14]/90 sm:via-[#141A14]/25"></div>
-
-                    <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
-                      <span class="rounded-full bg-[#1E261E]/95 border border-[#D6C7B2]/45 px-2.5 sm:px-3 py-0.5 sm:py-1 font-cormorant text-xs sm:text-base font-semibold text-[#FFFFFF]">
-                        {numLabel} &bull; {pkg.badge}
-                      </span>
-                      <span class="rounded-full bg-[#D6C7B2] sm:bg-[#354839] text-[#1E261E] sm:text-[#FFFFFF] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[10.5px] font-bold sm:font-semibold uppercase tracking-wider">
-                        {pkg.duration}
-                      </span>
-                    </div>
-
-                    <!-- Bottom Photo Overlay (sm+ only; moved into card body on mobile so photo stays 100% clear) -->
-                    <div class="hidden sm:block absolute bottom-4 left-4 right-4 space-y-1.5">
-                      <p class="text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF] font-semibold drop-shadow">
-                        {pkg.destinations}
-                      </p>
-                      <div class="flex flex-wrap gap-1.5">
-                        {pkg.stays.map((stay) => (
-                          <span class="rounded-full bg-[#141A14]/95 border border-[#FFFFFF]/25 px-2.5 py-0.5 text-[10.5px] font-medium text-[#FFFFFF]">
-                            {stay}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
                   </div>
 
-                  <!-- Editorial Content & Itinerary Preview (7 cols) -->
-                  <div class={`lg:col-span-7 p-4 sm:p-8 flex flex-col justify-between gap-3.5 sm:gap-5 ${isReversed ? 'lg:order-1' : ''}`}>
-                    <div class="space-y-3 sm:space-y-4">
-                      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-4">
-                        <div class="min-w-0 flex-1">
-                          <p class="text-[11px] uppercase tracking-[0.16em] text-[#354839] font-semibold">
-                            {pkg.category} &bull; {pkg.subtitle}
-                          </p>
-                          <h3 class="font-cormorant text-[1.6rem] sm:text-[2.15rem] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight mt-0.5">
-                            {pkg.title}
-                          </h3>
-                          <p class="sm:hidden text-xs font-semibold text-[#354839] mt-1">
+                  <!-- Editorial Content (7 cols) -->
+                  <div class={`lg:col-span-7 p-5 sm:p-8 flex flex-col justify-center gap-4 sm:gap-5 text-center sm:text-left ${isReversed ? 'lg:order-1' : ''}`}>
+                    <div class="space-y-3 sm:space-y-3.5">
+                      <div>
+                        <p class="text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] text-[#354839] font-semibold">
+                          {pkg.category} &bull; {pkg.subtitle}
+                        </p>
+                        <h3 class="font-cormorant text-[1.6rem] sm:text-[2.15rem] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight mt-0.5 sm:mt-1">
+                          {pkg.title}
+                        </h3>
+                        <div class="mt-2.5 sm:mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2.5">
+                          <span class="inline-flex items-center rounded-lg bg-[#1E261E] px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-[13px] font-bold tracking-wide text-[#D6C7B2] shadow-sm whitespace-nowrap">
+                            {pkg.duration}
+                          </span>
+                          <span class="inline-flex items-center rounded-lg bg-[#E7E1D6] border border-[#354839]/40 px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-[13px] font-bold tracking-wide text-[#1E261E]">
                             {pkg.destinations}
-                          </p>
+                          </span>
                         </div>
                       </div>
 
-                      <p class="text-[13.5px] sm:text-sm text-[#333B32] leading-relaxed line-clamp-3 sm:line-clamp-none">
-                        {pkg.summary}
-                      </p>
-
                       <!-- Highlights -->
-                      <div class="flex flex-wrap gap-2">
+                      <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 sm:gap-2 pt-0.5">
                         {pkg.highlights.map((h, hIdx) => (
-                          <span class={`${hIdx >= 3 ? 'hidden sm:inline-block' : 'inline-block'} rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-xs font-medium text-[#1E261E]`}>
+                          <span class={`${hIdx >= 3 ? 'hidden sm:inline-block' : 'inline-block'} rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs font-medium text-[#1E261E]`}>
                             {h}
                           </span>
                         ))}
                       </div>
-
-                      <!-- Compact Route Milestone Strip (sm+ only to keep mobile cards crisp) -->
-                      <div class="hidden sm:grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                        {pkg.itinerary.slice(0, 2).map((step) => (
-                          <div class="rounded-xl bg-[#E7E1D6]/85 border border-[#C4BAA8] px-3.5 py-2.5">
-                            <p class="text-[11px] uppercase tracking-[0.16em] text-[#354839] font-semibold">{step.day}</p>
-                            <p class="text-[13px] text-[#333B32] line-clamp-2 mt-0.5 leading-snug">{step.detail}</p>
-                          </div>
-                        ))}
-                      </div>
                     </div>
 
-                    <div class="pt-4 border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
-                      <span class="text-xs sm:text-[13px] text-[#333B32] font-medium">
+                    <div class="pt-4 border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3">
+                      <span class="hidden sm:inline text-[13px] text-[#333B32] font-medium">
                         Includes {pkg.itinerary.length}-day curated itinerary &amp; ferry coordination
                       </span>
                       <span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] group-hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors shrink-0">
@@ -398,25 +326,45 @@ const categories = [
             Official Island Fact Sheets: Havelock &amp; Port Blair
           </h2>
           <p class="text-sm sm:text-base text-[#333B32]">
-            Verified room inventory, ferry timings, nearby attraction distances, and dining capacities for both resorts.
+            Verified room inventory
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
-          {[OFFICIAL_RESORT_DOSSIER['havelock'], OFFICIAL_RESORT_DOSSIER['port-blair']].map((prop, idx) => (
+          {[
+            {
+              prop: OFFICIAL_RESORT_DOSSIER['havelock'],
+              image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg',
+              alt: 'Sea Hills Resort Havelock Swaraj Dweep',
+            },
+            {
+              prop: OFFICIAL_RESORT_DOSSIER['port-blair'],
+              image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774717/sea-hills-andaman/images/about-port-blair.jpg',
+              alt: 'Sea Hills Hotel Port Blair Sri Vijaya Puram',
+            },
+          ].map(({ prop, image, alt }, idx) => (
             <div
               data-pkg-reveal
               style={`--pkg-delay: ${idx * 120}ms;`}
-              class="pkg-reveal-item rounded-[22px] sm:rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 sm:p-8 space-y-5 shadow-sm"
+              class="pkg-reveal-item rounded-[22px] sm:rounded-3xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm flex flex-col"
             >
-              <div class="border-b border-[#C4BAA8] pb-4 flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <span class="text-xs uppercase tracking-[0.18em] text-[#354839] font-semibold">{prop.tagline}</span>
-                  <h3 class="font-cormorant text-[1.75rem] sm:text-3xl font-semibold text-[#1E261E] mt-0.5">{prop.name}</h3>
-                  <p class="text-[13px] text-[#333B32] mt-1">{prop.badge}</p>
-                </div>
-                <span class="rounded-full bg-[#1E261E] px-3.5 py-1 text-xs font-semibold text-[#FFFFFF]">
-                  {prop.totalRooms}
+              <div class="relative aspect-[16/9] bg-[#1E261E] overflow-hidden shrink-0">
+                <img
+                  width="1000"
+                  height="563"
+                  src={image}
+                  alt={alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div class="p-5 sm:p-8 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-5">
+              <div class="border-b border-[#C4BAA8] pb-4 flex items-center justify-between gap-3">
+                <h3 class="font-cormorant text-xl sm:text-[1.65rem] xl:text-[1.85rem] font-semibold text-[#1E261E] leading-snug min-w-0">{prop.name}</h3>
+                <span class="shrink-0 whitespace-nowrap rounded-full bg-[#1E261E] px-3.5 py-1 text-xs font-semibold text-[#FFFFFF]">
+                  {prop.id === 'havelock' ? '40 Rooms' : '21 Rooms'}
                 </span>
               </div>
 
@@ -424,17 +372,14 @@ const categories = [
                 <p class="text-xs uppercase tracking-[0.18em] text-[#354839] font-semibold mb-2.5">
                   Room Inventory &amp; Sizes
                 </p>
-                <div class="space-y-2.5">
+                <div class="space-y-2">
                   {prop.roomCategories.map((rm) => (
-                    <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-4 py-3 space-y-1">
-                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                        <div>
-                          <span class="text-[13px] font-bold text-[#354839] mr-2">{rm.count}</span>
-                          <span class="text-[15px] text-[#1E261E] font-semibold">{rm.name}</span>
-                        </div>
-                        <span class="text-[13px] font-semibold text-[#1E261E]">{rm.size}</span>
+                    <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                      <div>
+                        <span class="text-[13px] font-bold text-[#354839] mr-2">{rm.count}</span>
+                        <span class="text-[15px] text-[#1E261E] font-semibold">{rm.name}</span>
                       </div>
-                      <p class="text-xs sm:text-[13px] text-[#333B32] font-medium">{rm.viewOrFeature}</p>
+                      <span class="text-[13px] font-semibold text-[#1E261E]">{rm.size}</span>
                     </div>
                   ))}
                 </div>
@@ -444,20 +389,19 @@ const categories = [
                 <p class="text-xs uppercase tracking-[0.18em] text-[#354839] font-semibold mb-2">
                   Dining, Bar &amp; Events
                 </p>
-                <div class="space-y-2.5 text-[13px] sm:text-sm">
+                <div class="space-y-2 text-[13px] sm:text-sm">
                   {prop.diningAndEvents.map((d) => (
-                    <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3.5">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <strong class="text-[#1E261E]">{d.name} &bull; {d.type}</strong>
-                        <span class="text-xs font-semibold text-[#354839]">{d.capacity}</span>
-                      </div>
-                      <p class="text-[#333B32] mt-1 leading-relaxed">{d.description}</p>
+                    <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                      <strong class="text-[#1E261E]">{d.name} &bull; {d.type}</strong>
+                      <span class="text-xs font-semibold text-[#354839]">{d.capacity}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2.5 sm:gap-3">
+              </div>
+
+              <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                 <a
                   href={prop.id === 'havelock'
                     ? 'https://letsbook.me/booking/seahillsresorthavelock'
@@ -474,12 +418,7 @@ const categories = [
                 >
                   Explore {prop.id === 'havelock' ? 'Havelock' : 'Port Blair'} &rarr;
                 </a>
-                <a
-                  href="/experiences"
-                  class="text-center rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline"
-                >
-                  All Island Experiences
-                </a>
+              </div>
               </div>
             </div>
           ))}

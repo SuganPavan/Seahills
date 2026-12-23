@@ -155,7 +155,10 @@ export default function StayCollectionShowcase({
                 clipRule="evenodd"
               />
             </svg>
-            <span>Port Blair (Sri Vijaya Puram)</span>
+            <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
+              <span>Port Blair</span>
+              <span className="text-[10px] sm:text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
+            </span>
           </button>
 
           <button
@@ -176,7 +179,10 @@ export default function StayCollectionShowcase({
                 clipRule="evenodd"
               />
             </svg>
-            <span>Havelock (Swaraj Dweep)</span>
+            <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
+              <span>Havelock</span>
+              <span className="text-[10px] sm:text-sm font-medium opacity-90">(Swaraj Dweep)</span>
+            </span>
           </button>
         </div>
       </div>
@@ -185,10 +191,7 @@ export default function StayCollectionShowcase({
           2A. DEDICATED MOBILE ROOM DECK (Swipeable Boutique Cards, < lg ONLY)
           ===================================================================== */}
       <div className="lg:hidden space-y-3">
-        <div className="flex items-center justify-between px-1">
-          <span className="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
-            {isHavelock ? 'Havelock · 2 Room Categories' : 'Port Blair · 5 Room Categories'}
-          </span>
+        <div className="flex items-center justify-end px-1">
           <span className="text-[10.5px] text-[#4D554B] font-medium">Swipe →</span>
         </div>
 
@@ -212,10 +215,6 @@ export default function StayCollectionShowcase({
                       className="w-full h-full object-cover object-center"
                     />
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#141A14]/80 via-[#141A14]/25 to-transparent" />
-
-                    <span className="absolute top-3 left-3 rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#D6CFC2]/30 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-[#FFFFFF]">
-                      {String(idx + 1).padStart(2, '0')} / {String(currentRooms.length).padStart(2, '0')}
-                    </span>
                   </div>
 
                   <div className="p-4 space-y-1.5">
@@ -252,16 +251,6 @@ export default function StayCollectionShowcase({
             );
           })}
         </div>
-
-        <div className="flex justify-center pt-1">
-          <a
-            href="/rooms"
-            className="inline-flex items-center gap-2 rounded-full bg-[#1E261E] text-[#FFFFFF] px-5 py-2 text-xs font-semibold tracking-wide no-underline shadow-sm"
-          >
-            <span>View All 61 Rooms &amp; Suites</span>
-            <span>→</span>
-          </a>
-        </div>
       </div>
 
       {/* =====================================================================
@@ -277,13 +266,6 @@ export default function StayCollectionShowcase({
           {/* Left Column on Desktop: High-Contrast Editorial Card */}
           <div className="order-2 lg:order-1 lg:col-span-4 flex flex-col justify-between px-4 py-5 sm:px-7 lg:px-8 sm:py-8 bg-[#E7E1D6] border-t lg:border-t-0 lg:border-r border-[#C4BAA8]">
             <div>
-              {/* Luxury Room Index */}
-              <div className="flex items-center justify-end mb-2">
-                <span className="text-[11px] font-mono font-semibold text-[#333B32] bg-[#D6CFC2] border border-[#C4BAA8] px-2.5 py-0.5 rounded-full">
-                  {String(activeRoomIdx + 1).padStart(2, '0')} / {String(currentRooms.length).padStart(2, '0')}
-                </span>
-              </div>
-
               {/* Large Serif Property Title */}
               <h3 className="font-cormorant text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold text-[#1E261E] leading-[1.06]">
                 {isHavelock ? 'Havelock Resort' : 'Port Blair Hotel'}
@@ -412,7 +394,7 @@ export default function StayCollectionShowcase({
             BOTTOM ROOM SELECTOR CARDS (Clear Thumbnail + Full Room Name + Size)
             =================================================================== */}
         <div className="relative z-10 bg-[#FFFFFF] border-t border-[#C4BAA8] px-4 sm:px-7 py-5 space-y-3.5">
-          {/* Selector Header + View All Rooms CTA */}
+          {/* Selector Header */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#354839]"></span>
@@ -420,14 +402,6 @@ export default function StayCollectionShowcase({
                 {isHavelock ? 'Select Havelock Room (2 Categories)' : 'Select Port Blair Room or Suite (5 Categories)'}
               </span>
             </div>
-
-            <a
-              href="/rooms"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] active:scale-[0.98] text-[#FFFFFF] px-5 py-2 text-xs font-semibold tracking-wide transition-all no-underline whitespace-nowrap"
-            >
-              <span>View All Rooms</span>
-              <span>→</span>
-            </a>
           </div>
 
           {/* Spacious Room Selector Grid (Full Names Visible, Zero Truncation Cramping) */}

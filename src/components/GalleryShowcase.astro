@@ -1,152 +1,147 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
-import { cldList, cldSrcSet } from '../data/cloudinary';
+import { cldSrcSet } from '../data/cloudinary';
 
-const publicDir = path.join(process.cwd(), 'public');
-const roomsColDir = path.join(publicDir, 'images', 'rooms-collection');
-const diningScrollDir = path.join(publicDir, 'images', 'dining-scroll');
-const gallerySyncDir = path.join(publicDir, 'images', 'hotel-gallery');
-const uploadedDir =
-  'C:\\Users\\sugan\\.gemini\\antigravity\\brain\\93857b95-74ba-4984-b01e-a2ff534fa52e\\.user_uploaded';
-const imageExtRe = /\.(webp|jpe?g|png|avif)$/i;
-
-const cldGalleryPool = [
-  ...cldList('/images/rooms-collection', imageExtRe),
-  ...cldList('/images/dining-scroll', imageExtRe),
-  ...cldList('/images/hotel-gallery', imageExtRe),
-];
-
-function resolveOriginalHotelPhoto(
-  key: string,
-  uploadedFile: string | null,
-  localFolder: string | null,
-  syncedDir: string,
-  syncedPrefix: string,
-  fallbackUrl: string
-): string {
-  // 0. Check Cloudinary manifest first (no local disk required)
-  const cldHit = cldGalleryPool.find(
-    (e) => e.name.startsWith(syncedPrefix) || e.name.startsWith(`${key}.`)
-  );
-  if (cldHit) return cldHit.url;
-
-  // 1. Check already-synced rooms-collection or dining-scroll in public/
-  if (fs.existsSync(syncedDir)) {
-    const match = fs
-      .readdirSync(syncedDir)
-      .find((f) => f.startsWith(syncedPrefix) && imageExtRe.test(f));
-    if (match) {
-      const rel = path.relative(publicDir, path.join(syncedDir, match)).replace(/\\/g, '/');
-      return `/${rel}`;
-    }
-  }
-
-  // 2. Check uploaded original hotel photo
-  if (uploadedFile) {
-    const upPath = path.join(uploadedDir, uploadedFile);
-    if (fs.existsSync(upPath)) {
-      fs.mkdirSync(gallerySyncDir, { recursive: true });
-      const ext = path.extname(upPath).toLowerCase() || '.jpg';
-      const outName = `${key}${ext}`;
-      fs.writeFileSync(path.join(gallerySyncDir, outName), fs.readFileSync(upPath));
-      return `/images/hotel-gallery/${outName}`;
-    }
-  }
-
-  // 3. Check D:\Sea_shell original hotel folder
-  if (localFolder && fs.existsSync(localFolder)) {
-    const files = fs
-      .readdirSync(localFolder)
-      .filter((f) => imageExtRe.test(f))
-      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-    if (files.length > 0) {
-      fs.mkdirSync(gallerySyncDir, { recursive: true });
-      const ext = path.extname(files[0]).toLowerCase() || '.jpg';
-      const outName = `${key}${ext}`;
-      fs.writeFileSync(path.join(gallerySyncDir, outName), fs.readFileSync(path.join(localFolder, files[0])));
-      return `/images/hotel-gallery/${outName}`;
-    }
-  }
-
-  // 4. Check previously synced hotel-gallery
-  if (fs.existsSync(gallerySyncDir)) {
-    const existing = fs
-      .readdirSync(gallerySyncDir)
-      .find((f) => f.startsWith(`${key}.`) && imageExtRe.test(f));
-    if (existing) return `/images/hotel-gallery/${existing}`;
-  }
-
-  return fallbackUrl;
+interface GalleryMoment {
+  title: string;
+  island: 'portblair' | 'havelock';
+  image: string;
 }
 
-const visualMoments = [
-  {
-    title: 'Bamboo Saa Luxury Room',
-    hotel: 'Sea Hills Havelock Resort',
-    location: 'Havelock (Swaraj Dweep)',
-    image: resolveOriginalHotelPhoto(
-      'gal-hl-bamboo',
-      'media_1794653654581_5f4f15c8.jpg',
-      'D:\\Sea_shell\\Havelock_Bamboo Saa Rooms',
-      roomsColDir,
-      'hl-bamboo-saa-1',
-      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795775257/sea-hills-andaman/images/rooms-collection/hl-bamboo-saa-1.jpg'
-    ),
-  },
+const visualMoments: GalleryMoment[] = [
+  // Port Blair (Sri Vijaya Puram) — Rooms, Dining, Bar & Reception
   {
     title: 'VIP Lounge Sea View Suite',
-    hotel: 'Sea Hills Port Blair Hotel',
-    location: 'Port Blair (Sri Vijaya Puram)',
-    image: resolveOriginalHotelPhoto(
-      'gal-pb-vip',
-      'media_1794654473317_dace69e9.jpg',
-      'D:\\Sea_shell\\VIP_Lounge',
-      roomsColDir,
-      'pb-vip-lounge-1',
-      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795775285/sea-hills-andaman/images/rooms-collection/pb-vip-lounge-1.jpg'
-    ),
+    island: 'portblair',
+    image:
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775285/sea-hills-andaman/images/rooms-collection/pb-vip-lounge-1.jpg',
+  },
+  {
+    title: 'Premium Sea View Suite',
+    island: 'portblair',
+    image:
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775280/sea-hills-andaman/images/rooms-collection/pb-sea-view-1.jpg',
   },
   {
     title: 'Welcome Reception & Concierge',
-    hotel: 'Sea Hills Port Blair Hotel',
-    location: 'Port Blair (Sri Vijaya Puram)',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png',
+    island: 'portblair',
+    image:
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774803/sea-hills-andaman/images/Common_Area/FD_1.png',
   },
   {
-    title: 'Kramuka & Cleopatra Dining',
-    hotel: 'Sea Hills Hotels & Resorts',
-    location: 'Havelock (Swaraj Dweep) & Port Blair (Sri Vijaya Puram)',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795775082/sea-hills-andaman/images/Havelock/Kramuka_Restaurant/Kramuka_-_Restaurant_1.jpg',
+    title: 'Cleopatra Restaurant & Rooftop Dining',
+    island: 'portblair',
+    image:
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774901/sea-hills-andaman/images/dining-scroll/03-pb-candle-02.png',
   },
   {
     title: 'Anubis Rooftop Lounge Bar',
-    hotel: 'Sea Hills Port Blair Hotel',
-    location: 'Port Blair (Sri Vijaya Puram)',
-    image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774726/sea-hills-andaman/images/Bar/BAR_1.png',
+    island: 'portblair',
+    image:
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774904/sea-hills-andaman/images/dining-scroll/04-pb-bar-01.png',
+  },
+
+  // Havelock (Swaraj Dweep) — Rooms, Dining, Candlelight & Pool
+  {
+    title: 'Bamboo Saa Luxury Room',
+    island: 'havelock',
+    image:
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775257/sea-hills-andaman/images/rooms-collection/hl-bamboo-saa-1.jpg',
+  },
+  {
+    title: 'La Bougainvillea with Bathtub',
+    island: 'havelock',
+    image:
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795775270/sea-hills-andaman/images/rooms-collection/hl-bougainvillea-1.jpg',
+  },
+  {
+    title: 'Kramuka Multi-Cuisine Restaurant',
+    island: 'havelock',
+    image:
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774888/sea-hills-andaman/images/dining-scroll/02-hl-rest-01.jpg',
+  },
+  {
+    title: 'Poolside Candlelight Dining',
+    island: 'havelock',
+    image:
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774874/sea-hills-andaman/images/dining-scroll/01-hl-candle-05.jpg',
+  },
+  {
+    title: 'Swimming Pool & Tropical Deck',
+    island: 'havelock',
+    image:
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774942/sea-hills-andaman/images/facilities/pool-bright.jpg',
   },
 ];
 ---
 
 <section
   id="gallery"
-  class="relative bg-[#D6CFC2] text-[#1E261E] pt-14 pb-20 px-4 sm:px-8 lg:px-12 overflow-x-hidden"
+  class="relative bg-[#D6CFC2] text-[#1E261E] pt-14 pb-20 px-4 sm:px-8 lg:px-12 overflow-x-clip"
 >
   <div class="relative z-10 max-w-[1320px] mx-auto">
-    <!-- Top Header (Filters Removed) -->
-    <div class="mb-8 sm:mb-10">
+    <!-- Top Header + Segmented Island Filter (Matches Rooms & Dining) -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 sm:mb-10">
       <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-[2.35rem] leading-tight text-[#233326] font-normal">
-        Gallery · <span class="italic text-[#354839] font-light">Port Blair (Sri Vijaya Puram) &amp; Havelock (Swaraj Dweep)</span>
+        Gallery
       </h2>
+
+      <div
+        role="tablist"
+        aria-label="Select Gallery Destination"
+        class="self-start md:self-auto inline-flex items-center p-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-gallery-island="portblair"
+          class="gallery-island-pill inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer bg-[#1E261E] text-[#FFFFFF] shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
+            <span>Port Blair</span>
+            <span class="text-[10px] sm:text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-gallery-island="havelock"
+          class="gallery-island-pill inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-[#1E261E] hover:text-[#354839]"
+        >
+          <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
+            <span>Havelock</span>
+            <span class="text-[10px] sm:text-sm font-medium opacity-90">(Swaraj Dweep)</span>
+          </span>
+        </button>
+      </div>
     </div>
 
-    <!-- Clean 5-Image Gallery Grid -->
+    <!-- Clean 5-Image Filtered Gallery Grid (Rooms + Dining) -->
     <div id="gallery-collage-stage" class="relative py-2">
       <div class="gallery-collage-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {visualMoments.map((item) => (
           <a
             href="/gallery"
-            class="journal-photo-card group relative rounded-2xl overflow-hidden border-2 border-[#E7E1D6]/90 hover:border-[#354839] bg-[#1E261E] h-[240px] sm:h-[280px] shadow-md hover:shadow-xl transition-all duration-300 no-underline"
+            data-gallery-card-island={item.island}
+            class={`journal-photo-card group relative rounded-2xl overflow-hidden border-2 border-[#E7E1D6]/90 hover:border-[#354839] bg-[#1E261E] h-[240px] sm:h-[280px] shadow-md hover:shadow-xl transition-all duration-300 no-underline ${
+              item.island === 'portblair' ? 'block' : 'hidden'
+            }`}
           >
             <img
               width="900"
@@ -161,13 +156,7 @@ const visualMoments = [
             />
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#141A14]/90 via-[#141A14]/45 to-transparent"></div>
             <div class="pointer-events-none absolute bottom-3 left-3.5 right-3.5 flex flex-col">
-              <span class="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#D6CFC2]">
-                <svg class="w-3 h-3 text-[#D6CFC2] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-                </svg>
-                <span>{item.location}</span>
-              </span>
-              <p class="font-cormorant text-lg text-[#FFFFFF] font-semibold leading-tight mt-0.5">{item.title}</p>
+              <p class="font-cormorant text-lg text-[#FFFFFF] font-semibold leading-tight">{item.title}</p>
             </div>
           </a>
         ))}
@@ -200,6 +189,44 @@ const visualMoments = [
   </div>
 </section>
 
+<script>
+  function initHomeGalleryFilter() {
+    const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-island-pill'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-gallery-card-island]'));
+    if (!pills.length || !cards.length) return;
+
+    const selectIsland = (island: string) => {
+      pills.forEach((pill) => {
+        const active = pill.dataset.galleryIsland === island;
+        pill.setAttribute('aria-selected', String(active));
+        pill.classList.toggle('bg-[#1E261E]', active);
+        pill.classList.toggle('text-[#FFFFFF]', active);
+        pill.classList.toggle('shadow-sm', active);
+        pill.classList.toggle('text-[#1E261E]', !active);
+        pill.classList.toggle('hover:text-[#354839]', !active);
+      });
+
+      cards.forEach((card) => {
+        const show = card.dataset.galleryCardIsland === island;
+        card.classList.toggle('hidden', !show);
+        card.classList.toggle('block', show);
+      });
+    };
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        selectIsland(pill.dataset.galleryIsland || 'portblair');
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHomeGalleryFilter, { once: true });
+  } else {
+    initHomeGalleryFilter();
+  }
+</script>
+
 <style>
   .journal-photo-card {
     transition:
@@ -207,31 +234,5 @@ const visualMoments = [
       box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
       border-color 0.3s ease;
     transform-origin: center center;
-  }
-
-  /* Slightly increase the hovered photo size in place while keeping the full image 100% visible */
-  .journal-card-tall:hover,
-  .journal-card-tall:focus-visible {
-    transform: translateY(-5px) scale(1.16) rotate(0deg) !important;
-    box-shadow:
-      0 26px 60px rgba(0, 0, 0, 0.88),
-      0 0 30px rgba(214, 199, 178, 0.42) !important;
-    z-index: 60 !important;
-  }
-
-  .journal-card-compact:hover,
-  .journal-card-compact:focus-visible {
-    transform: translateY(-5px) scale(1.22) rotate(0deg) !important;
-    box-shadow:
-      0 26px 60px rgba(0, 0, 0, 0.88),
-      0 0 30px rgba(214, 199, 178, 0.42) !important;
-    z-index: 60 !important;
-  }
-
-  @media (max-width: 1023px) {
-    .journal-card-tall:hover,
-    .journal-card-compact:hover {
-      transform: scale(1.08) rotate(0deg) !important;
-    }
   }
 </style>

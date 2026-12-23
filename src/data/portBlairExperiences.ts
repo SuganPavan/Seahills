@@ -595,7 +595,7 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     nightsBreakdown: '1 N Port Blair | 2 N Havelock',
     portBlairNights: '1 Night at Sea Hills Port Blair',
     portBlairHighlights:
-      'Premium Deluxe with Bathtub · Day 1 Cellular Jail & afternoon ferry to Havelock; Day 3 return ferry + Chidiya Tapu sunset & Port Blair stay.',
+      'Day 1 Cellular Jail & afternoon ferry to Havelock; Day 3 return ferry + Chidiya Tapu sunset & Port Blair stay.',
     miniHighlights: ['3 Nights Stay', 'Daily Breakfast', 'Airport & Ferry'],
     priceTwoAdults: '₹41,999',
     extraAdult: '₹12,099',
@@ -667,7 +667,7 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     nightsBreakdown: '2 N Port Blair | 2 N Havelock',
     portBlairNights: '2 Nights at Sea Hills Port Blair',
     portBlairHighlights:
-      'Premium Deluxe with Bathtub · Day 1 Cellular Jail, Corbyn’s Cove Beach & Sound & Light Show; Day 4 return + Chidiya Tapu sunset.',
+      'Day 1 Cellular Jail, Corbyn’s Cove Beach & Sound & Light Show; Day 4 return + Chidiya Tapu sunset.',
     miniHighlights: ['4 Nights Stay', 'Daily Breakfast', 'Cellular Jail Show'],
     priceTwoAdults: '₹48,099',
     extraAdult: '₹14,899',
@@ -923,7 +923,7 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     nightsBreakdown: '2 N Port Blair | 2 N Havelock | 1 N Neil',
     portBlairNights: '2 Nights at Sea Hills Port Blair',
     portBlairHighlights:
-      'Premium Deluxe with Bathtub · Day 1 Cellular Jail & Light Show; 2N Havelock + 1N Neil; Day 5 return + Chidiya Tapu sunset.',
+      'Day 1 Cellular Jail & Light Show; 2N Havelock + 1N Neil; Day 5 return + Chidiya Tapu sunset.',
     miniHighlights: ['5 Nights Stay', '3 Islands', 'Bathtub Stay'],
     priceTwoAdults: '₹64,299',
     extraAdult: '₹17,999',
@@ -1013,7 +1013,7 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     nightsBreakdown: '2 N Port Blair | 3 N Havelock | 1 N Neil',
     portBlairNights: '2 Nights at Sea Hills Port Blair',
     portBlairHighlights:
-      'Premium Deluxe with Bathtub · Day 1 Cellular Jail, Corbyn’s Cove & Light Show; 3N Havelock + 1N Neil; Day 6 return + Chidiya Tapu & shopping.',
+      'Day 1 Cellular Jail, Corbyn’s Cove & Light Show; 3N Havelock + 1N Neil; Day 6 return + Chidiya Tapu & shopping.',
     miniHighlights: ['6 Nights Stay', 'Romantic Tour', '3 Islands'],
     priceTwoAdults: '₹70,899',
     extraAdult: '₹20,999',
@@ -1112,7 +1112,7 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     nightsBreakdown: '3 N Port Blair | 2 N Havelock | 1 N Neil',
     portBlairNights: '3 Nights at Sea Hills Port Blair',
     portBlairHighlights:
-      'Premium Deluxe with Bathtub · Day 1 Cellular Jail & Corbyn’s Cove; Day 5 Chidiya Tapu; Day 6 full-day North Bay & Ross Island excursion.',
+      'Day 1 Cellular Jail & Corbyn’s Cove; Day 5 Chidiya Tapu; Day 6 full-day North Bay & Ross Island excursion.',
     miniHighlights: ['3N Port Blair', 'North Bay & Ross', '6 Nights Stay'],
     priceTwoAdults: '₹74,699',
     extraAdult: '₹21,899',

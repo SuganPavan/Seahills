@@ -310,12 +310,8 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
                 Visual Chronicle &bull; Port Blair &amp; Havelock
               </span>
             </div>
-            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05]">Inside Sea Hills <span class="italic font-normal text-[#E7E1D6]">— Port Blair &amp; Havelock Gallery</span></h1>
+            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05]">Sea Hills Hotel <span class="italic font-normal text-[#E7E1D6]">&amp; Sea Hills Havelock</span></h1>
           </div>
-
-          <p id="gallery-subtitle" class="text-sm sm:text-[15px] text-[#D6CFC2] leading-relaxed max-w-xl">
-            Explore every corner of Sea Hills Hotels &amp; Resorts across Havelock Island and Port Blair—filter by island or space, and click any photograph to enlarge.
-          </p>
         </div>
       </div>
 
@@ -327,49 +323,52 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
       </div>
     </section>
 
-    <!-- Sticky Dual Filter Bar (Island + Category) -->
+    <!-- Sticky Filter Bar (Only Havelock & Port Blair) -->
     <section class="sticky top-[68px] sm:top-[76px] z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#C4BAA8] px-4 sm:px-8 lg:px-10 py-3.5 shadow-sm">
-      <div class="max-w-[1320px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <!-- Island Filter Tabs -->
-        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter gallery by island">
+      <div class="max-w-[1320px] mx-auto flex justify-center">
+        <div
+          class="inline-flex items-center p-1 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] shadow-sm"
+          role="tablist"
+          aria-label="Filter gallery by island"
+        >
           <button
             type="button"
-            data-island-filter="all"
-            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#1E261E] text-[#FFFFFF] border border-[#1E261E] transition-colors cursor-pointer"
-          >
-            All Islands ({galleryItems.length})
-          </button>
-          <button
-            type="button"
+            role="tab"
+            aria-selected="true"
             data-island-filter="havelock"
-            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#E7E1D6] text-[#1E261E] border border-[#C4BAA8] hover:border-[#354839] transition-colors cursor-pointer"
+            class="gallery-island-btn inline-flex items-center gap-2 px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer bg-[#1E261E] text-[#FFFFFF] shadow-sm"
           >
-            Havelock ({havelockCount})
+            <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
+              <span>Havelock</span>
+              <span class="text-[10px] sm:text-sm font-medium opacity-90">(Swaraj Dweep)</span>
+            </span>
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected="false"
             data-island-filter="port-blair"
-            class="gallery-island-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-[#E7E1D6] text-[#1E261E] border border-[#C4BAA8] hover:border-[#354839] transition-colors cursor-pointer"
+            class="gallery-island-btn inline-flex items-center gap-2 px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-[#1E261E] hover:text-[#354839]"
           >
-            Port Blair ({portBlairCount})
+            <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
+              <span>Port Blair</span>
+              <span class="text-[10px] sm:text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
+            </span>
           </button>
-        </div>
-
-        <!-- Category Tabs -->
-        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter gallery by category">
-          {categories.map((cat, idx) => (
-            <button
-              type="button"
-              data-gallery-filter={cat}
-              class={`gallery-filter-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
-                idx === 0
-                  ? 'bg-[#354839] text-[#FFFFFF] border-[#354839]'
-                  : 'bg-[#E7E1D6] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839]'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
         </div>
       </div>
     </section>
@@ -412,26 +411,8 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
               />
               <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/92 via-[#1E261E]/20 to-transparent"></div>
 
-              <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                <span
-                  class={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF] ${
-                    item.island === 'havelock'
-                      ? 'bg-[#354839]'
-                      : 'bg-[#1E261E]/90 border border-[#354839]/50'
-                  }`}
-                >
-                  {item.islandLabel}
-                </span>
-                <span class="rounded-full bg-[#1E261E]/80 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-medium text-[#D6CFC2]">
-                  {item.category}
-                </span>
-              </div>
-
               <div class="pointer-events-none absolute bottom-3.5 left-4 right-4">
-                <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#D6CFC2] font-medium">
-                  {item.location}
-                </p>
-                <h2 class="font-cormorant text-xl sm:text-2xl text-[#FFFFFF] font-semibold leading-tight mt-0.5">
+                <h2 class="font-cormorant text-xl sm:text-2xl text-[#FFFFFF] font-semibold leading-tight">
                   {item.title}
                 </h2>
               </div>
@@ -516,18 +497,14 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
 
   const params = new URLSearchParams(window.location.search);
   const initialIsland = params.get('island');
-  let activeIsland = initialIsland === 'havelock' || initialIsland === 'port-blair' ? initialIsland : 'all';
-  let activeCat = 'All';
+  let activeIsland = initialIsland === 'port-blair' ? 'port-blair' : 'havelock';
 
   function applyGalleryFilters() {
     let visible = 0;
 
     cards.forEach((card) => {
       const cardIsland = card.dataset.galleryIsland || '';
-      const cardCat = card.dataset.galleryCategory || '';
-      const islandMatch = activeIsland === 'all' || cardIsland === activeIsland;
-      const catMatch = activeCat === 'All' || cardCat === activeCat;
-      const show = islandMatch && catMatch;
+      const show = cardIsland === activeIsland;
       card.classList.toggle('hidden', !show);
       if (show) visible += 1;
     });
@@ -539,44 +516,32 @@ const categories = ['All', 'Resorts & Suites', 'Dining & Bar', 'Swimming Pools',
         headingTextEl.textContent = 'Havelock Resort';
         eyebrowEl.textContent = 'Visual Chronicle · Swaraj Dweep (Havelock Island)';
         breadcrumbEl.textContent = 'Havelock Gallery';
-      } else if (activeIsland === 'port-blair') {
+      } else {
         headingTextEl.textContent = 'Port Blair Hotel';
         eyebrowEl.textContent = 'Visual Chronicle · Sri Vijaya Puram (Port Blair)';
         breadcrumbEl.textContent = 'Port Blair Gallery';
-      } else {
-        headingTextEl.textContent = 'Full Resort';
-        eyebrowEl.textContent = 'Visual Chronicle · Port Blair & Havelock';
-        breadcrumbEl.textContent = 'Gallery';
       }
     }
 
     islandBtns.forEach((b) => {
       const isActive = b.dataset.islandFilter === activeIsland;
+      b.setAttribute('aria-selected', String(isActive));
       b.classList.toggle('bg-[#1E261E]', isActive);
       b.classList.toggle('text-[#FFFFFF]', isActive);
-      b.classList.toggle('border-[#1E261E]', isActive);
-      b.classList.toggle('bg-[#E7E1D6]', !isActive);
+      b.classList.toggle('shadow-sm', isActive);
       b.classList.toggle('text-[#1E261E]', !isActive);
-      b.classList.toggle('border-[#C4BAA8]', !isActive);
-    });
-
-    catBtns.forEach((b) => {
-      const isActive = b.dataset.galleryFilter === activeCat;
-      b.classList.toggle('bg-[#354839]', isActive);
-      b.classList.toggle('text-[#FFFFFF]', isActive);
-      b.classList.toggle('border-[#354839]', isActive);
-      b.classList.toggle('bg-[#E7E1D6]', !isActive);
-      b.classList.toggle('text-[#1E261E]', !isActive);
-      b.classList.toggle('border-[#C4BAA8]', !isActive);
+      b.classList.toggle('hover:text-[#354839]', !isActive);
     });
   }
 
   islandBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeIsland = btn.dataset.islandFilter || 'all';
+      activeIsland = btn.dataset.islandFilter || 'havelock';
       applyGalleryFilters();
     });
   });
+
+  applyGalleryFilters();
 
   catBtns.forEach((btn) => {
     btn.addEventListener('click', () => {

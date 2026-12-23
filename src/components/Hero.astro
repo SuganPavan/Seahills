@@ -50,54 +50,38 @@
 
   <!-- REFINED SCENE LIGHTING (Rich bottom & edge scrims on tablet/desktop for crisp text readability) -->
   <div class="hidden md:block absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#101610]/55 to-transparent pointer-events-none z-10"></div>
-  <div class="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(16,22,16,0.42)_100%)] pointer-events-none z-10"></div>
-  <div class="hidden md:block absolute inset-x-0 bottom-0 h-[80%] bg-gradient-to-t from-[#101610]/95 via-[#101610]/72 to-transparent pointer-events-none z-10"></div>
+  <div class="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(16,22,16,0.38)_100%)] pointer-events-none z-10"></div>
+  <div class="hidden md:block absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#101610]/95 via-[#101610]/68 to-transparent pointer-events-none z-10"></div>
 
   <!-- EDITORIAL HERO CONTENT (Overlaps bottom edge of mobile video seamlessly; Splits Left & Right once video plays on desktop) -->
-  <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 w-full -mt-12 pt-0 pb-4 md:mt-0 md:pt-44 md:pb-8 flex-1 flex flex-col justify-end">
+  <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 w-full -mt-10 pt-0 pb-4 md:mt-0 md:pt-48 md:pb-7 flex-1 flex flex-col justify-end">
     <div
       id="scene-0"
-      class="hero-stage w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-y-2.5 md:gap-y-4 [text-shadow:0_2px_16px_rgba(10,14,10,0.8)]"
+      class="hero-stage w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-y-3.5 md:gap-y-5 [text-shadow:0_2px_16px_rgba(10,14,10,0.85)]"
     >
       <!-- LEFT GROUP (Moves to Left Side once video plays on desktop) -->
-      <div id="hero-left-group" class="hero-left-group flex flex-col items-center text-center gap-y-1 md:gap-y-2.5">
+      <div id="hero-left-group" class="hero-left-group flex flex-col items-center text-center gap-y-2">
+        <span class="w-10 md:w-12 h-[1.5px] bg-[#D6C7B2]/85 rounded-full" aria-hidden="true"></span>
         <!-- Semantic H1 (Brand-Level SEO + GEO + AEO) -->
-        <div class="flex items-center gap-2 md:gap-3 mb-0.5">
-          <span class="w-5 md:w-8 h-[1px] bg-[#EDE5D8]/80" aria-hidden="true"></span>
-          <h1 class="text-[9.5px] sm:text-xs tracking-[0.18em] md:tracking-[0.22em] uppercase font-sans font-semibold text-[#F2ECE1]">
-            Discover Sea Hills Hotels &amp; Resorts in the Andaman Islands
-          </h1>
-          <span class="hero-kicker-right-line w-5 md:w-8 h-[1px] bg-[#EDE5D8]/80" aria-hidden="true"></span>
-        </div>
-
-        <!-- Visual Hero Tagline: Serif + Cormorant Italic Pairing -->
-        <p class="font-serif text-[32px] sm:text-5xl lg:text-[54px] xl:text-[62px] font-medium text-[#FFFFFF] leading-[1.06] tracking-[-0.02em] drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)]">
-          Luxury Stays
-          <span class="font-cormorant italic font-normal text-[#EDE5D8] text-[20px] sm:text-3xl lg:text-[28px] xl:text-[32px] leading-[1.2] tracking-[0.01em] mt-1.5 block drop-shadow-[0_2px_14px_rgba(0,0,0,0.8)]">
-            in Port Blair (Sri Vijaya Puram) &amp; Havelock (Swaraj Dweep)
-          </span>
-        </p>
+        <h1 class="font-serif text-[22px] sm:text-3xl lg:text-[32px] xl:text-[36px] font-medium text-[#FFFFFF] leading-[1.18] tracking-[-0.01em] drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)]">
+          Sea Hills Havelock Resort and Port Blair Hotel
+        </h1>
       </div>
 
       <!-- RIGHT GROUP (Moves to Right Side once video plays on desktop) -->
-      <div id="hero-right-group" class="hero-right-group flex flex-col items-center text-center gap-y-3 md:gap-y-4">
-        <!-- Answer-Ready SEO / GEO / AEO Description (Hidden on mobile to keep view clean & video-first) -->
-        <p class="hidden md:block text-[15px] text-[#F5F1EA] font-normal leading-relaxed max-w-md [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
-          61 sea-view &amp; bathtub rooms in Port Blair (Sri Vijaya Puram) and Havelock (Swaraj Dweep) with rooftop dining and direct booking.
-        </p>
-
+      <div id="hero-right-group" class="hero-right-group flex flex-col items-center text-center">
         <!-- Action Buttons -->
-        <div class="hero-actions-row flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 [text-shadow:none]">
+        <div class="hero-actions-row flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 sm:gap-3.5 [text-shadow:none]">
           <a
             href="#rooms-suites-banner"
-            class="hero-action-btn inline-flex items-center justify-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] border border-[#D6CFC2]/60 text-[#1E261E] font-semibold px-4 py-2 sm:px-7 sm:py-3 text-[10.5px] sm:text-xs tracking-[0.14em] sm:tracking-[0.16em] uppercase shadow-[0_10px_28px_-6px_rgba(214,199,178,0.45)] transition-all no-underline"
+            class="hero-action-btn inline-flex items-center justify-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] border border-[#D6CFC2]/60 text-[#1E261E] font-semibold px-4 py-2.5 sm:px-6 sm:py-3 text-[10.5px] sm:text-xs tracking-[0.14em] sm:tracking-[0.16em] uppercase whitespace-nowrap shadow-[0_10px_28px_-6px_rgba(214,199,178,0.45)] transition-all no-underline"
           >
             <span>Explore Our Resorts</span>
             <span>→</span>
           </a>
           <a
             href="#destinations-section"
-            class="hero-action-btn inline-flex items-center justify-center gap-2 rounded-full border border-[#D6CFC2]/60 bg-[#141A14]/45 hover:bg-[#D6CFC2] text-[#E7E1D6] hover:text-[#1E261E] backdrop-blur-sm font-semibold px-4 py-2 sm:px-7 sm:py-3 text-[10.5px] sm:text-xs tracking-[0.14em] sm:tracking-[0.16em] uppercase transition-all no-underline"
+            class="hero-action-btn inline-flex items-center justify-center gap-2 rounded-full border border-[#D6CFC2]/60 bg-[#141A14]/55 hover:bg-[#D6CFC2] text-[#F2ECE1] hover:text-[#1E261E] backdrop-blur-sm font-semibold px-4 py-2.5 sm:px-6 sm:py-3 text-[10.5px] sm:text-xs tracking-[0.14em] sm:tracking-[0.16em] uppercase whitespace-nowrap transition-all no-underline"
           >
             <span>Discover Andaman</span>
           </a>
@@ -406,9 +390,9 @@
     .hero-stage.is-split {
       max-width: 100%;
       flex-direction: row;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 2.5rem;
+      gap: 2rem;
     }
 
     .hero-stage.is-split .hero-left-group {
@@ -417,14 +401,10 @@
       max-width: 38rem;
     }
 
-    .hero-stage.is-split .hero-kicker-right-line {
-      display: none;
-    }
-
     .hero-stage.is-split .hero-right-group {
       align-items: flex-end;
       text-align: right;
-      max-width: 28rem;
+      flex-shrink: 0;
     }
 
     .hero-stage.is-split .hero-actions-row {

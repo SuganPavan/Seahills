@@ -8,7 +8,7 @@ import { cldList, cldSrcSet } from '../data/cloudinary';
 const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp$/i).map((e) => e.url);
 ---
 
-<section id="destinations-section" class="relative w-full bg-[#E7E1D6] py-12 sm:py-16 overflow-x-hidden">
+<section id="destinations-section" class="relative w-full bg-[#E7E1D6] py-12 sm:py-16 overflow-x-clip">
 
   <!-- Natural Full-Width Stage (No sticky scroll pinning) -->
   <div class="relative w-full overflow-hidden flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8">
@@ -16,7 +16,7 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
     <!-- SECTION HEADER -->
     <header class="relative z-30 w-full max-w-[1200px] text-center mb-4 select-none">
       <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-4xl font-normal text-[#233326]">
-        Port Blair (Sri Vijaya Puram) &amp; Havelock (Swaraj Dweep)
+        Two Islands, Two Properties
       </h2>
 
       <!-- Center Ferry Cruise Status Badge -->
@@ -62,52 +62,52 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
       <a
         href="#card-port-blair"
         id="pin-port-blair"
-        class="absolute top-[14%] sm:top-[20%] left-[4%] sm:left-[12%] z-20 flex flex-col items-center group/pin-pb select-none"
+        class="absolute top-[6%] sm:top-[20%] left-[3%] sm:left-[12%] z-20 flex flex-col items-center group/pin-pb select-none"
       >
-        <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] group-hover/pin-pb:border-[#1E261E] shadow-md transition-all duration-300 group-hover/pin-pb:-translate-y-0.5">
+        <div class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] group-hover/pin-pb:border-[#1E261E] shadow-md transition-all duration-300 group-hover/pin-pb:-translate-y-0.5">
           <span class="relative flex items-center justify-center flex-shrink-0">
             <span class="absolute -inset-1 rounded-full bg-[#1E261E]/25 animate-ping"></span>
-            <svg class="relative w-3.5 h-3.5 text-[#1E261E]" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="relative w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#1E261E]" viewBox="0 0 24 24" fill="currentColor">
               <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
             </svg>
           </span>
           <span class="flex flex-col text-left leading-tight">
-            <span class="text-[9.5px] sm:text-[11px] font-sans font-bold tracking-[0.08em] uppercase text-[#1E261E]">
+            <span class="text-[9px] sm:text-[11px] font-sans font-bold tracking-[0.08em] uppercase text-[#1E261E]">
               Sea Hills Hotels
             </span>
-            <span class="text-[8.5px] sm:text-[9.5px] font-sans font-medium tracking-[0.06em] text-[#333B32]">
-              Port Blair <span class="hidden lg:inline">· Sri Vijaya Puram</span>
+            <span class="text-[8px] sm:text-[9.5px] font-sans font-medium tracking-[0.04em] text-[#333B32] whitespace-nowrap">
+              Port Blair (Sri Vijaya Puram)
             </span>
           </span>
         </div>
-        <div class="w-[1.5px] h-3 sm:h-5 bg-gradient-to-b from-[#354839] to-transparent"></div>
-        <span class="w-2 h-2 rounded-full bg-[#354839] ring-4 ring-[#FFFFFF]/70 shadow-sm"></span>
+        <div class="w-[1.5px] h-2.5 sm:h-5 bg-gradient-to-b from-[#354839] to-transparent"></div>
+        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#354839] ring-4 ring-[#FFFFFF]/70 shadow-sm"></span>
       </a>
 
       <!-- RIGHT ISLAND LOCATION PIN: SEA HILLS HAVELOCK RESORT -->
       <a
         href="#card-havelock"
         id="pin-havelock"
-        class="absolute top-[14%] sm:top-[18%] right-[4%] sm:right-[12%] z-20 flex flex-col items-center group/pin-hl select-none"
+        class="absolute top-[42%] sm:top-[18%] right-[3%] sm:right-[12%] z-20 flex flex-col items-center group/pin-hl select-none"
       >
-        <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] group-hover/pin-hl:border-[#1E261E] shadow-md transition-all duration-300 group-hover/pin-hl:-translate-y-0.5">
+        <div class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] group-hover/pin-hl:border-[#1E261E] shadow-md transition-all duration-300 group-hover/pin-hl:-translate-y-0.5">
           <span class="relative flex items-center justify-center flex-shrink-0">
             <span class="absolute -inset-1 rounded-full bg-[#1E261E]/25 animate-ping"></span>
-            <svg class="relative w-3.5 h-3.5 text-[#354839]" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="relative w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#354839]" viewBox="0 0 24 24" fill="currentColor">
               <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
             </svg>
           </span>
           <span class="flex flex-col text-left leading-tight">
-            <span class="text-[9.5px] sm:text-[11px] font-sans font-bold tracking-[0.08em] uppercase text-[#1E261E]">
+            <span class="text-[9px] sm:text-[11px] font-sans font-bold tracking-[0.08em] uppercase text-[#1E261E]">
               Sea Hills Resort
             </span>
-            <span class="text-[8.5px] sm:text-[9.5px] font-sans font-medium tracking-[0.06em] text-[#333B32]">
-              Havelock <span class="hidden lg:inline">· Swaraj Dweep</span>
+            <span class="text-[8px] sm:text-[9.5px] font-sans font-medium tracking-[0.04em] text-[#333B32] whitespace-nowrap">
+              Havelock (Swaraj Dweep)
             </span>
           </span>
         </div>
-        <div class="w-[1.5px] h-3 sm:h-5 bg-gradient-to-b from-[#354839] to-transparent"></div>
-        <span class="w-2 h-2 rounded-full bg-[#354839] ring-4 ring-[#FFFFFF]/70 shadow-sm"></span>
+        <div class="w-[1.5px] h-2.5 sm:h-5 bg-gradient-to-b from-[#354839] to-transparent"></div>
+        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#354839] ring-4 ring-[#FFFFFF]/70 shadow-sm"></span>
       </a>
 
       <!-- Subtle Progress Track Inside Bottom Edge -->
@@ -154,7 +154,7 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/85 via-[#1E261E]/20 to-transparent"></div>
           <span class="absolute top-3 left-3 rounded-full bg-[#1E261E]/90 backdrop-blur-sm border border-[#D6CFC2]/30 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-[#FFFFFF]">
-            21 Suites
+            20 Rooms
           </span>
           <span class="absolute bottom-2.5 left-3 right-3 text-[10px] uppercase tracking-[0.16em] text-[#D6CFC2] font-semibold">
             3.9 km · Airport
@@ -169,7 +169,7 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
             </h3>
 
             <p class="text-xs text-[#333B32] leading-relaxed line-clamp-1">
-              21 sea-view &amp; bathtub suites near Airport &amp; Jetty.
+              20 rooms · 3.9 km from Airport.
             </p>
           </div>
 
@@ -213,7 +213,7 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
             40 Rooms
           </span>
           <span class="absolute bottom-2.5 left-3 right-3 text-[10px] uppercase tracking-[0.16em] text-[#D6CFC2] font-semibold">
-            1.5 hr · Ferry
+            4 km from Havelock Ferry
           </span>
         </div>
 
@@ -225,7 +225,7 @@ const destFrameUrls: string[] = cldList('/frames/Destination', /^frame_\d+\.webp
             </h3>
 
             <p class="text-xs text-[#333B32] leading-relaxed line-clamp-1">
-              40 forest &amp; pool-view rooms near Radhanagar Beach.
+              40 forest &amp; pool-view rooms · 4 km from Havelock Ferry.
             </p>
           </div>
 

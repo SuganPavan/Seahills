@@ -9,6 +9,12 @@ const whatsappUrl =
   );
 ---
 
+<div
+  id="sh-offer-backdrop"
+  aria-hidden="true"
+  class="sh-offer-backdrop fixed inset-0 z-[55] bg-[#101610]/45 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"
+></div>
+
 <aside
   id="sh-offer-scroll-card"
   role="dialog"
@@ -132,6 +138,18 @@ const whatsappUrl =
 </aside>
 
 <style>
+  .sh-offer-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  :global(html.sh-offer-scroll-locked),
+  :global(body.sh-offer-open) {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+    touch-action: none;
+  }
+
   /* Start off-screen on the LEFT and sweep smoothly across to the RIGHT side */
   .sh-offer-card {
     opacity: 0;
@@ -188,6 +206,7 @@ const whatsappUrl =
 <script>
   const initOfferScrollCard = () => {
     const card = document.getElementById('sh-offer-scroll-card');
+    const backdrop = document.getElementById('sh-offer-backdrop');
     const closeBtn = document.getElementById('sh-offer-card-close');
     if (!card || !closeBtn) return;
 
@@ -198,14 +217,33 @@ const whatsappUrl =
     let dismissed = false;
     let isVisible = false;
 
+    const blockScrollEvent = (e: Event) => {
+      if (!isVisible) return;
+      const target = e.target as Node | null;
+      if (target && card.contains(target)) return;
+      e.preventDefault();
+    };
+
+    const blockScrollKeys = (e: KeyboardEvent) => {
+      if (!isVisible) return;
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' ', 'Home', 'End'].includes(e.key)) {
+        e.preventDefault();
+      }
+    };
+
     const showCard = () => {
       if (dismissed || isVisible) return;
       isVisible = true;
       card.classList.remove('is-closed');
       card.classList.add('is-open');
+      backdrop?.classList.add('is-open');
       card.setAttribute('aria-hidden', 'false');
       card.inert = false;
+      document.documentElement.classList.add('sh-offer-scroll-locked');
       document.body.classList.add('sh-offer-open');
+      window.addEventListener('wheel', blockScrollEvent, { passive: false });
+      window.addEventListener('touchmove', blockScrollEvent, { passive: false });
+      window.addEventListener('keydown', blockScrollKeys);
     };
 
     const closeCard = () => {
@@ -213,15 +251,24 @@ const whatsappUrl =
       isVisible = false;
       card.classList.remove('is-open');
       card.classList.add('is-closed');
+      backdrop?.classList.remove('is-open');
       card.setAttribute('aria-hidden', 'true');
       card.inert = true;
+      document.documentElement.classList.remove('sh-offer-scroll-locked');
       document.body.classList.remove('sh-offer-open');
+      window.removeEventListener('wheel', blockScrollEvent);
+      window.removeEventListener('touchmove', blockScrollEvent);
+      window.removeEventListener('keydown', blockScrollKeys);
     };
 
     closeBtn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
       closeCard();
+    });
+
+    backdrop?.addEventListener('click', () => {
+      if (isVisible) closeCard();
     });
 
     window.addEventListener('keydown', (e) => {

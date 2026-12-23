@@ -269,9 +269,23 @@ const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
             </div>
           </div>
 
-          <!-- Exclusions & Booking Terms -->
-          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-5">
+          <!-- Inclusions, Exclusions & Booking Terms (Inclusions ALWAYS First, Exclusions Second) -->
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm space-y-6">
             <div class="space-y-2.5">
+              <h2 class="font-cormorant text-2xl font-semibold text-[#1E261E]">
+                Package Inclusions
+              </h2>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                {pkg.inclusions.map((inc) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#354839] font-bold mt-0.5">&#10003;</span>
+                    <span>{inc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="pt-5 border-t border-[#C4BAA8] space-y-2.5">
               <h2 class="font-cormorant text-2xl font-semibold text-[#1E261E]">
                 Package Exclusions
               </h2>
@@ -285,7 +299,7 @@ const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
               </ul>
             </div>
 
-            <div class="pt-4 border-t border-[#C4BAA8] space-y-2.5">
+            <div class="pt-5 border-t border-[#C4BAA8] space-y-2.5">
               <h2 class="font-cormorant text-2xl font-semibold text-[#1E261E]">
                 Booking, Peak Season &amp; Ferry Terms
               </h2>
@@ -319,20 +333,6 @@ const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
               </div>
             </div>
 
-            <div class="space-y-2 pt-2 border-t border-[#C4BAA8]">
-              <h3 class="font-cormorant text-xl font-semibold text-[#1E261E]">
-                Package Inclusions
-              </h3>
-              <ul class="space-y-1.5">
-                {pkg.inclusions.map((inc) => (
-                  <li class="flex items-start gap-2 text-xs text-[#333B32]">
-                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#354839] flex-shrink-0"></span>
-                    <span>{inc}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
             <a
               href={portBlairBookingUrl}
               target="_blank"
@@ -344,8 +344,7 @@ const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
             </a>
 
             <p class="text-center text-xs text-[#4D554B] leading-relaxed">
-              Reservation Desk: <strong>+91 99332 80806</strong> &bull; +91 80729 34782 &bull; +91 98401 83047
-              <span class="block mt-0.5">reservation@seahillshotels.com</span>
+              Reservation Desk: <a href="mailto:reservation@seahillshotels.com" class="font-semibold text-[#1E261E] hover:text-[#354839] no-underline">reservation@seahillshotels.com</a>
             </p>
           </div>
         </div>

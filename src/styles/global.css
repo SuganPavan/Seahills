@@ -32,7 +32,6 @@
 
   html {
     scroll-behavior: smooth;
-    overflow-x: clip;
   }
 
   body {
@@ -40,6 +39,8 @@
     color: var(--color-text);
     background-color: var(--color-background);
     overflow-x: clip;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
     margin: 0;
     padding: 0;
   }

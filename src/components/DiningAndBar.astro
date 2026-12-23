@@ -230,28 +230,56 @@ if (slides.length === 0) {
       <header class="text-center max-w-3xl mx-auto mb-6">
         <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-[#233326] leading-[1.08]">
           Dining, Bar <span class="italic text-[#354839] font-light">&amp; Reception</span>
-          <span class="block text-sm sm:text-base font-sans not-italic font-normal text-[#4D554B] mt-1">
-            (Havelock (Swaraj Dweep) &bull; Port Blair (Sri Vijaya Puram))
-          </span>
         </h2>
       </header>
 
-      <!-- TOP FILTER BAR: Havelock (Swaraj Dweep) & Port Blair (Sri Vijaya Puram) -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
-        <button
-          type="button"
-          data-dining-island="havelock"
-          class="dining-island-pill cursor-pointer px-4 py-1.5 rounded-full text-[10.5px] uppercase tracking-[0.14em] font-semibold border border-[#1E261E] bg-[#1E261E] text-[#FFFFFF] transition-all"
+      <!-- TOP FILTER BAR: Port Blair (Sri Vijaya Puram) & Havelock (Swaraj Dweep) -->
+      <div class="flex justify-center mb-5">
+        <div
+          role="tablist"
+          aria-label="Select Dining Destination"
+          class="inline-flex items-center p-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm"
         >
-          Havelock (Swaraj Dweep)
-        </button>
-        <button
-          type="button"
-          data-dining-island="portblair"
-          class="dining-island-pill cursor-pointer px-4 py-1.5 rounded-full text-[10.5px] uppercase tracking-[0.14em] font-medium border border-[#C4BAA8] bg-[#D6CFC2] text-[#1E261E] hover:border-[#1E261E] transition-all"
-        >
-          Port Blair (Sri Vijaya Puram)
-        </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-dining-island="portblair"
+            class="dining-island-pill inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer bg-[#1E261E] text-[#FFFFFF] shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
+              <span>Port Blair</span>
+              <span class="text-[10px] sm:text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-dining-island="havelock"
+            class="dining-island-pill inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-[#1E261E] hover:text-[#354839]"
+          >
+            <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
+              <span>Havelock</span>
+              <span class="text-[10px] sm:text-sm font-medium opacity-90">(Swaraj Dweep)</span>
+            </span>
+          </button>
+        </div>
       </div>
 
       <!-- STAGE BANNER -->
@@ -326,18 +354,12 @@ if (slides.length === 0) {
           <!-- Stronger Bottom Scrim for Crisp Inside-Image Caption Contrast -->
           <div class="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#141A14]/95 via-[#141A14]/65 to-transparent z-20"></div>
 
-          <!-- EACH IMAGE CAPTION INSIDE THE IMAGE (Title + Counter only) -->
+          <!-- EACH IMAGE CAPTION INSIDE THE IMAGE (Title only) -->
           <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-4 sm:px-7 pb-4 sm:pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
             <div class="min-w-0 max-w-2xl">
               <h3 id="dining-caption-title" class="font-cormorant text-xl sm:text-3xl text-[#FFFFFF] leading-snug drop-shadow">
                 {slides[0]?.title}
               </h3>
-            </div>
-
-            <div class="flex-shrink-0 self-start sm:self-end">
-              <span id="dining-photo-counter" class="inline-block px-3.5 py-1 rounded-full bg-[#1E261E]/85 backdrop-blur-md border border-[#354839]/60 text-[11px] font-mono tracking-widest text-[#FFFFFF]">
-                01 / {String(slides.length).padStart(2, '0')}
-              </span>
             </div>
           </div>
 
@@ -389,7 +411,7 @@ if (slides.length === 0) {
     if (slides.length === 0) return;
 
     let activeFilter: 'all' | 'dining' | 'bar' | 'reception' = 'all';
-    let activeIsland: 'havelock' | 'portblair' = 'havelock';
+    let activeIsland: 'havelock' | 'portblair' = 'portblair';
     let filteredIndices: number[] = slides
       .map((s, i) => (s.island === activeIsland ? i : -1))
       .filter((i) => i >= 0);
@@ -562,13 +584,12 @@ if (slides.length === 0) {
 
       islandPills.forEach((pill) => {
         const active = pill.dataset.diningIsland === activeIsland;
-        pill.classList.toggle('border-[#1E261E]', active);
+        pill.setAttribute('aria-selected', String(active));
         pill.classList.toggle('bg-[#1E261E]', active);
         pill.classList.toggle('text-[#FFFFFF]', active);
-        pill.classList.toggle('font-semibold', active);
-        pill.classList.toggle('border-[#C4BAA8]', !active);
-        pill.classList.toggle('bg-[#D6CFC2]', !active);
+        pill.classList.toggle('shadow-sm', active);
         pill.classList.toggle('text-[#1E261E]', !active);
+        pill.classList.toggle('hover:text-[#354839]', !active);
       });
 
       currentPos = 0;
@@ -680,7 +701,7 @@ if (slides.length === 0) {
       isVisible = true;
     }
 
-    updateCaptionAndThumbs(0);
+    applyFilters();
     preloadNeighbors();
     requestAnimationFrame(tick);
   }

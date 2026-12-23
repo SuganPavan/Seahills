@@ -150,8 +150,8 @@ export const ISLAND_PROPERTY_GUIDES: Record<'havelock' | 'port-blair', IslandPro
     id: 'port-blair',
     name: 'Sea Hills Hotel · Port Blair (Sri Vijaya Puram)',
     tagline: 'Your Gateway to the Andaman Islands',
-    badge: 'The Gateway · 21 Boutique Rooms & Suites',
-    totalRooms: '21 Rooms & Suites (269 – 452 Sq. Ft.)',
+    badge: 'The Gateway · 21 Rooms',
+    totalRooms: '21 Rooms (269 – 452 Sq. Ft.)',
     videoUrl: 'https://youtu.be/HaWeEUTotFs',
     galleryUrl: 'https://drive.google.com/drive/folders/1Pb0JKoTf_H2h50Qe13a_2F_mtYLybePP?usp=sharing',
     howToReach: [
