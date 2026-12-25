@@ -7,58 +7,65 @@ import { portBlairActivities, portBlairNearbyPlaces } from '../data/portBlairExp
 import { resolveActivityImage } from '../utils/activityImages';
 import { resolveNearbyImage } from '../utils/nearbyImages';
 
-const havelockFeaturedActivities = havelockActivities.slice(0, 4).map((act) => ({
-  href: `/havelock/activities/${act.slug}`,
-  title: act.title,
-  badge: act.badge,
-  location: act.location,
-  duration: act.duration,
-  description: act.description,
-  image: act.image,
-}));
+const activityHubs = [
+  {
+    island: 'Swaraj Dweep',
+    title: 'Activities in Havelock',
+    subtitle: `${havelockActivities.length} Curated Island Experiences`,
+    href: '/havelock/activities',
+    image:
+      havelockActivities[0]?.image ||
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1796476513/sea-hills-andaman/packages/scuba-reefs-baratang.jpg',
+    alt: 'Scuba diving and water sports activities in Havelock Island (Swaraj Dweep)',
+  },
+  {
+    island: 'Sri Vijaya Puram',
+    title: 'Activities in Port Blair',
+    subtitle: `${portBlairActivities.length} Coastal & Marine Adventures`,
+    href: '/port-blair/activities',
+    image: resolveActivityImage(
+      portBlairActivities[0]?.slug || 'scuba-diving',
+      portBlairActivities[0]?.image ||
+        'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1796476513/sea-hills-andaman/packages/scuba-reefs-baratang.jpg'
+    ),
+    alt: 'Water sports and coastal adventures in Port Blair (Sri Vijaya Puram)',
+  },
+];
 
-const havelockFeaturedNearby = havelockNearbyPlaces.slice(0, 4).map((place) => ({
-  href: `/havelock/nearby/${place.slug}`,
-  title: place.title,
-  zone: place.zone,
-  distanceOrAccess: place.distanceOrAccess,
-  description: place.description,
-  image: place.image,
-}));
-
-const portBlairFeaturedActivities = portBlairActivities.slice(0, 4).map((act) => ({
-  href: `/port-blair/activities/${act.slug}`,
-  title: act.title,
-  badge: act.badge,
-  location: act.location,
-  duration: act.duration,
-  description: act.description,
-  image: resolveActivityImage(act.slug, act.image),
-}));
-
-const portBlairFeaturedNearby = portBlairNearbyPlaces.slice(0, 4).map((place) => ({
-  href: `/port-blair/nearby/${place.slug}`,
-  title: place.title,
-  zone: place.zone,
-  distanceOrAccess: place.distanceOrAccess,
-  description: place.description,
-  image: resolveNearbyImage(
-    place.slug,
-    place.image ??
+const nearbyHubs = [
+  {
+    island: 'Swaraj Dweep',
+    title: 'In & Around Havelock',
+    subtitle: `${havelockNearbyPlaces.length} Beaches & Scenic Landmarks`,
+    href: '/havelock/nearby',
+    image:
+      havelockNearbyPlaces[0]?.image ||
+      'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg',
+    alt: 'Pristine beaches and scenic landmarks in and around Havelock Island (Swaraj Dweep)',
+  },
+  {
+    island: 'Sri Vijaya Puram',
+    title: 'In & Around Port Blair',
+    subtitle: `${portBlairNearbyPlaces.length} Heritage Sites & Beaches`,
+    href: '/port-blair/nearby',
+    image: resolveNearbyImage(
+      'Cellular Jail',
       'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp'
-  ),
-}));
+    ),
+    alt: 'Historic landmarks and beaches in and around Port Blair (Sri Vijaya Puram)',
+  },
+];
 ---
 
 <Layout
   title="Andaman Experiences | Havelock (Swaraj Dweep) & Port Blair (Sri Vijaya Puram) | Sea Hills Hotels & Resorts"
-  description="Explore curated activities and nearby places across Havelock (Swaraj Dweep) and Port Blair (Sri Vijaya Puram) with Sea Hills Hotels & Resorts."
+  description="Choose Havelock (Swaraj Dweep) or Port Blair (Sri Vijaya Puram) to explore curated island activities and nearby sightseeing with Sea Hills Hotels & Resorts."
 >
   <Header />
 
   <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
     <!-- CLEAN EDITORIAL HERO -->
-    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-24 pb-10 md:pt-32 md:pb-14 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60 overflow-hidden">
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-24 pb-12 md:pt-32 md:pb-16 px-4 sm:px-8 lg:px-10 overflow-hidden">
       <div
         aria-hidden="true"
         class="absolute inset-0 opacity-20"
@@ -72,271 +79,130 @@ const portBlairFeaturedNearby = portBlairNearbyPlaces.slice(0, 4).map((place) =>
           <span class="text-[#FFFFFF] font-semibold">Experiences</span>
         </nav>
 
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div class="space-y-2 max-w-3xl">
-            <h1 class="font-cormorant text-3xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.06]">
-              Andaman Experiences
-              <span class="block italic font-normal text-[#D6C7B2] text-2xl sm:text-4xl mt-1">
-                Havelock (Swaraj Dweep) &amp; Port Blair (Sri Vijaya Puram)
-              </span>
-            </h1>
-          </div>
+        <div class="space-y-2 max-w-3xl">
+          <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.06]">
+            Andaman Experiences
+            <span class="block italic font-normal text-[#D6C7B2] text-2xl sm:text-4xl mt-1">
+              Havelock (Swaraj Dweep) &amp; Port Blair (Sri Vijaya Puram)
+            </span>
+          </h1>
+        </div>
+      </div>
 
-          <!-- Only Island Jump Buttons (No extra filters) -->
-          <div class="flex flex-wrap gap-2.5">
+      <!-- Wave Bottom Divider -->
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+        <svg viewBox="0 0 1440 64" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         1. ACTIVITIES — CHOOSE ISLAND (HAVELOCK / PORT BLAIR)
+         ===================================================================== -->
+    <section id="activities-hub" class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6]">
+      <div class="max-w-[1320px] mx-auto space-y-7">
+        <div class="border-l-4 border-[#1E261E] pl-4 sm:pl-5 space-y-1">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-bold">
+            Water Sports &amp; Adventures
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
+            Activities
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          {activityHubs.map((hub) => (
             <a
-              href="#havelock-experiences"
-              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#E7E1D6] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+              href={hub.href}
+              class="group rounded-3xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col no-underline"
             >
-              <span>Havelock (Swaraj Dweep)</span>
-              <span>&rarr;</span>
+              <div class="relative aspect-[16/10] bg-[#1E261E] overflow-hidden">
+                <img
+                  src={hub.image}
+                  alt={hub.alt}
+                  width="1000"
+                  height="625"
+                  loading="eager"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+              <div class="p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                  <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
+                    {hub.island}
+                  </p>
+                  <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight">
+                    {hub.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#4D554B]">{hub.subtitle}</p>
+                </div>
+
+                <span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] group-hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors shrink-0">
+                  <span>Explore</span>
+                  <span>&rarr;</span>
+                </span>
+              </div>
             </a>
-            <a
-              href="#port-blair-experiences"
-              class="inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/60 bg-[#FFFFFF]/10 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
-            >
-              <span>Port Blair (Sri Vijaya Puram)</span>
-              <span>&rarr;</span>
-            </a>
-          </div>
+          ))}
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         1. HAVELOCK (SWARAJ DWEEP): ACTIVITIES + NEARBY PLACES
+         2. IN & AROUND / NEARBY PLACES — CHOOSE ISLAND (HAVELOCK / PORT BLAIR)
          ===================================================================== -->
-    <section id="havelock-experiences" class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6]">
-      <div class="max-w-[1320px] mx-auto space-y-10">
-        <!-- Section Header -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#C4BAA8] pb-4">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
-              Island 01
-            </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">
-              Havelock (Swaraj Dweep)
-            </h2>
+    <section id="in-and-around-hub" class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
+      <div class="max-w-[1320px] mx-auto space-y-7">
+        <div class="text-center max-w-2xl mx-auto space-y-1.5">
+          <div class="flex items-center justify-center gap-3">
+            <span class="w-8 h-[1px] bg-[#354839]"></span>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-bold">
+              Beaches &amp; Nearby Landmarks
+            </span>
+            <span class="w-8 h-[1px] bg-[#354839]"></span>
           </div>
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
+            In &amp; <span class="italic font-normal text-[#354839]">Around</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          {nearbyHubs.map((hub) => (
             <a
-              href="/havelock/activities"
-              class="inline-flex items-center justify-center text-center whitespace-nowrap rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-2.5 sm:px-4 py-2.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] sm:tracking-wider transition-colors no-underline"
+              href={hub.href}
+              class="group rounded-3xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col no-underline"
             >
-              All {havelockActivities.length} Activities &rarr;
+              <div class="relative aspect-[16/10] bg-[#1E261E] overflow-hidden">
+                <img
+                  src={hub.image}
+                  alt={hub.alt}
+                  width="1000"
+                  height="625"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+              <div class="p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                  <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
+                    {hub.island}
+                  </p>
+                  <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight">
+                    {hub.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#4D554B]">{hub.subtitle}</p>
+                </div>
+
+                <span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] group-hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors shrink-0">
+                  <span>Explore</span>
+                  <span>&rarr;</span>
+                </span>
+              </div>
             </a>
-            <a
-              href="/havelock/nearby"
-              class="inline-flex items-center justify-center text-center whitespace-nowrap rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-2.5 sm:px-4 py-2.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] sm:tracking-wider transition-colors no-underline"
-            >
-              All {havelockNearbyPlaces.length} Nearby <span class="hidden sm:inline">&nbsp;Places</span> &rarr;
-            </a>
-          </div>
-        </div>
-
-        <!-- Havelock Activities -->
-        <div class="space-y-4">
-          <h3 class="font-cormorant text-2xl sm:text-[1.75rem] font-semibold text-[#1E261E]">
-            Activities in Havelock (Swaraj Dweep)
-          </h3>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {havelockFeaturedActivities.map((act) => (
-              <a
-                href={act.href}
-                class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-row no-underline"
-              >
-                <div class="relative w-28 sm:w-44 min-h-[116px] sm:min-h-[144px] shrink-0 overflow-hidden bg-[#1E261E]">
-                  <img
-                    width="900"
-                    height="600"
-                    src={act.image}
-                    alt={`${act.title} in Havelock (Swaraj Dweep)`}
-                    loading="lazy"
-                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div class="p-3.5 sm:p-5 flex flex-col justify-between gap-1.5 flex-1 min-w-0">
-                  <div class="space-y-1">
-                    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                      <span class="text-[10px] uppercase tracking-[0.14em] text-[#354839] font-semibold">
-                        {act.badge}
-                      </span>
-                      <span class="hidden sm:inline text-[10.5px] text-[#4D554B]">{act.duration}</span>
-                    </div>
-                    <h4 class="font-cormorant text-lg sm:text-2xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight line-clamp-2">
-                      {act.title}
-                    </h4>
-                    <p class="hidden sm:line-clamp-2 text-xs text-[#333B32]">{act.description}</p>
-                  </div>
-                  <div class="pt-0.5 flex items-center justify-end text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#1E261E] group-hover:text-[#354839]">
-                    <span>Explore &rarr;</span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- Havelock Nearby Places -->
-        <div class="space-y-4">
-          <h3 class="font-cormorant text-2xl sm:text-[1.75rem] font-semibold text-[#1E261E]">
-            Nearby Places in Havelock (Swaraj Dweep)
-          </h3>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {havelockFeaturedNearby.map((place) => (
-              <a
-                href={place.href}
-                class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-row no-underline"
-              >
-                <div class="relative w-28 sm:w-44 min-h-[116px] sm:min-h-[144px] shrink-0 overflow-hidden bg-[#1E261E]">
-                  <img
-                    width="900"
-                    height="600"
-                    src={place.image}
-                    alt={`${place.title} in Havelock (Swaraj Dweep)`}
-                    loading="lazy"
-                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div class="p-3.5 sm:p-5 flex flex-col justify-between gap-1.5 flex-1 min-w-0">
-                  <div class="space-y-1">
-                    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                      <span class="text-[10px] uppercase tracking-[0.14em] text-[#354839] font-semibold">
-                        {place.zone}
-                      </span>
-                      <span class="hidden sm:inline text-[10.5px] text-[#4D554B]">{place.distanceOrAccess}</span>
-                    </div>
-                    <h4 class="font-cormorant text-lg sm:text-2xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight line-clamp-2">
-                      {place.title}
-                    </h4>
-                    <p class="hidden sm:line-clamp-2 text-xs text-[#333B32]">{place.description}</p>
-                  </div>
-                  <div class="pt-0.5 flex items-center justify-end text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#1E261E] group-hover:text-[#354839]">
-                    <span>View Place &rarr;</span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         2. PORT BLAIR (SRI VIJAYA PURAM): ACTIVITIES + NEARBY PLACES
-         ===================================================================== -->
-    <section id="port-blair-experiences" class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
-      <div class="max-w-[1320px] mx-auto space-y-10">
-        <!-- Section Header -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#C4BAA8] pb-4">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
-              Island 02
-            </p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">
-              Port Blair (Sri Vijaya Puram)
-            </h2>
-          </div>
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
-            <a
-              href="/port-blair/activities"
-              class="inline-flex items-center justify-center text-center whitespace-nowrap rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-2.5 sm:px-4 py-2.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] sm:tracking-wider transition-colors no-underline"
-            >
-              All {portBlairActivities.length} Activities &rarr;
-            </a>
-            <a
-              href="/port-blair/nearby"
-              class="inline-flex items-center justify-center text-center whitespace-nowrap rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-2.5 sm:px-4 py-2.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] sm:tracking-wider transition-colors no-underline"
-            >
-              All {portBlairNearbyPlaces.length} Nearby <span class="hidden sm:inline">&nbsp;Places</span> &rarr;
-            </a>
-          </div>
-        </div>
-
-        <!-- Port Blair Activities -->
-        <div class="space-y-4">
-          <h3 class="font-cormorant text-2xl sm:text-[1.75rem] font-semibold text-[#1E261E]">
-            Activities in Port Blair (Sri Vijaya Puram)
-          </h3>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {portBlairFeaturedActivities.map((act) => (
-              <a
-                href={act.href}
-                class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-row no-underline"
-              >
-                <div class="relative w-28 sm:w-44 min-h-[116px] sm:min-h-[144px] shrink-0 overflow-hidden bg-[#1E261E]">
-                  <img
-                    width="900"
-                    height="600"
-                    src={act.image}
-                    alt={`${act.title} in Port Blair (Sri Vijaya Puram)`}
-                    loading="lazy"
-                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div class="p-3.5 sm:p-5 flex flex-col justify-between gap-1.5 flex-1 min-w-0">
-                  <div class="space-y-1">
-                    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                      <span class="text-[10px] uppercase tracking-[0.14em] text-[#354839] font-semibold">
-                        {act.badge}
-                      </span>
-                      <span class="hidden sm:inline text-[10.5px] text-[#4D554B]">{act.duration}</span>
-                    </div>
-                    <h4 class="font-cormorant text-lg sm:text-2xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight line-clamp-2">
-                      {act.title}
-                    </h4>
-                    <p class="hidden sm:line-clamp-2 text-xs text-[#333B32]">{act.description}</p>
-                  </div>
-                  <div class="pt-0.5 flex items-center justify-end text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#1E261E] group-hover:text-[#354839]">
-                    <span>Explore &rarr;</span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- Port Blair Nearby Places -->
-        <div class="space-y-4">
-          <h3 class="font-cormorant text-2xl sm:text-[1.75rem] font-semibold text-[#1E261E]">
-            Nearby Places in Port Blair (Sri Vijaya Puram)
-          </h3>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {portBlairFeaturedNearby.map((place) => (
-              <a
-                href={place.href}
-                class="group rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] hover:border-[#354839] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-row no-underline"
-              >
-                <div class="relative w-28 sm:w-44 min-h-[116px] sm:min-h-[144px] shrink-0 overflow-hidden bg-[#1E261E]">
-                  <img
-                    width="900"
-                    height="600"
-                    src={place.image}
-                    alt={`${place.title} in Port Blair (Sri Vijaya Puram)`}
-                    loading="lazy"
-                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div class="p-3.5 sm:p-5 flex flex-col justify-between gap-1.5 flex-1 min-w-0">
-                  <div class="space-y-1">
-                    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                      <span class="text-[10px] uppercase tracking-[0.14em] text-[#354839] font-semibold">
-                        {place.zone}
-                      </span>
-                      <span class="hidden sm:inline text-[10.5px] text-[#4D554B]">{place.distanceOrAccess}</span>
-                    </div>
-                    <h4 class="font-cormorant text-lg sm:text-2xl font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight line-clamp-2">
-                      {place.title}
-                    </h4>
-                    <p class="hidden sm:line-clamp-2 text-xs text-[#333B32]">{place.description}</p>
-                  </div>
-                  <div class="pt-0.5 flex items-center justify-end text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#1E261E] group-hover:text-[#354839]">
-                    <span>View Place &rarr;</span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>

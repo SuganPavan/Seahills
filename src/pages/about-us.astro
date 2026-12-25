@@ -43,47 +43,26 @@ const pillars = [
 ];
 
 const stats = [
-  { value: '02', label: 'Andaman Island Properties', sub: 'Port Blair (Sri Vijaya Puram) & Havelock (Swaraj Dweep)' },
-  { value: '21', label: 'Port Blair Rooms & Suites', sub: 'Subhash Nagar, Shadipur' },
-  { value: '40', label: 'Havelock Luxury Rooms', sub: 'Shyam Nagar, Swaraj Dweep' },
-  { value: '3.9 km', label: 'From Port Blair Airport', sub: 'Veer Savarkar International' },
+  { value: '02', label: 'Andaman Island Properties', sub: 'Port Blair (Sri Vijaya Puram) & Havelock (Swaraj Dweep)', icon: 'islands' },
+  { value: '21', label: 'Port Blair Rooms', sub: 'Subhash Nagar, Shadipur', icon: 'portblair' },
+  { value: '40', label: 'Havelock Luxury Rooms', sub: 'Shyam Nagar, Swaraj Dweep', icon: 'havelock' },
 ];
 
 const aboutFaqs = [
   {
-    question: 'What is Sea Hills Hotels & Resorts?',
-    answer:
-      'Sea Hills Hotels & Resorts is an Andaman Islands hospitality brand operating two properties: Sea Hills Hotels in Sri Vijaya Puram (Port Blair) and Sea Hills Resort in Swaraj Dweep (Havelock Island). The brand combines comfortable island accommodations, multi-cuisine dining, and travel assistance with a commitment to environmental sustainability.',
-  },
-  {
-    question: 'Where are Sea Hills Hotels & Resorts located?',
-    answer:
-      'Sea Hills Hotels & Resorts operates two island properties and a separate corporate office in the Andaman and Nicobar Islands. Sea Hills Hotels, Sri Vijaya Puram (Port Blair) is located at Subhash Nagar, Shadipur, Sri Vijaya Puram – 744106. Sea Hills Resort, Swaraj Dweep (Havelock Island) is located at Shyam Nagar, Havelock Island – 744211. The corporate office is located at Middle Point, Junglighat, Port Blair, South Andaman – 744103.',
-  },
-  {
-    question: 'Does Sea Hills operate properties in Havelock Island?',
-    answer:
-      'Yes. Sea Hills Resort, Swaraj Dweep (Havelock Island) is located in Shyam Nagar (PIN 744211), featuring 40 spacious 410 sq. ft. rooms across Bamboo Saa Rooms and La Bougainvillea Rooms with Bathtub, along with Kramuka Restaurant, Zriya Banquet Hall, an outdoor swimming pool, and a travel desk.',
-  },
-  {
-    question: 'What makes Sea Hills Hotels & Resorts different?',
-    answer:
-      'Sea Hills connects both Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock Island) under one hospitality brand, pairing thoughtful local service and responsible island operations with distinctive venues such as Cleopatra Restaurant, Anubis Rooftop Lounge Bar, and Kramuka Restaurant.',
-  },
-  {
-    question: 'Can guests book both Port Blair and Havelock properties?',
+    question: 'Can guests book both Port Blair and Havelock properties together?',
     answer:
       'Yes. Guests can book Sea Hills Hotels, Port Blair and Sea Hills Resort, Havelock Island individually online, or combine both properties through official multi-island Andaman holiday packages with coordinated private AC transfers and inter-island ferries.',
   },
   {
-    question: 'How can guests contact Sea Hills Hotels & Resorts?',
+    question: 'What dining experiences are available at Sea Hills?',
     answer:
-      'Guests can reach the Sea Hills reservation desk by phone at +91 99332 80806, +91 80729 34782, or +91 98401 83047, or by email at reservation@seahillshotels.com. The corporate office is located at Middle Point, Junglighat, Port Blair, South Andaman, Andaman and Nicobar Islands – 744103.',
+      'Port Blair features the Egyptian-themed Cleopatra Restaurant (multi-cuisine) and Anubis Rooftop Lounge Bar with city views. Havelock Island features Kramuka Restaurant serving Indian, Continental, Chinese, and local Andaman coastal flavours.',
   },
   {
-    question: 'What dining experiences are available?',
+    question: 'How can guests contact the Reservation Desk?',
     answer:
-      'At Sea Hills Hotels in Port Blair, guests can dine at the Egyptian-themed Cleopatra Restaurant (multi-cuisine, 30–50 pax) and unwind at Anubis Rooftop Lounge Bar overlooking the city, with poolside candlelight dinners available on request. At Sea Hills Resort in Havelock Island, Kramuka Restaurant (50–80 pax) serves Indian, Continental, Chinese, and local Andaman flavours.',
+      'Reach our Reservation Desk by phone at +91 99332 80806, +91 80729 34782, or +91 98401 83047, or email reservation@seahillshotels.com.',
   },
 ];
 
@@ -220,123 +199,108 @@ const aboutSchema = {
 
   <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
     <!-- =====================================================================
-         1. FULL-BLEED BACKGROUND IMAGE HERO
+         1. SPLIT HERO: EDITORIAL HEADING LEFT + COMPACT FULL-VIEW IMAGE RIGHT
          ===================================================================== -->
-    <section class="relative bg-[#1E261E] text-[#FFFFFF] mt-[64px] sm:mt-[76px] aspect-[16/9] sm:aspect-auto sm:min-h-[440px] lg:min-h-[540px] xl:min-h-[600px] flex items-end pt-8 pb-6 sm:pt-16 sm:pb-14 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60 overflow-hidden">
-      <img
-        src={aboutHeroImg}
-        alt="Evening exterior view of Sea Hills Hotels and Resorts illuminated in the Andaman Islands"
-        width="1600"
-        height="900"
-        fetchpriority="high"
-        decoding="sync"
-        class="absolute inset-0 w-full h-full object-cover object-center"
-      />
-      <div
-        aria-hidden="true"
-        class="absolute inset-0"
-        style="background: linear-gradient(90deg, rgba(20, 26, 20, 0.86) 0%, rgba(20, 26, 20, 0.56) 55%, rgba(20, 26, 20, 0.28) 100%);"
-      ></div>
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60 overflow-hidden">
+      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <!-- Left: Clean Editorial Heading -->
+        <div class="lg:col-span-7 space-y-3 text-left">
+          <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#FFFFFF] font-semibold" aria-current="page">About Us</span>
+          </nav>
 
-      <div class="relative z-10 max-w-[1320px] w-full mx-auto">
-        <nav aria-label="Breadcrumb" class="mb-3 text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
-          <span aria-hidden="true">/</span>
-          <span class="text-[#FFFFFF] font-semibold" aria-current="page">About Us</span>
-        </nav>
+          <h1 class="font-cormorant text-3xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.06] text-[#FFFFFF]">
+            The Sea Hills Story
+          </h1>
+        </div>
 
-        <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.05] drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
-          About Sea Hills Hotels &amp; Resorts
-        </h1>
+        <!-- Right: Compact Full-View 16:9 Resort Image -->
+        <div class="lg:col-span-5">
+          <div class="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#141A14] border border-[#D6C7B2]/40 shadow-xl">
+            <img
+              src={aboutHeroImg}
+              alt="Evening exterior view of Sea Hills Hotels and Resorts illuminated in the Andaman Islands"
+              width="1600"
+              height="900"
+              fetchpriority="high"
+              decoding="sync"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         2. VERIFIED BRAND METRICS STRIP
+         2. VERIFIED BRAND METRICS RIBBON (3-Column Architectural Showcase)
          ===================================================================== -->
-    <section aria-label="Sea Hills Hotels key facts" class="py-8 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1320px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4" data-about-reveal>
+    <section aria-label="Sea Hills Hotels key facts" class="py-8 sm:py-10 px-4 sm:px-8 lg:px-10">
+      <div
+        class="max-w-[1320px] mx-auto rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-[0_14px_38px_-10px_rgba(30,38,30,0.12)] overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#C4BAA8]/70"
+        data-about-reveal
+      >
         {stats.map((s, idx) => (
           <div
             data-about-stagger
-            style={`--stagger-delay: ${idx * 80}ms;`}
-            class="about-stagger-item rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 shadow-sm text-center sm:text-left"
+            style={`--stagger-delay: ${idx * 90}ms;`}
+            class="about-stagger-item group relative px-6 py-6 sm:px-8 sm:py-7 flex items-center gap-4 sm:gap-5 transition-colors hover:bg-[#E7E1D6]/40"
           >
-            <p class="font-cormorant text-4xl font-semibold text-[#354839] leading-none">{s.value}</p>
-            <p class="text-xs sm:text-sm font-semibold text-[#1E261E] mt-2">{s.label}</p>
-            <p class="text-[11px] text-[#4D554B] mt-0.5">{s.sub}</p>
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#1E261E] text-[#D6C7B2] border border-[#D6C7B2]/40 flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-300">
+              {s.icon === 'islands' && (
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-11a6 6 0 1112 0c0 5.314-6 11-6 11z" />
+                  <circle cx="12" cy="10" r="2.2" />
+                </svg>
+              )}
+              {s.icon === 'portblair' && (
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01" />
+                </svg>
+              )}
+              {s.icon === 'havelock' && (
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16c2.5 0 4.5-1.5 6-1.5s3.5 1.5 6 1.5 3.5-1.5 6-1.5M3 20c2.5 0 4.5-1.5 6-1.5s3.5 1.5 6 1.5 3.5-1.5 6-1.5M12 12V6m0 0c-1.5-2-4-2-5.5-.5M12 6c1.5-2 4-2 5.5-.5" />
+                </svg>
+              )}
+            </div>
+
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-2.5">
+                <p class="font-cormorant text-4xl sm:text-[2.85rem] font-semibold text-[#1E261E] leading-none">
+                  {s.value}
+                </p>
+                <span class="h-[1.5px] w-5 bg-[#D6C7B2] rounded-full hidden sm:inline-block" aria-hidden="true"></span>
+              </div>
+              <p class="text-sm sm:text-[15px] font-semibold text-[#1E261E] mt-1.5 leading-snug">
+                {s.label}
+              </p>
+              <p class="text-xs text-[#4D554B] mt-0.5 leading-snug">
+                {s.sub}
+              </p>
+            </div>
           </div>
         ))}
       </div>
     </section>
 
     <!-- =====================================================================
-         3. MISSION, VISION & LEADERSHIP PHILOSOPHY
+         3. OUR FOUNDER - MANAGING DIRECTOR & OUR MISSION & VISION (EXACT OFFICIAL COPY)
          ===================================================================== -->
     <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1320px] mx-auto space-y-6 sm:space-y-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mission-vision-group" data-about-reveal>
-          <!-- Mission Card -->
-          <article
-            data-about-stagger
-            data-mv-dir="top"
-            style="--stagger-delay: 0ms;"
-            class="about-stagger-item mv-card mv-from-top rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] border-t-4 border-t-[#354839] p-7 sm:p-10 shadow-sm space-y-4"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
-                Our Mission
-              </span>
-              <span class="font-mono text-xs text-[#4D554B]">01</span>
-            </div>
-
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
-              Elevating Hospitality, Embracing Sustainability
-            </h2>
-
-            <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
-              At Sea Hills Hotels &amp; Resorts, our mission is to deliver warm, personalized island hospitality while respecting the natural beauty of Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock).
-            </p>
-          </article>
-
-          <!-- Vision Card -->
-          <article
-            data-about-stagger
-            data-mv-dir="bottom"
-            style="--stagger-delay: 120ms;"
-            class="about-stagger-item mv-card mv-from-bottom rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/60 p-7 sm:p-10 shadow-md space-y-4"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">
-                Our Vision
-              </span>
-              <span class="font-mono text-xs text-[#D6CFC2]">02</span>
-            </div>
-
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] leading-tight">
-              A Future of Sustainable Luxury &amp; Unmatched Service
-            </h2>
-
-            <p class="text-sm sm:text-[15px] text-[#D6CFC2] leading-relaxed">
-              To be a trusted hospitality sanctuary in the Andaman Islands—offering contemporary rooms, local cuisine, and coastal adventures for families, couples, and travellers.
-            </p>
-          </article>
-        </div>
-
-        <!-- Leadership & Brand Stewardship Note (Aligned with Official Reference) -->
+      <div class="max-w-[1320px] mx-auto space-y-8 sm:space-y-10">
+        <!-- Our Founder - Managing Director -->
         <article
           data-about-reveal
-          class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-7 sm:p-9 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-7 sm:p-10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6"
         >
-          <div class="space-y-2.5 max-w-3xl">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
-              Leadership &amp; Stewardship
-            </p>
-            <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
-              Guided by Dedicated Island Hospitality Leadership
+          <div class="space-y-3 max-w-3xl">
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
+              Our Founder - Managing Director
             </h2>
-            <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
-              Led by our Founder and Managing Director, the leadership team at Sea Hills Hotels &amp; Resorts brings hands-on hospitality experience to daily operations across Port Blair and Havelock Island—focusing on guest comfort, consistent service standards, and responsible tourism in the Andaman and Nicobar Islands.
+            <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+              The visionary founder and Managing Director of Sea Hills Hotel &amp; Resorts brings years of expertise in the hospitality industry to oversee the resort's operations. His leadership, passion for excellence, and commitment to creating unique experiences have positioned Sea Hills Hotel &amp; Resorts as a leading name in the industry. With a strong understanding of both guest needs and operational efficiency, Mr. Jain has crafted a legacy of exceptional service and unforgettable stays. Under his guidance, Sea Hills Hotel &amp; Resorts is constantly evolving, setting new benchmarks for luxury, comfort, and sustainability.
             </p>
           </div>
           <div class="flex flex-wrap gap-3 shrink-0">
@@ -346,17 +310,75 @@ const aboutSchema = {
             >
               Read Guest Reviews
             </a>
-            <a
-              href="/#rooms-suites-banner"
-              class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
-            >
-              View Direct Stay Offers &rarr;
-            </a>
           </div>
         </article>
 
+        <!-- Our Mission & Vision -->
+        <div class="space-y-5 sm:space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+              Our Mission &amp; Vision
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mission-vision-group" data-about-reveal>
+            <!-- Mission Card -->
+            <article
+              data-about-stagger
+              data-mv-dir="top"
+              style="--stagger-delay: 0ms;"
+              class="about-stagger-item mv-card mv-from-top rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] border-t-4 border-t-[#354839] p-7 sm:p-10 shadow-sm space-y-4"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
+                  Mission
+                </span>
+                <span class="font-mono text-xs text-[#4D554B]">01</span>
+              </div>
+
+              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] leading-tight">
+                Mission: Elevating Hospitality, Embracing Sustainability
+              </h3>
+
+              <p class="text-sm sm:text-[15px] text-[#333B32] leading-relaxed">
+                At Sea Hills Hotel &amp; Resorts, our mission is to provide guests with a world-class experience while remaining steadfast in our commitment to environmental sustainability. We aim to blend luxury with responsibility, ensuring that every aspect of our operations respects and preserves the natural beauty surrounding us. We believe in offering personalised service, creating lasting memories, and exceeding guest expectations through innovation and dedication to excellence.
+              </p>
+            </article>
+
+            <!-- Vision Card -->
+            <article
+              data-about-stagger
+              data-mv-dir="bottom"
+              style="--stagger-delay: 120ms;"
+              class="about-stagger-item mv-card mv-from-bottom rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/60 p-7 sm:p-10 shadow-md space-y-4"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">
+                  Vision
+                </span>
+                <span class="font-mono text-xs text-[#D6CFC2]">02</span>
+              </div>
+
+              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#FFFFFF] leading-tight">
+                Vision: A Future of Sustainable Luxury and Unmatched Service
+              </h3>
+
+              <p class="text-sm sm:text-[15px] text-[#D6CFC2] leading-relaxed">
+                Our vision is to be a global leader in the hospitality industry, known for offering an unparalleled experience in a setting that respects nature. We aspire to create a resort that is a sanctuary for relaxation and adventure, where guests can indulge in luxury while contributing to the preservation of the environment. By focusing on sustainable practices and providing exceptional service, Sea Hills Hotel &amp; Resorts aims to redefine the future of luxury travel.
+              </p>
+            </article>
+          </div>
+        </div>
+
         <!-- Our Hospitality Teams (Port Blair & Havelock) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6" data-about-reveal>
+        <div class="space-y-5 mt-8" data-about-reveal>
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+              The People Behind Sea Hills
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <figure class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm">
             <div class="aspect-video bg-[#1E261E] overflow-hidden">
               <img
@@ -392,25 +414,20 @@ const aboutSchema = {
               <span class="text-[11px] uppercase tracking-[0.14em] text-[#354839] font-semibold">Port Blair (Sri Vijaya Puram)</span>
             </figcaption>
           </figure>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         4. OUR TWO ISLAND PROPERTIES (GEO ENTITY ARCHITECTURE)
+         4. OUR TWO ISLAND PROPERTIES
          ===================================================================== -->
     <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-y border-[#C4BAA8]">
-      <div class="max-w-[1320px] mx-auto space-y-10">
-        <div class="text-center max-w-2xl mx-auto space-y-2" data-about-reveal>
-          <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
-            Two Distinct Island Addresses
-          </p>
+      <div class="max-w-[1320px] mx-auto space-y-8">
+        <div class="text-center max-w-2xl mx-auto" data-about-reveal>
           <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#1E261E]">
-            Our Properties in Port Blair &amp; Havelock Island
+            Two Islands. One Sea Hills
           </h2>
-          <p class="text-xs sm:text-sm text-[#333B32]">
-            Plan your Andaman Islands journey across our city hotel in Sri Vijaya Puram (Port Blair) and our tropical resort in Swaraj Dweep (Havelock Island).
-          </p>
         </div>
 
         <!-- Property 01: Port Blair -->
@@ -418,7 +435,7 @@ const aboutSchema = {
           data-about-reveal
           class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch"
         >
-          <div class="lg:col-span-5 min-h-[260px] sm:min-h-[320px] relative bg-[#D6CFC2] overflow-hidden">
+          <div class="lg:col-span-5 min-h-[240px] sm:min-h-[290px] relative bg-[#D6CFC2] overflow-hidden">
             <img
               src={portBlairCardImg}
               alt="Sea Hills Hotels entrance and facade in Subhash Nagar, Shadipur, Sri Vijaya Puram (Port Blair)"
@@ -428,26 +445,20 @@ const aboutSchema = {
               decoding="async"
               class="w-full h-full object-cover object-center"
             />
-            <span class="absolute top-4 left-4 rounded-full bg-[#1E261E]/92 text-[#D6C7B2] border border-[#D6C7B2]/40 text-[10.5px] font-semibold uppercase tracking-[0.14em] px-3.5 py-1">
-              Sri Vijaya Puram
-            </span>
           </div>
-          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-5">
-            <div class="space-y-3">
-              <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
-                Subhash Nagar, Shadipur, Sri Vijaya Puram – 744106 &bull; 3.9 km from Airport
-              </p>
+          <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
               <h3 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
                 Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
               </h3>
               <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
-                Positioned 3.9 km from Veer Savarkar International Airport and 3.2 km from Phoenix Bay Jetty, our Port Blair hotel features 21 boutique rooms and suites across five categories, <a href="/sri-vijaya-puram-port-blair#pb-dining" class="text-[#354839] font-semibold hover:underline">Cleopatra Restaurant</a>, Anubis Rooftop Lounge Bar, an outdoor swimming pool with baby pool, and easy access to <a href="/port-blair/nearby" class="text-[#354839] font-semibold hover:underline">Cellular Jail (2.7 km) and Corbyn’s Cove Beach (4 km)</a>.
+                Minutes from Veer Savarkar International Airport and Phoenix Bay Jetty, featuring <a href="/sri-vijaya-puram-port-blair#pb-dining" class="text-[#354839] font-semibold hover:underline">Cleopatra Restaurant</a>, Anubis Rooftop Lounge Bar, an outdoor swimming pool, and quick access to <a href="/port-blair/nearby" class="text-[#354839] font-semibold hover:underline">Cellular Jail and Corbyn’s Cove Beach</a>.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-[#C4BAA8]">
               <a
                 href="/sri-vijaya-puram-port-blair"
-                class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 sm:px-6 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap transition-colors no-underline"
               >
                 <span>Explore Port Blair Hotel</span>
                 <span>&rarr;</span>
@@ -456,13 +467,7 @@ const aboutSchema = {
                 href="/port-blair/rooms"
                 class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8] hover:border-[#354839] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
               >
-                Port Blair Rooms &amp; Suites
-              </a>
-              <a
-                href="/port-blair/activities"
-                class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8] hover:border-[#354839] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
-              >
-                Port Blair Activities
+                Port Blair Rooms
               </a>
             </div>
           </div>
@@ -473,7 +478,7 @@ const aboutSchema = {
           data-about-reveal
           class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch"
         >
-          <div class="lg:col-span-5 lg:order-2 min-h-[260px] sm:min-h-[320px] relative bg-[#D6CFC2] overflow-hidden">
+          <div class="lg:col-span-5 lg:order-2 min-h-[240px] sm:min-h-[290px] relative bg-[#D6CFC2] overflow-hidden">
             <img
               src={havelockCardImg}
               alt="Sea Hills Resort poolside and tropical surroundings in Shyam Nagar, Swaraj Dweep (Havelock Island)"
@@ -483,26 +488,20 @@ const aboutSchema = {
               decoding="async"
               class="w-full h-full object-cover object-center"
             />
-            <span class="absolute top-4 left-4 rounded-full bg-[#1E261E]/92 text-[#D6C7B2] border border-[#D6C7B2]/40 text-[10.5px] font-semibold uppercase tracking-[0.14em] px-3.5 py-1">
-              Swaraj Dweep
-            </span>
           </div>
-          <div class="lg:col-span-7 lg:order-1 p-6 sm:p-10 flex flex-col justify-between gap-5">
-            <div class="space-y-3">
-              <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
-                Shyam Nagar, Havelock Island – 744211 &bull; 40 Luxury Rooms
-              </p>
+          <div class="lg:col-span-7 lg:order-1 p-6 sm:p-9 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
               <h3 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
                 Sea Hills Resort, Swaraj Dweep (Havelock Island)
               </h3>
               <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
-                Set amidst lush tropical greenery in Shyam Nagar near <a href="/havelock/nearby" class="text-[#354839] font-semibold hover:underline">Radhanagar Beach (6 km) and Elephant Beach</a>, our resort in Swaraj Dweep offers 40 luxury rooms—25 Bamboo Saa Rooms and 15 La Bougainvillea Rooms with Bathtub—plus <a href="/havelock/dining" class="text-[#354839] font-semibold hover:underline">Kramuka Restaurant</a>, Zriya Banquet Hall, an outdoor swimming pool, and <a href="/havelock/activities" class="text-[#354839] font-semibold hover:underline">Havelock island activities</a>.
+                Set amidst lush tropical greenery near <a href="/havelock/nearby" class="text-[#354839] font-semibold hover:underline">Radhanagar Beach and Elephant Beach</a>, offering Bamboo Saa &amp; La Bougainvillea Bathtub Rooms, <a href="/havelock/dining" class="text-[#354839] font-semibold hover:underline">Kramuka Restaurant</a>, Zriya Banquet Hall, and an outdoor swimming pool.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-[#C4BAA8]">
               <a
                 href="/havelock"
-                class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 sm:px-6 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap transition-colors no-underline"
               >
                 <span>Explore Havelock Resort</span>
                 <span>&rarr;</span>
@@ -513,12 +512,6 @@ const aboutSchema = {
               >
                 Havelock Luxury Rooms
               </a>
-              <a
-                href="/packages"
-                class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8] hover:border-[#354839] text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
-              >
-                Andaman Holiday Packages
-              </a>
             </div>
           </div>
         </article>
@@ -526,40 +519,7 @@ const aboutSchema = {
     </section>
 
     <!-- =====================================================================
-         5. THE FOUR PILLARS OF SEA HILLS HOSPITALITY
-         ===================================================================== -->
-    <section class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1320px] mx-auto space-y-9" data-about-reveal>
-        <div class="text-center max-w-2xl mx-auto">
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-            The Sea Hills Standard
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {pillars.map((p, idx) => (
-            <div
-              data-about-stagger
-              style={`--stagger-delay: ${idx * 85}ms;`}
-              class="about-stagger-item rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 space-y-3 shadow-sm"
-            >
-              <span class="inline-block font-cormorant text-3xl font-semibold text-[#354839]">
-                {p.num}
-              </span>
-              <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight">
-                {p.title}
-              </h3>
-              <p class="text-xs sm:text-[13px] text-[#333B32] leading-relaxed">
-                {p.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         6. VISIBLE AEO FAQ SECTION
+         5. VISIBLE AEO FAQ SECTION
          ===================================================================== -->
     <section
       id="about-faq"
@@ -569,7 +529,7 @@ const aboutSchema = {
       <div class="max-w-4xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-8">
           <h2 id="about-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-            Frequently Asked Questions
+            Good to Know
           </h2>
         </div>
 
@@ -601,23 +561,17 @@ const aboutSchema = {
          7. CORPORATE & RESERVATION CONTACT STRIP (DISTINCT ENTITY ADDRESSES)
          ===================================================================== -->
     <section class="py-12 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6] border-t border-[#C4BAA8]">
-      <div class="max-w-[1320px] mx-auto rounded-3xl bg-[#1E261E] border border-[#354839]/50 p-7 sm:p-10 text-[#FFFFFF] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-3">
+      <div class="max-w-[1320px] mx-auto rounded-3xl bg-[#1E261E] border border-[#354839]/50 p-7 sm:p-10 text-[#FFFFFF]">
+        <div class="max-w-3xl space-y-3">
           <p class="text-[11px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">
-            Corporate Office &amp; Property Addresses
+            Corporate Office &amp; Reservations
           </p>
           <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold">
-            Connect with Sea Hills Hotels &amp; Resorts
+            Let's Connect
           </h2>
           <div class="space-y-1.5 text-xs sm:text-sm text-[#D6CFC2] leading-relaxed">
             <p>
               <strong class="text-[#FFFFFF]">Corporate Office:</strong> Middle Point, Junglighat, Port Blair, South Andaman, Andaman and Nicobar Islands – 744103
-            </p>
-            <p>
-              <strong class="text-[#FFFFFF]">Port Blair Property:</strong> Sea Hills Hotels, Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106
-            </p>
-            <p>
-              <strong class="text-[#FFFFFF]">Havelock Property:</strong> Sea Hills Resort, Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands – 744211
             </p>
             <p class="pt-1">
               <strong class="text-[#FFFFFF]">Reservation Desk:</strong>{' '}
@@ -627,39 +581,6 @@ const aboutSchema = {
               <a href="mailto:reservation@seahillshotels.com" class="text-[#D6C7B2] hover:underline">reservation@seahillshotels.com</a>
             </p>
           </div>
-        </div>
-
-        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-end gap-3">
-          <a
-            href={portBlairBookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
-          >
-            <span>Book Port Blair</span>
-            <span>&rarr;</span>
-          </a>
-          <a
-            href={havelockBookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#D6CFC2] hover:bg-[#FFFFFF] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-md"
-          >
-            <span>Book Havelock</span>
-            <span>&rarr;</span>
-          </a>
-          <a
-            href="/packages"
-            class="inline-flex items-center justify-center gap-2 rounded-full border border-[#D6CFC2]/50 hover:bg-[#D6CFC2] text-[#D6CFC2] hover:text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
-          >
-            Andaman Holiday Packages
-          </a>
-          <a
-            href="/#contact"
-            class="inline-flex items-center justify-center gap-2 rounded-full border border-[#D6CFC2]/50 hover:bg-[#D6CFC2] text-[#D6CFC2] hover:text-[#1E261E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
-          >
-            Contact Reservation Desk
-          </a>
         </div>
       </div>
     </section>
@@ -674,63 +595,67 @@ const aboutSchema = {
             Find Us Across Andaman
           </p>
           <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
-            Locate Sea Hills in Sri Vijaya Puram &amp; Swaraj Dweep
+            Find Your Way to Sea Hills
           </h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 space-y-3 shadow-sm">
-            <div class="flex items-center justify-between gap-2">
-              <div>
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 sm:p-6 space-y-3.5 shadow-sm flex flex-col">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+              <div class="min-w-0">
                 <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">Sri Vijaya Puram</p>
-                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E]">Sea Hills Hotels · Port Blair</h3>
+                <h3 class="font-cormorant text-xl sm:text-2xl font-semibold text-[#1E261E] leading-snug mt-0.5">Sea Hills Hotels · Port Blair</h3>
               </div>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman"
+                href="https://www.google.com/maps/search/?api=1&query=11.662236619012262,92.74773683068821"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-xs font-semibold text-[#1E261E] hover:text-[#354839] no-underline whitespace-nowrap"
+                class="inline-flex items-center gap-1 self-start sm:self-auto text-xs font-semibold text-[#354839] hover:text-[#1E261E] no-underline whitespace-nowrap shrink-0"
               >
                 Open Google Maps &rarr;
               </a>
             </div>
-            <div class="rounded-xl overflow-hidden border border-[#C4BAA8] h-52 bg-[#D6CFC2]">
+            <div class="relative rounded-xl overflow-hidden border border-[#C4BAA8] h-56 sm:h-60 w-full bg-[#D6CFC2]">
               <iframe
                 title="Sea Hills Hotels Port Blair Location Map"
-                src="https://www.google.com/maps?q=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11524.92268465128!2d92.72552813955204!3d11.677279535733422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3088956834565d41%3A0x274828a2737a7acd!2sSea%20Hills%20Hotels%2C%20Port%20Blair!5e0!3m2!1sen!2sin!4v1750061933549!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                class="w-full h-full border-0"
+                class="absolute inset-0 block w-full h-full border-0"
               ></iframe>
             </div>
-            <p class="text-xs text-[#333B32]">Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106 &bull; 3.9 km from Veer Savarkar Airport</p>
+            <p class="text-xs text-[#333B32] leading-relaxed">Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106 &bull; 3.9 km from Veer Savarkar Airport</p>
           </div>
 
-          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 space-y-3 shadow-sm">
-            <div class="flex items-center justify-between gap-2">
-              <div>
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 sm:p-6 space-y-3.5 shadow-sm flex flex-col">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+              <div class="min-w-0">
                 <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">Swaraj Dweep</p>
-                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E]">Sea Hills Resort · Havelock Island</h3>
+                <h3 class="font-cormorant text-xl sm:text-2xl font-semibold text-[#1E261E] leading-snug mt-0.5">Sea Hills Resort · Havelock Island</h3>
               </div>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Sea+Hills+Resort+Shyam+Nagar+Havelock+Island+Andaman"
+                href="https://www.google.com/maps/search/?api=1&query=12.012236162411527,92.98348169569006"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-xs font-semibold text-[#1E261E] hover:text-[#354839] no-underline whitespace-nowrap"
+                class="inline-flex items-center gap-1 self-start sm:self-auto text-xs font-semibold text-[#354839] hover:text-[#1E261E] no-underline whitespace-nowrap shrink-0"
               >
                 Open Google Maps &rarr;
               </a>
             </div>
-            <div class="rounded-xl overflow-hidden border border-[#C4BAA8] h-52 bg-[#D6CFC2]">
+            <div class="relative rounded-xl overflow-hidden border border-[#C4BAA8] h-56 sm:h-60 w-full bg-[#D6CFC2]">
               <iframe
                 title="Sea Hills Resort Havelock Island Location Map"
-                src="https://www.google.com/maps?q=Sea+Hills+Resort+Shyam+Nagar+Havelock+Island+Andaman&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.454154977671!2d92.9834857!3d12.012223599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3088d38c41eac519%3A0x6924290b21ee2b94!2sSea%20Hills%20Resort%2C%20Havelock!5e0!3m2!1sen!2sin!4v1750331477413!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                class="w-full h-full border-0"
+                class="absolute inset-0 block w-full h-full border-0"
               ></iframe>
             </div>
-            <p class="text-xs text-[#333B32]">Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands – 744211 &bull; ~5 km from Havelock Jetty</p>
+            <p class="text-xs text-[#333B32] leading-relaxed">Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands – 744211 &bull; 4 km from Havelock Ferry</p>
           </div>
         </div>
       </div>

@@ -6,7 +6,6 @@ import {
   portBlairPackages,
   type PortBlairHolidayPackage,
 } from '../../../data/portBlairExperiences';
-import { portBlairBookingUrl } from '../../../data/portBlairRooms';
 
 export function getStaticPaths() {
   return portBlairPackages.map((pkg) => ({
@@ -21,7 +20,26 @@ interface Props {
 
 const { pkg } = Astro.props;
 const otherPackages = portBlairPackages.filter((p) => p.slug !== pkg.slug).slice(0, 3);
-const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
+const enquiryFormUrl = `/contact-us?package=${encodeURIComponent(pkg.title)}&duration=${encodeURIComponent(pkg.duration)}#enquiry-form`;
+
+function getRoomPageUrl(hotel: { name: string; room: string }): string | null {
+  const n = hotel.name.toLowerCase();
+  const r = hotel.room.toLowerCase();
+  if (n.includes('port blair') || n.includes('sri vijaya puram')) {
+    if (r.includes('deluxe')) return '/port-blair/rooms/premium-deluxe-rooms';
+    if (r.includes('pool')) return '/port-blair/rooms/premium-pool-view-suites';
+    if (r.includes('sea view')) return '/port-blair/rooms/premium-sea-view-suites';
+    if (r.includes('vip')) return '/port-blair/rooms/vip-lounge-room';
+    if (r.includes('standard')) return '/port-blair/rooms/standard-rooms';
+    return '/port-blair/rooms';
+  }
+  if (n.includes('havelock') || n.includes('swaraj dweep')) {
+    if (r.includes('bougainvillea')) return '/havelock/rooms/la-bougainvillea-bathtub';
+    if (r.includes('bamboo')) return '/havelock/rooms/bamboo-saa-rooms';
+    return '/havelock';
+  }
+  return null;
+}
 ---
 
 <Layout
@@ -61,10 +79,6 @@ const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
             </nav>
 
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#354839] text-[#FFFFFF] text-[10.5px] font-semibold uppercase tracking-[0.16em] px-3.5 py-1">
-                <span>&#9733;</span>
-                <span>{pkg.badge}</span>
-              </span>
               <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] text-[#1E261E] text-[10.5px] font-semibold uppercase tracking-[0.14em] px-3.5 py-1">
                 {pkg.category}
               </span>
@@ -73,10 +87,6 @@ const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
             <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#1E261E] leading-[1.04]">
               {pkg.title}
             </h1>
-
-            <p class="text-sm sm:text-base text-[#333B32] leading-relaxed">
-              {pkg.portBlairHighlights}
-            </p>
           </div>
 
           <!-- Top-Right Quick Action -->
@@ -91,9 +101,7 @@ const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
             </div>
             <div class="flex flex-wrap gap-2.5">
               <a
-                href={portBlairBookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={enquiryFormUrl}
                 class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
               >
                 <span>Book Now</span>
@@ -106,41 +114,6 @@ const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
                 <span>&larr; All</span>
               </a>
             </div>
-          </div>
-        </div>
-
-        <!-- Bottom Route & Key Metrics Strip inside Dock -->
-        <div class="pt-5 border-t border-[#C4BAA8] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[10.5px] uppercase tracking-[0.18em] text-[#4D554B] font-semibold mr-1">
-              Route:
-            </span>
-            {routeStops.map((stop, idx) => (
-              <Fragment>
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3 py-1 text-xs font-semibold text-[#1E261E]">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#354839]"></span>
-                  {stop}
-                </span>
-                {idx < routeStops.length - 1 && (
-                  <span class="text-[#354839] text-xs font-bold">&rarr;</span>
-                )}
-              </Fragment>
-            ))}
-          </div>
-
-          <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#1E261E]">
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
-              {pkg.duration}
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
-              {pkg.portBlairNights}
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
-              AC Private Ferry
-            </span>
           </div>
         </div>
       </div>
@@ -260,12 +233,29 @@ const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
               </h2>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {pkg.hotels.map((hotel) => (
-                <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
-                  <p class="text-xs font-semibold text-[#1E261E]">{hotel.name}</p>
-                  <p class="text-xs text-[#354839] font-medium">{hotel.room}</p>
-                </div>
-              ))}
+              {pkg.hotels.map((hotel) => {
+                const roomUrl = getRoomPageUrl(hotel);
+                return roomUrl ? (
+                  <a
+                    href={roomUrl}
+                    class="group rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] hover:border-[#354839] hover:bg-[#FFFFFF] p-4 flex items-center justify-between gap-3 transition-all no-underline shadow-sm"
+                  >
+                    <div class="space-y-1 min-w-0">
+                      <p class="text-xs font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors">{hotel.name}</p>
+                      <p class="text-xs text-[#354839] font-medium">{hotel.room}</p>
+                    </div>
+                    <span class="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1E261E] group-hover:text-[#354839] whitespace-nowrap">
+                      <span>View Room</span>
+                      <span class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                    </span>
+                  </a>
+                ) : (
+                  <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
+                    <p class="text-xs font-semibold text-[#1E261E]">{hotel.name}</p>
+                    <p class="text-xs text-[#354839] font-medium">{hotel.room}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -326,17 +316,8 @@ const routeStops = pkg.nightsBreakdown.split('|').map((s) => s.trim());
               </div>
             </div>
 
-            <div class="divide-y divide-[#C4BAA8] text-xs sm:text-sm">
-              <div class="py-2.5 flex items-center justify-between">
-                <span class="text-[#4D554B]">Port Blair Stay</span>
-                <span class="font-semibold text-[#1E261E]">{pkg.portBlairNights}</span>
-              </div>
-            </div>
-
             <a
-              href={portBlairBookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={enquiryFormUrl}
               class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-sm"
             >
               <span>Book / Enquire Now</span>

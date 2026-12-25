@@ -123,7 +123,7 @@ export default function StayCollectionShowcase({
 
   const bookingHref = isHavelock
     ? 'https://letsbook.me/booking/seahillsresorthavelock'
-    : 'https://letsbook.me/booking/seahillshotelportblair?checkin=2026-11-15&checkout=2026-11-16&adults=2&children=0';
+    : 'https://letsbook.me/booking/seahillshotelportblair';
   const activeRoomDetailUrl = getRoomDetailUrl(activeRoom.id, isHavelock);
 
   return (
@@ -135,14 +135,14 @@ export default function StayCollectionShowcase({
         <div
           role="tablist"
           aria-label="Select Hotel Destination"
-          className="inline-flex items-center p-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm"
+          className="grid grid-cols-2 sm:inline-flex items-center w-full sm:w-auto p-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm"
         >
           <button
             type="button"
             role="tab"
             aria-selected={!isHavelock}
             onClick={() => setActiveIsland('portblair')}
-            className={`inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap ${
               !isHavelock
                 ? 'bg-[#1E261E] text-[#FFFFFF] shadow-sm'
                 : 'text-[#1E261E] hover:text-[#354839]'
@@ -157,7 +157,7 @@ export default function StayCollectionShowcase({
             </svg>
             <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
               <span>Port Blair</span>
-              <span className="text-[10px] sm:text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
+              <span className="hidden sm:inline text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
             </span>
           </button>
 
@@ -166,7 +166,7 @@ export default function StayCollectionShowcase({
             role="tab"
             aria-selected={isHavelock}
             onClick={() => setActiveIsland('havelock')}
-            className={`inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap ${
               isHavelock
                 ? 'bg-[#1E261E] text-[#FFFFFF] shadow-sm'
                 : 'text-[#1E261E] hover:text-[#354839]'
@@ -181,7 +181,7 @@ export default function StayCollectionShowcase({
             </svg>
             <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
               <span>Havelock</span>
-              <span className="text-[10px] sm:text-sm font-medium opacity-90">(Swaraj Dweep)</span>
+              <span className="hidden sm:inline text-sm font-medium opacity-90">(Swaraj Dweep)</span>
             </span>
           </button>
         </div>

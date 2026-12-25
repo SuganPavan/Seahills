@@ -1,0 +1,104 @@
+---
+// Global Lazy In-Page YouTube Video Modal
+// Intercepts clicks on any element with [data-yt-video] (keeps href as progressive fallback).
+// Zero bytes loaded until clicked; clears iframe src on close so audio stops immediately.
+---
+
+<div
+  id="sh-yt-video-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Official Video Tour"
+  class="hidden fixed inset-0 z-[120] bg-[#141A14]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+>
+  <div class="relative w-full max-w-5xl rounded-2xl overflow-hidden bg-[#1E261E] border border-[#D6CFC2]/30 shadow-2xl">
+    <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-[#D6CFC2]/15 bg-[#141A14]">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2 h-2 rounded-full bg-[#D6C7B2] shrink-0"></span>
+        <span
+          id="sh-yt-modal-title"
+          class="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#D6CFC2] truncate"
+        >
+          Sea Hills Hotels &amp; Resorts · Official Tour
+        </span>
+      </div>
+      <button
+        id="sh-yt-modal-close"
+        type="button"
+        aria-label="Close video tour"
+        class="w-8 h-8 rounded-full bg-[#D6CFC2]/15 hover:bg-[#D6CFC2] text-[#D6CFC2] hover:text-[#1E261E] flex items-center justify-center text-lg font-semibold transition-colors cursor-pointer shrink-0"
+      >
+        &times;
+      </button>
+    </div>
+    <div class="relative aspect-video bg-[#000000]">
+      <iframe
+        id="sh-yt-modal-iframe"
+        title="Sea Hills Official Video Tour"
+        src=""
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+        class="absolute inset-0 w-full h-full border-0"
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var modal = document.getElementById('sh-yt-video-modal');
+    var iframe = document.getElementById('sh-yt-modal-iframe');
+    var titleEl = document.getElementById('sh-yt-modal-title');
+    var closeBtn = document.getElementById('sh-yt-modal-close');
+    if (!modal || !iframe) return;
+
+    function extractYouTubeId(url) {
+      if (!url) return '';
+      var m =
+        url.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/) ||
+        url.match(/[?&]v=([A-Za-z0-9_-]{6,})/) ||
+        url.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{6,})/) ||
+        url.match(/youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : '';
+    }
+
+    function openModal(url, title) {
+      var id = extractYouTubeId(url);
+      if (!id) return false;
+      if (titleEl) {
+        titleEl.textContent = title || 'Sea Hills Hotels & Resorts · Official Tour';
+      }
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      return true;
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      iframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest('[data-yt-video]') : null;
+      if (!trigger) return;
+      var url = trigger.getAttribute('data-yt-video') || trigger.getAttribute('href') || '';
+      var title = trigger.getAttribute('data-yt-title') || '';
+      if (openModal(url, title)) {
+        e.preventDefault();
+      }
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script>

@@ -3,14 +3,13 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { portBlairRooms, portBlairBookingUrl } from '../data/portBlairRooms';
-import { portBlairActivities, portBlairPackages } from '../data/portBlairExperiences';
+import { portBlairActivities } from '../data/portBlairExperiences';
 import { resolveActivityImage } from '../utils/activityImages';
 import { resolveNearbyImage } from '../utils/nearbyImages';
 import { cld } from '../data/cloudinary';
 import { PORT_BLAIR_FAQS, PORT_BLAIR_HERO_IMAGE, PORT_BLAIR_SCHEMA } from '../data/seoSchema';
 
 const bookingUrl = portBlairBookingUrl;
-const pbHotelTourVideoUrl = cld('/images/Sea Hills Hotel.mp4');
 
 const localImg = (folder: string, file: string) =>
   cld(encodeURI(`/images/${folder}/${file}`));
@@ -23,14 +22,13 @@ const splitExperiences = [
     summary:
       'Immerse yourself in Egyptian-themed multi-cuisine dining at Cleopatra Restaurant (30–50 guests), adorned with ancient Egyptian friezes and sculpted reliefs. Available for Indian, Chinese, and multi-cuisine meals, and convertible into a conference hall on request.',
     highlights: [
-      'Egyptian-themed multi-cuisine dining hall accommodating 30–50 guests (30–50 Pax)',
+      'Egyptian-themed dining hall with panoramic hillside views',
       'Convertible into a Conference Hall on request (AV & stationery support available)',
       'Candlelight dinners by the pool or rooftop for special occasions',
     ],
     ctaLabel: 'Reserve a Table',
-    ctaHref:
-      'https://wa.me/919933280806?text=Hello%20Sea%20Hills%20Hotel%20Port%20Blair%2C%20I%20would%20like%20to%20reserve%20a%20table%20at%20Cleopatra%20Restaurant.',
-    ctaExternal: true,
+    ctaHref: '/contact-us?type=dining&venue=Cleopatra%20Restaurant#enquiry-form',
+    ctaExternal: false,
     bgClass: 'bg-[#FFFFFF] border-y border-[#C4BAA8]',
     cards: [
       {
@@ -60,9 +58,9 @@ const splitExperiences = [
     summary:
       'Unwind at Anubis Bar (30-guest capacity)—our open-air Egyptian-themed rooftop & balcony bar with breathtaking Andaman Sea views, refreshing cocktails, and Indian & Chinese cuisine.',
     highlights: [
-      'Open-air rooftop & balcony bar overlooking the Andaman Sea',
+      'Open-air seating overlooking the Andaman Sea',
       'Handcrafted cocktails, chilled beverages & international spirits',
-      'Full Indian & Chinese menu available (11:00 AM – 10:00 PM)',
+      'Full Indian & Chinese dining menu available',
     ],
     ctaLabel: 'Explore Bar & Lounge',
     ctaHref: '/gallery?island=port-blair',
@@ -96,7 +94,7 @@ const splitExperiences = [
     summary:
       'Unwind by our outdoor swimming pool with a dedicated baby pool, framed by lush tropical foliage, palm trees, a wooden sun deck, pool towels, and Nile’s Cafeteria beside the deck.',
     highlights: [
-      'Outdoor swimming pool with dedicated baby pool & pool towels',
+      'Complimentary pool towels & shaded loungers',
       'Rich wooden sun deck & poolside dining terrace',
       'Nile’s Cafeteria & poolside candlelight dinner setups',
     ],
@@ -127,46 +125,33 @@ const splitExperiences = [
   },
 ];
 
-const arrivalSpaces = [
-  {
-    title: 'Hotel Entrance & Lobby Lounge',
-    badge: 'Arrival',
-    caption: 'Marble-floored arrival lounge with warm timber ceiling and guest seating',
-    image: localImg('Common Area', 'LB 1.JPG'),
-  },
-  {
-    title: '24-Hour Reception & Front Desk',
-    badge: 'Front Desk',
-    caption: 'Check-in 2:00 PM · Check-out 11:00 AM · Airport shuttle & travel assistance',
-    image: localImg('Common Area', 'Recp 1.JPG'),
-  },
-  {
-    title: 'Guest Corridors & Wing Access',
-    badge: 'Common Area',
-    caption: 'Bright, contemporary frosted-glass corridors leading to all 21 rooms & suites',
-    image: localImg('Common Area', 'Common Area 1.JPG'),
-  },
-];
-
 const attractions = [
   {
     title: 'Cellular Jail',
     dist: '2.7 Kms · 7–10 Minutes',
+    description:
+      'Historic national memorial and museum at Atlanta Point, renowned for its colonial architecture and evening Sound & Light show.',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774697/sea-hills-andaman/frames/Destination/frame_0015.webp',
   },
   {
     title: 'Corbyn’s Cove Beach',
     dist: '4 Kms · 10–15 Minutes',
+    description:
+      'Port Blair’s closest coconut-palm-fringed sandy shoreline, popular for calm coastal views, jet skiing, and evening strolls.',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774706/sea-hills-andaman/frames/Destination/frame_0035.webp',
   },
   {
     title: 'Chidiya Tapu Beach',
     dist: '23.3 Kms · Sunset Point',
+    description:
+      'Scenic southernmost tip of South Andaman celebrated for golden island sunsets, lush coastal mangroves, and birdwatching.',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774710/sea-hills-andaman/frames/Destination/frame_0050.webp',
   },
   {
     title: 'Wandoor Beach',
     dist: '25.8 Kms · Day Trip',
+    description:
+      'Tranquil coastal stretch and gateway jetty to Mahatma Gandhi Marine National Park’s protected coral reefs.',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774714/sea-hills-andaman/frames/Destination/frame_0060.webp',
   },
 ];
@@ -195,7 +180,7 @@ const offers = [
     <!-- =====================================================================
          1. HERO BANNER — SEA HILLS HOTEL EXTERIOR & ENTRANCE
          ===================================================================== -->
-    <section class="relative w-full min-h-[550px] sm:min-h-[610px] flex items-center pt-36 sm:pt-28 pb-24 overflow-hidden bg-[#1E261E]">
+    <section class="relative w-full min-h-[540px] sm:min-h-[600px] flex items-end pt-36 sm:pt-32 pb-16 sm:pb-20 overflow-hidden bg-[#1E261E]">
       <img
         src={PORT_BLAIR_HERO_IMAGE}
         alt="Sea Hills Hotels, Sri Vijaya Puram (Port Blair) exterior and entrance at Subhash Nagar, Shadipur"
@@ -207,16 +192,20 @@ const offers = [
       />
       <div
         class="absolute inset-0"
-        style="background: linear-gradient(90deg, rgba(30, 38, 30, 0.92) 0%, rgba(30, 38, 30, 0.68) 48%, rgba(30, 38, 30, 0.25) 100%);"
+        style="background: linear-gradient(180deg, rgba(20, 26, 20, 0.15) 0%, rgba(20, 26, 20, 0.08) 46%, rgba(20, 26, 20, 0.78) 82%, rgba(20, 26, 20, 0.90) 100%);"
       ></div>
 
       <!-- RIGHT CORNER VIDEO CTA: WATCH HOTEL TOUR -->
+      <!-- TOP-RIGHT VIDEO CTA: WATCH HOTEL TOUR -->
       <div class="absolute right-4 sm:right-6 lg:right-10 top-20 sm:top-24 z-30">
-        <button
-          id="pb-open-hotel-video-btn"
-          type="button"
+        <a
+          href="https://youtu.be/HaWeEUTotFs"
+          data-yt-video="https://youtu.be/HaWeEUTotFs"
+          data-yt-title="Sea Hills Hotel · Port Blair Official Tour"
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="Play Sea Hills Hotel Port Blair Tour Video"
-          class="group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#E7E1D6]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#D6C7B2] pl-2 pr-4 sm:pr-5 py-1.5 sm:py-2 shadow-md transition-all duration-300 cursor-pointer"
+          class="group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#E7E1D6]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#D6C7B2] pl-2 pr-4 sm:pr-5 py-1.5 sm:py-2 shadow-md transition-all duration-300 cursor-pointer no-underline"
         >
           <span class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1E261E] text-[#FFFFFF] group-hover:bg-[#354839] transition-colors duration-300 flex-shrink-0">
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -231,57 +220,15 @@ const offers = [
               Watch Hotel Tour
             </span>
           </span>
-        </button>
+        </a>
       </div>
 
       <div class="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 lg:px-12">
         <div class="max-w-2xl space-y-4">
-          <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#FFFFFF] leading-[1.06]">
+          <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#FFFFFF] leading-[1.06] drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
             Sea Hills Hotels, Port Blair
             <span class="block font-normal text-[#D6C7B2]">(Sri Vijaya Puram)</span>
           </h1>
-
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <a
-              href={bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-md"
-            >
-              <span>Book Port Blair</span>
-              <span>→</span>
-            </a>
-            <a
-              href="#pb-rooms"
-              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
-            >
-              <span>Rooms</span>
-            </a>
-            <a
-              href="#pb-dining"
-              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
-            >
-              <span>Dining</span>
-            </a>
-            <a
-              href="#pb-bar"
-              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
-            >
-              <span>Bar</span>
-            </a>
-            <a
-              href="#pb-pool"
-              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
-            >
-              <span>Pool</span>
-            </a>
-            <a
-              href="#pb-reception"
-              class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 bg-[#1E261E]/70 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
-            >
-              <span>Reception</span>
-            </a>
-          </div>
         </div>
       </div>
 
@@ -291,59 +238,51 @@ const offers = [
           <path d="M0 32 Q 360 72 720 34 T 1440 28 L 1440 70 L 0 70 Z" fill="#E7E1D6" />
         </svg>
       </div>
+    </section>
 
-      <!-- PORT BLAIR HOTEL TOUR VIDEO MODAL (Does not autoplay; plays only on click) -->
-      <div
-        id="pb-hotel-video-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Sea Hills Hotel Port Blair Official Video Tour"
-        class="hidden fixed inset-0 z-[100] bg-[#141A14]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-      >
-        <div class="relative w-full max-w-5xl rounded-2xl overflow-hidden bg-[#1E261E] border border-[#D6CFC2]/30 shadow-2xl">
-          <div class="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[#D6CFC2]/15 bg-[#141A14]">
-            <div class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-[#D6C7B2]"></span>
-              <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#D6CFC2]">
-                Sea Hills Hotel · Port Blair Official Tour
-              </span>
-            </div>
-            <button
-              id="pb-close-hotel-video-btn"
-              type="button"
-              aria-label="Close hotel tour video"
-              class="w-8 h-8 rounded-full bg-[#D6CFC2]/15 hover:bg-[#D6CFC2] text-[#D6CFC2] hover:text-[#1E261E] flex items-center justify-center text-lg font-semibold transition-colors cursor-pointer"
+    <!-- =====================================================================
+         1B. STICKY SECTION NAVIGATION BAR (Clean Single-Row Below Hero)
+         ===================================================================== -->
+    <nav
+      aria-label="Port Blair hotel sections"
+      class="sticky top-[60px] sm:top-[76px] z-30 bg-[#E7E1D6]/95 backdrop-blur-md border-b border-[#C4BAA8] py-2.5 sm:py-3 px-4 sm:px-8 lg:px-12 shadow-sm"
+    >
+      <div class="max-w-[1320px] mx-auto">
+        <div class="flex flex-nowrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible items-center sm:justify-center gap-2 sm:gap-2.5">
+          {[
+            { label: 'Rooms', href: '#pb-rooms' },
+            { label: 'Dining', href: '#pb-dining' },
+            { label: 'Bar', href: '#pb-bar' },
+            { label: 'Pool', href: '#pb-pool' },
+            { label: 'Nearby', href: '#pb-nearby' },
+            { label: 'Activities', href: '#pb-activities' },
+            { label: 'Location', href: '/sri-vijaya-puram-port-blair/location' },
+          ].map((item, idx) => (
+            <a
+              href={item.href}
+              class={`whitespace-nowrap flex-shrink-0 rounded-full px-4 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] border transition-colors no-underline shadow-sm ${
+                idx === 0
+                  ? 'bg-[#1E261E] text-[#FFFFFF] border-[#1E261E] hover:bg-[#354839]'
+                  : 'bg-[#FFFFFF] text-[#1E261E] border-[#C4BAA8] hover:bg-[#1E261E] hover:text-[#FFFFFF] hover:border-[#1E261E]'
+              }`}
             >
-              &times;
-            </button>
-          </div>
-          <div class="aspect-video bg-[#000000]">
-            <video
-              id="pb-hotel-tour-video"
-              src={pbHotelTourVideoUrl}
-              poster={localImg('Common Area', 'FD 1.JPG')}
-              controls
-              playsinline
-              preload="none"
-              class="w-full h-full object-contain"
-            >
-              Your browser does not support the video tag.
-            </video>
-          </div>
+              {item.label}
+            </a>
+          ))}
         </div>
       </div>
-    </section>
+    </nav>
 
     <!-- =====================================================================
          2. OUR ROOMS SECTION (5 Categories · 21 Rooms & Suites — Compact Accordion Strip)
          ===================================================================== -->
-    <section id="pb-rooms" class="py-10 sm:py-12 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-pb-reveal>
+    <section id="pb-rooms" class="scroll-mt-32 py-10 sm:py-12 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-pb-reveal>
       <div class="max-w-[1320px] mx-auto">
         <!-- Compact Single-Line Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-none">
-              21 Coastal Rooms &amp; Suites in Shadipur
+              21 Coastal Rooms in Shadipur
             </h2>
           </div>
 
@@ -368,30 +307,29 @@ const offers = [
                 data-active={isFirst ? 'true' : 'false'}
                 tabindex="0"
                 style={`--stagger-delay: ${idx * 70}ms;`}
-                class={`pb-stagger-item pb-acc-panel group relative rounded-2xl overflow-hidden border border-[#C4BAA8] bg-[#1E261E] cursor-pointer transition-all duration-500 ease-out min-h-[220px] lg:min-h-0 ${
+                class={`pb-stagger-item pb-acc-panel group relative rounded-2xl overflow-hidden border border-[#C4BAA8] bg-[#FFFFFF] lg:bg-[#1E261E] flex flex-col lg:block cursor-pointer transition-all duration-500 ease-out shadow-sm ${
                   isFirst ? 'lg:flex-[2.8]' : 'lg:flex-[0.85]'
                 }`}
               >
-                <img
-                  src={room.heroImage}
-                  alt={`${room.name} (${room.size}) at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)`}
-                  width="800"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                  class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                />
-                <div
-                  class="absolute inset-0 transition-opacity duration-500"
-                  style="background: linear-gradient(180deg, rgba(30, 38, 30, 0.25) 0%, rgba(30, 38, 30, 0.30) 45%, rgba(30, 38, 30, 0.92) 100%);"
-                ></div>
-
-                <!-- Top Number Pill -->
-                <div class="relative z-10 p-3.5 flex items-center justify-between gap-2">
-                  <span class="w-7 h-7 rounded-full bg-[#1E261E]/85 backdrop-blur-sm border border-[#D6CFC2]/30 text-[#D6CFC2] font-mono text-[10.5px] font-semibold flex items-center justify-center">
-                    {numLabel}
-                  </span>
-                </div>
+                <a
+                  href={`/port-blair/rooms/${room.slug}`}
+                  aria-label={`View ${room.name}`}
+                  class="block relative aspect-[16/10] w-full overflow-hidden bg-[#1E261E] lg:aspect-auto lg:static lg:h-full no-underline"
+                >
+                  <img
+                    src={room.heroImage}
+                    alt={`${room.name} (${room.size}) at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)`}
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full lg:absolute lg:inset-0 object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    class="hidden lg:block absolute inset-0 transition-opacity duration-500"
+                    style="background: linear-gradient(180deg, rgba(30, 38, 30, 0.05) 0%, rgba(30, 38, 30, 0.12) 55%, rgba(30, 38, 30, 0.88) 100%);"
+                  ></div>
+                </a>
 
                 <!-- Collapsed Label (visible on desktop when inactive) -->
                 <div
@@ -405,23 +343,20 @@ const offers = [
                   </p>
                 </div>
 
-                <!-- Expanded Details (always visible on mobile, visible on desktop when active) -->
+                <!-- Expanded Details (clean footer below image on mobile; bottom overlay on desktop) -->
                 <div
                   data-pb-acc-expanded
-                  class={`relative lg:absolute lg:inset-x-0 lg:bottom-0 z-10 p-4 sm:p-5 mt-16 lg:mt-0 space-y-2 transition-all duration-400 ${
+                  class={`relative lg:absolute lg:inset-x-0 lg:bottom-0 z-10 p-4 sm:p-5 bg-[#FFFFFF] lg:bg-transparent space-y-2.5 transition-all duration-400 ${
                     isFirst ? 'lg:opacity-100 lg:translate-y-0' : 'lg:opacity-0 lg:translate-y-3 lg:pointer-events-none'
                   }`}
                 >
-                  <span class="text-[10.5px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold block">
-                    {room.shortGuests}
-                  </span>
-                  <h3 class="font-cormorant text-2xl sm:text-[1.75rem] font-semibold text-[#FFFFFF] leading-tight">
+                  <h3 class="font-cormorant text-2xl sm:text-[1.75rem] font-semibold text-[#1E261E] lg:text-[#FFFFFF] leading-tight">
                     {room.name}
                   </h3>
-                  <div class="pt-1.5 flex flex-wrap items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     <a
                       href={`/port-blair/rooms/${room.slug}`}
-                      class="inline-flex items-center gap-1.5 rounded-full bg-[#D6CFC2] hover:bg-[#FFFFFF] text-[#1E261E] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-[#1E261E] lg:bg-[#D6CFC2] hover:bg-[#354839] lg:hover:bg-[#FFFFFF] text-[#FFFFFF] lg:text-[#1E261E] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
                     >
                       <span>View Room</span>
                       <span>→</span>
@@ -430,7 +365,7 @@ const offers = [
                       href={bookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 rounded-full bg-[#354839] hover:bg-[#1E261E] border border-[#D6CFC2]/30 text-[#FFFFFF] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                      class="inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6] lg:bg-[#354839] hover:bg-[#D6CFC2] lg:hover:bg-[#1E261E] border border-[#C4BAA8] lg:border-[#D6CFC2]/30 text-[#1E261E] lg:text-[#FFFFFF] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
                     >
                       <span>Book</span>
                       <span>→</span>
@@ -455,7 +390,7 @@ const offers = [
       return (
         <section
           id={sec.id}
-          class={`py-12 sm:py-16 px-4 sm:px-8 lg:px-12 overflow-x-clip ${sec.bgClass}`}
+          class={`scroll-mt-32 py-12 sm:py-16 px-4 sm:px-8 lg:px-12 overflow-x-clip ${sec.bgClass}`}
           data-pb-reveal
           data-pb-split-reveal="true"
         >
@@ -467,8 +402,8 @@ const offers = [
                 : 'bg-[#FFFFFF] text-[#333B32] border-[#C4BAA8]'
             }`}
           >
-            <!-- Interactive Stage Photo (7 cols) -->
-            <div class={`lg:col-span-7 relative min-h-[280px] sm:min-h-[420px] bg-[#141A14] overflow-hidden pb-slide-left ${isReversed ? 'lg:order-2' : ''}`}>
+            <!-- Interactive Stage Photo (7 cols) with Side Arrows & Touch Swipe -->
+            <div data-exp-stage class={`lg:col-span-7 relative min-h-[280px] sm:min-h-[420px] bg-[#141A14] overflow-hidden touch-pan-y select-none pb-slide-left ${isReversed ? 'lg:order-2' : ''}`}>
               <img
                 data-exp-stage-img
                 src={firstCard.image}
@@ -479,35 +414,25 @@ const offers = [
                 decoding="async"
                 class="w-full h-full object-cover object-center transition-opacity duration-500"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/90 via-[#1E261E]/20 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/90 via-[#1E261E]/20 to-transparent pointer-events-none"></div>
 
-              <!-- Top Counter & Prev/Next Arrows -->
-              <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
-                <span
-                  data-exp-counter
-                  class="rounded-full bg-[#1E261E]/85 backdrop-blur-sm text-[#354839] text-[11px] font-mono font-semibold px-3 py-1 border border-[#354839]/40"
-                >
-                  01 / 0{sec.cards.length}
-                </span>
-                <div class="flex items-center gap-2">
-                  <button
-                    type="button"
-                    data-exp-prev
-                    aria-label={`Previous ${sec.title} image`}
-                    class="w-9 h-9 rounded-full bg-[#1E261E]/85 hover:bg-[#354839] text-[#FFFFFF] border border-[#FFFFFF]/25 flex items-center justify-center transition-colors cursor-pointer text-sm"
-                  >
-                    &larr;
-                  </button>
-                  <button
-                    type="button"
-                    data-exp-next
-                    aria-label={`Next ${sec.title} image`}
-                    class="w-9 h-9 rounded-full bg-[#1E261E]/85 hover:bg-[#354839] text-[#FFFFFF] border border-[#FFFFFF]/25 flex items-center justify-center transition-colors cursor-pointer text-sm"
-                  >
-                    &rarr;
-                  </button>
-                </div>
-              </div>
+              <!-- Side Prev/Next Arrows Inside Image -->
+              <button
+                type="button"
+                data-exp-prev
+                aria-label={`Previous ${sec.title} image`}
+                class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1E261E]/80 hover:bg-[#354839] text-[#FFFFFF] border border-[#FFFFFF]/30 flex items-center justify-center transition-colors cursor-pointer text-sm shadow-md"
+              >
+                &larr;
+              </button>
+              <button
+                type="button"
+                data-exp-next
+                aria-label={`Next ${sec.title} image`}
+                class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1E261E]/80 hover:bg-[#354839] text-[#FFFFFF] border border-[#FFFFFF]/30 flex items-center justify-center transition-colors cursor-pointer text-sm shadow-md"
+              >
+                &rarr;
+              </button>
 
               <!-- Bottom Active Caption (Title Only) -->
               <div class="absolute bottom-5 left-5 right-5 z-10 text-[#FFFFFF]">
@@ -521,8 +446,8 @@ const offers = [
             <div class={`lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 pb-slide-right ${isReversed ? 'lg:order-1' : ''}`}>
               <div class="space-y-4">
                 <div class="flex items-center gap-3">
-                  <span class="w-7 h-[1px] bg-[#354839]"></span>
-                  <span class="text-[10.5px] uppercase tracking-[0.24em] text-[#354839] font-semibold">
+                  <span class={`w-7 h-[1px] ${isDark ? 'bg-[#D6C7B2]' : 'bg-[#354839]'}`}></span>
+                  <span class={`text-[10.5px] uppercase tracking-[0.24em] font-semibold ${isDark ? 'text-[#D6C7B2]' : 'text-[#354839]'}`}>
                     {sec.eyebrow}
                   </span>
                 </div>
@@ -534,7 +459,7 @@ const offers = [
                 <ul class="space-y-1.5 pt-1">
                   {sec.highlights.map((hl) => (
                     <li class={`flex items-start gap-2 text-xs ${isDark ? 'text-[#D6CFC2]' : 'text-[#333B32]'}`}>
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#354839] flex-shrink-0"></span>
+                      <span class={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${isDark ? 'bg-[#D6C7B2]' : 'bg-[#354839]'}`}></span>
                       <span>{hl}</span>
                     </li>
                   ))}
@@ -592,72 +517,13 @@ const offers = [
     })}
 
     <!-- =====================================================================
-         4. ENTRANCE, RECEPTION & COMMON AREAS
-         ===================================================================== -->
-    <section id="pb-reception" class="py-14 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-pb-reveal>
-      <div class="max-w-[1320px] mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-            24-Hour Welcome Desk in Subhash Nagar
-          </h2>
-          <p class="text-sm text-[#4D554B] mt-1">
-            Check-in 2:00 PM · Check-out 11:00 AM
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {arrivalSpaces.map((space, idx) => (
-            <div
-              data-pb-stagger
-              style={`--stagger-delay: ${idx * 100}ms;`}
-              class="pb-stagger-item rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm hover:shadow-lg transition-all duration-300 group"
-            >
-              <div class="aspect-[16/10] bg-[#D6CFC2] overflow-hidden relative">
-                <img
-                  src={space.image}
-                  alt={`${space.title} at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)`}
-                  width="800"
-                  height="500"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                />
-                <span class="absolute top-3 right-3 text-[10px] uppercase tracking-[0.14em] font-semibold text-[#FFFFFF] bg-[#1E261E]/85 backdrop-blur-sm px-3 py-1 rounded-full border border-[#354839]/40">
-                  {space.badge}
-                </span>
-              </div>
-              <div class="p-5">
-                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight">
-                  {space.title}
-                </h3>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div class="mt-8 text-center">
-          <a
-            href="/gallery?island=port-blair"
-            class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors no-underline shadow-sm"
-          >
-            <span>View All Port Blair Gallery</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
          5. HOTEL FACILITIES CIRCULAR ICON MEDALLION ROW
          ===================================================================== -->
     <section class="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#C4BAA8]" data-pb-reveal>
       <div class="max-w-[1200px] mx-auto text-center">
-        <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+        <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mb-10">
           Sea Hills Port Blair Amenities &amp; Services
         </h2>
-        <p class="text-sm text-[#4D554B] mt-1 mb-10">
-          Everything you need for a comfortable stay · Free Wi-Fi &amp; Airport Shuttle
-        </p>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
           {[
@@ -673,8 +539,8 @@ const offers = [
               style={`--stagger-delay: ${idx * 65}ms;`}
               class="pb-stagger-item flex flex-col items-center gap-2.5"
             >
-              <div class="w-14 h-14 rounded-full bg-[#1E261E] text-[#FFFFFF] flex items-center justify-center shadow-sm border border-[#354839]/50">
-                <svg class="w-6 h-6 text-[#354839]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <div class="w-14 h-14 rounded-full bg-[#1E261E] text-[#D6C7B2] flex items-center justify-center shadow-sm border border-[#D6C7B2]/40">
+                <svg class="w-6 h-6 text-[#D6C7B2]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
@@ -691,209 +557,131 @@ const offers = [
     <!-- =====================================================================
          6. NEARBY PLACES, ACTIVITIES & PORT BLAIR PACKAGES (COMPACT SUMMARIES)
          ===================================================================== -->
-    <section id="pb-nearby" class="py-14 px-4 sm:px-8 lg:px-12 bg-[#D6CFC2] border-t border-[#C4BAA8]">
+    <section id="pb-nearby" class="scroll-mt-32 py-14 px-4 sm:px-8 lg:px-12 bg-[#D6CFC2] border-t border-[#C4BAA8]">
       <div class="max-w-[1320px] mx-auto space-y-12">
         <!-- 6A. Nearby Places Summary -->
-        <div data-pb-reveal>
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
-                Things to Do in &amp; Around Sri Vijaya Puram
-              </p>
-              <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
-                Landmarks Around Sri Vijaya Puram (Port Blair)
-              </h2>
-              <p class="text-xs sm:text-sm text-[#333B32] mt-1">
-                Aberdeen Bazaar 2 Kms · Cellular Jail 2.7 Kms · Phoenix Bay Jetty 3.2 Kms · Veer Savarkar Airport 3.9 Kms
-              </p>
-            </div>
-            <a
-              href="/port-blair/nearby"
-              class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
-            >
-              <span>View All 18 Nearby Places →</span>
-            </a>
+        <div data-pb-reveal class="space-y-7">
+          <div class="border-l-4 border-[#1E261E] pl-4 sm:pl-5 space-y-1">
+            <p class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.24em] text-[#354839] font-bold">
+              <svg class="w-3.5 h-3.5 text-[#1E261E]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+              </svg>
+              <span>Nearby Sightseeing &middot; 18 Places</span>
+            </p>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
+              Landmarks Around Sri Vijaya Puram (Port Blair)
+            </h2>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {attractions.map((attr, idx) => (
-              <a
-                href="/port-blair/nearby"
+              <article
                 data-pb-stagger
                 style={`--stagger-delay: ${idx * 85}ms;`}
-                class="pb-stagger-item relative rounded-2xl overflow-hidden aspect-[4/3] border border-[#C4BAA8] shadow-sm group block no-underline"
+                class="pb-stagger-item rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm flex flex-col"
               >
-                <img
-                  src={resolveNearbyImage(attr.title, attr.image)}
-                  alt={`${attr.title} near Sea Hills Hotel in Sri Vijaya Puram (Port Blair)`}
-                  width="640"
-                  height="480"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/90 via-[#1E261E]/25 to-transparent"></div>
-                <div class="absolute bottom-3.5 left-4 right-4 text-[#FFFFFF]">
-                  <p class="font-cormorant text-xl font-semibold leading-tight">{attr.title}</p>
-                  <p class="text-[11px] text-[#D6CFC2] mt-0.5">{attr.dist}</p>
+                <div class="aspect-[16/10] w-full overflow-hidden bg-[#1E261E]">
+                  <img
+                    src={resolveNearbyImage(attr.title, attr.image)}
+                    alt={`${attr.title} near Sea Hills Hotel in Sri Vijaya Puram (Port Blair)`}
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-center"
+                  />
                 </div>
-              </a>
+                <div class="p-4 sm:p-5 flex-1 flex flex-col space-y-1.5">
+                  <p class="text-[10.5px] uppercase tracking-[0.14em] text-[#354839] font-semibold">
+                    {attr.dist}
+                  </p>
+                  <h3 class="font-cormorant text-2xl font-bold text-[#1E261E] leading-tight">
+                    {attr.title}
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-[#333B32] leading-relaxed">
+                    {attr.description}
+                  </p>
+                </div>
+              </article>
             ))}
+          </div>
+
+          <div class="text-center pt-1">
+            <a
+              href="/port-blair/nearby"
+              class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+            >
+              <span>View All 18 Nearby Places &rarr;</span>
+            </a>
           </div>
         </div>
 
-        <!-- 6B. Port Blair Activities Summary -->
-        <div id="pb-activities" data-pb-reveal class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
-                Water Sports &amp; Coastal Adventures
-              </p>
-              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] mt-0.5">
-                Activities in Port Blair
-              </h3>
+        <!-- 6B. Port Blair Activities Summary (Same Open Layout, Differentiated Heading) -->
+        <div id="pb-activities" data-pb-reveal class="scroll-mt-32 pt-10 border-t border-[#C4BAA8] space-y-7">
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <div class="flex items-center justify-center gap-3">
+              <span class="w-8 h-[1px] bg-[#354839]"></span>
+              <span class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-bold">
+                Water Sports &amp; Adventures
+              </span>
+              <span class="w-8 h-[1px] bg-[#354839]"></span>
             </div>
-            <a
-              href="/port-blair/activities"
-              class="inline-flex items-center gap-2 rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
-            >
-              <span>View All 11 Activities →</span>
-            </a>
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
+              Activities in <span class="italic font-normal text-[#354839]">Port Blair</span>
+            </h2>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {portBlairActivities.slice(0, 4).map((act, idx) => (
-              <a
-                href={`/port-blair/activities/${act.slug}`}
+              <article
                 data-pb-stagger
                 style={`--stagger-delay: ${idx * 85}ms;`}
-                class="pb-stagger-item group rounded-2xl bg-[#E7E1D6] border border-[#C4BAA8] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-[#354839] hover:shadow-md no-underline"
+                class="pb-stagger-item rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm flex flex-col"
               >
-                <div class="relative h-36 w-full overflow-hidden bg-[#D6CFC2]">
+                <div class="aspect-[16/10] w-full overflow-hidden bg-[#1E261E]">
                   <img
                     src={resolveActivityImage(act.slug, act.image)}
                     alt={`${act.title} in Port Blair, Andaman — near Sea Hills Hotel`}
                     width="640"
-                    height="360"
+                    height="400"
                     loading="lazy"
                     decoding="async"
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    class="w-full h-full object-cover object-center"
                   />
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#1E261E]/60 via-transparent to-transparent"></div>
-                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[9.5px] font-semibold uppercase tracking-[0.12em] border border-[#C4BAA8]">
-                    {act.badge}
-                  </span>
                 </div>
-                <div class="p-4 flex flex-col flex-1 justify-between gap-2.5">
-                  <div class="space-y-1">
-                    <h4 class="font-cormorant text-xl font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors">
-                      {act.title}
-                    </h4>
-                    <p class="text-[11px] font-semibold text-[#333B32]">{act.location}</p>
-                    <p class="text-[11px] text-[#4D554B] leading-relaxed line-clamp-2">
-                      {act.description}
-                    </p>
-                  </div>
-                  <span class="text-[11px] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors">
-                    Know More &rarr;
-                  </span>
+                <div class="p-4 sm:p-5 flex-1 flex flex-col space-y-1.5">
+                  <p class="text-[10.5px] uppercase tracking-[0.14em] text-[#354839] font-semibold">
+                    {act.location}
+                  </p>
+                  <h3 class="font-cormorant text-2xl font-bold text-[#1E261E] leading-tight">
+                    {act.title}
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-[#333B32] leading-relaxed line-clamp-3">
+                    {act.description}
+                  </p>
                 </div>
-              </a>
+              </article>
             ))}
           </div>
-        </div>
 
-        <!-- 6C. Port Blair Holiday Packages Summary -->
-        <div id="pb-packages" data-pb-reveal class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
-                Curated Stays at Sea Hills Port Blair
-              </p>
-              <h3 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] mt-0.5">
-                Port Blair Holiday Packages
-              </h3>
-            </div>
+          <div class="text-center pt-1">
             <a
-              href="/port-blair/packages"
-              class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline flex-shrink-0"
+              href="/port-blair/activities"
+              class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
             >
-              <span>View All 7 Packages →</span>
+              <span>View All 11 Activities &rarr;</span>
             </a>
-          </div>
-
-          <div class="space-y-5">
-            {portBlairPackages.slice(0, 3).map((pkg, idx) => {
-              const isReversed = idx % 2 === 1;
-              const highlights = [...pkg.miniHighlights, pkg.portBlairNights];
-              return (
-                <a
-                  href={`/port-blair/packages/${pkg.slug}`}
-                  data-pb-stagger
-                  style={`--stagger-delay: ${idx * 100}ms;`}
-                  class="pb-stagger-item group rounded-[22px] sm:rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-[0_10px_28px_rgba(30,38,30,0.08)] sm:shadow-sm hover:border-[#354839] hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 items-stretch no-underline"
-                >
-                  <div class={`relative lg:col-span-5 aspect-[16/10] md:aspect-[16/9] lg:aspect-auto lg:min-h-[340px] overflow-hidden bg-[#1E261E] ${isReversed ? 'lg:order-2' : ''}`}>
-                    <img
-                      src={pkg.image}
-                      alt={`${pkg.title} — Sea Hills Hotel Port Blair holiday package`}
-                      width="1000"
-                      height="667"
-                      loading="lazy"
-                      decoding="async"
-                      class="w-full h-full lg:absolute lg:inset-0 object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div class={`lg:col-span-7 p-5 sm:p-8 flex flex-col justify-between gap-6 ${isReversed ? 'lg:order-1' : ''}`}>
-                    <div class="space-y-4">
-                      <div>
-                        <p class="text-[11px] uppercase tracking-[0.16em] text-[#354839] font-semibold">
-                          Official Package &bull; {pkg.category}
-                        </p>
-                        <h4 class="font-cormorant text-[1.6rem] sm:text-[2.15rem] font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors mt-1">
-                          {pkg.title}
-                        </h4>
-                        <div class="mt-3.5 flex flex-wrap items-center gap-2.5">
-                          <span class="inline-flex items-center rounded-lg bg-[#1E261E] px-3.5 py-1.5 text-xs sm:text-[13px] font-bold tracking-wide text-[#D6C7B2] shadow-sm">
-                            {pkg.duration}
-                          </span>
-                          <span class="inline-flex items-center rounded-lg bg-[#E7E1D6] border border-[#354839]/40 px-3.5 py-1.5 text-xs sm:text-[13px] font-bold tracking-wide text-[#1E261E]">
-                            {pkg.nightsBreakdown}
-                          </span>
-                        </div>
-                      </div>
-                      <div class="flex flex-wrap gap-2.5 pt-1">
-                        {highlights.map((h, hIdx) => (
-                          <span class={`${hIdx >= 3 ? 'hidden sm:inline-block' : 'inline-block'} rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3.5 py-1 text-xs font-medium text-[#1E261E]`}>
-                            {h}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <div class="pt-5 border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
-                      <span class="text-xs sm:text-[13px] text-[#333B32] font-medium">
-                        Includes {pkg.itinerary.length}-day curated itinerary &amp; private AC transfers
-                      </span>
-                      <span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] group-hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors shrink-0">
-                        <span>Explore Full Itinerary</span>
-                        <span>&rarr;</span>
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              );
-            })}
           </div>
         </div>
 
         <!-- 6D. Location, Contact & Direct Offers -->
-        <div id="pb-location" class="grid grid-cols-1 lg:grid-cols-12 gap-6" data-pb-reveal>
+        <div id="pb-location" class="scroll-mt-32 grid grid-cols-1 lg:grid-cols-12 gap-6" data-pb-reveal>
           <div data-pb-stagger style="--stagger-delay: 0ms;" class="pb-stagger-item lg:col-span-5 rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 space-y-3 flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E]">Location &amp; Contact</h3>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman"
+                  href="https://www.google.com/maps/search/?api=1&query=11.662236619012262,92.74773683068821"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="text-[10.5px] font-semibold uppercase tracking-wider text-[#354839] hover:text-[#1E261E] no-underline shrink-0"
@@ -901,18 +689,28 @@ const offers = [
                   Open Map &rarr;
                 </a>
               </div>
-              <div class="rounded-xl overflow-hidden border border-[#C4BAA8] h-44 bg-[#D6CFC2]">
+              <div class="relative rounded-xl overflow-hidden border border-[#C4BAA8] h-72 sm:h-80 w-full bg-[#D6CFC2]">
                 <iframe
                   title="Sea Hills Hotel Port Blair Location Map"
-                  src="https://www.google.com/maps?q=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman&output=embed"
-                  loading="lazy"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11524.92268465128!2d92.72552813955204!3d11.677279535733422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3088956834565d41%3A0x274828a2737a7acd!2sSea%20Hills%20Hotels%2C%20Port%20Blair!5e0!3m2!1sen!2sin!4v1750061933549!5m2!1sen!2sin"
+                  class="block w-full h-full min-w-full min-h-full border-0"
+                  style="width:100%;height:100%;display:block;border:0;"
+                  allowfullscreen
                   referrerpolicy="no-referrer-when-downgrade"
-                  class="w-full h-full border-0"
                 ></iframe>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=11.662236619012262,92.74773683068821"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Sea Hills Hotel Port Blair in Google Maps"
+                  class="md:hidden absolute inset-0 z-10 flex items-end justify-end p-3 bg-transparent no-underline"
+                >
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#1E261E]/92 text-[#FFFFFF] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md">
+                    <span>Open in Google Maps</span>
+                    <span>&nearr;</span>
+                  </span>
+                </a>
               </div>
-              <p class="text-xs text-[#333B32]">
-                <strong>Hotel Name:</strong> Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
-              </p>
               <p class="text-xs text-[#333B32]">
                 <strong>Hotel Address:</strong> Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106, India
               </p>
@@ -935,17 +733,11 @@ const offers = [
               </p>
             </div>
             <div class="pt-2 flex flex-wrap gap-2">
-              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
                 Book Port Blair &rarr;
               </a>
-              <a href="/port-blair/rooms" class="rounded-full bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
-                All Rooms &rarr;
-              </a>
-              <a href="/havelock" class="rounded-full bg-[#D6CFC2] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
-                Havelock Resort &rarr;
-              </a>
-              <a href="/about-us" class="rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
-                About &amp; Contact &rarr;
+              <a href="/sri-vijaya-puram-port-blair/location" class="inline-flex items-center gap-2 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-5 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors no-underline">
+                Full Location Guide &rarr;
               </a>
             </div>
           </div>
@@ -976,19 +768,9 @@ const offers = [
     >
       <div class="max-w-4xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-9">
-          <div class="flex items-center justify-center gap-3 mb-1.5">
-            <span class="w-7 h-[1px] bg-[#354839]"></span>
-            <span class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
-              Guest Information · Sri Vijaya Puram
-            </span>
-            <span class="w-7 h-[1px] bg-[#354839]"></span>
-          </div>
           <h2 id="pb-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
             Frequently Asked Questions
           </h2>
-          <p class="text-xs sm:text-sm text-[#4D554B] mt-1.5">
-            Essential details about rooms, dining, airport access, parking, and direct booking at Sea Hills Hotels, Sri Vijaya Puram (Port Blair).
-          </p>
         </div>
 
         <div class="space-y-3">
@@ -1139,6 +921,35 @@ const offers = [
         setSlide(activeIdx + 1);
       });
 
+      // Touch horizontal side-swipe on the stage photo
+      const stageEl = box.querySelector<HTMLElement>('[data-exp-stage]');
+      if (stageEl) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        stageEl.addEventListener(
+          'touchstart',
+          (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          },
+          { passive: true }
+        );
+        stageEl.addEventListener(
+          'touchend',
+          (e) => {
+            if (!e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
+              userPinned = true;
+              setSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+            }
+          },
+          { passive: true }
+        );
+      }
+
       // Scroll-driven slide switching as user scrolls past the section
       if (!prefersReducedMotion) {
         let ticking = false;
@@ -1205,32 +1016,6 @@ const offers = [
         activatePbAcc(idx);
       }
     });
-  });
-
-  // Port Blair Hero Click-to-Play Hotel Tour Video Modal (No Autoplay)
-  const pbOpenVideoBtn = document.getElementById('pb-open-hotel-video-btn');
-  const pbCloseVideoBtn = document.getElementById('pb-close-hotel-video-btn');
-  const pbVideoModal = document.getElementById('pb-hotel-video-modal');
-  const pbHotelVideo = document.getElementById('pb-hotel-tour-video') as HTMLVideoElement | null;
-
-  const closePbVideoModal = () => {
-    if (pbHotelVideo && !pbHotelVideo.paused) pbHotelVideo.pause();
-    pbVideoModal?.classList.add('hidden');
-  };
-
-  pbOpenVideoBtn?.addEventListener('click', () => {
-    pbVideoModal?.classList.remove('hidden');
-    pbHotelVideo?.play().catch(() => {});
-  });
-
-  pbCloseVideoBtn?.addEventListener('click', closePbVideoModal);
-  pbVideoModal?.addEventListener('click', (e) => {
-    if (e.target === pbVideoModal) closePbVideoModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && pbVideoModal && !pbVideoModal.classList.contains('hidden')) {
-      closePbVideoModal();
-    }
   });
 </script>
 

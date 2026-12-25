@@ -1,0 +1,767 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { havelockBookingUrl } from '../../data/havelockRooms';
+import { resolveNearbyImage } from '../../utils/nearbyImages';
+
+const PROD_ORIGIN = 'https://www.seahillshotels.com';
+const canonicalUrl = `${PROD_ORIGIN}/havelock/location`;
+
+const HAVELOCK_HERO_IMAGE =
+  'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1200,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg';
+
+const RESORT_EMBED_URL =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.454154977671!2d92.9834857!3d12.012223599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3088d38c41eac519%3A0x6924290b21ee2b94!2sSea%20Hills%20Resort%2C%20Havelock!5e0!3m2!1sen!2sin!4v1750331477413!5m2!1sen!2sin';
+
+interface LocationPlace {
+  id: string;
+  category: 'resort' | 'hubs' | 'beaches' | 'adventure';
+  name: string;
+  distance: string;
+  driveTime: string;
+  routeHint: string;
+  address: string;
+  description: string;
+  image: string;
+  lat: string;
+  lng: string;
+  embedUrl?: string;
+}
+
+const places: LocationPlace[] = [
+  {
+    id: 'sea-hills-havelock',
+    category: 'resort',
+    name: 'Sea Hills Resort, Havelock (Swaraj Dweep)',
+    distance: 'Main Property',
+    driveTime: 'Shyam Nagar, Swaraj Dweep',
+    routeHint: 'Peacefully tucked in Shyam Nagar — 10–15 mins from Havelock Jetty & Radhanagar Beach',
+    address: 'Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211',
+    description:
+      'Set amid lush tropical greenery in Shyam Nagar with easy road access to Havelock Jetty, Radhanagar Beach, Elephant Beach Trekking Point, and Govind Nagar Dive Centres.',
+    image: HAVELOCK_HERO_IMAGE,
+    lat: '12.012236162411527',
+    lng: '92.98348169569006',
+    embedUrl: RESORT_EMBED_URL,
+  },
+  {
+    id: 'havelock-jetty',
+    category: 'hubs',
+    name: 'Havelock Jetty (Ferry Terminal)',
+    distance: '4.5 Kms',
+    driveTime: '10–15 mins by cab',
+    routeHint: 'Via Havelock Main Road – Govind Nagar – Shyam Nagar Road (Cabs easily available outside Jetty, ~₹400–500 per way)',
+    address: 'Havelock Jetty, Swaraj Dweep, Andaman and Nicobar Islands – 744211',
+    description:
+      'Arrival and departure hub for private ferries (Makruzz, Green Ocean, Nautica — 1.5 hrs from Port Blair) and government ferries (2.5 hrs).',
+    image: HAVELOCK_HERO_IMAGE,
+    lat: '12.0338',
+    lng: '93.0056',
+  },
+  {
+    id: 'havelock-main-market',
+    category: 'hubs',
+    name: 'Main Market (Havelock)',
+    distance: '3 Kms',
+    driveTime: '5–10 mins by cab',
+    routeHint: 'Via Shyam Nagar Road toward Havelock Market & Govind Nagar Junction',
+    address: 'Havelock Main Market, Swaraj Dweep, Andaman and Nicobar Islands – 744211',
+    description:
+      'Local island market for fresh tropical produce, beachwear, ATMs, pharmacies, cafés, and scooter rentals.',
+    image: HAVELOCK_HERO_IMAGE,
+    lat: '12.0255',
+    lng: '92.9990',
+  },
+  {
+    id: 'primary-health-center',
+    category: 'hubs',
+    name: 'Primary Health Center',
+    distance: '2.9 Kms',
+    driveTime: '8–10 mins by cab',
+    routeHint: 'Via Shyam Nagar – Govind Nagar Main Road',
+    address: 'Govind Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211',
+    description:
+      'Government Primary Health Center on Swaraj Dweep for medical assistance and emergency care, located under 3 km from the resort.',
+    image: HAVELOCK_HERO_IMAGE,
+    lat: '12.0235',
+    lng: '92.9965',
+  },
+  {
+    id: 'radhanagar-beach',
+    category: 'beaches',
+    name: 'Radhanagar Beach (Beach No. 7)',
+    distance: '6 Kms',
+    driveTime: '10–15 mins drive',
+    routeHint: 'Via Shyam Nagar – Radhanagar Forest Road toward West Coast',
+    address: 'Radhanagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211',
+    description:
+      'World-renowned Blue Flag beach famed for its powdery white sand, turquoise waters, lush forest backdrop, and unforgettable sunsets.',
+    image: resolveNearbyImage('Radhanagar Beach', HAVELOCK_HERO_IMAGE),
+    lat: '11.9844',
+    lng: '92.9516',
+  },
+  {
+    id: 'kalapathar-beach',
+    category: 'beaches',
+    name: 'Kalapathar Beach',
+    distance: '7 Kms',
+    driveTime: '10–15 mins drive',
+    routeHint: 'Via Shyam Nagar – Vijayanagar – Kalapathar Coastal Road',
+    address: 'Kalapathar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211',
+    description:
+      'Scenic eastern shoreline framed by dramatic black basalt rocks and emerald waters — ideal for tranquil sunrises and coastal photography.',
+    image: resolveNearbyImage('Kalapathar Beach', HAVELOCK_HERO_IMAGE),
+    lat: '11.9818',
+    lng: '93.0125',
+  },
+  {
+    id: 'govind-nagar-beach',
+    category: 'beaches',
+    name: 'Govind Nagar Beach',
+    distance: '3.6 Kms',
+    driveTime: '5–10 mins drive',
+    routeHint: 'Via Shyam Nagar Road toward Beach No. 2 & Govind Nagar',
+    address: 'Govind Nagar (Beach No. 2), Swaraj Dweep, Andaman and Nicobar Islands – 744211',
+    description:
+      'Peaceful, relaxing shoreline known for calm shallows, mesmerising sunrises, and waterfront cafés along the eastern coast.',
+    image: resolveNearbyImage('Govind Nagar Beach', HAVELOCK_HERO_IMAGE),
+    lat: '12.0185',
+    lng: '93.0038',
+  },
+  {
+    id: 'elephant-beach-trek',
+    category: 'adventure',
+    name: 'Elephant Beach Trekking Point',
+    distance: '2.4 Kms',
+    driveTime: '5–8 mins by cab',
+    routeHint: 'Via Shyam Nagar – Radhanagar Road (Elephant Beach Forest Trailhead)',
+    address: 'Elephant Beach Trailhead, Swaraj Dweep, Andaman and Nicobar Islands – 744211',
+    description:
+      'Starting point for the scenic guided jungle trek to Elephant Beach — famous for vibrant coral reefs, snorkelling, jet skiing, and banana boat rides.',
+    image: resolveNearbyImage('Elephant Beach', HAVELOCK_HERO_IMAGE),
+    lat: '12.0052',
+    lng: '92.9688',
+  },
+  {
+    id: 'scuba-diving-spot',
+    category: 'adventure',
+    name: 'Scuba Diving Spot',
+    distance: '3.5 Kms',
+    driveTime: '8–10 mins by cab',
+    routeHint: 'Via Shyam Nagar – Govind Nagar Dive Strip (Nemo Reef & Boat Dive Centers)',
+    address: 'Govind Nagar / Nemo Reef, Swaraj Dweep, Andaman and Nicobar Islands – 744211',
+    description:
+      'Havelock’s premier shore and boat scuba diving hub featuring PADI/SSI certified dive centres and crystal-clear coral reefs.',
+    image: resolveNearbyImage('Scuba Diving', HAVELOCK_HERO_IMAGE),
+    lat: '12.0170',
+    lng: '93.0052',
+  },
+];
+
+const tabs = [
+  { id: 'resort', label: 'Resort' },
+  { id: 'hubs', label: 'Travel Hubs & Essentials' },
+  { id: 'beaches', label: 'Iconic Beaches' },
+  { id: 'adventure', label: 'Adventure & Dive Points' },
+] as const;
+
+const locationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Resort',
+  name: 'Sea Hills Resort, Havelock Island (Swaraj Dweep)',
+  url: canonicalUrl,
+  telephone: '+91-99332-80806',
+  email: 'reservation@seahillshotels.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Shyam Nagar',
+    addressLocality: 'Havelock Island (Swaraj Dweep)',
+    addressRegion: 'Andaman and Nicobar Islands',
+    postalCode: '744211',
+    addressCountry: 'IN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 12.012236162411527,
+    longitude: 92.98348169569006,
+  },
+};
+---
+
+<Layout
+  title="Location | Sea Hills Resort, Havelock Island (Swaraj Dweep)"
+  description="Find directions, interactive map, ferry jetty distance, and nearby beaches (Radhanagar, Kalapathar, Elephant Beach, Govind Nagar) for Sea Hills Resort in Shyam Nagar, Havelock Island."
+  canonical={canonicalUrl}
+  schema={locationSchema}
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+    <!-- Hero Banner -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-24 sm:pt-32 pb-14 sm:pb-16 px-4 sm:px-8 lg:px-10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 85% 20%, rgba(214, 199, 178, 0.5) 0%, transparent 55%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1320px] mx-auto space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-[13px] text-[#E7E1D6] flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <a href="/havelock" class="hover:text-[#D6C7B2] transition-colors no-underline">
+            Sea Hills Resort, Havelock
+          </a>
+          <span>/</span>
+          <span class="text-[#FFFFFF] font-semibold" aria-current="page">Location</span>
+        </nav>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">
+              Shyam Nagar &middot; Swaraj Dweep (Havelock Island)
+            </p>
+            <h1 class="font-cormorant text-4xl sm:text-5xl font-semibold leading-[1.06]">
+              Location &amp; Directions
+            </h1>
+          </div>
+          <a
+            href="/havelock"
+            class="self-start md:self-auto inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/50 hover:bg-[#D6C7B2] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+          >
+            <span>&larr; Back to Havelock Resort</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Wave Bottom Divider -->
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+        <svg viewBox="0 0 1440 64" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Interactive Location Explorer + Place Card + From/To Get Directions -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto space-y-8">
+        <!-- Category Tabs -->
+        <div
+          class="flex flex-nowrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap items-center gap-2.5"
+          role="tablist"
+          aria-label="Havelock location categories"
+        >
+          {tabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-loc-tab={tab.id}
+              class={`loc-tab-btn whitespace-nowrap flex-shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] border transition-colors cursor-pointer shadow-sm ${
+                idx === 0
+                  ? 'bg-[#1E261E] text-[#FFFFFF] border-[#1E261E]'
+                  : 'bg-[#FFFFFF] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <!-- Split Explorer Grid: Places List Left (5 cols) + Map & Featured Card Right (7 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Interactive Places Selector + From/To Get Directions Panel -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Places List -->
+            <div class="space-y-2.5" id="loc-places-list">
+              {places.map((place, idx) => (
+                <button
+                  type="button"
+                  data-loc-place
+                  data-id={place.id}
+                  data-category={place.category}
+                  data-name={place.name}
+                  data-distance={place.distance}
+                  data-drivetime={place.driveTime}
+                  data-routehint={place.routeHint}
+                  data-address={place.address}
+                  data-description={place.description}
+                  data-image={place.image}
+                  data-lat={place.lat}
+                  data-lng={place.lng}
+                  data-embed={place.embedUrl || ''}
+                  class={`loc-place-card w-full text-left rounded-2xl border p-4 transition-all cursor-pointer flex items-center gap-3.5 ${
+                    place.category !== 'resort' ? 'hidden' : ''
+                  } ${
+                    idx === 0
+                      ? 'bg-[#FFFFFF] border-[#1E261E] ring-1 ring-[#1E261E]/20 shadow-md'
+                      : 'bg-[#FFFFFF] border-[#C4BAA8] hover:border-[#354839] shadow-sm'
+                  }`}
+                >
+                  <img
+                    src={place.image}
+                    alt={place.name}
+                    width="96"
+                    height="72"
+                    loading="lazy"
+                    class="w-16 h-14 rounded-xl object-cover shrink-0 bg-[#D6CFC2]"
+                  />
+                  <div class="min-w-0 flex-1 space-y-0.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="font-cormorant text-lg sm:text-xl font-semibold text-[#1E261E] leading-tight truncate">
+                        {place.name}
+                      </h2>
+                    </div>
+                    <p class="text-[11px] font-semibold text-[#354839]">{place.distance} &bull; {place.driveTime}</p>
+                    <p class="text-[11px] text-[#4D554B] truncate">{place.address}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            <!-- From -> To Get Directions Card -->
+            <div id="loc-directions-box" class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between gap-2 border-b border-[#E7E1D6] pb-3">
+                <div>
+                  <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
+                    Route Planner
+                  </p>
+                  <h2 class="font-cormorant text-2xl font-semibold text-[#1E261E]">
+                    Get Directions
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  id="loc-swap-btn"
+                  title="Swap From and To"
+                  class="rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  &#8646; Swap
+                </button>
+              </div>
+
+              <div class="space-y-3">
+                <label class="block space-y-1">
+                  <span class="block text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1E261E]">
+                    From
+                  </span>
+                  <select
+                    id="loc-from-select"
+                    class="w-full rounded-xl bg-[#E7E1D6]/55 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E261E] focus:outline-none cursor-pointer"
+                  >
+                    {places.map((p) => (
+                      <option value={p.id} selected={p.id === 'havelock-jetty'}>
+                        {p.name}
+                      </option>
+                    ))}
+                    <option value="custom">Custom Starting Point...</option>
+                  </select>
+                </label>
+
+                <input
+                  id="loc-from-custom"
+                  type="text"
+                  placeholder="Enter starting address in Havelock..."
+                  class="hidden w-full rounded-xl bg-[#E7E1D6]/45 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E261E] focus:outline-none"
+                />
+
+                <label class="block space-y-1">
+                  <span class="block text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1E261E]">
+                    To
+                  </span>
+                  <select
+                    id="loc-to-select"
+                    class="w-full rounded-xl bg-[#E7E1D6]/55 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E261E] focus:outline-none cursor-pointer"
+                  >
+                    {places.map((p) => (
+                      <option value={p.id} selected={p.id === 'sea-hills-havelock'}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <button
+                  type="button"
+                  id="loc-get-directions-btn"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer shadow-sm"
+                >
+                  <span>Get Directions</span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
+
+              <!-- Line-by-Line Directions Summary -->
+              <div id="loc-route-summary" class="rounded-2xl bg-[#E7E1D6]/70 border border-[#C4BAA8] p-4 space-y-2 text-xs text-[#333B32]">
+                <div class="flex items-start justify-between gap-2 border-b border-[#C4BAA8]/60 pb-2">
+                  <span class="font-semibold text-[#4D554B]">From:</span>
+                  <span id="loc-sum-from" class="font-semibold text-[#1E261E] text-right">Havelock Jetty (Ferry Terminal)</span>
+                </div>
+                <div class="flex items-start justify-between gap-2 border-b border-[#C4BAA8]/60 pb-2">
+                  <span class="font-semibold text-[#4D554B]">To:</span>
+                  <span id="loc-sum-to" class="font-semibold text-[#1E261E] text-right">Sea Hills Resort, Havelock (Swaraj Dweep)</span>
+                </div>
+                <div class="flex items-start justify-between gap-2 border-b border-[#C4BAA8]/60 pb-2">
+                  <span class="font-semibold text-[#4D554B]">Distance &amp; Time:</span>
+                  <span id="loc-sum-dist" class="font-semibold text-[#354839] text-right">4.5 Kms &bull; 10–15 mins by cab</span>
+                </div>
+                <div class="space-y-1 pt-0.5">
+                  <p class="font-semibold text-[#1E261E]">Route Highlights:</p>
+                  <p id="loc-sum-hint" class="text-[#333B32] leading-relaxed">
+                    Via Havelock Main Road – Govind Nagar – Shyam Nagar Road (Cabs easily available outside Jetty, ~₹400–500 per way)
+                  </p>
+                </div>
+                <div class="pt-1.5">
+                  <a
+                    id="loc-directions-link"
+                    href="https://www.google.com/maps/dir/?api=1&origin=12.0338,93.0056&destination=12.012236162411527,92.98348169569006"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#1E261E] hover:text-[#354839] no-underline"
+                  >
+                    <span>Open Turn-by-Turn in Google Maps</span>
+                    <span>&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Google Map ON TOP + Selected Location Detail Card BELOW -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Live Google Map Frame (Full-Width, Tap-to-Open on Mobile) -->
+            <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 sm:p-5 shadow-sm space-y-3">
+              <div class="relative rounded-2xl overflow-hidden border border-[#C4BAA8] w-full h-[340px] sm:h-[440px] bg-[#D6CFC2]">
+                <iframe
+                  id="loc-map-iframe"
+                  title="Sea Hills Resort Havelock Interactive Location Map"
+                  src={RESORT_EMBED_URL}
+                  class="block w-full h-full min-w-full min-h-full border-0"
+                  style="width:100%;height:100%;display:block;border:0;"
+                  allowfullscreen
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+                <!-- Mobile tap overlay: tapping anywhere on the map opens Google Maps directly -->
+                <a
+                  id="loc-map-open-overlay"
+                  href="https://www.google.com/maps/search/?api=1&query=12.012236162411527,92.98348169569006"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open location in Google Maps"
+                  class="md:hidden absolute inset-0 z-10 flex items-end justify-end p-3 bg-transparent no-underline"
+                >
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#1E261E]/92 text-[#FFFFFF] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md backdrop-blur-sm">
+                    <span>Open in Google Maps</span>
+                    <span>&nearr;</span>
+                  </span>
+                </a>
+                <!-- Desktop floating button -->
+                <a
+                  id="loc-map-open-desktop"
+                  href="https://www.google.com/maps/search/?api=1&query=12.012236162411527,92.98348169569006"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hidden md:inline-flex items-center gap-1.5 absolute bottom-3 right-3 z-10 rounded-full bg-[#1E261E]/92 hover:bg-[#354839] text-[#FFFFFF] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md transition-colors no-underline"
+                >
+                  <span>Open in Google Maps</span>
+                  <span>&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Selected Location Detail Card -->
+            <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm grid grid-cols-1 sm:grid-cols-12 items-stretch">
+              <div class="sm:col-span-5 relative aspect-[16/10] sm:aspect-auto min-h-[180px] bg-[#1E261E] overflow-hidden">
+                <img
+                  id="loc-detail-img"
+                  src={places[0].image}
+                  alt={places[0].name}
+                  width="640"
+                  height="480"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="loc-detail-dist" class="rounded-full bg-[#1E261E] text-[#D6C7B2] px-3 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.14em]">
+                      {places[0].distance}
+                    </span>
+                    <span id="loc-detail-time" class="text-xs font-medium text-[#354839]">
+                      {places[0].driveTime}
+                    </span>
+                  </div>
+                  <h2 id="loc-active-title" class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E] leading-tight">
+                    {places[0].name}
+                  </h2>
+                  <p id="loc-detail-address" class="text-xs text-[#4D554B]">
+                    {places[0].address}
+                  </p>
+                  <p id="loc-detail-desc" class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                    {places[0].description}
+                  </p>
+                </div>
+                <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    id="loc-card-route-btn"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  >
+                    Directions from Jetty &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Address & Reservation CTA Strip -->
+        <div class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+              Sea Hills Resort, Havelock Island (Swaraj Dweep)
+            </p>
+            <p class="text-sm text-[#E7E1D6]">
+              Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211
+            </p>
+            <p class="text-xs text-[#D6CFC2]">
+              Phone: +91 99332 80806 &bull; +91 80729 34782 &bull; +91 98401 83047 &bull; reservation@seahillshotels.com
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a
+              href={havelockBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#FFFFFF] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+            >
+              <span>Book Havelock</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href="/contact-us#enquiry-form"
+              class="inline-flex items-center gap-2 rounded-full border border-[#D6CFC2]/50 hover:bg-[#D6CFC2] text-[#FFFFFF] hover:text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Contact Us</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script define:vars={{ RESORT_EMBED_URL, places }}>
+  const initHavelockLocationPage = () => {
+    const tabBtns = Array.from(document.querySelectorAll('[data-loc-tab]'));
+    const placeCards = Array.from(document.querySelectorAll('[data-loc-place]'));
+    const mapIframe = document.getElementById('loc-map-iframe');
+    const mapOpenOverlay = document.getElementById('loc-map-open-overlay');
+    const mapOpenDesktop = document.getElementById('loc-map-open-desktop');
+    const activeTitle = document.getElementById('loc-active-title');
+    const detailImg = document.getElementById('loc-detail-img');
+    const detailDist = document.getElementById('loc-detail-dist');
+    const detailTime = document.getElementById('loc-detail-time');
+    const detailAddr = document.getElementById('loc-detail-address');
+    const detailDesc = document.getElementById('loc-detail-desc');
+    const cardRouteBtn = document.getElementById('loc-card-route-btn');
+
+    const fromSelect = document.getElementById('loc-from-select');
+    const fromCustom = document.getElementById('loc-from-custom');
+    const toSelect = document.getElementById('loc-to-select');
+    const swapBtn = document.getElementById('loc-swap-btn');
+    const getDirBtn = document.getElementById('loc-get-directions-btn');
+    const sumFrom = document.getElementById('loc-sum-from');
+    const sumTo = document.getElementById('loc-sum-to');
+    const sumDist = document.getElementById('loc-sum-dist');
+    const sumHint = document.getElementById('loc-sum-hint');
+    const directionsLink = document.getElementById('loc-directions-link');
+
+    const placeMap = Object.fromEntries(places.map((p) => [p.id, p]));
+
+    const buildModernEmbed = (lat, lng, name) =>
+      `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.5!2d${lng}!3d${lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s${encodeURIComponent(name)}!5e0!3m2!1sen!2sin`;
+
+    const updateRouteSummary = (syncMap = false, openExternal = false) => {
+      const fromVal = fromSelect?.value || 'havelock-jetty';
+      const toVal = toSelect?.value || 'sea-hills-havelock';
+      const fromObj = placeMap[fromVal];
+      const toObj = placeMap[toVal];
+
+      const customText = (fromCustom?.value || '').trim();
+      const originLabel = fromVal === 'custom' ? (customText || 'Your Starting Location') : (fromObj?.name || '');
+      const destLabel = toObj?.name || '';
+
+      const originQuery = fromVal === 'custom'
+        ? encodeURIComponent(customText || 'Havelock Island, Andaman')
+        : `${fromObj.lat},${fromObj.lng}`;
+      const destQuery = toObj ? `${toObj.lat},${toObj.lng}` : '12.012236162411527,92.98348169569006';
+
+      if (sumFrom) sumFrom.textContent = originLabel;
+      if (sumTo) sumTo.textContent = destLabel;
+
+      const isResortRoute = fromVal === 'sea-hills-havelock' || toVal === 'sea-hills-havelock';
+      const refPlace = fromVal === 'sea-hills-havelock' ? toObj : (toVal === 'sea-hills-havelock' ? fromObj : toObj);
+      if (sumDist) {
+        if (fromVal === toVal) {
+          sumDist.textContent = 'Same location selected';
+        } else if (isResortRoute && refPlace && refPlace.id !== 'sea-hills-havelock') {
+          sumDist.textContent = `${refPlace.distance} • ${refPlace.driveTime}`;
+        } else if (fromObj && toObj) {
+          const R = 6371;
+          const dLat = ((Number(toObj.lat) - Number(fromObj.lat)) * Math.PI) / 180;
+          const dLon = ((Number(toObj.lng) - Number(fromObj.lng)) * Math.PI) / 180;
+          const a =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos((Number(fromObj.lat) * Math.PI) / 180) *
+              Math.cos((Number(toObj.lat) * Math.PI) / 180) *
+              Math.sin(dLon / 2) ** 2;
+          const approxRoadKm = Math.max(1, Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.3 * 10) / 10);
+          sumDist.textContent = `Approx. ${approxRoadKm} km by road`;
+        } else {
+          sumDist.textContent = 'View live route in Google Maps';
+        }
+      }
+      if (sumHint) {
+        sumHint.textContent =
+          isResortRoute && refPlace?.routeHint
+            ? refPlace.routeHint
+            : `Direct island road route from ${originLabel} to ${destLabel} across Swaraj Dweep (Havelock Island).`;
+      }
+
+      const gmapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originQuery}&destination=${destQuery}`;
+      if (directionsLink) directionsLink.href = gmapsUrl;
+      if (mapOpenOverlay) mapOpenOverlay.href = gmapsUrl;
+      if (mapOpenDesktop) mapOpenDesktop.href = gmapsUrl;
+
+      if (syncMap && mapIframe && fromVal !== toVal) {
+        if (window.innerWidth >= 1024) {
+          mapIframe.src = `https://maps.google.com/maps?saddr=${originQuery}&daddr=${destQuery}&output=embed`;
+        } else if (toObj) {
+          mapIframe.src = toObj.embedUrl || buildModernEmbed(toObj.lat, toObj.lng, toObj.name);
+        }
+      }
+
+      if (openExternal) {
+        window.open(gmapsUrl, '_blank', 'noopener,noreferrer');
+      }
+    };
+
+    const selectPlace = (card) => {
+      if (!card) return;
+      const id = card.getAttribute('data-id') || 'sea-hills-havelock';
+      const p = placeMap[id];
+      if (!p) return;
+
+      placeCards.forEach((c) => {
+        const isSelected = c === card;
+        c.classList.toggle('border-[#1E261E]', isSelected);
+        c.classList.toggle('ring-1', isSelected);
+        c.classList.toggle('ring-[#1E261E]/20', isSelected);
+        c.classList.toggle('shadow-md', isSelected);
+        c.classList.toggle('border-[#C4BAA8]', !isSelected);
+      });
+
+      if (activeTitle) activeTitle.textContent = p.name;
+      if (detailImg) {
+        detailImg.src = p.image;
+        detailImg.alt = p.name;
+      }
+      if (detailDist) detailDist.textContent = p.distance;
+      if (detailTime) detailTime.textContent = p.driveTime;
+      if (detailAddr) detailAddr.textContent = p.address;
+      if (detailDesc) detailDesc.textContent = p.description;
+
+      if (cardRouteBtn) {
+        cardRouteBtn.textContent = id === 'sea-hills-havelock' ? 'Directions from Jetty →' : 'Route From Resort →';
+      }
+
+      if (mapIframe) {
+        mapIframe.src = p.embedUrl || buildModernEmbed(p.lat, p.lng, p.name);
+      }
+
+      if (fromSelect && toSelect) {
+        if (id === 'sea-hills-havelock') {
+          fromSelect.value = 'havelock-jetty';
+          toSelect.value = 'sea-hills-havelock';
+        } else {
+          fromSelect.value = 'sea-hills-havelock';
+          toSelect.value = id;
+        }
+        fromCustom?.classList.add('hidden');
+        updateRouteSummary(false);
+      }
+    };
+
+    const selectTab = (cat) => {
+      tabBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-loc-tab') === cat;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('bg-[#1E261E]', active);
+        btn.classList.toggle('text-[#FFFFFF]', active);
+        btn.classList.toggle('border-[#1E261E]', active);
+        btn.classList.toggle('bg-[#FFFFFF]', !active);
+        btn.classList.toggle('text-[#1E261E]', !active);
+        btn.classList.toggle('border-[#C4BAA8]', !active);
+      });
+
+      let firstVisible = null;
+      placeCards.forEach((card) => {
+        const match = card.getAttribute('data-category') === cat;
+        card.classList.toggle('hidden', !match);
+        if (match && !firstVisible) firstVisible = card;
+      });
+
+      if (firstVisible) selectPlace(firstVisible);
+    };
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectTab(btn.getAttribute('data-loc-tab') || 'resort');
+      });
+    });
+
+    placeCards.forEach((card) => {
+      card.addEventListener('click', () => selectPlace(card));
+    });
+
+    fromSelect?.addEventListener('change', () => {
+      const isCustom = fromSelect.value === 'custom';
+      fromCustom?.classList.toggle('hidden', !isCustom);
+      if (isCustom) fromCustom?.focus();
+      updateRouteSummary(true, false);
+    });
+
+    fromCustom?.addEventListener('input', () => updateRouteSummary(false, false));
+    toSelect?.addEventListener('change', () => updateRouteSummary(true, false));
+
+    swapBtn?.addEventListener('click', () => {
+      if (!fromSelect || !toSelect) return;
+      if (fromSelect.value === 'custom') {
+        fromSelect.value = 'sea-hills-havelock';
+        fromCustom?.classList.add('hidden');
+      }
+      const prevFrom = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value = prevFrom;
+      updateRouteSummary(true, false);
+    });
+
+    getDirBtn?.addEventListener('click', () => updateRouteSummary(true, window.innerWidth < 1024));
+    cardRouteBtn?.addEventListener('click', () => {
+      updateRouteSummary(true, false);
+      mapIframe?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    updateRouteSummary(false, false);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHavelockLocationPage, { once: true });
+  } else {
+    initHavelockLocationPage();
+  }
+</script>

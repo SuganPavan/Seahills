@@ -1,144 +1,105 @@
 ---
-// OfferScrollCard.astro - Signature Scroll-Triggered Privilege Card
-// Triggers when the user reaches the 2nd section, sweeps smoothly from Left → Right,
-// features unique Champagne-Gold & Forest luxury identification, and closes cleanly on click / Escape.
+// OfferScrollCard.astro - Centered Split Offer Modal matching seahillshotels.com
+// Appears smoothly on scroll with backdrop & scroll-lock until closed (×, backdrop click, or Escape).
 const whatsappUrl =
   'https://wa.me/919933280806?text=' +
   encodeURIComponent(
     'Hello Sea Hills Reservations, I would like to claim your Exclusive Limited-Time Offers (25% OFF Rooms / 25% OFF Scuba Diving / 10% OFF Ferries).'
   );
+const offerPhoto =
+  'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1200,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg';
 ---
 
 <div
   id="sh-offer-backdrop"
   aria-hidden="true"
-  class="sh-offer-backdrop fixed inset-0 z-[55] bg-[#101610]/45 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"
-></div>
-
-<aside
-  id="sh-offer-scroll-card"
-  role="dialog"
-  aria-label="Exclusive Sea Hills Offers"
-  aria-hidden="true"
-  inert
-  class="sh-offer-card fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] w-[calc(100vw-2rem)] sm:w-[395px] max-w-[410px] rounded-2xl bg-[#1E261E] border-2 border-[#D6C7B2]/80 shadow-[0_28px_70px_-12px_rgba(14,20,14,0.6)] overflow-hidden"
+  class="sh-offer-overlay fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-[#000000]/60 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"
 >
-  <!-- Signature Champagne Gold Top Shimmer Line -->
-  <div class="sh-gold-bar h-[3px] w-full"></div>
-
-  <!-- Top Photography Header with Unique Privilege Crest -->
-  <div class="relative h-[116px] bg-[#141A14] overflow-hidden">
-    <img
-      src="https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1796476441/sea-hills-andaman/offers/2-nights-andaman-stay.jpg"
-      alt="Sea Hills Hotels & Resorts Exclusive Andaman Privilege"
-      width="600"
-      height="320"
-      loading="lazy"
-      decoding="async"
-      class="w-full h-full object-cover object-center"
-    />
-    <div
-      class="absolute inset-0"
-      style="background: linear-gradient(180deg, rgba(20, 26, 20, 0.4) 0%, rgba(20, 26, 20, 0.92) 100%);"
-    ></div>
-
-    <!-- Unique Identification Crest Badge -->
-    <div class="absolute top-3 left-3.5 max-w-[calc(100%-4.25rem)] inline-flex items-center gap-1.5 rounded-full bg-[#141A14]/85 border border-[#D6C7B2]/70 px-2.5 sm:px-3 py-1 backdrop-blur-md shadow-sm">
-      <span class="text-[#D6C7B2] text-[10px] leading-none">✦</span>
-      <span class="text-[9.5px] uppercase tracking-[0.2em] text-[#D6C7B2] font-semibold">
-        Sea Hills Privilege
-      </span>
-    </div>
-
-    <!-- Close Button -->
+  <aside
+    id="sh-offer-scroll-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sh-offer-heading"
+    aria-hidden="true"
+    inert
+    class="sh-offer-modal relative w-full max-w-[760px] max-h-[90dvh] rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] shadow-[0_24px_60px_rgba(0,0,0,0.35)] overflow-y-auto md:overflow-hidden grid grid-cols-1 md:grid-cols-12"
+  >
+    <!-- Close Button (Top-Right Circular) -->
     <button
       id="sh-offer-card-close"
       type="button"
-      aria-label="Close offers card"
-      class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#141A14]/80 hover:bg-[#D6C7B2] text-[#FFFFFF] hover:text-[#1E261E] border border-[#D6C7B2]/50 flex items-center justify-center transition-colors cursor-pointer backdrop-blur-sm"
+      aria-label="Close offers popup"
+      class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] flex items-center justify-center transition-colors cursor-pointer shadow-md"
     >
-      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
 
-    <!-- Title -->
-    <div class="absolute bottom-3 left-4 right-4">
-      <h2 class="font-cormorant text-[1.55rem] font-semibold text-[#FFFFFF] leading-tight">
-        Exclusive Sea Hills Offers
-      </h2>
-    </div>
-  </div>
-
-  <!-- High-Contrast Clear Offer Tiles -->
-  <div class="p-4 sm:p-5 space-y-2.5 bg-[#1E261E]">
-    <!-- Offer 1 -->
-    <div class="rounded-xl bg-[#FFFFFF] border border-[#D6C7B2]/60 px-3.5 py-2.5 flex items-center gap-3 shadow-sm">
-      <div class="rounded-lg bg-[#1E261E] text-[#D6C7B2] px-2.5 py-1.5 text-center shrink-0 min-w-[74px]">
-        <span class="font-cormorant text-xl font-bold leading-none block">25%</span>
-        <span class="text-[9px] font-sans uppercase tracking-[0.18em] text-[#FFFFFF] block mt-0.5">OFF</span>
-      </div>
-      <div class="min-w-0">
-        <p class="text-[13px] font-bold text-[#1E261E] leading-snug">Rooms</p>
-        <p class="text-[11px] text-[#333B32] leading-snug mt-0.5">
-          Port Blair &amp; Havelock Properties
-        </p>
-      </div>
+    <!-- Left Column: Resort Aerial Photo (Same Split Style as seahillshotels.com) -->
+    <div class="md:col-span-6 relative aspect-[16/10] md:aspect-auto md:min-h-[400px] bg-[#1E261E] overflow-hidden">
+      <img
+        src={offerPhoto}
+        alt="Aerial view of Sea Hills Resort surrounded by tropical greenery in Havelock Island, Andaman"
+        width="1000"
+        height="667"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover object-center"
+      />
     </div>
 
-    <!-- Offer 2 -->
-    <div class="rounded-xl bg-[#FFFFFF] border border-[#D6C7B2]/60 px-3.5 py-2.5 flex items-center gap-3 shadow-sm">
-      <div class="rounded-lg bg-[#354839] text-[#D6C7B2] px-2.5 py-1.5 text-center shrink-0 min-w-[74px]">
-        <span class="font-cormorant text-xl font-bold leading-none block">25%</span>
-        <span class="text-[9px] font-sans uppercase tracking-[0.18em] text-[#FFFFFF] block mt-0.5">OFF</span>
-      </div>
-      <div class="min-w-0">
-        <p class="text-[13px] font-bold text-[#1E261E] leading-snug">Scuba Diving</p>
-        <p class="text-[11px] text-[#333B32] leading-snug mt-0.5">
-          Havelock Island
+    <!-- Right Column: Clean White Editorial Offer Content -->
+    <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-center gap-4 bg-[#FFFFFF] text-[#1E261E]">
+      <div class="space-y-1 pr-6">
+        <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#354839] font-bold">
+          Limited-Time Direct Offers
         </p>
+        <h2 id="sh-offer-heading" class="font-cormorant text-2xl sm:text-[1.85rem] font-semibold text-[#1E261E] leading-tight">
+          Exclusive Sea Hills Offers
+        </h2>
       </div>
-    </div>
 
-    <!-- Offer 3 -->
-    <div class="rounded-xl bg-[#FFFFFF] border border-[#D6C7B2]/60 px-3.5 py-2.5 flex items-center gap-3 shadow-sm">
-      <div class="rounded-lg bg-[#1E261E] text-[#D6C7B2] px-2.5 py-1.5 text-center shrink-0 min-w-[74px]">
-        <span class="font-cormorant text-xl font-bold leading-none block">10%</span>
-        <span class="text-[9px] font-sans uppercase tracking-[0.18em] text-[#FFFFFF] block mt-0.5">OFF</span>
-      </div>
-      <div class="min-w-0">
-        <p class="text-[13px] font-bold text-[#1E261E] leading-snug">
-          Makruzz / Nautika / Green Ocean Ferries
-        </p>
-        <p class="text-[11px] text-[#333B32] leading-snug mt-0.5">
-          Port Blair – Havelock – Neil – Port Blair
-        </p>
-      </div>
-    </div>
+      <div class="space-y-3 text-sm text-[#333B32]">
+        <div class="border-l-2 border-[#354839] pl-3">
+          <p class="font-bold text-[#1E261E] leading-snug">25% OFF on Rooms</p>
+          <p class="text-xs text-[#4D554B] mt-0.5">Port Blair &amp; Havelock Properties</p>
+        </div>
 
-    <!-- Action Buttons -->
-    <div class="pt-1.5 flex items-center gap-2">
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#D6C7B2] hover:bg-[#FFFFFF] text-[#1E261E] px-3.5 sm:px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] transition-colors no-underline shadow-sm whitespace-nowrap"
-      >
-        <span>Claim Offer</span>
-        <span>→</span>
-      </a>
-      <a
-        href="/offers"
-        class="inline-flex items-center justify-center rounded-full bg-[#141A14] hover:bg-[#354839] text-[#E7E1D6] border border-[#D6C7B2]/45 px-3.5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline shrink-0"
-      >
-        All Offers
-      </a>
+        <div class="border-l-2 border-[#354839] pl-3">
+          <p class="font-bold text-[#1E261E] leading-snug">25% OFF on Scuba Diving</p>
+          <p class="text-xs text-[#4D554B] mt-0.5">Havelock Island</p>
+        </div>
+
+        <div class="border-l-2 border-[#354839] pl-3">
+          <p class="font-bold text-[#1E261E] leading-snug">10% OFF on Makruzz / Nautika / Green Ocean Ferry Bookings</p>
+          <p class="text-xs text-[#4D554B] mt-0.5">Port Blair – Havelock – Neil – Port Blair</p>
+        </div>
+      </div>
+
+      <div class="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-3 sm:px-5 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] transition-colors no-underline shadow-sm whitespace-nowrap"
+        >
+          <span>Claim Offer</span>
+          <span>&rarr;</span>
+        </a>
+        <a
+          href="/offers"
+          class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-[#E7E1D6] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] transition-colors no-underline sm:shrink-0 whitespace-nowrap"
+        >
+          All Offers
+        </a>
+      </div>
     </div>
-  </div>
-</aside>
+  </aside>
+</div>
 
 <style>
-  .sh-offer-backdrop.is-open {
+  .sh-offer-overlay.is-open {
     opacity: 1;
     pointer-events: auto;
   }
@@ -150,55 +111,24 @@ const whatsappUrl =
     touch-action: none;
   }
 
-  /* Start off-screen on the LEFT and sweep smoothly across to the RIGHT side */
-  .sh-offer-card {
+  .sh-offer-modal {
     opacity: 0;
-    transform: translate3d(-100vw, 0, 0);
-    pointer-events: none;
+    transform: scale(0.92) translateY(14px);
     transition:
-      transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.6s ease-out;
+      transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.28s ease-out;
     will-change: transform, opacity;
   }
 
-  .sh-offer-card.is-open {
+  .sh-offer-overlay.is-open .sh-offer-modal {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
-    pointer-events: auto;
-  }
-
-  .sh-offer-card.is-closed {
-    opacity: 0;
-    transform: translate3d(120%, 0, 0);
-    pointer-events: none;
-    transition:
-      transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.4s ease-in;
-  }
-
-  .sh-gold-bar {
-    background: linear-gradient(90deg, #354839 0%, #D6C7B2 35%, #FFFFFF 50%, #D6C7B2 65%, #354839 100%);
-    background-size: 220% 100%;
-    animation: sh-gold-sheen 4s linear infinite;
-  }
-
-  @keyframes sh-gold-sheen {
-    0% {
-      background-position: 100% 0;
-    }
-    100% {
-      background-position: -100% 0;
-    }
+    transform: scale(1) translateY(0);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sh-offer-card,
-    .sh-offer-card.is-closed {
-      transition: opacity 0.25s ease;
+    .sh-offer-modal {
+      transition: opacity 0.2s ease;
       transform: none;
-    }
-    .sh-gold-bar {
-      animation: none;
     }
   }
 </style>
@@ -208,9 +138,9 @@ const whatsappUrl =
     const card = document.getElementById('sh-offer-scroll-card');
     const backdrop = document.getElementById('sh-offer-backdrop');
     const closeBtn = document.getElementById('sh-offer-card-close');
-    if (!card || !closeBtn) return;
+    if (!card || !backdrop || !closeBtn) return;
 
-    // Skip floating card on /offers itself
+    // Skip popup on /offers itself
     const path = window.location.pathname.replace(/\/+$/, '');
     if (path === '/offers') return;
 
@@ -234,9 +164,8 @@ const whatsappUrl =
     const showCard = () => {
       if (dismissed || isVisible) return;
       isVisible = true;
-      card.classList.remove('is-closed');
-      card.classList.add('is-open');
-      backdrop?.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      backdrop.setAttribute('aria-hidden', 'false');
       card.setAttribute('aria-hidden', 'false');
       card.inert = false;
       document.documentElement.classList.add('sh-offer-scroll-locked');
@@ -249,9 +178,8 @@ const whatsappUrl =
     const closeCard = () => {
       dismissed = true;
       isVisible = false;
-      card.classList.remove('is-open');
-      card.classList.add('is-closed');
-      backdrop?.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
       card.setAttribute('aria-hidden', 'true');
       card.inert = true;
       document.documentElement.classList.remove('sh-offer-scroll-locked');
@@ -261,56 +189,19 @@ const whatsappUrl =
       window.removeEventListener('keydown', blockScrollKeys);
     };
 
-    closeBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      closeCard();
+    closeBtn.addEventListener('click', closeCard);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeCard();
     });
-
-    backdrop?.addEventListener('click', () => {
-      if (isVisible) closeCard();
-    });
-
-    window.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isVisible) closeCard();
     });
 
-    // Trigger precisely when the user reaches the 2nd section on the page
-    const mainSections = Array.from(document.querySelectorAll<HTMLElement>('main > section'));
-    const secondSection = mainSections[1] || document.getElementById('destinations-section');
-
-    if (secondSection && 'IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && !dismissed) {
-              showCard();
-              obs.disconnect();
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      obs.observe(secondSection);
-    }
-
-    let cachedTriggerY = secondSection
-      ? Math.max(260, secondSection.offsetTop - window.innerHeight * 0.75)
-      : Math.max(260, window.innerHeight * 0.65);
-
-    const updateTriggerY = () => {
-      cachedTriggerY = secondSection
-        ? Math.max(260, secondSection.offsetTop - window.innerHeight * 0.75)
-        : Math.max(260, window.innerHeight * 0.65);
-    };
-
-    window.addEventListener('resize', updateTriggerY, { passive: true });
-
-    // Fallback scroll check (in case user jumps past section 2 or page has <2 sections)
     const onScroll = () => {
       if (dismissed || isVisible) return;
-      if (window.scrollY >= cachedTriggerY) {
+      if (window.scrollY > window.innerHeight * 0.5) {
         showCard();
+        window.removeEventListener('scroll', onScroll);
       }
     };
 

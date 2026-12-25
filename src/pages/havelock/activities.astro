@@ -31,17 +31,6 @@ const firstAct = havelockActivities[0];
 const whatsappUrl =
   'https://wa.me/919933280806?text=Hello%20Sea%20Hills%20Resort%20Havelock%2C%20I%20would%20like%20to%20enquire%20about%20activities%20in%20Havelock%20Island.';
 
-const factSheetWaterSports = [
-  'Scuba Diving',
-  'Snorkelling',
-  'Kayaking',
-  'Glass Bottom Boat',
-  'Fishing Trips',
-  'Jet Ski',
-  'Banana Boat Ride',
-  'Speed Boat Ride',
-];
-
 // Section 8: All 12 Required AEO FAQs (100% Fact-Sheet & Verified Info Only)
 const havelockActivityFaqs = [
   {
@@ -193,295 +182,101 @@ const havelockActivitiesSchema = {
   <Header />
 
   <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
-    <!-- Architectural Navy Header -->
+    <!-- Clean Editorial Hero Header -->
     <section class="bg-[#1E261E] text-[#FFFFFF] pt-28 sm:pt-32 pb-12 px-4 sm:px-8 lg:px-10 border-b-4 border-[#D6C7B2]/60">
-      <div class="max-w-[1320px] mx-auto space-y-6">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
-            <nav aria-label="Breadcrumb" class="text-xs text-[#D6CFC2] flex flex-wrap items-center gap-2">
-              <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
-              <span aria-hidden="true">/</span>
-              <a href="/havelock" class="hover:text-[#D6C7B2] transition-colors no-underline">Havelock Island</a>
-              <span aria-hidden="true">/</span>
-              <span class="text-[#FFFFFF] font-semibold" aria-current="page">Activities</span>
-            </nav>
-
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">
-              Sea Hills Resort, Swaraj Dweep (Havelock) &bull; Shyam Nagar (744211)
-            </p>
-            <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
-              Activities in Havelock Island
-            </h1>
-            <p class="text-sm sm:text-base text-[#D6CFC2] leading-relaxed">
-              Explore marine experiences, water sports, and island adventures across Havelock Island (Swaraj Dweep) near <a href="/havelock" class="text-[#D6C7B2] font-semibold hover:underline">Sea Hills Resort</a>. External water sports are conducted by independent local operators—contact our Travel Desk for current guest enquiries.
-            </p>
-          </div>
-
+      <div class="max-w-[1320px] mx-auto text-center space-y-3">
+        <div>
           <a
-            href="/havelock"
-            class="inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/60 bg-[#FFFFFF]/5 hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline self-start lg:self-auto flex-shrink-0"
+            href="/experiences"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#D6C7B2]/45 bg-[#FFFFFF]/5 hover:bg-[#354839] text-[#D6C7B2] hover:text-[#FFFFFF] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
           >
-            <span>&larr; Explore Sea Hills Resort in Havelock</span>
+            <span>&larr;</span>
+            <span>Back to Experiences</span>
           </a>
         </div>
-
-        <div class="pt-4 border-t border-[#FFFFFF]/15 flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filter Havelock activities">
-          {categories.map((cat, idx) => (
-            <button
-              type="button"
-              data-act-filter={cat.value}
-              class={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold tracking-[0.06em] border transition-all cursor-pointer ${
-                idx === 0
-                  ? 'bg-[#354839] text-[#FFFFFF] border-[#D6C7B2]/60'
-                  : 'bg-[#FFFFFF]/10 text-[#D6CFC2] border-[#FFFFFF]/20 hover:border-[#D6C7B2]/60'
-              }`}
-            >
-              {cat.label} ({cat.count})
-            </button>
-          ))}
-        </div>
+        <p class="text-[11px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold pt-1">
+          Swaraj Dweep (Havelock Island)
+        </p>
+        <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03]">
+          Activities in Havelock Island
+        </h1>
       </div>
     </section>
 
-    <!-- Interactive Spotlight Studio (Preserved Selector + Live Preview) -->
-    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
-      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-5 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 sm:p-5 shadow-sm space-y-2">
-          <div class="px-3 py-2 border-b border-[#C4BAA8] flex items-center justify-between">
-            <span class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
-              Select an Activity
-            </span>
-            <span class="text-[11px] font-medium text-[#4D554B]">Click to preview</span>
-          </div>
-
-          <div class="space-y-1.5 max-h-[540px] overflow-y-auto pr-1">
-            {havelockActivities.map((act, idx) => (
-              <button
-                type="button"
-                data-spotlight-btn
-                data-category={act.category}
-                data-slug={act.slug}
-                data-title={act.title}
-                data-tagline={act.tagline}
-                data-badge={act.badge}
-                data-location={act.location}
-                data-duration={act.duration}
-                data-best-time={act.bestTime}
-                data-distance={act.distanceFromHotel}
-                data-suitability={act.suitability}
-                data-overview={act.overview}
-                data-image={act.image}
-                class={`w-full text-left rounded-2xl px-4 py-3 border transition-all flex items-center justify-between gap-3 cursor-pointer ${
-                  idx === 0
-                    ? 'bg-[#1E261E] text-[#FFFFFF] border-[#1E261E] shadow-sm'
-                    : 'bg-[#E7E1D6] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839]'
-                }`}
-              >
-                <div class="flex items-center gap-3 min-w-0">
-                  <span data-btn-num class={`font-mono text-xs font-bold flex-shrink-0 ${idx === 0 ? 'text-[#D6C7B2]' : 'text-[#4D554B]'}`}>
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div class="min-w-0">
-                    <p class="font-cormorant text-xl font-semibold leading-tight truncate">{act.title}</p>
-                    <p data-btn-sub class={`text-[11px] truncate ${idx === 0 ? 'text-[#D6CFC2]' : 'text-[#4D554B]'}`}>{act.location}</p>
-                  </div>
-                </div>
-                <span class="text-xs font-semibold flex-shrink-0">&rarr;</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 lg:sticky lg:top-24 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-md">
-          <div class="bg-[#1E261E] p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-            <div class="sm:col-span-6 relative aspect-[4/3] rounded-2xl bg-[#141A14] border border-[#354839]/50 overflow-hidden shadow-lg">
-              <img
-                id="spotlight-img"
-                src={firstAct.image}
-                alt={`${firstAct.title} at ${firstAct.location} — Havelock Island (Swaraj Dweep)`}
-                width="640"
-                height="480"
-                fetchpriority="high"
-                decoding="sync"
-                class="w-full h-full object-cover object-center"
-              />
-              <span id="spotlight-badge" class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6]/95 text-[#1E261E] text-[10.5px] font-semibold px-3 py-1 border border-[#C4BAA8]">
-                {firstAct.badge}
-              </span>
-            </div>
-
-            <div class="sm:col-span-6 space-y-2 text-[#FFFFFF]">
-              <p id="spotlight-tagline" class="text-[11px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">{firstAct.tagline}</p>
-              <h2 id="spotlight-title" class="font-cormorant text-3xl sm:text-4xl font-semibold leading-tight">{firstAct.title}</h2>
-              <p id="spotlight-location" class="text-xs font-medium text-[#D6CFC2]">{firstAct.location}</p>
-            </div>
-          </div>
-
-          <div class="p-6 sm:p-7 space-y-5">
-            <p id="spotlight-overview" class="text-sm text-[#333B32] leading-relaxed">{firstAct.overview}</p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
-                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#4D554B] font-semibold">Duration</span>
-                <span id="spotlight-duration" class="text-xs font-semibold text-[#1E261E]">{firstAct.duration}</span>
-              </div>
-              <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
-                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#4D554B] font-semibold">Schedule</span>
-                <span id="spotlight-best-time" class="text-xs font-semibold text-[#1E261E]">{firstAct.bestTime}</span>
-              </div>
-              <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-3">
-                <span class="block text-[10px] uppercase tracking-[0.16em] text-[#4D554B] font-semibold">Access Note</span>
-                <span id="spotlight-distance" class="text-xs font-semibold text-[#1E261E]">{firstAct.distanceFromHotel}</span>
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-[#C4BAA8] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-              <span id="spotlight-suitability" class="flex-1 min-w-0 text-xs text-[#4D554B] font-medium">{firstAct.suitability}</span>
-              <a
-                id="spotlight-link"
-                href={`/havelock/activities/${firstAct.slug}`}
-                class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
-              >
-                <span>View Activity Guide</span>
-                <span>&rarr;</span>
-              </a>
-            </div>
-          </div>
-        </div>
+    <!-- Sticky Category Filter Bar Below Hero -->
+    <nav
+      aria-label="Filter Havelock activities"
+      class="sticky top-[60px] sm:top-[76px] z-30 bg-[#E7E1D6]/95 backdrop-blur-md border-b border-[#C4BAA8] py-3.5 px-4 sm:px-8 lg:px-10"
+    >
+      <div
+        class="max-w-[1320px] mx-auto flex items-center justify-start sm:justify-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar"
+        role="tablist"
+      >
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-act-filter={cat.value}
+            class={`shrink-0 whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs font-semibold tracking-[0.06em] border transition-all cursor-pointer ${
+              idx === 0
+                ? 'bg-[#1E261E] text-[#FFFFFF] border-[#1E261E] shadow-sm'
+                : 'bg-[#FFFFFF] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839]'
+            }`}
+          >
+            {cat.label} ({cat.count})
+          </button>
+        ))}
       </div>
-    </section>
+    </nav>
 
-    <!-- All 13 Havelock Island Activities (Filterable Bento Grid) -->
-    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
-      <div class="max-w-[1320px] mx-auto space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="max-w-2xl">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">Underwater, Water Sports &amp; Island Experiences</p>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-0.5">Water Sports &amp; Marine Experiences in Havelock Island</h2>
-          </div>
-          <p class="text-xs sm:text-sm text-[#333B32]">Select any activity to open its guide, access notes &amp; safety tips.</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-          {havelockActivities.map((act, idx) => (
-            <a
-              href={`/havelock/activities/${act.slug}`}
+    <!-- All 13 Havelock Island Activities (Inline Photo + Description — No Sub-Page Redirects) -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6]">
+      <div class="max-w-[1220px] mx-auto space-y-6 sm:space-y-8">
+        {havelockActivities.map((act, idx) => {
+          const isReversed = idx % 2 === 1;
+          return (
+            <article
               data-bento-card
               data-category={act.category}
-              style={`--stagger-delay: ${(idx % 2) * 85}ms;`}
-              class="act-strip-reveal group rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 sm:p-5 shadow-sm hover:shadow-xl hover:border-[#354839] transition-all duration-300 flex items-center gap-4 sm:gap-5 no-underline"
+              style={`--stagger-delay: ${(idx % 2) * 70}ms;`}
+              class="act-strip-reveal rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-12 items-stretch"
             >
-              <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-[#D6CFC2] overflow-hidden flex-shrink-0 border border-[#C4BAA8]">
+              <div class={`act-media relative md:col-span-5 aspect-[16/10] md:aspect-auto md:min-h-[270px] bg-[#D6CFC2] overflow-hidden ${isReversed ? 'md:order-2 slide-from-right' : 'slide-from-left'}`}>
                 <img
                   src={act.image}
-                  alt={`${act.title} in Havelock Island (Swaraj Dweep) near Sea Hills Resort`}
-                  width="288"
-                  height="288"
-                  loading="lazy"
+                  alt={`${act.title} in Havelock Island (Swaraj Dweep)`}
+                  width="640"
+                  height="400"
+                  loading={idx < 2 ? 'eager' : 'lazy'}
                   decoding="async"
-                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  class="w-full h-full md:absolute md:inset-0 object-cover object-center"
                 />
-                <span class="absolute top-2 left-2 rounded-full bg-[#1E261E]/90 text-[#D6C7B2] text-[10px] font-mono font-bold px-2 py-0.5">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
               </div>
 
-              <div class="flex-1 min-w-0 space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-[10px] uppercase tracking-[0.18em] text-[#354839] font-semibold">{act.category}</span>
-                  <span class="text-[10.5px] font-semibold text-[#4D554B] hidden sm:inline">{act.badge}</span>
+              <div class={`act-copy md:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-3.5 ${isReversed ? 'md:order-1 slide-from-left' : 'slide-from-right'}`}>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3.5 py-1 rounded-full bg-[#1E261E] text-[#FFFFFF] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em]">
+                    {act.category}
+                  </span>
+                  <span class="px-3.5 py-1 rounded-full bg-[#E7E1D6] border border-[#C4BAA8] text-[#1E261E] text-xs font-semibold">
+                    {act.location}
+                  </span>
                 </div>
-                <h3 class="font-cormorant text-2xl sm:text-[26px] font-semibold text-[#1E261E] leading-tight group-hover:text-[#354839] transition-colors truncate">
+
+                <h2 class="font-cormorant text-3xl sm:text-[2.25rem] font-bold text-[#1E261E] leading-tight">
                   {act.title}
-                </h3>
-                <p class="text-[11px] font-semibold text-[#1E261E]/75 truncate">{act.location}</p>
-                <p class="text-xs text-[#333B32] line-clamp-2 leading-relaxed">{act.description}</p>
+                </h2>
+
+                <p class="text-[15px] sm:text-base text-[#1E261E] leading-relaxed">
+                  {act.description}
+                </p>
               </div>
-
-              <span aria-hidden="true" class="w-10 h-10 rounded-full bg-[#E7E1D6] group-hover:bg-[#1E261E] border border-[#C4BAA8] text-[#1E261E] group-hover:text-[#FFFFFF] flex items-center justify-center flex-shrink-0 transition-colors text-sm font-semibold">
-                &rarr;
-              </span>
-            </a>
-          ))}
-        </div>
-
-        <!-- Fact Sheet Activity Inventory Note (Includes Fishing Trips & Speed Boat Ride) -->
-        <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 sm:p-6 space-y-3 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E]">Fact-Sheet Listed Island Activities</h3>
-            <span class="text-xs font-semibold text-[#354839]">Operated by Independent Local Providers</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            {factSheetWaterSports.map((item) => (
-              <span class="rounded-full bg-[#E7E1D6] border border-[#C4BAA8] px-3.5 py-1 text-xs font-semibold text-[#1E261E]">
-                {item}
-              </span>
-            ))}
-          </div>
-          <p class="text-xs text-[#4D554B] leading-relaxed">
-            In addition to the guides above, <strong>Fishing Trips</strong> and <strong>Speed Boat Rides</strong> are listed in the Sea Hills Resort Havelock fact sheet. Activities marked “Confirm Availability” or “Confirm Permits” appear on the official Sea Hills activities page and should be confirmed with the Travel Desk or local operators prior to booking.
-          </p>
-        </div>
+            </article>
+          );
+        })}
       </div>
     </section>
 
-    <!-- Planning Your Activities in Havelock (Fact Sheet Page 1) & Important Information Before Booking -->
-    <section class="py-12 sm:py-16 px-4 sm:px-8 lg:px-10 bg-[#E7E1D6] border-t border-[#C4BAA8]">
-      <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-8 space-y-4 shadow-sm">
-          <p class="text-[11px] uppercase tracking-[0.24em] text-[#354839] font-semibold">Ferry &amp; Local Transit</p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-            Planning Your Activities in Havelock
-          </h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm text-[#333B32]">
-            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
-              <p class="font-semibold text-[#1E261E]">Government Ferry</p>
-              <p>Morning services until approximately 2:00 PM · Journey approx. 2.5 hours (weather-dependent).</p>
-            </div>
-            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
-              <p class="font-semibold text-[#1E261E]">Private Ferries</p>
-              <p>Makruzz, Green Ocean &amp; Nautika · Journey approx. 1.5 hours (weather-dependent).</p>
-            </div>
-            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
-              <p class="font-semibold text-[#1E261E]">From Havelock Jetty</p>
-              <p>Sea Hills Resort is approx. 5 km away (estimated 10–15 minutes). Taxis are available outside the jetty; the resort does not have a logistics-partner tie-up.</p>
-            </div>
-            <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] p-4 space-y-1">
-              <p class="font-semibold text-[#1E261E]">Main Market &amp; Access</p>
-              <p>Main Market is approx. 3 km (5–10 mins); Elephant Beach trekking point is approx. 2.4 km; Scuba diving spot is approx. 3.5 km.</p>
-            </div>
-          </div>
-          <p class="text-xs text-[#4D554B]">
-            Ferry timings are subject to weather conditions and may vary. Local transfer rates are subject to confirmation with independent cab operators.
-          </p>
-        </div>
-
-        <div class="lg:col-span-5 rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/60 p-6 sm:p-8 space-y-4 shadow-md flex flex-col justify-between">
-          <div class="space-y-3">
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">Guest Guidance &amp; Transparency</p>
-            <h2 class="font-cormorant text-3xl font-semibold text-[#FFFFFF]">
-              Important Information Before Booking
-            </h2>
-            <p class="text-xs sm:text-sm text-[#D6CFC2] leading-relaxed">
-              Water sports activities are subject to weather conditions. Advance booking is recommended. Additional charges apply, and guests should follow all safety instructions provided by the activity operator.
-            </p>
-            <p class="text-xs text-[#D6CFC2]/90 leading-relaxed">
-              Water sports and marine excursions are operated by independent island providers and are <strong>not included</strong> in room bookings or published holiday-package inclusions. Guests should confirm activity charges separately.
-            </p>
-          </div>
-          <div class="pt-2 flex flex-wrap gap-2.5">
-            <a href="/havelock/nearby" class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
-              Discover Nearby Places in Swaraj Dweep
-            </a>
-            <a href="/havelock#hl-rooms" class="rounded-full border border-[#C4BAA8]/60 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#1E261E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline">
-              Explore Havelock Accommodation
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Visible AEO FAQ Section (12 Direct, Confirmed Questions) -->
+    <!-- Visible AEO FAQ Section -->
     <section
       id="hl-activities-faq"
       aria-labelledby="hl-activities-faq-heading"
@@ -490,14 +285,11 @@ const havelockActivitiesSchema = {
       <div class="max-w-4xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-8">
           <p class="text-[11px] uppercase tracking-[0.26em] text-[#354839] font-semibold">
-            Swaraj Dweep Activity Guide &bull; Quick Answers
+            Quick Answers
           </p>
           <h2 id="hl-activities-faq-heading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mt-1">
-            Frequently Asked Questions
+            Good to Know
           </h2>
-          <p class="text-xs sm:text-sm text-[#4D554B] mt-1.5">
-            Verified answers on Havelock Island water sports, scuba diving, snorkelling, kayaking, ferries, and Travel Desk enquiries.
-          </p>
         </div>
 
         <div class="space-y-3">
@@ -524,22 +316,14 @@ const havelockActivitiesSchema = {
       </div>
     </section>
 
-    <!-- Bottom CTA & Verified Havelock Property Contact -->
+    <!-- Bottom CTA -->
     <section class="bg-[#1E261E] border-t-4 border-[#354839] py-12 px-4 sm:px-8 lg:px-10">
       <div class="max-w-[1220px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-6 text-center xl:text-left">
         <div class="space-y-2 max-w-2xl mx-auto xl:mx-0">
           <p class="text-[11px] uppercase tracking-[0.26em] text-[#D6C7B2] font-semibold">Sea Hills Resort, Swaraj Dweep (Havelock)</p>
           <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] italic">Contact the Resort About Island Activities</h2>
           <p class="text-xs sm:text-sm text-[#D6CFC2] leading-relaxed">
-            Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands, India – 744211 &bull;{' '}
-            <a href="tel:+919933280806" class="text-[#D6C7B2] hover:underline">+91 99 3328 0806</a> &bull;{' '}
-            <a href="mailto:reservation@seahillshotels.com" class="text-[#D6C7B2] hover:underline">reservation@seahillshotels.com</a>
-          </p>
-          <p class="text-xs text-[#D6CFC2]/90">
-            Explore <a href="/havelock/dining" class="text-[#D6C7B2] hover:underline">Kramuka Dining at Havelock</a> &bull;{' '}
-            <a href="/packages" class="text-[#D6C7B2] hover:underline">Andaman Holiday Packages</a> &bull;{' '}
-            <a href="/experiences" class="text-[#D6C7B2] hover:underline">All Andaman Experiences</a> &bull;{' '}
-            <a href="/#contact" class="text-[#D6C7B2] hover:underline">Contact Us</a>
+            Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands – 744211
           </p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:flex xl:flex-wrap items-center justify-center xl:justify-end gap-3 w-full sm:max-w-xl sm:mx-auto xl:max-w-none xl:mx-0 xl:w-auto shrink-0">
@@ -568,90 +352,54 @@ const havelockActivitiesSchema = {
 </Layout>
 
 <style>
-  /* Crawler-safe progressive reveal: visible (opacity: 1) by default without JS */
-  .js-hl-act-anim .act-strip-reveal:not(.is-revealed) {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  /* Crawler-safe progressive scroll reveal: image from left & text from right (mirrored on reversed rows) */
+  :global(.js-hl-act-anim) .act-strip-reveal:not(.is-revealed) .slide-from-left {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translate3d(-64px, 0, 0);
   }
-  .act-strip-reveal {
-    transition: opacity 0.55s ease-out var(--stagger-delay, 0ms), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+  :global(.js-hl-act-anim) .act-strip-reveal:not(.is-revealed) .slide-from-right {
+    opacity: 0;
+    transform: translate3d(64px, 0, 0);
   }
-  .act-strip-reveal.is-revealed { opacity: 1; transform: none; }
+  .act-strip-reveal .slide-from-left,
+  .act-strip-reveal .slide-from-right {
+    transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .act-strip-reveal.is-revealed .slide-from-left,
+  .act-strip-reveal.is-revealed .slide-from-right {
+    opacity: 1;
+    transform: none;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .js-hl-act-anim .act-strip-reveal { opacity: 1; transform: none; transition: none; }
+    :global(.js-hl-act-anim) .act-strip-reveal .slide-from-left,
+    :global(.js-hl-act-anim) .act-strip-reveal .slide-from-right {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 </style>
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-act-filter]'));
-    const selectorButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-spotlight-btn]'));
     const bentoCards = Array.from(document.querySelectorAll<HTMLElement>('[data-bento-card]'));
 
-    const spotImg = document.getElementById('spotlight-img') as HTMLImageElement | null;
-    const spotBadge = document.getElementById('spotlight-badge');
-    const spotLocation = document.getElementById('spotlight-location');
-    const spotTagline = document.getElementById('spotlight-tagline');
-    const spotTitle = document.getElementById('spotlight-title');
-    const spotOverview = document.getElementById('spotlight-overview');
-    const spotDuration = document.getElementById('spotlight-duration');
-    const spotBestTime = document.getElementById('spotlight-best-time');
-    const spotDistance = document.getElementById('spotlight-distance');
-    const spotSuitability = document.getElementById('spotlight-suitability');
-    const spotLink = document.getElementById('spotlight-link') as HTMLAnchorElement | null;
-
-    const activateSelector = (btn: HTMLButtonElement) => {
-      selectorButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('bg-[#1E261E]', active);
-        b.classList.toggle('text-[#FFFFFF]', active);
-        b.classList.toggle('border-[#1E261E]', active);
-        b.classList.toggle('bg-[#E7E1D6]', !active);
-        b.classList.toggle('text-[#1E261E]', !active);
-        b.classList.toggle('border-[#C4BAA8]', !active);
-        const num = b.querySelector('[data-btn-num]');
-        const sub = b.querySelector('[data-btn-sub]');
-        num?.classList.toggle('text-[#D6C7B2]', active);
-        num?.classList.toggle('text-[#4D554B]', !active);
-        sub?.classList.toggle('text-[#D6CFC2]', active);
-        sub?.classList.toggle('text-[#4D554B]', !active);
-      });
-      if (spotImg) {
-        spotImg.src = btn.dataset.image || '';
-        spotImg.alt = `${btn.dataset.title || ''} at ${btn.dataset.location || 'Havelock Island'}`;
-      }
-      if (spotBadge) spotBadge.textContent = btn.dataset.badge || '';
-      if (spotLocation) spotLocation.textContent = btn.dataset.location || '';
-      if (spotTagline) spotTagline.textContent = btn.dataset.tagline || '';
-      if (spotTitle) spotTitle.textContent = btn.dataset.title || '';
-      if (spotOverview) spotOverview.textContent = btn.dataset.overview || '';
-      if (spotDuration) spotDuration.textContent = btn.dataset.duration || '';
-      if (spotBestTime) spotBestTime.textContent = btn.dataset.bestTime || '';
-      if (spotDistance) spotDistance.textContent = btn.dataset.distance || '';
-      if (spotSuitability) spotSuitability.textContent = btn.dataset.suitability || '';
-      if (spotLink) spotLink.href = `/havelock/activities/${btn.dataset.slug || ''}`;
-    };
-
-    selectorButtons.forEach((btn) => btn.addEventListener('click', () => activateSelector(btn)));
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const selected = btn.getAttribute('data-act-filter') || 'All Activities';
         filterButtons.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('bg-[#354839]', active);
-          b.classList.toggle('border-[#D6C7B2]/60', active);
+          b.classList.toggle('bg-[#1E261E]', active);
           b.classList.toggle('text-[#FFFFFF]', active);
-          b.classList.toggle('bg-[#FFFFFF]/10', !active);
-          b.classList.toggle('border-[#FFFFFF]/20', !active);
-          b.classList.toggle('text-[#D6CFC2]', !active);
+          b.classList.toggle('border-[#1E261E]', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('bg-[#FFFFFF]', !active);
+          b.classList.toggle('text-[#1E261E]', !active);
+          b.classList.toggle('border-[#C4BAA8]', !active);
         });
-        let firstVisible: HTMLButtonElement | null = null;
-        selectorButtons.forEach((sel) => {
-          const match = selected === 'All Activities' || sel.dataset.category === selected;
-          sel.classList.toggle('hidden', !match);
-          if (match && !firstVisible) firstVisible = sel;
-        });
-        if (firstVisible) activateSelector(firstVisible);
         bentoCards.forEach((card) => {
           const match = selected === 'All Activities' || card.dataset.category === selected;
           card.classList.toggle('hidden', !match);
@@ -668,10 +416,10 @@ const havelockActivitiesSchema = {
       document.documentElement.classList.add('js-hl-act-anim');
       const obs = new IntersectionObserver(
         (entries) => entries.forEach((e) => { if (e.isIntersecting) { revealCard(e.target as HTMLElement); obs.unobserve(e.target); } }),
-        { threshold: 0.1 }
+        { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
       );
-      bentoCards.forEach((card) => {
-        if (card.getBoundingClientRect().top < window.innerHeight * 0.94) revealCard(card);
+      bentoCards.forEach((card, idx) => {
+        if (idx === 0 && card.getBoundingClientRect().top < window.innerHeight * 0.85) revealCard(card);
         else obs.observe(card);
       });
     }

@@ -10,7 +10,7 @@ export interface HavelockRoom {
   description: string;
   fullDescription: string;
   heroImage: string;
-  videoSrc?: string;
+  youtubeUrl?: string;
   gallery: string[];
   highlights: string[];
   amenities: string[];
@@ -29,6 +29,7 @@ export const havelockRooms: HavelockRoom[] = [
   {
     slug: 'bamboo-saa-rooms',
     name: 'Bamboo Saa Rooms',
+    youtubeUrl: 'https://www.youtube.com/watch?v=y8fW10FzBEM',
     size: '410 sq. ft.',
     roomCount: '25 Rooms',
     guests: 'Forest or Pool View (Subject to Availability)',
@@ -89,7 +90,7 @@ export const havelockRooms: HavelockRoom[] = [
     heroImage:
       bougainvilleaGallery[0] ||
       'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_900,c_limit/v1795775270/sea-hills-andaman/images/rooms-collection/hl-bougainvillea-1.jpg',
-    videoSrc: cld('/images/Havelock/La Bougainvillea with Bathtub Rooms/La Bougainville Room - (16.9).mp4'),
+    youtubeUrl: 'https://www.youtube.com/watch?v=h855mdAFbqQ',
     gallery: bougainvilleaGallery,
     highlights: [
       '410 sq. ft. Room',

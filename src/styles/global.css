@@ -35,7 +35,7 @@
   }
 
   body {
-    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
     color: var(--color-text);
     background-color: var(--color-background);
     overflow-x: clip;
@@ -46,18 +46,33 @@
   }
 
   h1, h2, h3, h4, .font-serif {
-    font-family: 'Fraunces', Georgia, serif;
-    font-optical-sizing: auto;
+    font-family: 'Lora', Georgia, serif;
   }
 
   .font-cormorant {
-    font-family: 'Fraunces', Georgia, serif;
-    font-optical-sizing: auto;
+    font-family: 'Lora', Georgia, serif;
   }
 
   .font-cinzel {
-    font-family: 'Fraunces', Georgia, serif;
-    font-optical-sizing: auto;
+    font-family: 'Lora', Georgia, serif;
+  }
+
+  /* Soften Lora heading weight on mobile (< 768px) so serif strokes stay crisp & refined */
+  @media (max-width: 767px) {
+    h1.font-semibold,
+    h2.font-semibold,
+    h3.font-semibold,
+    h4.font-semibold,
+    h1.font-bold,
+    h2.font-bold,
+    h3.font-bold,
+    h4.font-bold,
+    .font-cormorant.font-semibold,
+    .font-cormorant.font-bold,
+    .font-serif.font-semibold,
+    .font-serif.font-bold {
+      font-weight: 500 !important;
+    }
   }
 
   img, svg {

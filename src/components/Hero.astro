@@ -2,9 +2,9 @@
 // Hero.astro - SECTION 1: FULL-SCREEN HERO BANNER (No scroll-scrub animation)
 ---
 
-<section id="hero-scrolly" class="relative w-full pt-[66px] md:pt-0 min-h-[100svh] bg-[#1E261E] overflow-hidden flex flex-col justify-between">
-  <!-- PRIMARY HD HERO VIDEO (Deferred after first paint: generous centered stage on mobile that melts into headings, full-bleed on tablet/desktop) -->
-  <div class="relative w-full h-[48svh] min-h-[320px] max-h-[440px] md:h-auto md:min-h-0 md:max-h-none md:aspect-auto md:static overflow-hidden bg-[#141A14]">
+<section id="hero-scrolly" class="relative w-full pt-[70px] md:pt-0 min-h-[100svh] bg-[#1E261E] overflow-hidden flex flex-col justify-between">
+  <!-- PRIMARY HD HERO VIDEO (Balanced 3:2 stage on mobile, full-bleed centered on iPad/desktop) -->
+  <div class="relative w-full aspect-[3/2] flex items-center justify-center md:block md:aspect-auto md:static overflow-hidden bg-[#1E261E]">
     <video
       id="hero-primary-video"
       data-src="https://res.cloudinary.com/dj3hvn4ja/video/upload/f_auto,q_auto,w_1280,c_limit/v1796476529/sea-hills-andaman/videos/homepage/hero-aerial-andaman.mp4"
@@ -16,19 +16,22 @@
       loop
       preload="none"
       aria-hidden="true"
-      class="w-full h-full object-cover object-center md:absolute md:inset-0 z-0 pointer-events-none"
+      style="object-position: 50% 50%;"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] md:scale-100 z-0 pointer-events-none"
     ></video>
 
-    <!-- Mobile-only soft bottom melt so the video blends seamlessly into the headings & Plan Your Stay without hiding the video center -->
-    <div class="md:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1E261E] via-[#1E261E]/65 to-transparent pointer-events-none z-10"></div>
+    <!-- Mobile-only subtle bottom melt so the 16:9 video stays 100% unobstructed -->
+    <div class="md:hidden absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#1E261E] to-transparent pointer-events-none z-10"></div>
 
     <!-- RIGHT CORNER VIDEO CTA: EXPLORE HOTEL WITH VIDEO -->
     <div class="absolute right-3 top-3 md:right-6 lg:right-10 md:top-24 z-30">
       <a
         href="https://youtu.be/BNjJoiCPeHQ"
+        data-yt-video="https://youtu.be/BNjJoiCPeHQ"
+        data-yt-title="Sea Hills Hotels & Resorts · Official Tour"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Watch Official Tour — Explore Hotel with Video on YouTube"
+        aria-label="Watch Official Tour — Explore Hotel with Video"
         class="group inline-flex items-center gap-2 sm:gap-3 rounded-full bg-[#E7E1D6]/95 hover:bg-[#FFFFFF] backdrop-blur-md border border-[#D6C7B2] pl-1.5 pr-3 md:pl-2 md:pr-5 py-1 md:py-2 shadow-md transition-all duration-300 no-underline"
       >
         <span class="relative flex items-center justify-center w-6 h-6 md:w-9 md:h-9 rounded-full bg-[#1E261E] text-[#FFFFFF] group-hover:bg-[#354839] transition-colors duration-300 flex-shrink-0">
@@ -53,8 +56,8 @@
   <div class="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(16,22,16,0.38)_100%)] pointer-events-none z-10"></div>
   <div class="hidden md:block absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#101610]/95 via-[#101610]/68 to-transparent pointer-events-none z-10"></div>
 
-  <!-- EDITORIAL HERO CONTENT (Overlaps bottom edge of mobile video seamlessly; Splits Left & Right once video plays on desktop) -->
-  <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 w-full -mt-10 pt-0 pb-4 md:mt-0 md:pt-48 md:pb-7 flex-1 flex flex-col justify-end">
+  <!-- EDITORIAL HERO CONTENT (Sits cleanly below 16:9 mobile video; Splits Left & Right once video plays on desktop) -->
+  <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 w-full mt-0 pt-5 pb-4 md:mt-0 md:pt-48 md:pb-7 flex-1 flex flex-col justify-center md:justify-end">
     <div
       id="scene-0"
       class="hero-stage w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-y-3.5 md:gap-y-5 [text-shadow:0_2px_16px_rgba(10,14,10,0.85)]"
@@ -64,7 +67,7 @@
         <span class="w-10 md:w-12 h-[1.5px] bg-[#D6C7B2]/85 rounded-full" aria-hidden="true"></span>
         <!-- Semantic H1 (Brand-Level SEO + GEO + AEO) -->
         <h1 class="font-serif text-[22px] sm:text-3xl lg:text-[32px] xl:text-[36px] font-medium text-[#FFFFFF] leading-[1.18] tracking-[-0.01em] drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)]">
-          Sea Hills Havelock Resort and Port Blair Hotel
+          Discover Andaman. Experience Sea Hills
         </h1>
       </div>
 
@@ -95,7 +98,8 @@
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-4 sm:pb-6">
       <form
         id="hero-plan-stay-form"
-        class="plan-stay-floating-card relative overflow-hidden rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] px-3.5 py-2.5 sm:px-5 sm:py-3.5 grid grid-cols-2 sm:grid-cols-6 xl:flex xl:items-center xl:justify-between gap-2.5 sm:gap-3 xl:gap-3 shadow-md transition-all duration-300"
+        novalidate
+        class="plan-stay-floating-card relative overflow-hidden rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] px-3.5 py-2.5 sm:px-5 sm:py-3.5 grid grid-cols-2 sm:grid-cols-6 xl:flex xl:flex-wrap xl:items-center xl:justify-between gap-2.5 sm:gap-3 xl:gap-3 shadow-md transition-all duration-300"
       >
         <span
           aria-hidden="true"
@@ -103,7 +107,7 @@
         ></span>
 
         <!-- Title -->
-        <div class="relative z-10 col-span-2 sm:col-span-6 xl:w-auto flex items-center gap-2.5 xl:border-r xl:border-[#C4BAA8] xl:pr-3.5 flex-shrink-0">
+        <div class="relative z-10 col-span-2 sm:col-span-6 sm:pb-2.5 sm:border-b sm:border-[#E7E1D6] xl:pb-0 xl:border-b-0 xl:w-auto flex items-center gap-2.5 xl:border-r xl:border-[#C4BAA8] xl:pr-3.5 flex-shrink-0">
           <div class="plan-stay-icon-float relative w-9 h-9 rounded-xl bg-[#D6CFC2] border border-[#C4BAA8] flex items-center justify-center flex-shrink-0 text-[#1E261E]">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -122,7 +126,7 @@
         </div>
 
         <!-- Destination -->
-        <label class="relative z-10 col-span-2 sm:col-span-2 xl:flex-1 xl:min-w-[172px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer">
+        <label class="relative z-10 col-span-2 sm:col-span-2 xl:flex-1 xl:min-w-[172px] flex items-center gap-2 rounded-xl xl:rounded-none bg-[#E7E1D6] sm:bg-[#E7E1D6]/65 xl:bg-transparent border border-[#C4BAA8]/70 xl:border-0 px-3 py-2 sm:px-3.5 sm:py-2.5 xl:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer">
           <svg class="w-4 h-4 text-[#354839] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-11a6 6 0 1112 0c0 5.314-6 11-6 11z" />
             <circle cx="12" cy="10" r="2.2" />
@@ -133,97 +137,127 @@
               id="hero-destination"
               class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none cursor-pointer [&>option]:bg-[#FFFFFF] [&>option]:text-[#333B32]"
             >
-              <option value="Havelock Island">Swaraj Dweep (Havelock)</option>
-              <option value="Port Blair">Sri Vijaya Puram (Port Blair)</option>
+              <option value="Port Blair">Port Blair (Sri Vijaya Puram)</option>
+              <option value="Havelock Island">Havelock (Swaraj Dweep)</option>
             </select>
           </div>
         </label>
 
         <!-- Check-in Date -->
-        <label class="relative z-10 col-span-1 sm:col-span-2 xl:flex-1 xl:min-w-[120px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer">
+        <button
+          type="button"
+          id="hero-checkin-trigger"
+          class="relative z-10 col-span-1 sm:col-span-2 xl:flex-1 xl:min-w-[120px] flex items-center gap-2 rounded-xl xl:rounded-none bg-[#E7E1D6] sm:bg-[#E7E1D6]/65 xl:bg-transparent border border-[#C4BAA8]/70 xl:border-0 px-3 py-2 sm:px-3.5 sm:py-2.5 xl:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer text-left"
+        >
           <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <rect x="3" y="4" width="18" height="18" rx="2" />
             <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
           </svg>
           <div class="min-w-0 flex-1">
             <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#4D554B] font-semibold">Check-in</span>
-            <input
-              id="hero-checkin"
-              type="date"
-              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none"
-            />
+            <span id="hero-checkin-display" class="block text-xs sm:text-[13px] font-semibold text-[#1E261E] truncate">Select Date</span>
+            <input id="hero-checkin" type="hidden" />
           </div>
-        </label>
+        </button>
 
         <!-- Check-out Date -->
-        <label class="relative z-10 col-span-1 sm:col-span-2 xl:flex-1 xl:min-w-[120px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer">
+        <button
+          type="button"
+          id="hero-checkout-trigger"
+          class="relative z-10 col-span-1 sm:col-span-2 xl:flex-1 xl:min-w-[120px] flex items-center gap-2 rounded-xl xl:rounded-none bg-[#E7E1D6] sm:bg-[#E7E1D6]/65 xl:bg-transparent border border-[#C4BAA8]/70 xl:border-0 px-3 py-2 sm:px-3.5 sm:py-2.5 xl:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer text-left"
+        >
           <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
             <rect x="3" y="4" width="18" height="18" rx="2" />
             <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
           </svg>
           <div class="min-w-0 flex-1">
             <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#4D554B] font-semibold">Check-out</span>
-            <input
-              id="hero-checkout"
-              type="date"
-              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none"
-            />
+            <span id="hero-checkout-display" class="block text-xs sm:text-[13px] font-semibold text-[#1E261E] truncate">Select Date</span>
+            <input id="hero-checkout" type="hidden" />
           </div>
-        </label>
+        </button>
 
-        <!-- Adults -->
-        <label class="relative z-10 col-span-1 sm:col-span-2 xl:w-[105px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 cursor-pointer flex-shrink-0">
-          <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
-            <circle cx="9" cy="7" r="3.5" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a3.5 3.5 0 010 6.74" />
-          </svg>
-          <div class="min-w-0 flex-1">
+        <!-- Adults Stepper -->
+        <div class="relative z-10 col-span-1 sm:col-span-3 xl:w-[132px] flex items-center justify-between gap-2 rounded-xl xl:rounded-none bg-[#E7E1D6] sm:bg-[#E7E1D6]/65 xl:bg-transparent border border-[#C4BAA8]/70 xl:border-0 px-3 py-2 sm:px-3.5 sm:py-2.5 xl:p-0 xl:border-r xl:border-[#C4BAA8] xl:pr-3 flex-shrink-0">
+          <div class="min-w-0">
             <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#4D554B] font-semibold">Adults</span>
-            <select
-              id="hero-guests"
-              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none cursor-pointer [&>option]:bg-[#FFFFFF] [&>option]:text-[#333B32]"
-            >
-              <option value="1">1 Adult</option>
-              <option value="2" selected>2 Adults</option>
-              <option value="3">3 Adults</option>
-              <option value="4">4 Adults</option>
-              <option value="5">5 Adults</option>
-              <option value="6">6 Adults</option>
-            </select>
+            <span id="hero-adults-display" class="text-xs sm:text-[13px] font-semibold text-[#1E261E] block">2</span>
           </div>
-        </label>
+          <div class="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              data-hero-step="adults"
+              data-delta="-1"
+              aria-label="Decrease adults"
+              class="w-7 h-7 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-sm font-semibold transition-colors cursor-pointer"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              data-hero-step="adults"
+              data-delta="1"
+              aria-label="Increase adults"
+              class="w-7 h-7 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-sm font-semibold transition-colors cursor-pointer"
+            >
+              +
+            </button>
+          </div>
+        </div>
 
-        <!-- Children -->
-        <label class="relative z-10 col-span-1 sm:col-span-2 xl:w-[110px] flex items-center gap-2 rounded-xl sm:rounded-none bg-[#E7E1D6] sm:bg-transparent border border-[#C4BAA8]/70 sm:border-0 px-3 py-2 sm:p-0 cursor-pointer flex-shrink-0">
-          <svg class="w-4 h-4 text-[#354839] flex-shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
-            <circle cx="12" cy="7" r="3" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21v-2a5 5 0 0110 0v2" />
-          </svg>
-          <div class="min-w-0 flex-1">
+        <!-- Children Stepper -->
+        <div class="relative z-10 col-span-1 sm:col-span-3 xl:w-[132px] flex items-center justify-between gap-2 rounded-xl xl:rounded-none bg-[#E7E1D6] sm:bg-[#E7E1D6]/65 xl:bg-transparent border border-[#C4BAA8]/70 xl:border-0 px-3 py-2 sm:px-3.5 sm:py-2.5 xl:p-0 flex-shrink-0">
+          <div class="min-w-0">
             <span class="block text-[9.5px] uppercase tracking-[0.14em] text-[#4D554B] font-semibold">Children</span>
-            <select
-              id="hero-children"
-              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#333B32] focus:outline-none cursor-pointer [&>option]:bg-[#FFFFFF] [&>option]:text-[#333B32]"
-            >
-              <option value="0" selected>0 Children</option>
-              <option value="1">1 Child</option>
-              <option value="2">2 Children</option>
-              <option value="3">3 Children</option>
-              <option value="4">4 Children</option>
-            </select>
+            <span id="hero-children-display" class="text-xs sm:text-[13px] font-semibold text-[#1E261E] block">0</span>
           </div>
-        </label>
+          <div class="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              data-hero-step="children"
+              data-delta="-1"
+              aria-label="Decrease children"
+              class="w-7 h-7 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-sm font-semibold transition-colors cursor-pointer"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              data-hero-step="children"
+              data-delta="1"
+              aria-label="Increase children"
+              class="w-7 h-7 rounded-full bg-[#FFFFFF] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] flex items-center justify-center text-sm font-semibold transition-colors cursor-pointer"
+            >
+              +
+            </button>
+          </div>
+        </div>
 
-        <!-- Check Availability CTA -->
-        <div class="relative z-10 col-span-2 sm:col-span-2 xl:w-auto flex justify-end flex-shrink-0">
+        <!-- Check Availability CTA (Mobile & iPad: stays below mandatory Child Ages; Desktop: unchanged) -->
+        <div class="relative z-10 order-last xl:order-none col-span-2 sm:col-span-6 xl:w-auto flex items-stretch xl:items-center justify-end flex-shrink-0">
           <button
             type="submit"
-            class="plan-stay-cta-btn relative overflow-hidden w-full xl:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] font-semibold text-xs sm:text-[13px] px-5 py-3 sm:py-2.5 shadow-sm transition-all cursor-pointer whitespace-nowrap [text-shadow:none]"
+            class="plan-stay-cta-btn relative overflow-hidden w-full xl:w-auto inline-flex items-center justify-center gap-2 rounded-full sm:rounded-xl xl:rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] font-semibold text-xs sm:text-[13px] px-5 py-3 sm:py-2.5 shadow-sm transition-all cursor-pointer whitespace-nowrap [text-shadow:none]"
           >
             <span>Check Availability</span>
             <span class="plan-stay-arrow inline-block">→</span>
           </button>
+        </div>
+
+        <!-- Dynamic Child Ages Bar (Mandatory when Children > 0) -->
+        <div
+          id="hero-child-ages-wrap"
+          class="hidden col-span-2 sm:col-span-6 xl:w-full xl:basis-full pt-3 mt-1 border-t border-[#E2DACB] space-y-2"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-[0.16em] text-[#354839] font-bold">
+              Select Age for Each Child <span class="text-red-600">*</span>
+            </span>
+            <p id="hero-child-ages-error" class="hidden text-[11px] font-semibold text-red-600">
+              Please select the age for every child.
+            </p>
+          </div>
+          <div id="hero-child-ages-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
         </div>
       </form>
     </div>
@@ -238,45 +272,152 @@
 </section>
 
 <script>
+  import { attachDateRangePicker, formatIsoDate } from '../scripts/dateRangePicker';
+
   function initHeroControls() {
     const heroDestination = document.getElementById('hero-destination') as HTMLSelectElement | null;
     const heroCheckin = document.getElementById('hero-checkin') as HTMLInputElement | null;
     const heroCheckout = document.getElementById('hero-checkout') as HTMLInputElement | null;
-    const heroGuests = document.getElementById('hero-guests') as HTMLSelectElement | null;
-    const heroChildren = document.getElementById('hero-children') as HTMLSelectElement | null;
+    const heroCheckinTrigger = document.getElementById('hero-checkin-trigger');
+    const heroCheckoutTrigger = document.getElementById('hero-checkout-trigger');
+    const heroCheckinDisplay = document.getElementById('hero-checkin-display');
+    const heroCheckoutDisplay = document.getElementById('hero-checkout-display');
+    const heroAdultsDisplay = document.getElementById('hero-adults-display');
+    const heroChildrenDisplay = document.getElementById('hero-children-display');
+    const heroChildAgesWrap = document.getElementById('hero-child-ages-wrap');
+    const heroChildAgesGrid = document.getElementById('hero-child-ages-grid');
+    const heroChildAgesError = document.getElementById('hero-child-ages-error');
     const heroPlanForm = document.getElementById('hero-plan-stay-form');
 
-    if (heroCheckin && heroCheckout) {
+    let heroAdults = 2;
+    let heroChildren = 0;
+    let heroChildAges: (number | null)[] = [];
+
+    const renderHeroChildAges = () => {
+      if (!heroChildAgesWrap || !heroChildAgesGrid) return;
+      while (heroChildAges.length < heroChildren) heroChildAges.push(null);
+      if (heroChildAges.length > heroChildren) heroChildAges = heroChildAges.slice(0, heroChildren);
+
+      heroChildAgesWrap.classList.toggle('hidden', heroChildren === 0);
+      if (heroChildren === 0) heroChildAgesError?.classList.add('hidden');
+      heroChildAgesGrid.innerHTML = '';
+
+      for (let i = 0; i < heroChildren; i++) {
+        const wrap = document.createElement('label');
+        wrap.className = 'flex flex-col gap-0.5 rounded-xl bg-[#F6F3EC] hover:bg-[#E7E1D6]/80 border border-[#C4BAA8] focus-within:border-[#1E261E] px-3 py-1.5 transition-colors cursor-pointer';
+        wrap.dataset.heroAgeWrap = String(i);
+        const lbl = document.createElement('span');
+        lbl.className = 'text-[9.5px] uppercase tracking-[0.14em] font-semibold text-[#4D554B] whitespace-nowrap';
+        lbl.textContent = `Child ${i + 1}`;
+
+        const sel = document.createElement('select');
+        sel.className = 'w-full bg-transparent text-xs font-semibold text-[#1E261E] focus:outline-none cursor-pointer';
+        sel.setAttribute('aria-label', `Child ${i + 1} Age`);
+        sel.required = true;
+
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = 'Select age';
+        if (heroChildAges[i] === null) placeholder.selected = true;
+        sel.appendChild(placeholder);
+
+        for (let age = 0; age <= 12; age++) {
+          const opt = document.createElement('option');
+          opt.value = String(age);
+          opt.textContent = age === 0 ? 'Under 1 yr' : `${age} ${age === 1 ? 'yr' : 'yrs'}`;
+          if (heroChildAges[i] === age) opt.selected = true;
+          sel.appendChild(opt);
+        }
+        sel.addEventListener('change', () => {
+          heroChildAges[i] = sel.value === '' ? null : parseInt(sel.value, 10);
+          if (heroChildAges[i] !== null) {
+            wrap.classList.remove('border-red-600', 'bg-red-50');
+            wrap.classList.add('border-[#C4BAA8]', 'bg-[#F6F3EC]');
+          }
+          if (heroChildAges.slice(0, heroChildren).every((a) => a !== null)) {
+            heroChildAgesError?.classList.add('hidden');
+          }
+        });
+
+        wrap.append(lbl, sel);
+        heroChildAgesGrid.appendChild(wrap);
+      }
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-hero-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const field = btn.dataset.heroStep;
+        const delta = parseInt(btn.dataset.delta || '0', 10);
+        if (field === 'adults') {
+          heroAdults = Math.min(12, Math.max(1, heroAdults + delta));
+          if (heroAdultsDisplay) heroAdultsDisplay.textContent = String(heroAdults);
+        } else if (field === 'children') {
+          heroChildren = Math.min(10, Math.max(0, heroChildren + delta));
+          if (heroChildrenDisplay) heroChildrenDisplay.textContent = String(heroChildren);
+          renderHeroChildAges();
+        }
+      });
+    });
+
+    if (heroCheckin && heroCheckout && heroCheckinTrigger && heroCheckoutTrigger && heroCheckinDisplay && heroCheckoutDisplay) {
       const today = new Date();
       const tomorrow = new Date(today);
       tomorrow.setDate(today.getDate() + 1);
       const dayAfter = new Date(today);
       dayAfter.setDate(today.getDate() + 2);
-      const fmt = (d: Date) => d.toISOString().split('T')[0];
-      heroCheckin.min = fmt(today);
-      heroCheckout.min = fmt(tomorrow);
-      if (!heroCheckin.value) heroCheckin.value = fmt(tomorrow);
-      if (!heroCheckout.value) heroCheckout.value = fmt(dayAfter);
+      attachDateRangePicker({
+        checkinTrigger: heroCheckinTrigger,
+        checkoutTrigger: heroCheckoutTrigger,
+        checkinDisplay: heroCheckinDisplay,
+        checkoutDisplay: heroCheckoutDisplay,
+        checkinInput: heroCheckin,
+        checkoutInput: heroCheckout,
+        initialCheckin: formatIsoDate(tomorrow),
+        initialCheckout: formatIsoDate(dayAfter),
+      });
     }
 
     heroPlanForm?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const dest = heroDestination?.value || 'Havelock Island';
-      const checkin = heroCheckin?.value || '2026-11-15';
-      const checkout = heroCheckout?.value || '2026-11-16';
-      const adults = heroGuests?.value || '2';
-      const children = heroChildren?.value || '0';
-      const params = new URLSearchParams({
+      if (heroChildren > 0) {
+        let firstMissingSel: HTMLSelectElement | null = null;
+        for (let i = 0; i < heroChildren; i++) {
+          const wrap = heroChildAgesGrid?.querySelector<HTMLElement>(`[data-hero-age-wrap="${i}"]`);
+          const missing = heroChildAges[i] === null || heroChildAges[i] === undefined;
+          if (wrap) {
+            wrap.classList.toggle('border-red-600', missing);
+            wrap.classList.toggle('bg-red-50', missing);
+            wrap.classList.toggle('border-[#C4BAA8]', !missing);
+            wrap.classList.toggle('bg-[#F6F3EC]', !missing);
+            if (missing && !firstMissingSel) {
+              firstMissingSel = wrap.querySelector('select');
+            }
+          }
+        }
+        if (firstMissingSel) {
+          heroChildAgesError?.classList.remove('hidden');
+          firstMissingSel.focus();
+          return;
+        }
+      }
+
+      const dest = heroDestination?.value || 'Port Blair';
+      const checkin = heroCheckin?.value || '';
+      const checkout = heroCheckout?.value || '';
+      const q = new URLSearchParams({
         checkin,
         checkout,
-        adults,
-        children,
-      }).toString();
+        adults: String(heroAdults),
+        children: String(heroChildren),
+      });
+      if (heroChildren > 0) {
+        q.set('childAges', heroChildAges.slice(0, heroChildren).map((a) => String(a)).join(','));
+      }
 
       const url =
         dest === 'Port Blair'
-          ? `https://letsbook.me/booking/seahillshotelportblair?${params}`
-          : `https://letsbook.me/booking/seahillsresorthavelock?${params}`;
+          ? `https://letsbook.me/booking/seahillshotelportblair?${q.toString()}`
+          : `https://letsbook.me/booking/seahillsresorthavelock?${q.toString()}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     });
 

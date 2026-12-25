@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { RESORT_PACKAGES, OFFICIAL_RESORT_DOSSIER } from '../data/packagesData';
+import { RESORT_PACKAGES } from '../data/packagesData';
 import { portBlairPackages } from '../data/portBlairExperiences';
 
 // Exact order from https://www.seahillshotels.com/holiday-packages
@@ -42,7 +42,7 @@ const OFFICIAL_HOLIDAY_PACKAGES = officialOrder
     priceNote: `for 2 Adults · Extra Adult ${pkg.extraAdult} · CP Plan`,
     image: pkg.image,
     summary: pkg.portBlairHighlights,
-    highlights: [...pkg.miniHighlights, pkg.portBlairNights],
+    highlights: pkg.miniHighlights.filter((h) => !/^\d+\s*nights?\s*stay$/i.test(h.trim())),
     stays: pkg.hotels.map((h) => `${h.name.split(',')[0]} · ${h.room}`),
     itinerary: pkg.itinerary.map((step) => ({
       day: `${step.day} · ${step.routeTag}`,
@@ -64,8 +64,8 @@ const categories = [
 ---
 
 <Layout
-  title="All Andaman Holiday Packages & Resort Dossier | Sea Hills Hotels & Resorts"
-  description="Explore all 7 official Sea Hills Andaman holiday packages (3N/4D to 6N/7D across Port Blair, Havelock & Neil Island) plus curated resort stay packages and official fact sheets."
+  title="All Andaman Holiday Packages | Sea Hills Hotels & Resorts"
+  description="Explore all 7 official Sea Hills Andaman holiday packages (3N/4D to 6N/7D across Port Blair, Havelock & Neil Island) plus curated resort stay packages."
 >
     <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.seahillshotels.com/#organization", "name": "Sea Hills Hotels & Resorts", "url": "https://www.seahillshotels.com", "telephone": "+91-99332-80806", "email": "reservation@seahillshotels.com"}, {"@type": "CollectionPage", "@id": "https://www.seahillshotels.com/holiday-packages#webpage", "url": "https://www.seahillshotels.com/holiday-packages", "name": "Andaman Holiday Packages | Sea Hills Hotels & Resorts", "isPartOf": {"@id": "https://www.seahillshotels.com/#organization"}}, {"@type": "ItemList", "name": "Official Sea Hills Andaman Holiday Packages", "numberOfItems": 7, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Island Time Retreat"}, {"@type": "ListItem", "position": 2, "name": "Island Hopping Adventure"}, {"@type": "ListItem", "position": 3, "name": "Andaman Family Tour Special"}, {"@type": "ListItem", "position": 4, "name": "Island Escapade for Everyone"}, {"@type": "ListItem", "position": 5, "name": "Andaman Family Adventure"}, {"@type": "ListItem", "position": 6, "name": "Couples Choice Package"}, {"@type": "ListItem", "position": 7, "name": "Pearl of the Andamans"}]}]})} />
   <Header />
@@ -145,18 +145,10 @@ const categories = [
 
         <!-- Official Sea Hills Holiday Packages (All 7 from seahillshotels.com/holiday-packages) -->
         <div id="official-holiday-packages" class="pkg-group-section space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#C4BAA8] pb-3.5">
-            <div>
-              <p class="text-xs uppercase tracking-[0.2em] text-[#354839] font-semibold">
-                Official Sea Hills Collection
-              </p>
-              <h2 class="font-cormorant text-[1.85rem] sm:text-4xl font-semibold text-[#1E261E] leading-tight mt-0.5">
-                Andaman Holiday Packages
-              </h2>
-            </div>
-            <p class="text-xs sm:text-sm text-[#333B32] font-medium">
-              All {OFFICIAL_HOLIDAY_PACKAGES.length} official itineraries &bull; Port Blair, Havelock &amp; Neil Island
-            </p>
+          <div class="border-b border-[#C4BAA8] pb-3.5">
+            <h2 class="font-cormorant text-[1.85rem] sm:text-4xl font-semibold text-[#1E261E] leading-tight">
+              Andaman Holiday Packages
+            </h2>
           </div>
 
           <div class="space-y-5 sm:space-y-6" id="official-packages-list">
@@ -187,7 +179,7 @@ const categories = [
                     <div class="space-y-3 sm:space-y-3.5">
                       <div>
                         <p class="text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] text-[#354839] font-semibold">
-                          Official Package &bull; {pkg.category}
+                          {pkg.category}
                         </p>
                         <h3 class="font-cormorant text-[1.6rem] sm:text-[2.15rem] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight mt-0.5 sm:mt-1">
                           {pkg.title}
@@ -212,10 +204,7 @@ const categories = [
                       </div>
                     </div>
 
-                    <div class="pt-4 border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3">
-                      <span class="hidden sm:inline text-[13px] text-[#333B32] font-medium">
-                        Includes {pkg.itinerary.length}-day curated itinerary &amp; private AC transfers
-                      </span>
+                    <div class="pt-4 border-t border-[#C4BAA8] flex items-center justify-center sm:justify-start">
                       <span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] group-hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors shrink-0">
                         <span>Explore Full Itinerary</span>
                         <span>&rarr;</span>
@@ -230,18 +219,10 @@ const categories = [
 
         <!-- Curated Resort Stay Packages (Bespoke Direct-Stay Itineraries) -->
         <div id="curated-resort-packages" class="pkg-group-section space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#C4BAA8] pb-3.5">
-            <div>
-              <p class="text-xs uppercase tracking-[0.2em] text-[#354839] font-semibold">
-                Tailored Resort Stays
-              </p>
-              <h2 class="font-cormorant text-[1.85rem] sm:text-4xl font-semibold text-[#1E261E] leading-tight mt-0.5">
-                Curated Resort Stay Packages
-              </h2>
-            </div>
-            <p class="text-xs sm:text-sm text-[#333B32] font-medium">
-              {RESORT_PACKAGES.length} customizable direct-stay itineraries for couples, families &amp; groups
-            </p>
+          <div class="border-b border-[#C4BAA8] pb-3.5">
+            <h2 class="font-cormorant text-[1.85rem] sm:text-4xl font-semibold text-[#1E261E] leading-tight">
+              Curated Resort Stay Packages
+            </h2>
           </div>
 
           <div class="space-y-5 sm:space-y-6" id="packages-list">
@@ -272,7 +253,7 @@ const categories = [
                     <div class="space-y-3 sm:space-y-3.5">
                       <div>
                         <p class="text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] text-[#354839] font-semibold">
-                          {pkg.category} &bull; {pkg.subtitle}
+                          {pkg.category}
                         </p>
                         <h3 class="font-cormorant text-[1.6rem] sm:text-[2.15rem] font-semibold text-[#1E261E] group-hover:text-[#354839] transition-colors leading-tight mt-0.5 sm:mt-1">
                           {pkg.title}
@@ -297,10 +278,7 @@ const categories = [
                       </div>
                     </div>
 
-                    <div class="pt-4 border-t border-[#C4BAA8] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3">
-                      <span class="hidden sm:inline text-[13px] text-[#333B32] font-medium">
-                        Includes {pkg.itinerary.length}-day curated itinerary &amp; ferry coordination
-                      </span>
+                    <div class="pt-4 border-t border-[#C4BAA8] flex items-center justify-center sm:justify-start">
                       <span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] group-hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors shrink-0">
                         <span>Explore Full Itinerary</span>
                         <span>&rarr;</span>
@@ -311,117 +289,6 @@ const categories = [
               );
             })}
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Official Fact Sheets Section (Port Blair & Havelock) -->
-    <section id="official-fact-sheets" class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]">
-      <div class="max-w-[1320px] mx-auto space-y-6 sm:space-y-8">
-        <div class="text-center max-w-3xl mx-auto space-y-2">
-          <p class="text-xs uppercase tracking-[0.24em] text-[#354839] font-semibold">
-            Complete Property Reference
-          </p>
-          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-            Official Island Fact Sheets: Havelock &amp; Port Blair
-          </h2>
-          <p class="text-sm sm:text-base text-[#333B32]">
-            Verified room inventory
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
-          {[
-            {
-              prop: OFFICIAL_RESORT_DOSSIER['havelock'],
-              image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg',
-              alt: 'Sea Hills Resort Havelock Swaraj Dweep',
-            },
-            {
-              prop: OFFICIAL_RESORT_DOSSIER['port-blair'],
-              image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774717/sea-hills-andaman/images/about-port-blair.jpg',
-              alt: 'Sea Hills Hotel Port Blair Sri Vijaya Puram',
-            },
-          ].map(({ prop, image, alt }, idx) => (
-            <div
-              data-pkg-reveal
-              style={`--pkg-delay: ${idx * 120}ms;`}
-              class="pkg-reveal-item rounded-[22px] sm:rounded-3xl overflow-hidden bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm flex flex-col"
-            >
-              <div class="relative aspect-[16/9] bg-[#1E261E] overflow-hidden shrink-0">
-                <img
-                  width="1000"
-                  height="563"
-                  src={image}
-                  alt={alt}
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-cover object-center"
-                />
-              </div>
-              <div class="p-5 sm:p-8 flex-1 flex flex-col justify-between gap-5">
-              <div class="space-y-5">
-              <div class="border-b border-[#C4BAA8] pb-4 flex items-center justify-between gap-3">
-                <h3 class="font-cormorant text-xl sm:text-[1.65rem] xl:text-[1.85rem] font-semibold text-[#1E261E] leading-snug min-w-0">{prop.name}</h3>
-                <span class="shrink-0 whitespace-nowrap rounded-full bg-[#1E261E] px-3.5 py-1 text-xs font-semibold text-[#FFFFFF]">
-                  {prop.id === 'havelock' ? '40 Rooms' : '21 Rooms'}
-                </span>
-              </div>
-
-              <div>
-                <p class="text-xs uppercase tracking-[0.18em] text-[#354839] font-semibold mb-2.5">
-                  Room Inventory &amp; Sizes
-                </p>
-                <div class="space-y-2">
-                  {prop.roomCategories.map((rm) => (
-                    <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      <div>
-                        <span class="text-[13px] font-bold text-[#354839] mr-2">{rm.count}</span>
-                        <span class="text-[15px] text-[#1E261E] font-semibold">{rm.name}</span>
-                      </div>
-                      <span class="text-[13px] font-semibold text-[#1E261E]">{rm.size}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <p class="text-xs uppercase tracking-[0.18em] text-[#354839] font-semibold mb-2">
-                  Dining, Bar &amp; Events
-                </p>
-                <div class="space-y-2 text-[13px] sm:text-sm">
-                  {prop.diningAndEvents.map((d) => (
-                    <div class="rounded-xl bg-[#E7E1D6] border border-[#C4BAA8] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                      <strong class="text-[#1E261E]">{d.name} &bull; {d.type}</strong>
-                      <span class="text-xs font-semibold text-[#354839]">{d.capacity}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              </div>
-
-              <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-                <a
-                  href={prop.id === 'havelock'
-                    ? 'https://letsbook.me/booking/seahillsresorthavelock'
-                    : 'https://letsbook.me/booking/seahillshotelportblair'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-center rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline"
-                >
-                  Book {prop.id === 'havelock' ? 'Havelock' : 'Port Blair'} &rarr;
-                </a>
-                <a
-                  href={prop.id === 'havelock' ? '/havelock' : '/sri-vijaya-puram-port-blair'}
-                  class="text-center rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors no-underline"
-                >
-                  Explore {prop.id === 'havelock' ? 'Havelock' : 'Port Blair'} &rarr;
-                </a>
-              </div>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

@@ -81,21 +81,26 @@ const visualMoments: GalleryMoment[] = [
   <div class="relative z-10 max-w-[1320px] mx-auto">
     <!-- Top Header + Segmented Island Filter (Matches Rooms & Dining) -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 sm:mb-10">
-      <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-[2.35rem] leading-tight text-[#233326] font-normal">
-        Gallery
-      </h2>
+      <div class="space-y-1">
+        <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-[2.35rem] leading-tight text-[#233326] font-normal">
+          The Sea Hills Gallery
+        </h2>
+        <p class="text-xs sm:text-sm text-[#354839] font-medium">
+          Explore our spaces, experiences and memorable moments
+        </p>
+      </div>
 
       <div
         role="tablist"
         aria-label="Select Gallery Destination"
-        class="self-start md:self-auto inline-flex items-center p-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm"
+        class="grid grid-cols-2 md:inline-flex items-center w-full md:w-auto p-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm"
       >
         <button
           type="button"
           role="tab"
           aria-selected="true"
           data-gallery-island="portblair"
-          class="gallery-island-pill inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer bg-[#1E261E] text-[#FFFFFF] shadow-sm"
+          class="gallery-island-pill inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer bg-[#1E261E] text-[#FFFFFF] shadow-sm whitespace-nowrap"
         >
           <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
             <path
@@ -106,7 +111,7 @@ const visualMoments: GalleryMoment[] = [
           </svg>
           <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
             <span>Port Blair</span>
-            <span class="text-[10px] sm:text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
+            <span class="hidden sm:inline text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
           </span>
         </button>
 
@@ -115,7 +120,7 @@ const visualMoments: GalleryMoment[] = [
           role="tab"
           aria-selected="false"
           data-gallery-island="havelock"
-          class="gallery-island-pill inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-[#1E261E] hover:text-[#354839]"
+          class="gallery-island-pill inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-[#1E261E] hover:text-[#354839] whitespace-nowrap"
         >
           <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
             <path
@@ -126,7 +131,7 @@ const visualMoments: GalleryMoment[] = [
           </svg>
           <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
             <span>Havelock</span>
-            <span class="text-[10px] sm:text-sm font-medium opacity-90">(Swaraj Dweep)</span>
+            <span class="hidden sm:inline text-sm font-medium opacity-90">(Swaraj Dweep)</span>
           </span>
         </button>
       </div>

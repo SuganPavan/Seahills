@@ -1,11 +1,10 @@
 ---
-// Temporary client font preview dropdown (top-left corner on Homepage)
-// Remove once the client selects their preferred font pairing.
+// Client font preview dropdown (3 curated pairings, default: Lora + Outfit)
 ---
 
 <div
   id="font-preview-widget"
-  class="fixed top-[74px] sm:top-[86px] left-3 sm:left-6 z-40 inline-flex items-center gap-2 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] pl-3 pr-2.5 py-1.5 shadow-lg"
+  class="fixed bottom-4 right-3 sm:bottom-auto sm:right-auto sm:top-[86px] sm:left-6 z-40 inline-flex items-center gap-2 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C4BAA8] pl-3 pr-2.5 py-1.5 shadow-lg max-w-[240px] sm:max-w-none"
 >
   <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#354839] whitespace-nowrap">
     Font
@@ -13,12 +12,11 @@
   <label for="font-preview-select" class="sr-only">Preview Font Pairing</label>
   <select
     id="font-preview-select"
-    class="bg-transparent text-xs font-semibold text-[#1E261E] focus:outline-none cursor-pointer pr-1 [&>option]:bg-[#FFFFFF] [&>option]:text-[#1E261E]"
+    class="bg-transparent text-xs font-semibold text-[#1E261E] focus:outline-none cursor-pointer pr-1 truncate [&>option]:bg-[#FFFFFF] [&>option]:text-[#1E261E]"
   >
-    <option value="fraunces" selected>1. Fraunces + Manrope (Soft Luxury)</option>
-    <option value="bodoni">2. Bodoni Moda + Jakarta (High Fashion)</option>
-    <option value="instrument">3. Instrument Serif + DM Sans (Boutique)</option>
-    <option value="lora">4. Lora + Outfit (Coastal Clean)</option>
+    <option value="lora" selected>1. Lora + Outfit (Coastal Clean)</option>
+    <option value="cormorant">2. Cormorant + Jakarta (Editorial Luxury)</option>
+    <option value="playfair">3. Playfair + DM Sans (Classic Resort)</option>
   </select>
 </div>
 
@@ -27,30 +25,25 @@
     string,
     { serif: string; sans: string; href: string }
   > = {
-    fraunces: {
-      serif: "'Fraunces', Georgia, serif",
-      sans: "'Manrope', system-ui, -apple-system, sans-serif",
-      href: '',
-    },
-    bodoni: {
-      serif: "'Bodoni Moda', Georgia, serif",
-      sans: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
-      href: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
-    },
-    instrument: {
-      serif: "'Instrument Serif', Georgia, serif",
-      sans: "'DM Sans', system-ui, -apple-system, sans-serif",
-      href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap',
-    },
     lora: {
       serif: "'Lora', Georgia, serif",
       sans: "'Outfit', system-ui, -apple-system, sans-serif",
-      href: 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700&display=swap',
+      href: '',
+    },
+    cormorant: {
+      serif: "'Cormorant Garamond', Georgia, serif",
+      sans: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+      href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+    },
+    playfair: {
+      serif: "'Playfair Display', Georgia, serif",
+      sans: "'DM Sans', system-ui, -apple-system, sans-serif",
+      href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap',
     },
   };
 
   function applyFontPreset(key: string) {
-    const preset = FONT_PRESETS[key] || FONT_PRESETS.fraunces;
+    const preset = FONT_PRESETS[key] || FONT_PRESETS.lora;
 
     if (preset.href && !document.querySelector(`link[data-font-preset="${key}"]`)) {
       const link = document.createElement('link');
@@ -71,7 +64,6 @@
       body, .font-sans { font-family: ${preset.sans} !important; }
       h1, h2, h3, h4, .font-serif, .font-cormorant, .font-cinzel {
         font-family: ${preset.serif} !important;
-        font-optical-sizing: auto;
       }
     `;
   }
@@ -84,6 +76,9 @@
     if (saved && FONT_PRESETS[saved]) {
       select.value = saved;
       applyFontPreset(saved);
+    } else {
+      select.value = 'lora';
+      applyFontPreset('lora');
     }
 
     select.addEventListener('change', () => {
@@ -94,7 +89,7 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFontPreview, { once: true });
+    document.addEventListener('DOMContentLoaded', initFontPreview);
   } else {
     initFontPreview();
   }

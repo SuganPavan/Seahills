@@ -6,15 +6,10 @@ import Footer from '../components/Footer.astro';
 const SITE_URL = 'https://www.seahillshotels.com';
 const CANONICAL_URL = `${SITE_URL}/contact-us`;
 
-const MAPS_HL_LINK =
-  'https://www.google.com/maps/search/?api=1&query=Sea+Hills+Resort+Shyam+Nagar+Havelock+Island+Andaman+744211';
-const MAPS_PB_LINK =
-  'https://www.google.com/maps/search/?api=1&query=Sea+Hills+Hotel+Subhash+Nagar+Shadipur+Port+Blair+Andaman+744106';
-
 const MAPS_HL_EMBED =
-  'https://maps.google.com/maps?q=Sea%20Hills%20Resort%20Shyam%20Nagar%20Havelock%20Island%20Andaman&t=&z=14&ie=UTF8&iwloc=&output=embed';
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.454154977671!2d92.9834857!3d12.012223599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3088d38c41eac519%3A0x6924290b21ee2b94!2sSea%20Hills%20Resort%2C%20Havelock!5e0!3m2!1sen!2sin!4v1750331477413!5m2!1sen!2sin';
 const MAPS_PB_EMBED =
-  'https://maps.google.com/maps?q=Sea%20Hills%20Hotel%20Subhash%20Nagar%20Shadipur%20Port%20Blair%20Andaman&t=&z=14&ie=UTF8&iwloc=&output=embed';
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11524.92268465128!2d92.72552813955204!3d11.677279535733422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3088956834565d41%3A0x274828a2737a7acd!2sSea%20Hills%20Hotels%2C%20Port%20Blair!5e0!3m2!1sen!2sin!4v1750061933549!5m2!1sen!2sin';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -116,46 +111,16 @@ const jsonLd = {
           <span class="text-[#FFFFFF] font-semibold">Contact Us</span>
         </nav>
 
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div class="space-y-2.5 max-w-2xl">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-[1px] bg-[#D6C7B2]"></span>
-              <span class="text-xs uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
-                Central Reservations &amp; Guest Concierge
-              </span>
-            </div>
-            <h1 class="font-cormorant text-[2.4rem] sm:text-5xl lg:text-[3.6rem] font-semibold leading-[1.06]">
-              Contact Sea Hills <span class="italic font-normal text-[#E7E1D6]">Hotels &amp; Resorts</span>
-            </h1>
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-[1px] bg-[#D6C7B2]"></span>
+            <span class="text-xs uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+              Central Reservations &amp; Guest Concierge
+            </span>
           </div>
-
-          <p class="text-sm sm:text-base text-[#E7E1D6]/90 leading-relaxed max-w-xl">
-            Reach our reservation desk for room bookings, twin-island Port Blair &amp; Havelock itineraries, holiday packages, Zriya Banquet Hall events, or airport and ferry transfer assistance.
-          </p>
-        </div>
-
-        <!-- Quick Direct Action Strip -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a
-            href="tel:+919933280806"
-            class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#FFFFFF] text-[#1E261E] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors no-underline"
-          >
-            <span>Call +91 99 3328 0806</span>
-          </a>
-          <a
-            href="mailto:reservation@seahillshotels.com"
-            class="inline-flex items-center gap-2 rounded-full bg-[#141A14]/75 hover:bg-[#354839] text-[#FFFFFF] border border-[#D6C7B2]/45 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
-          >
-            <span>reservation@seahillshotels.com</span>
-          </a>
-          <a
-            href="https://wa.me/919933280806?text=Hello%20Sea%20Hills%20Hotels%20%26%20Resorts%2C%20I%20would%20like%20to%20enquire%20about%20a%20stay."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full border border-[#C4BAA8]/60 hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
-          >
-            <span>WhatsApp Concierge ↗</span>
-          </a>
+          <h1 class="font-cormorant text-[2.4rem] sm:text-5xl lg:text-[3.6rem] font-semibold leading-[1.06]">
+            Contact Sea Hills <span class="italic font-normal text-[#E7E1D6]">Hotels &amp; Resorts</span>
+          </h1>
         </div>
       </div>
 
@@ -171,17 +136,11 @@ const jsonLd = {
     <section class="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-16 space-y-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Left Column (7 Cols): Enquiry Form -->
-        <div class="lg:col-span-7 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-9 lg:p-10 shadow-sm space-y-6">
-          <div class="space-y-1.5">
-            <p class="text-[11px] uppercase tracking-[0.22em] text-[#354839] font-semibold">
-              Send a Direct Message
-            </p>
+        <div id="enquiry-form" class="scroll-mt-28 lg:col-span-7 rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-9 lg:p-10 shadow-sm space-y-6">
+          <div class="space-y-1">
             <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
               Reach Out to Us
             </h2>
-            <p class="text-sm text-[#4D554B]">
-              Share your stay dates, preferred island, or event requirements and our reservations team will assist you promptly.
-            </p>
           </div>
 
           <form id="contact-enquiry-form" class="space-y-4">
@@ -282,7 +241,7 @@ const jsonLd = {
         <!-- Right Column (5 Cols): Official Property Cards + Corporate Office -->
         <div class="lg:col-span-5 space-y-5">
           <!-- Property 1: Havelock Island -->
-          <article class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-4">
+          <article class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-2.5">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
               <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-bold">
@@ -290,47 +249,24 @@ const jsonLd = {
               </p>
             </div>
             <h3 class="font-cormorant text-2xl sm:text-[1.7rem] font-semibold text-[#1E261E] leading-snug">
-              Sea Hills Hotels &amp; Resorts, Havelock Island
+              Sea Hills Resort, Havelock Island
             </h3>
-            <div class="space-y-2 text-sm text-[#333B32] leading-relaxed">
-              <p>
-                <strong class="text-[#1E261E]">Address:</strong> Shyam Nagar, Havelock, Andaman and Nicobar Islands – 744211
-              </p>
-              <p>
-                <strong class="text-[#1E261E]">Email:</strong>{' '}
-                <a href="mailto:reservation@seahillshotels.com" class="text-[#354839] hover:underline no-underline">
-                  reservation@seahillshotels.com
-                </a>
-              </p>
-              <p>
-                <strong class="text-[#1E261E]">Phone:</strong>{' '}
-                <a href="tel:+919933280806" class="hover:text-[#354839] no-underline">+91 99 3328 0806</a>
-                {' · '}
-                <a href="tel:+918072934782" class="hover:text-[#354839] no-underline">+91 80729 34782</a>
-                {' · '}
-                <a href="tel:+919840183047" class="hover:text-[#354839] no-underline">+91 98401 83047</a>
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#E7E1D6]">
+            <p class="text-sm text-[#333B32] leading-relaxed">
+              Shyam Nagar, Havelock, Andaman and Nicobar Islands – 744211
+            </p>
+            <div class="pt-1">
               <a
-                href={MAPS_HL_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                href="/havelock/location"
+                class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] transition-colors no-underline"
               >
-                <span>Open Map ↗</span>
-              </a>
-              <a
-                href="/havelock"
-                class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] no-underline px-2"
-              >
-                <span>Explore Resort →</span>
+                <span>View Location &amp; Directions</span>
+                <span>&rarr;</span>
               </a>
             </div>
           </article>
 
           <!-- Property 2: Sri Vijaya Puram (Port Blair) -->
-          <article class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-4">
+          <article class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-2.5">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
               <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-bold">
@@ -338,53 +274,39 @@ const jsonLd = {
               </p>
             </div>
             <h3 class="font-cormorant text-2xl sm:text-[1.7rem] font-semibold text-[#1E261E] leading-snug">
-              Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
+              Sea Hills Hotel, Sri Vijaya Puram (Port Blair)
             </h3>
-            <div class="space-y-2 text-sm text-[#333B32] leading-relaxed">
-              <p>
-                <strong class="text-[#1E261E]">Address:</strong> Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106
-              </p>
-              <p>
-                <strong class="text-[#1E261E]">Email:</strong>{' '}
-                <a href="mailto:reservation@seahillshotels.com" class="text-[#354839] hover:underline no-underline">
-                  reservation@seahillshotels.com
-                </a>
-              </p>
-              <p>
-                <strong class="text-[#1E261E]">Phone:</strong>{' '}
-                <a href="tel:+919933280806" class="hover:text-[#354839] no-underline">+91 99 3328 0806</a>
-                {' · '}
-                <a href="tel:+918072934782" class="hover:text-[#354839] no-underline">+91 80729 34782</a>
-                {' · '}
-                <a href="tel:+919840183047" class="hover:text-[#354839] no-underline">+91 98401 83047</a>
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#E7E1D6]">
+            <p class="text-sm text-[#333B32] leading-relaxed">
+              Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106
+            </p>
+            <div class="pt-1">
               <a
-                href={MAPS_PB_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 rounded-full bg-[#E7E1D6] hover:bg-[#D6CFC2] text-[#1E261E] border border-[#C4BAA8] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors no-underline"
+                href="/sri-vijaya-puram-port-blair/location"
+                class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] transition-colors no-underline"
               >
-                <span>Open Map ↗</span>
-              </a>
-              <a
-                href="/sri-vijaya-puram-port-blair"
-                class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] no-underline px-2"
-              >
-                <span>Explore Hotel →</span>
+                <span>View Location &amp; Directions</span>
+                <span>&rarr;</span>
               </a>
             </div>
           </article>
 
-          <!-- Corporate Office Strip -->
-          <div class="rounded-2xl bg-[#1E261E] text-[#FFFFFF] p-5 sm:p-6 border border-[#C4BAA8]/30 space-y-1.5">
-            <p class="text-[10px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
-              Corporate Office
-            </p>
-            <p class="text-sm text-[#E7E1D6] leading-relaxed">
-              Middle Point, Junglighat, Port Blair, South Andaman, Andaman and Nicobar Islands – 744103
-            </p>
+          <!-- Corporate Office & Reservation Desk Strip -->
+          <div class="rounded-2xl bg-[#1E261E] text-[#FFFFFF] p-6 border border-[#C4BAA8]/30 space-y-3">
+            <div class="space-y-1">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+                Corporate Office
+              </p>
+              <p class="text-sm text-[#E7E1D6] leading-relaxed">
+                Middle Point, Junglighat, Port Blair, South Andaman, Andaman and Nicobar Islands – 744103
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#D6CFC2]/20 space-y-1 text-sm text-[#E7E1D6]">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold">
+                Central Reservation Desk
+              </p>
+              <p>+91 99 3328 0806 &bull; +91 80729 34782 &bull; +91 98401 83047</p>
+              <p>reservation@seahillshotels.com</p>
+            </div>
           </div>
         </div>
       </div>
@@ -392,42 +314,161 @@ const jsonLd = {
       <!-- Interactive Property Location Map Switcher (Lazy-loaded for speed) -->
       <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm">
         <div class="p-5 sm:p-6 border-b border-[#C4BAA8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#E7E1D6]/50">
-          <div>
-            <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
-              Location Maps
-            </p>
-            <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
-              Find Us in Havelock &amp; Port Blair
-            </h2>
-          </div>
+          <h2 class="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1E261E]">
+            Find Us in Havelock &amp; Port Blair
+          </h2>
 
-          <div class="inline-flex rounded-full bg-[#FFFFFF] border border-[#C4BAA8] p-1 self-start sm:self-auto">
+          <div class="grid grid-cols-2 sm:inline-flex rounded-full bg-[#FFFFFF] border border-[#C4BAA8] p-1 w-full sm:w-auto">
             <button
               type="button"
               data-map-tab="havelock"
-              class="map-tab-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] bg-[#1E261E] text-[#FFFFFF] transition-colors cursor-pointer"
+              class="map-tab-btn rounded-full px-3 sm:px-4 py-2 sm:py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.12em] whitespace-nowrap bg-[#1E261E] text-[#FFFFFF] transition-colors cursor-pointer"
             >
               Havelock Resort
             </button>
             <button
               type="button"
               data-map-tab="port-blair"
-              class="map-tab-btn rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#1E261E] hover:bg-[#E7E1D6] transition-colors cursor-pointer"
+              class="map-tab-btn rounded-full px-3 sm:px-4 py-2 sm:py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.12em] whitespace-nowrap text-[#1E261E] hover:bg-[#E7E1D6] transition-colors cursor-pointer"
             >
               Port Blair Hotel
             </button>
           </div>
         </div>
 
-        <div class="w-full h-[340px] sm:h-[420px] bg-[#D6CFC2]">
+        <div class="relative w-full h-[340px] sm:h-[420px] bg-[#D6CFC2]">
           <iframe
             id="cu-map-iframe"
             title="Sea Hills Hotels & Resorts Location Map"
             src={MAPS_HL_EMBED}
-            loading="lazy"
+            class="block w-full h-full min-w-full min-h-full border-0"
+            style="width:100%;height:100%;display:block;border:0;"
+            allowfullscreen
             referrerpolicy="no-referrer-when-downgrade"
-            class="w-full h-full border-0"
           ></iframe>
+          <a
+            id="cu-map-open-overlay"
+            href="https://www.google.com/maps/search/?api=1&query=12.012236162411527,92.98348169569006"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open location in Google Maps"
+            class="md:hidden absolute inset-0 z-10 flex items-end justify-end p-3 bg-transparent no-underline"
+          >
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#1E261E]/92 text-[#FFFFFF] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md">
+              <span>Open in Google Maps</span>
+              <span>&nearr;</span>
+            </span>
+          </a>
+          <a
+            id="cu-map-open-desktop"
+            href="https://www.google.com/maps/search/?api=1&query=12.012236162411527,92.98348169569006"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden md:inline-flex items-center gap-1.5 absolute bottom-3 right-3 z-10 rounded-full bg-[#1E261E]/92 hover:bg-[#354839] text-[#FFFFFF] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md transition-colors no-underline"
+          >
+            <span>Open in Google Maps</span>
+            <span>&nearr;</span>
+          </a>
+        </div>
+
+        <!-- Distance Comparison: Havelock Resort vs Port Blair Hotel -->
+        <div class="p-5 sm:p-7 border-t border-[#C4BAA8] bg-[#F6F3EC] grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-start">
+          <!-- Havelock Distances (Official Fact Sheet) -->
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E7E1D6]">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-[#354839] font-bold">Swaraj Dweep (744211)</p>
+                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight">
+                  From Sea Hills Havelock
+                </h3>
+              </div>
+              <a
+                href="/havelock/location"
+                class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#354839] hover:text-[#1E261E] whitespace-nowrap no-underline"
+              >
+                Route Planner &rarr;
+              </a>
+            </div>
+            <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#354839] font-bold pt-0.5">
+              Distance from Local Places
+            </p>
+            <dl class="divide-y divide-[#E7E1D6] text-xs sm:text-sm">
+              {[
+                { place: 'Elephant Beach Trekking Point', dist: '2.4 Kms' },
+                { place: 'Primary Health Center', dist: '2.9 Kms' },
+                { place: 'Main Market', dist: '3 Kms · 5–10 mins' },
+                { place: 'Scuba Diving Spot', dist: '3.5 Kms' },
+                { place: 'Govind Nagar Beach', dist: '3.6 Kms · 5–10 mins' },
+                { place: 'Havelock Jetty', dist: '4.5 Kms · 10–15 mins' },
+                { place: 'Radhanagar Beach', dist: '6 Kms · 10–15 mins' },
+                { place: 'Kalapathar Beach', dist: '7 Kms · 10–15 mins' },
+              ].map((item) => (
+                <div class="py-2 flex items-center justify-between gap-3">
+                  <dt class="text-[#333B32] font-medium">{item.place}</dt>
+                  <dd class="text-[#1E261E] font-semibold whitespace-nowrap">{item.dist}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <!-- Port Blair Distances (Official Fact Sheet) -->
+          <div class="rounded-2xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E7E1D6]">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-[#354839] font-bold">Sri Vijaya Puram (744106)</p>
+                <h3 class="font-cormorant text-2xl font-semibold text-[#1E261E] leading-tight">
+                  From Sea Hills Port Blair
+                </h3>
+              </div>
+              <a
+                href="/sri-vijaya-puram-port-blair/location"
+                class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#354839] hover:text-[#1E261E] whitespace-nowrap no-underline"
+              >
+                Route Planner &rarr;
+              </a>
+            </div>
+
+            <div class="space-y-1.5">
+              <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#354839] font-bold">
+                Local Places &amp; Sightseeing
+              </p>
+              <dl class="divide-y divide-[#E7E1D6] text-xs sm:text-sm">
+                {[
+                  { place: 'Aberdeen Bazar (Main Market)', dist: '2 Kms · 5–10 mins' },
+                  { place: 'Water Sports Complex', dist: '2 Kms · 5–10 mins' },
+                  { place: 'Cellular Jail', dist: '2.7 Kms · 7–10 mins' },
+                  { place: 'GB Pant Hospital', dist: '2.9 Kms' },
+                  { place: 'Port Blair Jetty Point (Phoenix Bay)', dist: '3.2 Kms · 10–15 mins' },
+                  { place: 'Port Blair Airport', dist: '3.9 Kms · 10–15 mins' },
+                  { place: 'Corbyn’s Cove Beach', dist: '4 Kms · 10–15 mins' },
+                ].map((item) => (
+                  <div class="py-2 flex items-center justify-between gap-3">
+                    <dt class="text-[#333B32] font-medium">{item.place}</dt>
+                    <dd class="text-[#1E261E] font-semibold whitespace-nowrap">{item.dist}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div class="rounded-xl bg-[#F6F3EC] border border-[#E7E1D6] p-3.5 sm:p-4 space-y-2">
+              <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#354839] font-bold">
+                Popular Day Trip Destinations
+              </p>
+              <dl class="divide-y divide-[#E7E1D6] text-xs sm:text-sm">
+                {[
+                  { place: 'Mount Harriet', dist: '14.5 Kms' },
+                  { place: 'Chidiyatapu Beach', dist: '23.3 Kms' },
+                  { place: 'Wandoor Beach', dist: '25.8 Kms' },
+                  { place: 'Baratang', dist: '107.9 Kms' },
+                ].map((item) => (
+                  <div class="py-1.5 flex items-center justify-between gap-3">
+                    <dt class="text-[#333B32] font-medium">{item.place}</dt>
+                    <dd class="text-[#1E261E] font-semibold whitespace-nowrap">{item.dist}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -446,6 +487,42 @@ const jsonLd = {
     const msgEl = document.getElementById('cu-message');
     const emailSubmitBtn = document.getElementById('cu-email-submit');
     const statusMsg = document.getElementById('cu-status-msg');
+
+    // Pre-fill enquiry form when navigated from a specific package or dining page
+    const params = new URLSearchParams(window.location.search);
+    const pkgTitle = params.get('package');
+    const pkgDuration = params.get('duration');
+    const enquiryType = params.get('type');
+    const venue = params.get('venue');
+    if (pkgTitle || enquiryType === 'package') {
+      if (propEl) {
+        propEl.value = 'Holiday Packages & Island Transfers';
+      }
+      if (pkgTitle && msgEl && !msgEl.value.trim()) {
+        const durationText = pkgDuration ? ` (${pkgDuration})` : '';
+        msgEl.value = `I would like to enquire about and book the "${pkgTitle}"${durationText} package.\n\nPreferred Travel Dates:\nNumber of Guests:`;
+      }
+    } else if (enquiryType === 'dining') {
+      const propertyParam = params.get('property');
+      if (propEl) {
+        propEl.value =
+          propertyParam === 'havelock'
+            ? 'Sea Hills Resort, Havelock Island'
+            : 'Sea Hills Hotel, Sri Vijaya Puram (Port Blair)';
+      }
+      if (msgEl && !msgEl.value.trim()) {
+        const venueText = venue ? ` at ${venue}` : '';
+        msgEl.value = `I would like to reserve a table${venueText}.\n\nPreferred Date & Time:\nNumber of Guests:`;
+      }
+    } else if (enquiryType === 'events') {
+      if (propEl) {
+        propEl.value = 'Meetings, Conferences & Events (Zriya Hall)';
+      }
+      if (msgEl && !msgEl.value.trim()) {
+        const venueText = venue ? ` at ${venue}` : '';
+        msgEl.value = `I would like to enquire about hosting an event${venueText}.\n\nPreferred Event Date:\nExpected Guests:`;
+      }
+    }
 
     const buildSummary = () => {
       const name = (nameEl?.value || '').trim();
@@ -480,12 +557,19 @@ const jsonLd = {
     // Map switcher
     const mapBtns = Array.from(document.querySelectorAll('[data-map-tab]'));
     const mapIframe = document.getElementById('cu-map-iframe');
+    const mapOpenOverlay = document.getElementById('cu-map-open-overlay');
+    const mapOpenDesktop = document.getElementById('cu-map-open-desktop');
+    const MAPS_HL_URL = 'https://www.google.com/maps/search/?api=1&query=12.012236162411527,92.98348169569006';
+    const MAPS_PB_URL = 'https://www.google.com/maps/search/?api=1&query=11.662236619012262,92.74773683068821';
     mapBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-map-tab');
         if (mapIframe) {
           mapIframe.src = key === 'port-blair' ? MAPS_PB_EMBED : MAPS_HL_EMBED;
         }
+        const targetUrl = key === 'port-blair' ? MAPS_PB_URL : MAPS_HL_URL;
+        if (mapOpenOverlay) mapOpenOverlay.href = targetUrl;
+        if (mapOpenDesktop) mapOpenDesktop.href = targetUrl;
         mapBtns.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('bg-[#1E261E]', active);

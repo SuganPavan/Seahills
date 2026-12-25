@@ -37,73 +37,35 @@
             </svg>
           </button>
 
-          <!-- Two-Column Mega-Menu Dropdown (pt-2 hover bridge prevents losing hover when moving down) -->
-          <div class="absolute left-0 top-full pt-2 w-[580px] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
-            <div class="bg-[#FFFFFF] border border-[#C4BAA8] rounded-2xl p-5 shadow-xl">
-              <div class="grid grid-cols-2 gap-5 divide-x divide-[#C4BAA8] normal-case tracking-normal">
-                <!-- Column 1: Sri Vijaya Puram (Port Blair) -->
-                <div class="space-y-2.5 pr-1">
-                  <div class="flex items-center gap-1.5 border-b border-[#C4BAA8] pb-2">
-                    <svg class="w-3.5 h-3.5 text-[#354839] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                      <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-                    </svg>
-                    <p class="text-[11px] uppercase tracking-[0.18em] text-[#1E261E] font-bold">
-                      Sri Vijaya Puram (Port Blair)
-                    </p>
-                  </div>
+          <!-- Clean Single-Column Dropdown matching original site -->
+          <div class="absolute left-0 top-full pt-2 w-[310px] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
+            <div class="bg-[#FFFFFF] border border-[#C4BAA8] rounded-xl p-5 shadow-xl normal-case tracking-normal space-y-4">
+              <!-- Group 1: Sri Vijaya Puram (Port Blair) -->
+              <div class="space-y-2">
+                <p class="text-[13px] font-bold text-[#1E261E] tracking-normal">
+                  Sri Vijaya Puram (Port Blair)
+                </p>
+                <a
+                  href="/sri-vijaya-puram-port-blair"
+                  class="group/item flex items-start gap-2 pl-2 text-[13px] font-semibold text-[#354839] hover:text-[#1E261E] leading-snug transition-colors no-underline"
+                >
+                  <span class="mt-[1px] text-[#1E261E] transition-transform group-hover/item:translate-x-0.5">&rsaquo;</span>
+                  <span>Sea Hills Hotels, Sri Vijaya Puram (Port Blair)</span>
+                </a>
+              </div>
 
-                  <a
-                    href="/sri-vijaya-puram-port-blair"
-                    class="block rounded-xl bg-[#E7E1D6] hover:bg-[#D6CFC2] border border-[#C4BAA8] p-3 transition-all no-underline"
-                  >
-                    <p class="text-xs font-semibold text-[#1E261E] leading-snug">
-                      Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
-                    </p>
-                    <p class="text-[11px] text-[#333B32] mt-1">
-                      21 Rooms &amp; Suites · Cleopatra &amp; Anubis Bar
-                    </p>
-                  </a>
-
-                  <div class="flex flex-wrap gap-1.5 pt-1">
-                    <a href="/port-blair/rooms" class="text-[10.5px] px-2.5 py-1 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] transition-colors no-underline">Rooms</a>
-                    <a href="/sri-vijaya-puram-port-blair#pb-dining" class="text-[10.5px] px-2.5 py-1 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] transition-colors no-underline">Dining</a>
-                    <a href="/port-blair/activities" class="text-[10.5px] px-2.5 py-1 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] transition-colors no-underline">Activities</a>
-                    <a href="/port-blair/packages" class="text-[10.5px] px-2.5 py-1 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] transition-colors no-underline">Packages</a>
-                    <a href="/port-blair/nearby" class="text-[10.5px] px-2.5 py-1 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] transition-colors no-underline">Nearby</a>
-                  </div>
-                </div>
-
-                <!-- Column 2: Swaraj Dweep (Havelock) -->
-                <div class="space-y-2.5 pl-5">
-                  <div class="flex items-center gap-1.5 border-b border-[#C4BAA8] pb-2">
-                    <svg class="w-3.5 h-3.5 text-[#354839] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                      <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-                    </svg>
-                    <p class="text-[11px] uppercase tracking-[0.18em] text-[#1E261E] font-bold">
-                      Swaraj Dweep (Havelock)
-                    </p>
-                  </div>
-
-                  <a
-                    href="/havelock"
-                    class="block rounded-xl bg-[#E7E1D6] hover:bg-[#D6CFC2] border border-[#C4BAA8] p-3 transition-all no-underline"
-                  >
-                    <p class="text-xs font-semibold text-[#1E261E] leading-snug">
-                      Sea Hills Resort, Swaraj Dweep (Havelock)
-                    </p>
-                    <p class="text-[11px] text-[#333B32] mt-1">
-                      40 Rooms · Kramuka Restaurant &amp; Zriya Hall
-                    </p>
-                  </a>
-
-                  <div class="flex flex-wrap gap-1.5 pt-1">
-                    <a href="/havelock#hl-rooms" class="text-[10.5px] px-2.5 py-1 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] transition-colors no-underline">Rooms</a>
-                    <a href="/havelock/dining" class="text-[10.5px] px-2.5 py-1 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] transition-colors no-underline">Dining</a>
-                    <a href="/havelock/meetings-events" class="text-[10.5px] px-2.5 py-1 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] transition-colors no-underline">Meetings &amp; Events</a>
-                    <a href="/havelock/activities" class="text-[10.5px] px-2.5 py-1 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] transition-colors no-underline">Activities</a>
-                    <a href="/havelock/nearby" class="text-[10.5px] px-2.5 py-1 rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] transition-colors no-underline">Nearby</a>
-                  </div>
-                </div>
+              <!-- Group 2: Swaraj Dweep (Havelock) -->
+              <div class="space-y-2 pt-3 border-t border-[#E7E1D6]">
+                <p class="text-[13px] font-bold text-[#1E261E] tracking-normal">
+                  Swaraj Dweep (Havelock)
+                </p>
+                <a
+                  href="/havelock"
+                  class="group/item flex items-start gap-2 pl-2 text-[13px] font-semibold text-[#354839] hover:text-[#1E261E] leading-snug transition-colors no-underline"
+                >
+                  <span class="mt-[1px] text-[#1E261E] transition-transform group-hover/item:translate-x-0.5">&rsaquo;</span>
+                  <span>Sea Hills Resort, Swaraj Dweep (Havelock)</span>
+                </a>
               </div>
             </div>
           </div>
@@ -185,23 +147,25 @@
   <!-- Mobile & iPad Portrait Dropdown Menu -->
   <div id="mobile-menu" class="hidden lg:hidden px-4 sm:px-6 pb-4">
     <div class="max-w-7xl mx-auto bg-[#FFFFFF] border border-[#C4BAA8] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col space-y-4 text-[#333B32]">
-      <div class="space-y-2.5 pl-3 sm:pl-0 border-l-2 sm:border-l-0 border-[#354839] text-xs">
-        <p class="text-[10px] uppercase tracking-[0.22em] text-[#354839] font-bold">Hotels &amp; Resorts</p>
+      <div class="space-y-3.5 text-sm">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-[#354839] font-bold">Hotels &amp; Resorts</p>
 
-        <div class="space-y-2.5 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-3">
-          <a href="/sri-vijaya-puram-port-blair" class="block sm:rounded-xl sm:bg-[#E7E1D6] sm:border sm:border-[#C4BAA8] sm:p-3.5 hover:border-[#354839] transition-colors no-underline">
-            <p class="text-[10px] uppercase tracking-[0.16em] text-[#354839] font-semibold">Sri Vijaya Puram (Port Blair)</p>
-            <p class="text-[#1E261E] font-semibold mt-0.5 text-xs sm:text-sm">
-              Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
-            </p>
-          </a>
+        <div class="space-y-3.5 pl-1">
+          <div class="space-y-1.5">
+            <p class="text-[13px] font-bold text-[#1E261E]">Sri Vijaya Puram (Port Blair)</p>
+            <a href="/sri-vijaya-puram-port-blair" class="flex items-start gap-2 pl-2 text-[13px] font-semibold text-[#354839] hover:text-[#1E261E] leading-snug transition-colors no-underline">
+              <span class="text-[#1E261E]">&rsaquo;</span>
+              <span>Sea Hills Hotels, Sri Vijaya Puram (Port Blair)</span>
+            </a>
+          </div>
 
-          <a href="/havelock" class="block pt-1 sm:pt-3.5 sm:rounded-xl sm:bg-[#E7E1D6] sm:border sm:border-[#C4BAA8] sm:p-3.5 hover:border-[#354839] transition-colors no-underline">
-            <p class="text-[10px] uppercase tracking-[0.16em] text-[#354839] font-semibold">Swaraj Dweep (Havelock)</p>
-            <p class="text-[#1E261E] font-semibold mt-0.5 text-xs sm:text-sm">
-              Sea Hills Resort, Swaraj Dweep (Havelock)
-            </p>
-          </a>
+          <div class="space-y-1.5 pt-2.5 border-t border-[#E7E1D6]">
+            <p class="text-[13px] font-bold text-[#1E261E]">Swaraj Dweep (Havelock)</p>
+            <a href="/havelock" class="flex items-start gap-2 pl-2 text-[13px] font-semibold text-[#354839] hover:text-[#1E261E] leading-snug transition-colors no-underline">
+              <span class="text-[#1E261E]">&rsaquo;</span>
+              <span>Sea Hills Resort, Swaraj Dweep (Havelock)</span>
+            </a>
+          </div>
         </div>
       </div>
 

@@ -1,0 +1,829 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { portBlairBookingUrl } from '../../data/portBlairRooms';
+import { PORT_BLAIR_HERO_IMAGE } from '../../data/seoSchema';
+import { resolveNearbyImage } from '../../utils/nearbyImages';
+
+const PROD_ORIGIN = 'https://www.seahillshotels.com';
+const canonicalUrl = `${PROD_ORIGIN}/sri-vijaya-puram-port-blair/location`;
+
+const HOTEL_EMBED_URL =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11524.92268465128!2d92.72552813955204!3d11.677279535733422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3088956834565d41%3A0x274828a2737a7acd!2sSea%20Hills%20Hotels%2C%20Port%20Blair!5e0!3m2!1sen!2sin!4v1750061933549!5m2!1sen!2sin';
+
+interface LocationPlace {
+  id: string;
+  category: 'hotel' | 'hubs' | 'attractions' | 'daytrips';
+  name: string;
+  distance: string;
+  driveTime: string;
+  routeHint: string;
+  address: string;
+  description: string;
+  image: string;
+  lat: string;
+  lng: string;
+  embedUrl?: string;
+}
+
+const places: LocationPlace[] = [
+  {
+    id: 'sea-hills-port-blair',
+    category: 'hotel',
+    name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+    distance: 'Main Property',
+    driveTime: 'Subhash Nagar, Shadipur',
+    routeHint: 'Centrally located in Shadipur — 10–15 mins from Airport & Phoenix Bay Jetty',
+    address: 'Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106',
+    description:
+      'Centrally located in Subhash Nagar, Shadipur with easy access to Veer Savarkar International Airport, Phoenix Bay Jetty, Cellular Jail, and Corbyn’s Cove Beach.',
+    image: PORT_BLAIR_HERO_IMAGE,
+    lat: '11.662236619012262',
+    lng: '92.74773683068821',
+    embedUrl: HOTEL_EMBED_URL,
+  },
+  {
+    id: 'veer-savarkar-airport',
+    category: 'hubs',
+    name: 'Port Blair Airport (Veer Savarkar International)',
+    distance: '3.9 Kms',
+    driveTime: '10–15 mins by car',
+    routeHint: 'Via Lamba Line – Junglighat – Shadipur Main Road',
+    address: 'Lamba Line, Sri Vijaya Puram, Andaman and Nicobar Islands – 744103',
+    description:
+      'Port Blair’s international airport and primary air gateway to the Andaman & Nicobar Islands, just 3.9 km (10–15 minutes) by road from the hotel.',
+    image: resolveNearbyImage('Veer Savarkar International Airport', PORT_BLAIR_HERO_IMAGE),
+    lat: '11.641656',
+    lng: '92.730243',
+  },
+  {
+    id: 'phoenix-bay-jetty',
+    category: 'hubs',
+    name: 'Port Blair Jetty Point (Phoenix Bay)',
+    distance: '3.2 Kms',
+    driveTime: '10–15 mins by car',
+    routeHint: 'Via Shadipur – Aberdeen Bazaar – Phoenix Bay Jetty Road',
+    address: 'Phoenix Bay Jetty, Sri Vijaya Puram, Andaman and Nicobar Islands – 744101',
+    description:
+      'The main departure point for private and government inter-island ferries to Swaraj Dweep (Havelock) and Shaheed Dweep (Neil Island).',
+    image: resolveNearbyImage('Phoenix Bay Jetty', PORT_BLAIR_HERO_IMAGE),
+    lat: '11.6733982',
+    lng: '92.73435119999999',
+  },
+  {
+    id: 'aberdeen-bazar',
+    category: 'hubs',
+    name: 'Aberdeen Bazar (Main Market)',
+    distance: '2 Kms',
+    driveTime: '5–10 mins by car',
+    routeHint: 'Via Shadipur Road toward Clock Tower & Aberdeen Bazaar',
+    address: 'Aberdeen Bazaar, Sri Vijaya Puram, Andaman and Nicobar Islands – 744101',
+    description:
+      'Port Blair’s bustling central market square for local handicrafts, shell souvenirs, cafés, ATMs, and daily essentials.',
+    image: resolveNearbyImage('Aberdeen Bazaar', PORT_BLAIR_HERO_IMAGE),
+    lat: '11.6683',
+    lng: '92.7420',
+  },
+  {
+    id: 'gb-pant-hospital',
+    category: 'hubs',
+    name: 'GB Pant Hospital',
+    distance: '2.9 Kms',
+    driveTime: '8–10 mins by car',
+    routeHint: 'Via Shadipur – Atlanta Point – GB Pant Hospital Road',
+    address: 'Atlanta Point, Sri Vijaya Puram, Andaman and Nicobar Islands – 744104',
+    description:
+      'The primary multi-specialty referral hospital in Sri Vijaya Puram, conveniently located under 3 km from Sea Hills Hotel.',
+    image: PORT_BLAIR_HERO_IMAGE,
+    lat: '11.6746',
+    lng: '92.7438',
+  },
+  {
+    id: 'central-bus-terminus',
+    category: 'hubs',
+    name: 'Central Bus Terminus, Mohanpura',
+    distance: '3 Kms',
+    driveTime: '8–10 mins by car',
+    routeHint: 'Via Shadipur Road & Aberdeen Bazaar Road toward Mohanpura',
+    address: 'Mohanpura, Sri Vijaya Puram, Andaman and Nicobar Islands – 744104',
+    description:
+      'The island’s main bus terminal situated about 3 km from our hotel, offering easy access to public transport for island exploration.',
+    image: resolveNearbyImage('Aberdeen Bazaar', PORT_BLAIR_HERO_IMAGE),
+    lat: '11.669677',
+    lng: '92.7396297',
+  },
+  {
+    id: 'water-sports-complex',
+    category: 'attractions',
+    name: 'Water Sports Complex (Rajiv Gandhi)',
+    distance: '2 Kms',
+    driveTime: '5–10 mins by car',
+    routeHint: 'Via Shadipur – Marina Park Coastal Road',
+    address: 'Aberdeen, Sri Vijaya Puram, Andaman and Nicobar Islands – 744104',
+    description:
+      'Seafront promenade and boat departure point for Ross Island (Netaji Subhash Chandra Bose Island) and North Bay Coral Island.',
+    image: resolveNearbyImage('Marina Park', PORT_BLAIR_HERO_IMAGE),
+    lat: '11.6730',
+    lng: '92.7458',
+  },
+  {
+    id: 'cellular-jail',
+    category: 'attractions',
+    name: 'Cellular Jail',
+    distance: '2.7 Kms',
+    driveTime: '7–10 mins by car',
+    routeHint: 'Via Shadipur – South Point – Atlanta Point Coastal Road',
+    address: 'Atlanta Point, Sri Vijaya Puram, Andaman and Nicobar Islands – 744104',
+    description:
+      'Historic three-storey, starfish-shaped national monument and evening Sound & Light Show venue offering profound insight into India’s freedom struggle.',
+    image: resolveNearbyImage('Cellular Jail', PORT_BLAIR_HERO_IMAGE),
+    lat: '11.6736329',
+    lng: '92.7476464',
+  },
+  {
+    id: 'corbyns-cove-beach',
+    category: 'attractions',
+    name: 'Corbyn’s Cove Beach',
+    distance: '4 Kms',
+    driveTime: '10–15 mins by car',
+    routeHint: 'Via Shadipur – South Point – Corbyn’s Cove Coastal Drive',
+    address: 'Sri Vijaya Puram, Andaman and Nicobar Islands',
+    description:
+      'Port Blair’s closest palm-fringed sandy beach spanning 1.5 km, ideal for relaxation, swimming, water sports, and viewing historic Japanese bunkers.',
+    image: resolveNearbyImage('Corbyn’s Cove Beach', PORT_BLAIR_HERO_IMAGE),
+    lat: '11.6450857',
+    lng: '92.74815679999999',
+  },
+  {
+    id: 'mount-harriet',
+    category: 'daytrips',
+    name: 'Mount Harriet (Mount Manipur)',
+    distance: '14.5 Kms',
+    driveTime: '35–45 mins (via Bambooflat)',
+    routeHint: 'Via Chatham Ferry to Bambooflat or by road via Ferrargunj – Mount Harriet Road',
+    address: 'Mount Manipur National Park, South Andaman – 744107',
+    description:
+      'Scenic rainforest national park and viewpoint overlooking the Port Blair harbour and the famous ₹20 note lighthouse panorama.',
+    image: resolveNearbyImage('Mount Harriet', PORT_BLAIR_HERO_IMAGE),
+    lat: '11.7145',
+    lng: '92.7347',
+  },
+  {
+    id: 'chidiya-tapu-beach',
+    category: 'daytrips',
+    name: 'Chidiyatapu Beach',
+    distance: '23.3 Kms',
+    driveTime: '45–50 mins by car',
+    routeHint: 'Via Shadipur – Garacharma – Rangachang – Chidiya Tapu Road',
+    address: 'Chidiya Tapu, Sri Vijaya Puram, Andaman and Nicobar Islands – 744105',
+    description:
+      'Known as Bird Island at the southern tip of South Andaman, celebrated for birdwatching, lush coastal trails, and golden-hour sunsets.',
+    image: resolveNearbyImage('Chidiya Tapu Beach', PORT_BLAIR_HERO_IMAGE),
+    lat: '11.5059682',
+    lng: '92.70146489999999',
+  },
+  {
+    id: 'wandoor-beach',
+    category: 'daytrips',
+    name: 'Wandoor Beach',
+    distance: '25.8 Kms',
+    driveTime: '45–55 mins by car',
+    routeHint: 'Via Garacharma – Sippighat – Guptapara – Wandoor Road',
+    address: 'Wandoor, South Andaman, Andaman and Nicobar Islands – 744105',
+    description:
+      'Tranquil shoreline and gateway jetty to Mahatma Gandhi Marine National Park, Jolly Buoy, and Red Skin Islands.',
+    image: resolveNearbyImage('Wandoor Beach', PORT_BLAIR_HERO_IMAGE),
+    lat: '11.5955',
+    lng: '92.6085',
+  },
+  {
+    id: 'baratang',
+    category: 'daytrips',
+    name: 'Baratang (Limestone Caves & Mud Volcano)',
+    distance: '107.9 Kms',
+    driveTime: '3–3.5 hrs (early morning convoy)',
+    routeHint: 'Via Andaman Trunk Road (ATR) – Jirkatang Checkpost – Nilambur Jetty',
+    address: 'Baratang Island, North & Middle Andaman – 744210',
+    description:
+      'Full-day adventure featuring mangrove boat creeks, natural Limestone Caves, and India’s only active Mud Volcanoes.',
+    image: resolveNearbyImage('Baratang Island', PORT_BLAIR_HERO_IMAGE),
+    lat: '12.1645',
+    lng: '92.7520',
+  },
+];
+
+const tabs = [
+  { id: 'hotel', label: 'Hotel' },
+  { id: 'hubs', label: 'Travel Hubs & Essentials' },
+  { id: 'attractions', label: 'Nearby Attractions' },
+  { id: 'daytrips', label: 'Popular Day Trips' },
+] as const;
+
+const locationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Hotel',
+  name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+  url: canonicalUrl,
+  telephone: '+91-99332-80806',
+  email: 'reservation@seahillshotels.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Subhash Nagar, Shadipur',
+    addressLocality: 'Sri Vijaya Puram (Port Blair)',
+    addressRegion: 'Andaman and Nicobar Islands',
+    postalCode: '744106',
+    addressCountry: 'IN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 11.662236619012262,
+    longitude: 92.74773683068821,
+  },
+};
+---
+
+<Layout
+  title="Location | Sea Hills Hotels, Sri Vijaya Puram (Port Blair)"
+  description="Find directions, interactive map, travel hubs (Airport, Phoenix Bay Jetty, Mohanpura Bus Terminus), and nearby attractions for Sea Hills Hotels in Subhash Nagar, Shadipur, Port Blair."
+  canonical={canonicalUrl}
+  schema={locationSchema}
+>
+  <Header />
+
+  <main class="bg-[#E7E1D6] text-[#333B32] min-h-screen overflow-x-clip">
+    <!-- Hero Banner -->
+    <section class="relative bg-[#1E261E] text-[#FFFFFF] pt-24 sm:pt-32 pb-14 sm:pb-16 px-4 sm:px-8 lg:px-10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 85% 20%, rgba(214, 199, 178, 0.5) 0%, transparent 55%);"
+      ></div>
+
+      <div class="relative z-10 max-w-[1320px] mx-auto space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-[13px] text-[#E7E1D6] flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="/" class="hover:text-[#D6C7B2] transition-colors no-underline">Home</a>
+          <span>/</span>
+          <a href="/sri-vijaya-puram-port-blair" class="hover:text-[#D6C7B2] transition-colors no-underline">
+            Sea Hills Hotels, Port Blair
+          </a>
+          <span>/</span>
+          <span class="text-[#FFFFFF] font-semibold" aria-current="page">Location</span>
+        </nav>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">
+              Subhash Nagar, Shadipur &middot; Sri Vijaya Puram
+            </p>
+            <h1 class="font-cormorant text-4xl sm:text-5xl font-semibold leading-[1.06]">
+              Location &amp; Directions
+            </h1>
+          </div>
+          <a
+            href="/sri-vijaya-puram-port-blair"
+            class="self-start md:self-auto inline-flex items-center gap-2 rounded-full border border-[#D6C7B2]/50 hover:bg-[#D6C7B2] text-[#FFFFFF] hover:text-[#1E261E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+          >
+            <span>&larr; Back to Port Blair Hotel</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Wave Bottom Divider -->
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none z-20">
+        <svg viewBox="0 0 1440 64" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+          <path d="M0 28 Q 360 66 720 30 T 1440 24 L 1440 64 L 0 64 Z" fill="#E7E1D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Interactive Location Explorer + Place Card + From/To Get Directions -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 lg:px-10">
+      <div class="max-w-[1320px] mx-auto space-y-8">
+        <!-- Category Tabs -->
+        <div
+          class="flex flex-nowrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap items-center gap-2.5"
+          role="tablist"
+          aria-label="Location categories"
+        >
+          {tabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-loc-tab={tab.id}
+              class={`loc-tab-btn whitespace-nowrap flex-shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] border transition-colors cursor-pointer shadow-sm ${
+                idx === 0
+                  ? 'bg-[#1E261E] text-[#FFFFFF] border-[#1E261E]'
+                  : 'bg-[#FFFFFF] text-[#1E261E] border-[#C4BAA8] hover:border-[#354839]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <!-- Split Explorer Grid: Places List Left (5 cols) + Featured Card & Map Right (7 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Interactive Places Selector + From/To Get Directions Panel -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Places List -->
+            <div class="space-y-2.5" id="loc-places-list">
+              {places.map((place, idx) => (
+                <button
+                  type="button"
+                  data-loc-place
+                  data-id={place.id}
+                  data-category={place.category}
+                  data-name={place.name}
+                  data-distance={place.distance}
+                  data-drivetime={place.driveTime}
+                  data-routehint={place.routeHint}
+                  data-address={place.address}
+                  data-description={place.description}
+                  data-image={place.image}
+                  data-lat={place.lat}
+                  data-lng={place.lng}
+                  data-embed={place.embedUrl || ''}
+                  class={`loc-place-card w-full text-left rounded-2xl border p-4 transition-all cursor-pointer flex items-center gap-3.5 ${
+                    place.category !== 'hotel' ? 'hidden' : ''
+                  } ${
+                    idx === 0
+                      ? 'bg-[#FFFFFF] border-[#1E261E] ring-1 ring-[#1E261E]/20 shadow-md'
+                      : 'bg-[#FFFFFF] border-[#C4BAA8] hover:border-[#354839] shadow-sm'
+                  }`}
+                >
+                  <img
+                    src={place.image}
+                    alt={place.name}
+                    width="96"
+                    height="72"
+                    loading="lazy"
+                    class="w-16 h-14 rounded-xl object-cover shrink-0 bg-[#D6CFC2]"
+                  />
+                  <div class="min-w-0 flex-1 space-y-0.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="font-cormorant text-lg sm:text-xl font-semibold text-[#1E261E] leading-tight truncate">
+                        {place.name}
+                      </h2>
+                    </div>
+                    <p class="text-[11px] font-semibold text-[#354839]">{place.distance} &bull; {place.driveTime}</p>
+                    <p class="text-[11px] text-[#4D554B] truncate">{place.address}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            <!-- From -> To Get Directions Card (Line-by-Line Route Details) -->
+            <div id="loc-directions-box" class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between gap-2 border-b border-[#E7E1D6] pb-3">
+                <div>
+                  <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#354839] font-semibold">
+                    Route Planner
+                  </p>
+                  <h2 class="font-cormorant text-2xl font-semibold text-[#1E261E]">
+                    Get Directions
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  id="loc-swap-btn"
+                  title="Swap From and To"
+                  class="rounded-full bg-[#E7E1D6] hover:bg-[#1E261E] text-[#1E261E] hover:text-[#FFFFFF] border border-[#C4BAA8] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  &#8646; Swap
+                </button>
+              </div>
+
+              <div class="space-y-3">
+                <label class="block space-y-1">
+                  <span class="block text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1E261E]">
+                    From
+                  </span>
+                  <select
+                    id="loc-from-select"
+                    class="w-full rounded-xl bg-[#E7E1D6]/55 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E261E] focus:outline-none cursor-pointer"
+                  >
+                    {places.map((p) => (
+                      <option value={p.id} selected={p.id === 'veer-savarkar-airport'}>
+                        {p.name}
+                      </option>
+                    ))}
+                    <option value="custom">Custom Starting Point...</option>
+                  </select>
+                </label>
+
+                <input
+                  id="loc-from-custom"
+                  type="text"
+                  placeholder="Enter starting address in Port Blair..."
+                  class="hidden w-full rounded-xl bg-[#E7E1D6]/45 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E261E] focus:outline-none"
+                />
+
+                <label class="block space-y-1">
+                  <span class="block text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1E261E]">
+                    To
+                  </span>
+                  <select
+                    id="loc-to-select"
+                    class="w-full rounded-xl bg-[#E7E1D6]/55 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E261E] focus:outline-none cursor-pointer"
+                  >
+                    {places.map((p) => (
+                      <option value={p.id} selected={p.id === 'sea-hills-port-blair'}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <button
+                  type="button"
+                  id="loc-get-directions-btn"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer shadow-sm"
+                >
+                  <span>Get Directions</span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
+
+              <!-- Line-by-Line Directions Summary -->
+              <div id="loc-route-summary" class="rounded-2xl bg-[#E7E1D6]/70 border border-[#C4BAA8] p-4 space-y-2 text-xs text-[#333B32]">
+                <div class="flex items-start justify-between gap-2 border-b border-[#C4BAA8]/60 pb-2">
+                  <span class="font-semibold text-[#4D554B]">From:</span>
+                  <span id="loc-sum-from" class="font-semibold text-[#1E261E] text-right">Veer Savarkar International Airport</span>
+                </div>
+                <div class="flex items-start justify-between gap-2 border-b border-[#C4BAA8]/60 pb-2">
+                  <span class="font-semibold text-[#4D554B]">To:</span>
+                  <span id="loc-sum-to" class="font-semibold text-[#1E261E] text-right">Sea Hills Hotels, Sri Vijaya Puram (Port Blair)</span>
+                </div>
+                <div class="flex items-start justify-between gap-2 border-b border-[#C4BAA8]/60 pb-2">
+                  <span class="font-semibold text-[#4D554B]">Distance &amp; Time:</span>
+                  <span id="loc-sum-dist" class="font-semibold text-[#354839] text-right">Approx. 3.9 km &bull; 10–15 mins by car</span>
+                </div>
+                <div class="space-y-1 pt-0.5">
+                  <p class="font-semibold text-[#1E261E]">Route Highlights:</p>
+                  <p id="loc-sum-hint" class="text-[#333B32] leading-relaxed">
+                    Via Lamba Line – Junglighat – Shadipur Main Road
+                  </p>
+                </div>
+                <div class="pt-1.5">
+                  <a
+                    id="loc-directions-link"
+                    href="https://www.google.com/maps/dir/?api=1&origin=11.641656,92.730243&destination=11.662236619012262,92.74773683068821"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#1E261E] hover:text-[#354839] no-underline"
+                  >
+                    <span>Open Turn-by-Turn in Google Maps</span>
+                    <span>&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Google Map ON TOP + Selected Location Detail Card BELOW -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Live Google Map Frame (Full-Width, Tap-to-Open on Mobile) -->
+            <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-4 sm:p-5 shadow-sm space-y-3">
+              <div class="relative rounded-2xl overflow-hidden border border-[#C4BAA8] w-full h-[340px] sm:h-[440px] bg-[#D6CFC2]">
+                <iframe
+                  id="loc-map-iframe"
+                  title="Sea Hills Hotels Port Blair Interactive Location Map"
+                  src={HOTEL_EMBED_URL}
+                  class="block w-full h-full min-w-full min-h-full border-0"
+                  style="width:100%;height:100%;display:block;border:0;"
+                  allowfullscreen
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+                <!-- Mobile tap overlay: tapping anywhere on the map opens Google Maps directly -->
+                <a
+                  id="loc-map-open-overlay"
+                  href="https://www.google.com/maps/search/?api=1&query=11.662236619012262,92.74773683068821"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open location in Google Maps"
+                  class="md:hidden absolute inset-0 z-10 flex items-end justify-end p-3 bg-transparent no-underline"
+                >
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#1E261E]/92 text-[#FFFFFF] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md backdrop-blur-sm">
+                    <span>Open in Google Maps</span>
+                    <span>&nearr;</span>
+                  </span>
+                </a>
+                <!-- Desktop floating button -->
+                <a
+                  id="loc-map-open-desktop"
+                  href="https://www.google.com/maps/search/?api=1&query=11.662236619012262,92.74773683068821"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hidden md:inline-flex items-center gap-1.5 absolute bottom-3 right-3 z-10 rounded-full bg-[#1E261E]/92 hover:bg-[#354839] text-[#FFFFFF] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md transition-colors no-underline"
+                >
+                  <span>Open in Google Maps</span>
+                  <span>&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Selected Location Detail Card (Aligned Cleanly Below Map) -->
+            <div class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] overflow-hidden shadow-sm grid grid-cols-1 sm:grid-cols-12 items-stretch">
+              <div class="sm:col-span-5 relative aspect-[16/10] sm:aspect-auto min-h-[180px] bg-[#1E261E] overflow-hidden">
+                <img
+                  id="loc-detail-img"
+                  src={places[0].image}
+                  alt={places[0].name}
+                  width="640"
+                  height="480"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="loc-detail-dist" class="rounded-full bg-[#1E261E] text-[#D6C7B2] px-3 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.14em]">
+                      {places[0].distance}
+                    </span>
+                    <span id="loc-detail-time" class="text-xs font-semibold text-[#354839]">
+                      {places[0].driveTime}
+                    </span>
+                  </div>
+                  <h3 id="loc-active-title" class="font-cormorant text-2xl sm:text-[1.75rem] font-semibold text-[#1E261E] leading-snug">
+                    {places[0].name}
+                  </h3>
+                  <p id="loc-detail-address" class="text-xs font-medium text-[#4D554B]">
+                    {places[0].address}
+                  </p>
+                  <p id="loc-detail-desc" class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
+                    {places[0].description}
+                  </p>
+                </div>
+                <div class="pt-1 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    id="loc-card-route-btn"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-[#354839] hover:bg-[#1E261E] text-[#FFFFFF] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                  >
+                    <span>Directions from Airport</span>
+                    <span>&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotel Address & Direct Reservation Strip -->
+        <div class="rounded-3xl bg-[#1E261E] text-[#FFFFFF] border border-[#354839]/50 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">
+              Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
+            </p>
+            <p class="text-sm text-[#E7E1D6] leading-relaxed">
+              <strong class="text-[#FFFFFF]">Address:</strong> Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106
+            </p>
+            <p class="text-sm text-[#E7E1D6]">
+              <strong class="text-[#FFFFFF]">Reservation Desk:</strong>{' '}
+              <a href="tel:+919933280806" class="text-[#D6C7B2] hover:underline no-underline">+91 99332 80806</a> &bull;{' '}
+              <a href="tel:+918072934782" class="text-[#D6C7B2] hover:underline no-underline">+91 80729 34782</a> &bull;{' '}
+              <a href="mailto:reservation@seahillshotels.com" class="text-[#D6C7B2] hover:underline no-underline">reservation@seahillshotels.com</a>
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a
+              href={portBlairBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-[#D6C7B2] hover:bg-[#FFFFFF] text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline shadow-sm"
+            >
+              <span>Book Port Blair</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href="/contact-us#enquiry-form"
+              class="inline-flex items-center gap-2 rounded-full border border-[#D6CFC2]/50 hover:bg-[#D6CFC2] text-[#FFFFFF] hover:text-[#1E261E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors no-underline"
+            >
+              <span>Contact Us</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script define:vars={{ HOTEL_EMBED_URL, places }}>
+  const initPortBlairLocationPage = () => {
+    const tabBtns = Array.from(document.querySelectorAll('[data-loc-tab]'));
+    const placeCards = Array.from(document.querySelectorAll('[data-loc-place]'));
+    const mapIframe = document.getElementById('loc-map-iframe');
+    const mapOpenOverlay = document.getElementById('loc-map-open-overlay');
+    const mapOpenDesktop = document.getElementById('loc-map-open-desktop');
+    const activeTitle = document.getElementById('loc-active-title');
+    const detailImg = document.getElementById('loc-detail-img');
+    const detailDist = document.getElementById('loc-detail-dist');
+    const detailTime = document.getElementById('loc-detail-time');
+    const detailAddr = document.getElementById('loc-detail-address');
+    const detailDesc = document.getElementById('loc-detail-desc');
+    const cardRouteBtn = document.getElementById('loc-card-route-btn');
+
+    const fromSelect = document.getElementById('loc-from-select');
+    const fromCustom = document.getElementById('loc-from-custom');
+    const toSelect = document.getElementById('loc-to-select');
+    const swapBtn = document.getElementById('loc-swap-btn');
+    const getDirBtn = document.getElementById('loc-get-directions-btn');
+    const sumFrom = document.getElementById('loc-sum-from');
+    const sumTo = document.getElementById('loc-sum-to');
+    const sumDist = document.getElementById('loc-sum-dist');
+    const sumHint = document.getElementById('loc-sum-hint');
+    const directionsLink = document.getElementById('loc-directions-link');
+
+    const placeMap = Object.fromEntries(places.map((p) => [p.id, p]));
+    let currentSelectedId = 'sea-hills-port-blair';
+
+    const buildModernEmbed = (lat, lng, name) =>
+      `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.5!2d${lng}!3d${lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s${encodeURIComponent(name)}!5e0!3m2!1sen!2sin`;
+
+    const updateRouteSummary = (syncMap = false, openExternal = false) => {
+      const fromVal = fromSelect?.value || 'veer-savarkar-airport';
+      const toVal = toSelect?.value || 'sea-hills-port-blair';
+      const fromObj = placeMap[fromVal];
+      const toObj = placeMap[toVal];
+
+      const customText = (fromCustom?.value || '').trim();
+      const originLabel = fromVal === 'custom' ? (customText || 'Your Starting Location') : (fromObj?.name || '');
+      const destLabel = toObj?.name || '';
+
+      const originQuery = fromVal === 'custom'
+        ? encodeURIComponent(customText || 'Port Blair, Andaman')
+        : `${fromObj.lat},${fromObj.lng}`;
+      const destQuery = toObj ? `${toObj.lat},${toObj.lng}` : '11.662236619012262,92.74773683068821';
+
+      if (sumFrom) sumFrom.textContent = originLabel;
+      if (sumTo) sumTo.textContent = destLabel;
+
+      const isHotelRoute = fromVal === 'sea-hills-port-blair' || toVal === 'sea-hills-port-blair';
+      const refPlace = fromVal === 'sea-hills-port-blair' ? toObj : (toVal === 'sea-hills-port-blair' ? fromObj : toObj);
+      if (sumDist) {
+        if (fromVal === toVal) {
+          sumDist.textContent = 'Same location selected';
+        } else if (isHotelRoute && refPlace && refPlace.id !== 'sea-hills-port-blair') {
+          sumDist.textContent = `${refPlace.distance} • ${refPlace.driveTime}`;
+        } else if (fromObj && toObj) {
+          const R = 6371;
+          const dLat = ((Number(toObj.lat) - Number(fromObj.lat)) * Math.PI) / 180;
+          const dLon = ((Number(toObj.lng) - Number(fromObj.lng)) * Math.PI) / 180;
+          const a =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos((Number(fromObj.lat) * Math.PI) / 180) *
+              Math.cos((Number(toObj.lat) * Math.PI) / 180) *
+              Math.sin(dLon / 2) ** 2;
+          const approxRoadKm = Math.max(1, Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.3 * 10) / 10);
+          sumDist.textContent = `Approx. ${approxRoadKm} km by road`;
+        } else {
+          sumDist.textContent = 'View live route in Google Maps';
+        }
+      }
+      if (sumHint) {
+        sumHint.textContent =
+          isHotelRoute && refPlace?.routeHint
+            ? refPlace.routeHint
+            : `Direct road route from ${originLabel} to ${destLabel} via Sri Vijaya Puram main road network.`;
+      }
+
+      const gmapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originQuery}&destination=${destQuery}`;
+      if (directionsLink) directionsLink.href = gmapsUrl;
+      if (mapOpenOverlay) mapOpenOverlay.href = gmapsUrl;
+      if (mapOpenDesktop) mapOpenDesktop.href = gmapsUrl;
+
+      if (syncMap && mapIframe && fromVal !== toVal) {
+        if (window.innerWidth >= 1024) {
+          mapIframe.src = `https://maps.google.com/maps?saddr=${originQuery}&daddr=${destQuery}&output=embed`;
+        } else if (toObj) {
+          mapIframe.src = toObj.embedUrl || buildModernEmbed(toObj.lat, toObj.lng, toObj.name);
+        }
+      }
+
+      if (openExternal) {
+        window.open(gmapsUrl, '_blank', 'noopener,noreferrer');
+      }
+    };
+
+    const selectPlace = (card) => {
+      if (!card) return;
+      const id = card.getAttribute('data-id') || 'sea-hills-port-blair';
+      const p = placeMap[id];
+      if (!p) return;
+      currentSelectedId = id;
+
+      placeCards.forEach((c) => {
+        const isSelected = c === card;
+        c.classList.toggle('border-[#1E261E]', isSelected);
+        c.classList.toggle('ring-1', isSelected);
+        c.classList.toggle('ring-[#1E261E]/20', isSelected);
+        c.classList.toggle('shadow-md', isSelected);
+        c.classList.toggle('border-[#C4BAA8]', !isSelected);
+      });
+
+      if (activeTitle) activeTitle.textContent = p.name;
+      if (detailImg) {
+        detailImg.src = p.image;
+        detailImg.alt = p.name;
+      }
+      if (detailDist) detailDist.textContent = p.distance;
+      if (detailTime) detailTime.textContent = p.driveTime;
+      if (detailAddr) detailAddr.textContent = p.address;
+      if (detailDesc) detailDesc.textContent = p.description;
+
+      if (cardRouteBtn) {
+        cardRouteBtn.textContent = id === 'sea-hills-port-blair' ? 'Directions from Airport →' : 'Route From Hotel →';
+      }
+
+      if (mapIframe) {
+        mapIframe.src = p.embedUrl || buildModernEmbed(p.lat, p.lng, p.name);
+      }
+
+      // Sync From/To automatically when clicking an attraction or travel hub
+      if (fromSelect && toSelect) {
+        if (id === 'sea-hills-port-blair') {
+          fromSelect.value = 'veer-savarkar-airport';
+          toSelect.value = 'sea-hills-port-blair';
+        } else {
+          fromSelect.value = 'sea-hills-port-blair';
+          toSelect.value = id;
+        }
+        fromCustom?.classList.add('hidden');
+        updateRouteSummary(false);
+      }
+    };
+
+    const selectTab = (cat) => {
+      tabBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-loc-tab') === cat;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('bg-[#1E261E]', active);
+        btn.classList.toggle('text-[#FFFFFF]', active);
+        btn.classList.toggle('border-[#1E261E]', active);
+        btn.classList.toggle('bg-[#FFFFFF]', !active);
+        btn.classList.toggle('text-[#1E261E]', !active);
+        btn.classList.toggle('border-[#C4BAA8]', !active);
+      });
+
+      let firstVisible = null;
+      placeCards.forEach((card) => {
+        const match = card.getAttribute('data-category') === cat;
+        card.classList.toggle('hidden', !match);
+        if (match && !firstVisible) firstVisible = card;
+      });
+
+      if (firstVisible) selectPlace(firstVisible);
+    };
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectTab(btn.getAttribute('data-loc-tab') || 'hotel');
+      });
+    });
+
+    placeCards.forEach((card) => {
+      card.addEventListener('click', () => selectPlace(card));
+    });
+
+    fromSelect?.addEventListener('change', () => {
+      const isCustom = fromSelect.value === 'custom';
+      fromCustom?.classList.toggle('hidden', !isCustom);
+      if (isCustom) fromCustom?.focus();
+      updateRouteSummary(true, false);
+    });
+
+    fromCustom?.addEventListener('input', () => updateRouteSummary(false, false));
+    toSelect?.addEventListener('change', () => updateRouteSummary(true, false));
+
+    swapBtn?.addEventListener('click', () => {
+      if (!fromSelect || !toSelect) return;
+      if (fromSelect.value === 'custom') {
+        fromSelect.value = 'sea-hills-port-blair';
+        fromCustom?.classList.add('hidden');
+      }
+      const prevFrom = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value = prevFrom;
+      updateRouteSummary(true, false);
+    });
+
+    getDirBtn?.addEventListener('click', () => updateRouteSummary(true, window.innerWidth < 1024));
+    cardRouteBtn?.addEventListener('click', () => {
+      updateRouteSummary(true, false);
+      mapIframe?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    updateRouteSummary(false, false);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPortBlairLocationPage, { once: true });
+  } else {
+    initPortBlairLocationPage();
+  }
+</script>

@@ -227,10 +227,13 @@ if (slides.length === 0) {
     <div class="relative z-10 w-full max-w-[1440px] mx-auto">
 
       <!-- SECTION HEADING -->
-      <header class="text-center max-w-3xl mx-auto mb-6">
+      <header class="text-center max-w-3xl mx-auto mb-6 space-y-1.5">
         <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-[#233326] leading-[1.08]">
-          Dining, Bar <span class="italic text-[#354839] font-light">&amp; Reception</span>
+          The Sea Hills <span class="italic text-[#354839] font-light">Experience</span>
         </h2>
+        <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#354839] font-semibold">
+          Dining &middot; Bar &middot; Swimming Pool
+        </p>
       </header>
 
       <!-- TOP FILTER BAR: Port Blair (Sri Vijaya Puram) & Havelock (Swaraj Dweep) -->
@@ -238,14 +241,14 @@ if (slides.length === 0) {
         <div
           role="tablist"
           aria-label="Select Dining Destination"
-          class="inline-flex items-center p-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm"
+          class="grid grid-cols-2 sm:inline-flex items-center w-full sm:w-auto p-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm"
         >
           <button
             type="button"
             role="tab"
             aria-selected="true"
             data-dining-island="portblair"
-            class="dining-island-pill inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer bg-[#1E261E] text-[#FFFFFF] shadow-sm"
+            class="dining-island-pill inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer bg-[#1E261E] text-[#FFFFFF] shadow-sm whitespace-nowrap"
           >
             <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path
@@ -256,7 +259,7 @@ if (slides.length === 0) {
             </svg>
             <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
               <span>Port Blair</span>
-              <span class="text-[10px] sm:text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
+              <span class="hidden sm:inline text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
             </span>
           </button>
 
@@ -265,7 +268,7 @@ if (slides.length === 0) {
             role="tab"
             aria-selected="false"
             data-dining-island="havelock"
-            class="dining-island-pill inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-[#1E261E] hover:text-[#354839]"
+            class="dining-island-pill inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-[#1E261E] hover:text-[#354839] whitespace-nowrap"
           >
             <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path
@@ -276,7 +279,7 @@ if (slides.length === 0) {
             </svg>
             <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
               <span>Havelock</span>
-              <span class="text-[10px] sm:text-sm font-medium opacity-90">(Swaraj Dweep)</span>
+              <span class="hidden sm:inline text-sm font-medium opacity-90">(Swaraj Dweep)</span>
             </span>
           </button>
         </div>

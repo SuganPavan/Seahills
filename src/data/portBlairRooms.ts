@@ -16,7 +16,7 @@ export interface PortBlairRoom {
   fullDescription: string;
   note: string;
   heroImage: string;
-  videoSrc?: string;
+  youtubeUrl?: string;
   framesDir?: string;
   gallery: string[];
   highlights: string[];
@@ -94,7 +94,7 @@ export const portBlairRooms: PortBlairRoom[] = [
       'Standard Rooms are thoughtfully designed with warm wooden interiors, a comfortable king size bed, work desk, 32-inch Flat TV, Noiseless Duct AC, and complimentary Wi-Fi. Ideal for solo travellers and couples seeking a refined stay in Sri Vijaya Puram.',
     note: 'This is our base category room; size-wise all rooms are similar with minor variations in space area, and specific floor assignments cannot be confirmed. Extra mattress is available on additional charge on a per night basis.',
     heroImage: roomImg('Standard Rooms', 'STD 1.JPG'),
-    videoSrc: cld('/video/Port_plair_Video/standard_room/1117-compressed.mp4'),
+    youtubeUrl: 'https://www.youtube.com/watch?v=UUk-osLMABk',
     framesDir: 'Standard',
     gallery: [
       roomImg('Standard Rooms', 'STD 2.JPG'),
@@ -270,7 +270,7 @@ export const portBlairRooms: PortBlairRoom[] = [
       'Premium Suite Rooms with Pool View are elegantly designed for a serene, spacious stay. Step onto your private balcony overlooking the outdoor swimming pool, or unwind indoors with a 32-inch Flat TV, Noiseless Duct AC, free Wi-Fi, and a signature bathtub.',
     note: 'Lowest room size is 322 sq. ft. and largest is 366 sq. ft. due to bathroom and balcony variations. Views differ between direct pool view and side pool view, and specific room assignments cannot be confirmed. Extra mattress is available on additional charge on a per night basis.',
     heroImage: roomImg('Premium Suit - Pool View', 'PP 14.JPG'),
-    videoSrc: 'https://res.cloudinary.com/dj3hvn4ja/video/upload/f_auto,q_auto/v1795775669/sea-hills-andaman/video/Port_plair_Video/pool_view.mp4',
+    youtubeUrl: 'https://www.youtube.com/watch?v=02X9t1ektoc',
     gallery: [
       roomImg('Premium Suit - Pool View', 'PP 14.JPG'),
       roomImg('Premium Suit - Pool View', 'PP 15.JPG'),
@@ -358,7 +358,7 @@ export const portBlairRooms: PortBlairRoom[] = [
       'Premium Suite Rooms with Sea View offer expansive comfort with a private sea-view balcony and signature bathtub—our twin highlights. Equipped with a 32-inch Flat TV, Noiseless Duct AC, free Wi-Fi, work desk, and modern in-room conveniences.',
     note: 'Lowest room size is 322 sq. ft. and largest is 366 sq. ft. Views vary between direct sea view and angled sea view, and specific room assignments cannot be confirmed. Extra mattress is available on additional charge on a per night basis.',
     heroImage: roomImg('Premium Suite - Sea View', 'PS 1.JPG'),
-    videoSrc: 'https://res.cloudinary.com/dj3hvn4ja/video/upload/f_auto,q_auto/v1795775640/sea-hills-andaman/video/Port_plair_Video/1117_2.mp4',
+    youtubeUrl: 'https://www.youtube.com/watch?v=kldxJPvFMSI',
     gallery: [
       roomImg('Premium Suite - Sea View', 'PS 1.JPG'),
       roomImg('Premium Suite - Sea View', 'PS 11.JPG'),
@@ -446,7 +446,7 @@ export const portBlairRooms: PortBlairRoom[] = [
       'More spacious and hand-crafted with luxury facilities, our one-of-a-kind 452 sq. ft. VIP Lounge Sea View Suite features a separate lounge with sofa and centre table, dedicated work desk, dining area, in-room dining, 32-inch TV, free Wi-Fi, Noiseless Duct AC, and an exquisite sea-view balcony. Complete with a modern bathtub, bathroom phone, shaving mirror, and slippers.',
     note: 'Exclusive single-inventory flagship suite (452 sq. ft.) featuring both a private sea-view balcony and separate lounge area. Extra mattress is available on additional charge on a per night basis.',
     heroImage: roomImg('VIP Lounge', 'VIP 1.JPG'),
-    videoSrc: 'https://res.cloudinary.com/dj3hvn4ja/video/upload/f_auto,q_auto/v1795775677/sea-hills-andaman/video/Port_plair_Video/VIP.mp4',
+    youtubeUrl: 'https://www.youtube.com/watch?v=ZrvojgB76NE',
     gallery: [
       roomImg('VIP Lounge', 'VIP 1.JPG'),
       roomImg('VIP Lounge', 'VIP 16.JPG'),

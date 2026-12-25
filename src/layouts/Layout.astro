@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import FloatingContactButtons from '../components/FloatingContactButtons.astro';
+import YouTubeVideoModal from '../components/YouTubeVideoModal.astro';
 
 interface Props {
   title?: string;
@@ -98,17 +99,17 @@ const breadcrumbSchema =
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@400;500;600;700&display=swap"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
@@ -123,5 +124,6 @@ const breadcrumbSchema =
   <body class="min-h-screen flex flex-col antialiased selection:bg-[#354839]/20 selection:text-[#141A14]">
     <slot />
     <FloatingContactButtons />
+    <YouTubeVideoModal />
   </body>
 </html>

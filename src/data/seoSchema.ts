@@ -7,7 +7,7 @@ export interface FaqItem {
 
 export const SITE_URL = 'https://www.seahillshotels.com';
 
-export const PORT_BLAIR_HERO_IMAGE = cld(encodeURI('/images/Common Area/FD 1.JPG'));
+export const PORT_BLAIR_HERO_IMAGE = cld(encodeURI('/images/Common Area/FD 5.JPG'));
 
 export const HOMEPAGE_FAQS: FaqItem[] = [
   {
