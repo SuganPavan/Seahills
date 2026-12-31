@@ -155,9 +155,9 @@ export default function StayCollectionShowcase({
                 clipRule="evenodd"
               />
             </svg>
-            <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
+            <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-center sm:text-left">
               <span>Port Blair</span>
-              <span className="hidden sm:inline text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
+              <span className="text-[9.5px] sm:text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
             </span>
           </button>
 
@@ -179,9 +179,9 @@ export default function StayCollectionShowcase({
                 clipRule="evenodd"
               />
             </svg>
-            <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-left whitespace-nowrap">
+            <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-center sm:text-left">
               <span>Havelock</span>
-              <span className="hidden sm:inline text-sm font-medium opacity-90">(Swaraj Dweep)</span>
+              <span className="text-[9.5px] sm:text-sm font-medium opacity-90">(Swaraj Dweep)</span>
             </span>
           </button>
         </div>

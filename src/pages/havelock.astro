@@ -146,7 +146,7 @@ const havelockFaqs = [
   {
     question: 'Where is Sea Hills Resort located in Havelock Island?',
     answer:
-      'Sea Hills Resort is located in Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands, India, approximately 4.5 to 5 km from Havelock Jetty and 3 km from the Main Market.',
+      'Sea Hills Resort is located in Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands, India, approximately 4.5 to 5 km from Havelock Jetty and 3 km from the Main Market.',
   },
   {
     question: 'How many rooms does Sea Hills Resort have?',
@@ -231,9 +231,9 @@ const havelockSchema = {
       '@type': 'Hotel',
       '@id': `${canonicalUrl}#hotel`,
       name: 'Sea Hills Resort',
-      alternateName: 'Sea Hills Resort, Swaraj Dweep (Havelock Island)',
+      alternateName: 'Sea Hills Resort, Havelock Island (Swaraj Dweep)',
       description:
-        'Sea Hills Resort in Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands offers 40 spacious 410 sq. ft. rooms (25 Bamboo Saa Rooms and 15 La Bougainvillea Rooms with Bathtub), Kramuka Restaurant, Zriya Banquet Hall, and an outdoor swimming pool.',
+        'Sea Hills Resort in Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands offers 40 spacious 410 sq. ft. rooms (25 Bamboo Saa Rooms and 15 La Bougainvillea Rooms with Bathtub), Kramuka Restaurant, Zriya Banquet Hall, and an outdoor swimming pool.',
       url: canonicalUrl,
       image: [heroImage, ...rooms.map((r) => r.heroImage)],
       telephone: '+91-99332-80806',
@@ -243,7 +243,7 @@ const havelockSchema = {
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Shyam Nagar',
-        addressLocality: 'Swaraj Dweep (Havelock Island)',
+        addressLocality: 'Havelock Island (Swaraj Dweep)',
         addressRegion: 'Andaman and Nicobar Islands',
         addressCountry: 'IN',
       },
@@ -288,7 +288,7 @@ const havelockSchema = {
       url: canonicalUrl,
       name: 'Sea Hills Resort Havelock | Swaraj Dweep Island Resort',
       description:
-        'Discover Sea Hills Resort in Swaraj Dweep (Havelock Island), Andaman. Explore 410 sq. ft. rooms, private balconies, bathtub rooms, Kramuka Restaurant, swimming pool and Zriya Banquet Hall.',
+        'Discover Sea Hills Resort in Havelock Island (Swaraj Dweep), Andaman. Explore 410 sq. ft. rooms, private balconies, bathtub rooms, Kramuka Restaurant, swimming pool and Zriya Banquet Hall.',
       about: { '@id': `${canonicalUrl}#hotel` },
       mainEntity: { '@id': `${canonicalUrl}#hotel` },
       primaryImageOfPage: { '@type': 'ImageObject', url: heroImage },
@@ -312,7 +312,7 @@ const havelockSchema = {
 
 <Layout
   title="Sea Hills Resort Havelock | Swaraj Dweep Island Resort"
-  description="Discover Sea Hills Resort in Swaraj Dweep (Havelock Island), Andaman. Explore 410 sq. ft. rooms, private balconies, bathtub rooms, Kramuka Restaurant, swimming pool and Zriya Banquet Hall."
+  description="Discover Sea Hills Resort in Havelock Island (Swaraj Dweep), Andaman. Explore 410 sq. ft. rooms, private balconies, bathtub rooms, Kramuka Restaurant, swimming pool and Zriya Banquet Hall."
   canonical={canonicalUrl}
   ogImage={heroImage}
   preloadHeroImage={heroImage}
@@ -336,7 +336,7 @@ const havelockSchema = {
       <img
         id="hl-hero-bg"
         src={heroImage}
-        alt="Aerial view of Sea Hills Resort in Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman"
+        alt="Aerial view of Sea Hills Resort in Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman"
         width="1600"
         height="900"
         fetchpriority="high"
@@ -376,11 +376,13 @@ const havelockSchema = {
       </div>
 
       <div class="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 lg:px-12">
-        <div class="max-w-2xl space-y-4">
+        <div class="max-w-2xl space-y-2.5">
           <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#FFFFFF] leading-[1.06] drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
             Sea Hills Resort, Havelock
-            <span class="block font-normal text-[#D6C7B2]">(Swaraj Dweep)</span>
           </h1>
+          <p class="text-sm sm:text-base uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+            Experience Island Comfort
+          </p>
         </div>
       </div>
 
@@ -430,13 +432,10 @@ const havelockSchema = {
          ===================================================================== -->
     <section id="hl-rooms" class="scroll-mt-32 py-10 sm:py-12 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-hl-reveal>
       <div class="max-w-[1320px] mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div class="mb-6">
           <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-none">
-            40 Luxury Rooms in Havelock (Swaraj Dweep)
+            40 Rooms Crafted for Comfort
           </h2>
-          <p class="text-xs text-[#4D554B] max-w-xl md:text-right">
-            410 sq. ft. Rooms · Private Balcony · Noiseless Duct AC · Wi-Fi · Daily Housekeeping
-          </p>
         </div>
 
         <!-- Luxury Expanding Horizontal Accordion (Same Design as Port Blair) -->
@@ -458,10 +457,14 @@ const havelockSchema = {
                   isFirst ? 'lg:flex-[1.8]' : 'lg:flex-[1]'
                 }`}
               >
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#1E261E] lg:aspect-auto lg:static lg:h-full">
+                <a
+                  href={`/havelock/rooms/${room.slug}`}
+                  aria-label={`View ${room.name}`}
+                  class="block relative aspect-[16/10] w-full overflow-hidden bg-[#1E261E] lg:aspect-auto lg:static lg:h-full no-underline"
+                >
                   <img
                     src={room.heroImage}
-                    alt={`${room.name} (${room.size}) at Sea Hills Resort, Swaraj Dweep (Havelock Island)`}
+                    alt={`${room.name} (${room.size}) at Sea Hills Resort, Havelock Island (Swaraj Dweep)`}
                     width="800"
                     height="600"
                     loading="lazy"
@@ -472,7 +475,7 @@ const havelockSchema = {
                     class="hidden lg:block absolute inset-0 transition-opacity duration-500"
                     style="background: linear-gradient(180deg, rgba(30, 38, 30, 0.05) 0%, rgba(30, 38, 30, 0.12) 55%, rgba(30, 38, 30, 0.88) 100%);"
                   ></div>
-                </div>
+                </a>
 
                 <!-- Collapsed Label (visible on desktop when inactive) -->
                 <div
@@ -550,7 +553,7 @@ const havelockSchema = {
               <img
                 data-exp-stage-img
                 src={firstCard.image}
-                alt={`${firstCard.title} at Sea Hills Resort, Swaraj Dweep (Havelock Island)`}
+                alt={`${firstCard.title} at Sea Hills Resort, Havelock Island (Swaraj Dweep)`}
                 width="1200"
                 height="800"
                 loading="lazy"
@@ -637,20 +640,6 @@ const havelockSchema = {
                     </button>
                   ))}
                 </div>
-
-                <a
-                  href={sec.ctaHref}
-                  target={sec.ctaExternal ? '_blank' : undefined}
-                  rel={sec.ctaExternal ? 'noopener noreferrer' : undefined}
-                  class={`w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] transition-colors no-underline shadow-sm ${
-                    isDark
-                      ? 'bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E]'
-                      : 'bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF]'
-                  }`}
-                >
-                  <span>{sec.ctaLabel}</span>
-                  <span>&rarr;</span>
-                </a>
               </div>
             </div>
           </div>
@@ -659,36 +648,80 @@ const havelockSchema = {
     })}
 
     <!-- =====================================================================
-         4. RESORT FACILITIES CIRCULAR ICON MEDALLION ROW (Same Design as Port Blair)
+         4. RESORT FACILITIES — LUXURY ARCHITECTURAL CARD GRID (Matches Port Blair)
          ===================================================================== -->
-    <section class="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#C4BAA8]" data-hl-reveal>
-      <div class="max-w-[1200px] mx-auto text-center">
-        <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mb-10">
-          Sea Hills Havelock Amenities &amp; Services
-        </h2>
+    <section class="relative py-14 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#1E261E] text-[#FFFFFF] overflow-hidden" data-hl-reveal>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 80% 15%, rgba(214, 199, 178, 0.45) 0%, transparent 55%);"
+      ></div>
+      <div class="relative z-10 max-w-[1240px] mx-auto space-y-9">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <div class="flex items-center justify-center gap-3">
+            <span class="w-8 h-[1px] bg-[#D6C7B2]/70"></span>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">
+              In-House Comforts &amp; Care
+            </span>
+            <span class="w-8 h-[1px] bg-[#D6C7B2]/70"></span>
+          </div>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] leading-tight">
+            Awesome Facilities that Elevate Your Stay
+          </h2>
+        </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {[
-            { label: 'Restaurant', sub: 'Kramuka · 50–80 Pax' },
-            { label: 'Banquet Hall', sub: 'Zriya · Up to 80 Pax' },
-            { label: 'Swimming Pool', sub: 'Outdoor Resort Pool' },
-            { label: '24x7 Reception', sub: 'Front & Travel Desk' },
-            { label: 'Garden & Kids', sub: 'Lawn & Play Area' },
-            { label: 'Wi-Fi & Backup', sub: 'Power & Parking' },
+            { icon: 'dining', label: 'Restaurant', sub: 'Kramuka · 50–80 Pax Multi-Cuisine' },
+            { icon: 'banquet', label: 'Banquet Hall', sub: 'Zriya · 1150 Sq. Ft. · Up to 80 Pax' },
+            { icon: 'pool', label: 'Swimming Pool', sub: 'Outdoor Resort Pool & Tropical Deck' },
+            { icon: 'reception', label: '24x7 Reception', sub: 'Front Desk, Travel Desk & Security' },
+            { icon: 'garden', label: 'Garden & Kids', sub: 'Lush Lawn, Bonfire & Kids Play Area' },
+            { icon: 'power', label: 'Wi-Fi & Backup', sub: 'High-Speed Wi-Fi, Power & Parking' },
           ].map((fac, idx) => (
             <div
               data-hl-stagger
               style={`--stagger-delay: ${idx * 65}ms;`}
-              class="hl-stagger-item flex flex-col items-center gap-2.5"
+              class="hl-stagger-item group relative rounded-2xl bg-[#FFFFFF]/[0.06] hover:bg-[#FFFFFF]/[0.1] border border-[#D6C7B2]/25 hover:border-[#D6C7B2]/60 p-5 flex items-center gap-4 text-left transition-all duration-300"
             >
-              <div class="w-14 h-14 rounded-full bg-[#1E261E] text-[#D6C7B2] flex items-center justify-center shadow-sm border border-[#D6C7B2]/40">
-                <svg class="w-6 h-6 text-[#D6C7B2]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
+              <span class="absolute top-3.5 right-4 font-mono text-[10px] tracking-widest text-[#D6C7B2]/45">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <div class="w-12 h-12 rounded-xl bg-[#D6C7B2]/15 border border-[#D6C7B2]/35 text-[#D6C7B2] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                {fac.icon === 'dining' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 3v7a3 3 0 003 3v8m0-8a3 3 0 003-3V3m7 0v18m0-12a3 3 0 003-3V3" />
+                  </svg>
+                )}
+                {fac.icon === 'banquet' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                )}
+                {fac.icon === 'pool' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16c2 0 3.5-1.5 5.5-1.5S12 16 14 16s3.5-1.5 5.5-1.5M3 20c2 0 3.5-1.5 5.5-1.5S12 20 14 20s3.5-1.5 5.5-1.5M8 11V6a2 2 0 014 0v5m4 0V6a2 2 0 014 0" />
+                  </svg>
+                )}
+                {fac.icon === 'reception' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m-3 0h6M5 17a7 7 0 0114 0H5zm-2 3h18" />
+                  </svg>
+                )}
+                {fac.icon === 'garden' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 0C12 7 9 4 5 4c0 4 3 7 7 7zm0 0c0-4 3-7 7-7 0 4-3 7-7 7z" />
+                  </svg>
+                )}
+                {fac.icon === 'power' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                  </svg>
+                )}
               </div>
-              <div>
-                <p class="text-xs font-semibold text-[#1E261E]">{fac.label}</p>
-                <p class="text-[11px] text-[#4D554B]">{fac.sub}</p>
+              <div class="min-w-0 pr-5">
+                <p class="font-cormorant text-xl font-semibold text-[#FFFFFF] leading-tight">{fac.label}</p>
+                <p class="text-xs text-[#D6CFC2] mt-0.5 leading-snug">{fac.sub}</p>
               </div>
             </div>
           ))}
@@ -703,13 +736,17 @@ const havelockSchema = {
       <div class="max-w-[1320px] mx-auto space-y-12">
         <!-- 5A. Nearby Beaches & Local Landmarks -->
         <div class="space-y-7">
-          <div class="border-l-4 border-[#1E261E] pl-4 sm:pl-5 space-y-1">
-            <p class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.24em] text-[#354839] font-bold">
-              <svg class="w-3.5 h-3.5 text-[#1E261E]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-              </svg>
-              <span>Nearby Sightseeing &middot; {havelockNearbyPlaces.length} Places</span>
-            </p>
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <div class="flex items-center justify-center gap-3">
+              <span class="w-8 h-[1px] bg-[#354839]"></span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.24em] text-[#354839] font-bold">
+                <svg class="w-3.5 h-3.5 text-[#1E261E]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+                </svg>
+                <span>Nearby Sightseeing &middot; {havelockNearbyPlaces.length} Places</span>
+              </span>
+              <span class="w-8 h-[1px] bg-[#354839]"></span>
+            </div>
             <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
               Nearby Beaches &amp; Local Landmarks
             </h2>
@@ -725,7 +762,7 @@ const havelockSchema = {
                 <div class="aspect-[16/10] w-full overflow-hidden bg-[#1E261E]">
                   <img
                     src={place.image}
-                    alt={`${place.title} near Sea Hills Resort, Swaraj Dweep (Havelock Island)`}
+                    alt={`${place.title} near Sea Hills Resort, Havelock Island (Swaraj Dweep)`}
                     width="640"
                     height="400"
                     loading="lazy"
@@ -854,7 +891,7 @@ const havelockSchema = {
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-[#333B32]">
               <p>
-                <strong>Property Address:</strong> Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211
+                <strong>Property Address:</strong> Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands – 744211
               </p>
               <p>
                 <strong>Reservation Desk:</strong>{' '}

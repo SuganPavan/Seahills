@@ -50,7 +50,7 @@ const jsonLd = {
     {
       '@type': 'Hotel',
       '@id': `${SITE_URL}/sri-vijaya-puram-port-blair#hotel`,
-      name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+      name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)',
       url: `${SITE_URL}/sri-vijaya-puram-port-blair`,
       telephone: '+91-99332-80806',
       email: 'reservation@seahillshotels.com',
@@ -58,7 +58,7 @@ const jsonLd = {
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Subhash Nagar, Shadipur',
-        addressLocality: 'Sri Vijaya Puram (Port Blair)',
+        addressLocality: 'Port Blair (Sri Vijaya Puram)',
         addressRegion: 'Andaman and Nicobar Islands',
         postalCode: '744106',
         addressCountry: 'IN',
@@ -78,7 +78,7 @@ const jsonLd = {
       url: CANONICAL_URL,
       name: 'Contact Us | Sea Hills Hotels & Resorts',
       description:
-        'Contact Sea Hills Hotels & Resorts in Havelock Island (Swaraj Dweep) and Sri Vijaya Puram (Port Blair) for reservations, holiday packages, events, and island transfers.',
+        'Contact Sea Hills Hotels & Resorts in Havelock Island (Swaraj Dweep) and Port Blair (Sri Vijaya Puram) for reservations, holiday packages, events, and island transfers.',
       isPartOf: { '@id': `${SITE_URL}/#organization` },
       breadcrumb: { '@id': `${CANONICAL_URL}#breadcrumb` },
     },
@@ -195,7 +195,7 @@ const jsonLd = {
                   class="w-full rounded-xl bg-[#E7E1D6]/45 border border-[#C4BAA8] focus:border-[#354839] focus:bg-[#FFFFFF] px-4 py-3 text-sm text-[#1E261E] focus:outline-none transition-colors cursor-pointer"
                 >
                   <option value="Sea Hills Resort, Havelock Island">Sea Hills Resort, Havelock Island</option>
-                  <option value="Sea Hills Hotel, Sri Vijaya Puram (Port Blair)">Sea Hills Hotel, Sri Vijaya Puram (Port Blair)</option>
+                  <option value="Sea Hills Hotel, Port Blair (Sri Vijaya Puram)">Sea Hills Hotel, Port Blair (Sri Vijaya Puram)</option>
                   <option value="Both Islands (Port Blair + Havelock)">Both Islands (Port Blair + Havelock)</option>
                   <option value="Holiday Packages & Island Transfers">Holiday Packages &amp; Island Transfers</option>
                   <option value="Meetings, Conferences & Events (Zriya Hall)">Meetings, Conferences &amp; Events (Zriya Hall)</option>
@@ -265,7 +265,7 @@ const jsonLd = {
             </div>
           </article>
 
-          <!-- Property 2: Sri Vijaya Puram (Port Blair) -->
+          <!-- Property 2: Port Blair (Sri Vijaya Puram) -->
           <article class="rounded-3xl bg-[#FFFFFF] border border-[#C4BAA8] p-6 sm:p-7 shadow-sm space-y-2.5">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-[#354839]"></span>
@@ -274,7 +274,7 @@ const jsonLd = {
               </p>
             </div>
             <h3 class="font-cormorant text-2xl sm:text-[1.7rem] font-semibold text-[#1E261E] leading-snug">
-              Sea Hills Hotel, Sri Vijaya Puram (Port Blair)
+              Sea Hills Hotel, Port Blair (Sri Vijaya Puram)
             </h3>
             <p class="text-sm text-[#333B32] leading-relaxed">
               Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106
@@ -508,7 +508,7 @@ const jsonLd = {
         propEl.value =
           propertyParam === 'havelock'
             ? 'Sea Hills Resort, Havelock Island'
-            : 'Sea Hills Hotel, Sri Vijaya Puram (Port Blair)';
+            : 'Sea Hills Hotel, Port Blair (Sri Vijaya Puram)';
       }
       if (msgEl && !msgEl.value.trim()) {
         const venueText = venue ? ` at ${venue}` : '';

@@ -24,12 +24,12 @@
       </a>
 
       <!-- Center Navigation Links (Spacious single-row at 1024/1032/1076px and 1440px) -->
-      <nav class="hidden lg:flex items-center lg:space-x-3 xl:space-x-6 lg:text-[11px] xl:text-[12px] lg:tracking-[0.08em] xl:tracking-[0.13em] uppercase font-medium text-[#1E261E]">
+      <nav class="hidden lg:flex items-center lg:space-x-3 xl:space-x-6 lg:text-[12px] xl:text-[13.5px] lg:tracking-[0.07em] xl:tracking-[0.11em] uppercase font-medium text-[#1E261E]">
         <!-- 1. Hotels & Resorts -->
         <div class="relative group shrink-0">
           <button
             type="button"
-            class="flex items-center gap-1.5 hover:text-[#354839] transition-colors py-2 focus:outline-none text-[#1E261E] font-semibold lg:tracking-[0.1em] xl:tracking-[0.14em] uppercase cursor-pointer whitespace-nowrap"
+            class="flex items-center gap-1.5 hover:text-[#354839] transition-colors py-2 focus:outline-none text-[#1E261E] font-semibold lg:tracking-[0.08em] xl:tracking-[0.12em] uppercase cursor-pointer whitespace-nowrap"
           >
             <span>Hotels &amp; Resorts</span>
             <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-[#354839]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -37,36 +37,24 @@
             </svg>
           </button>
 
-          <!-- Clean Single-Column Dropdown matching original site -->
-          <div class="absolute left-0 top-full pt-2 w-[310px] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
-            <div class="bg-[#FFFFFF] border border-[#C4BAA8] rounded-xl p-5 shadow-xl normal-case tracking-normal space-y-4">
-              <!-- Group 1: Sri Vijaya Puram (Port Blair) -->
-              <div class="space-y-2">
-                <p class="text-[13px] font-bold text-[#1E261E] tracking-normal">
-                  Sri Vijaya Puram (Port Blair)
-                </p>
-                <a
-                  href="/sri-vijaya-puram-port-blair"
-                  class="group/item flex items-start gap-2 pl-2 text-[13px] font-semibold text-[#354839] hover:text-[#1E261E] leading-snug transition-colors no-underline"
-                >
-                  <span class="mt-[1px] text-[#1E261E] transition-transform group-hover/item:translate-x-0.5">&rsaquo;</span>
-                  <span>Sea Hills Hotels, Sri Vijaya Puram (Port Blair)</span>
-                </a>
-              </div>
+          <!-- Clean Single-Column Dropdown -->
+          <div class="absolute left-0 top-full pt-2 w-[335px] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
+            <div class="bg-[#FFFFFF] border border-[#C4BAA8] rounded-xl p-4 shadow-xl normal-case tracking-normal divide-y divide-[#E7E1D6]">
+              <a
+                href="/sri-vijaya-puram-port-blair"
+                class="group/item flex items-start gap-2.5 py-2.5 px-2 rounded-lg hover:bg-[#F6F3EC] text-[14.5px] font-semibold text-[#1E261E] hover:text-[#354839] leading-snug transition-colors no-underline"
+              >
+                <span class="mt-[1px] text-[#354839] transition-transform group-hover/item:translate-x-0.5">&rsaquo;</span>
+                <span>Sea Hills Hotel, Port Blair (Sri Vijaya Puram)</span>
+              </a>
 
-              <!-- Group 2: Swaraj Dweep (Havelock) -->
-              <div class="space-y-2 pt-3 border-t border-[#E7E1D6]">
-                <p class="text-[13px] font-bold text-[#1E261E] tracking-normal">
-                  Swaraj Dweep (Havelock)
-                </p>
-                <a
-                  href="/havelock"
-                  class="group/item flex items-start gap-2 pl-2 text-[13px] font-semibold text-[#354839] hover:text-[#1E261E] leading-snug transition-colors no-underline"
-                >
-                  <span class="mt-[1px] text-[#1E261E] transition-transform group-hover/item:translate-x-0.5">&rsaquo;</span>
-                  <span>Sea Hills Resort, Swaraj Dweep (Havelock)</span>
-                </a>
-              </div>
+              <a
+                href="/havelock"
+                class="group/item flex items-start gap-2.5 py-2.5 px-2 rounded-lg hover:bg-[#F6F3EC] text-[14.5px] font-semibold text-[#1E261E] hover:text-[#354839] leading-snug transition-colors no-underline"
+              >
+                <span class="mt-[1px] text-[#354839] transition-transform group-hover/item:translate-x-0.5">&rsaquo;</span>
+                <span>Sea Hills Resort, Havelock (Swaraj Dweep)</span>
+              </a>
             </div>
           </div>
         </div>
@@ -147,35 +135,29 @@
   <!-- Mobile & iPad Portrait Dropdown Menu -->
   <div id="mobile-menu" class="hidden lg:hidden px-4 sm:px-6 pb-4">
     <div class="max-w-7xl mx-auto bg-[#FFFFFF] border border-[#C4BAA8] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col space-y-4 text-[#333B32]">
-      <div class="space-y-3.5 text-sm">
-        <p class="text-[11px] uppercase tracking-[0.2em] text-[#354839] font-bold">Hotels &amp; Resorts</p>
+      <div class="space-y-2.5">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#354839] font-bold">Hotels &amp; Resorts</p>
 
-        <div class="space-y-3.5 pl-1">
-          <div class="space-y-1.5">
-            <p class="text-[13px] font-bold text-[#1E261E]">Sri Vijaya Puram (Port Blair)</p>
-            <a href="/sri-vijaya-puram-port-blair" class="flex items-start gap-2 pl-2 text-[13px] font-semibold text-[#354839] hover:text-[#1E261E] leading-snug transition-colors no-underline">
-              <span class="text-[#1E261E]">&rsaquo;</span>
-              <span>Sea Hills Hotels, Sri Vijaya Puram (Port Blair)</span>
-            </a>
-          </div>
+        <div class="divide-y divide-[#E7E1D6]">
+          <a href="/sri-vijaya-puram-port-blair" class="flex items-start gap-2 py-2.5 text-[15px] font-semibold text-[#1E261E] hover:text-[#354839] leading-snug transition-colors no-underline">
+            <span class="text-[#354839]">&rsaquo;</span>
+            <span>Sea Hills Hotel, Port Blair (Sri Vijaya Puram)</span>
+          </a>
 
-          <div class="space-y-1.5 pt-2.5 border-t border-[#E7E1D6]">
-            <p class="text-[13px] font-bold text-[#1E261E]">Swaraj Dweep (Havelock)</p>
-            <a href="/havelock" class="flex items-start gap-2 pl-2 text-[13px] font-semibold text-[#354839] hover:text-[#1E261E] leading-snug transition-colors no-underline">
-              <span class="text-[#1E261E]">&rsaquo;</span>
-              <span>Sea Hills Resort, Swaraj Dweep (Havelock)</span>
-            </a>
-          </div>
+          <a href="/havelock" class="flex items-start gap-2 py-2.5 text-[15px] font-semibold text-[#1E261E] hover:text-[#354839] leading-snug transition-colors no-underline">
+            <span class="text-[#354839]">&rsaquo;</span>
+            <span>Sea Hills Resort, Havelock (Swaraj Dweep)</span>
+          </a>
         </div>
       </div>
 
-      <div class="flex flex-col sm:grid sm:grid-cols-3 sm:gap-x-4 sm:gap-y-2 sm:pt-2 sm:border-t sm:border-[#D6CFC2] space-y-2 sm:space-y-0">
-        <a href="/about-us" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-sm font-medium no-underline">About Us</a>
-        <a href="/packages" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-sm font-medium no-underline">Holiday Packages</a>
-        <a href="/experiences" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-sm font-medium no-underline">Experiences</a>
-        <a href="/offers" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-sm font-medium no-underline">Offers</a>
-        <a href="/blogs" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-sm font-medium no-underline">Blogs</a>
-        <a href="/contact-us" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-sm font-medium no-underline">Contact Us</a>
+      <div class="flex flex-col sm:grid sm:grid-cols-3 sm:gap-x-4 sm:gap-y-2 pt-2 border-t border-[#D6CFC2] space-y-2 sm:space-y-0">
+        <a href="/about-us" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-[15px] font-medium no-underline">About Us</a>
+        <a href="/packages" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-[15px] font-medium no-underline">Holiday Packages</a>
+        <a href="/experiences" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-[15px] font-medium no-underline">Experiences</a>
+        <a href="/offers" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-[15px] font-medium no-underline">Offers</a>
+        <a href="/blogs" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-[15px] font-medium no-underline">Blogs</a>
+        <a href="/contact-us" class="text-[#1E261E] hover:text-[#354839] py-1 sm:py-1.5 text-[15px] font-medium no-underline">Contact Us</a>
       </div>
 
       <div class="pt-1 sm:hidden">

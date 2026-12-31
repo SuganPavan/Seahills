@@ -36,7 +36,7 @@ export const portBlairRoomsListingFaqs: RoomFaqItem[] = [
   {
     question: 'What room categories are available at Sea Hills Hotel Port Blair?',
     answer:
-      'Sea Hills Hotels, Sri Vijaya Puram (Port Blair) offers five room categories: Standard Rooms (269 sq. ft.), Premium Deluxe Rooms (323 sq. ft.), Premium Pool View Suites (323–366 sq. ft.), Premium Sea View Suites (323–366 sq. ft.), and the VIP Lounge Room (452 sq. ft.).',
+      'Sea Hills Hotels, Port Blair (Sri Vijaya Puram) offers five room categories: Standard Rooms (269 sq. ft.), Premium Deluxe Rooms (323 sq. ft.), Premium Pool View Suites (323–366 sq. ft.), Premium Sea View Suites (323–366 sq. ft.), and the VIP Lounge Room (452 sq. ft.).',
   },
   {
     question: 'How many rooms does Sea Hills Hotel Port Blair have?',
@@ -81,7 +81,7 @@ export const portBlairBookingUrl =
 export const portBlairRooms: PortBlairRoom[] = [
   {
     slug: 'standard-rooms',
-    name: 'Standard Rooms',
+    name: 'Standard Room',
     size: '269 sq. ft.',
     roomCount: '05 Rooms',
     occupancy: 'Up to 3 Guests',
@@ -137,9 +137,9 @@ export const portBlairRooms: PortBlairRoom[] = [
     seoTitle: 'Standard Rooms in Port Blair | Sea Hills Hotels',
     seoDescription:
       'Explore Standard Rooms at Sea Hills Hotel, Port Blair. Discover 269 sq. ft. base-category accommodation with a work desk, 32-inch flat TV, noiseless duct AC, Wi-Fi, and bathtub.',
-    h1: 'Standard Rooms at Sea Hills Hotel, Port Blair',
+    h1: 'Standard Room at Sea Hills Hotel, Port Blair',
     heroAlt:
-      'Standard Room interior (269 sq. ft.) with king bed and wooden furnishings at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)',
+      'Standard Room interior (269 sq. ft.) with king bed and wooden furnishings at Sea Hills Hotel, Port Blair (Sri Vijaya Puram)',
     galleryAlts: [
       'Standard Room bedding and seating area at Sea Hills Hotel Port Blair',
       'Standard Room work desk and warm timber interior at Sea Hills Hotel Port Blair',
@@ -170,7 +170,7 @@ export const portBlairRooms: PortBlairRoom[] = [
   },
   {
     slug: 'premium-deluxe-rooms',
-    name: 'Premium Deluxe Rooms',
+    name: 'Premium Deluxe with Bathtub',
     size: '323 sq. ft.',
     roomCount: '05 Rooms',
     occupancy: 'Up to 4 Guests',
@@ -224,9 +224,9 @@ export const portBlairRooms: PortBlairRoom[] = [
     seoTitle: 'Premium Deluxe Rooms in Port Blair | Sea Hills Hotels',
     seoDescription:
       'Discover Premium Deluxe Rooms at Sea Hills Hotel, Port Blair—323 sq. ft. (322–366 sq. ft.) rooms featuring a signature bathtub, private non-view balcony, work desk, and duct AC.',
-    h1: 'Premium Deluxe Rooms at Sea Hills Hotel, Port Blair',
+    h1: 'Premium Deluxe with Bathtub at Sea Hills Hotel, Port Blair',
     heroAlt:
-      'Premium Deluxe Room (323 sq. ft.) with spacious bedding and seating at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)',
+      'Premium Deluxe Room (323 sq. ft.) with spacious bedding and seating at Sea Hills Hotel, Port Blair (Sri Vijaya Puram)',
     galleryAlts: [
       'Premium Deluxe Room 323 sq. ft. sleeping area at Sea Hills Hotel Port Blair',
       'Premium Deluxe Room work desk and wooden interior at Sea Hills Hotel Port Blair',
@@ -257,7 +257,7 @@ export const portBlairRooms: PortBlairRoom[] = [
   },
   {
     slug: 'premium-pool-view-suites',
-    name: 'Premium Pool View Suites',
+    name: 'Premium Suite with Bathtub - Pool View',
     size: '323 – 366 sq. ft.',
     roomCount: '06 Suites',
     occupancy: 'Up to 4 Guests',
@@ -312,9 +312,9 @@ export const portBlairRooms: PortBlairRoom[] = [
     seoTitle: 'Premium Pool View Suites in Port Blair | Sea Hills Hotels',
     seoDescription:
       'Explore Premium Pool View Suites at Sea Hills Hotel, Port Blair—323–366 sq. ft. suites with a private pool-view balcony, bathtub, 32-inch flat TV, noiseless duct AC, and Wi-Fi.',
-    h1: 'Premium Pool View Suites at Sea Hills Hotel, Port Blair',
+    h1: 'Premium Suite with Bathtub - Pool View at Sea Hills Hotel, Port Blair',
     heroAlt:
-      'Premium Pool View Suite (323–366 sq. ft.) overlooking the outdoor swimming pool at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)',
+      'Premium Pool View Suite (323–366 sq. ft.) overlooking the outdoor swimming pool at Sea Hills Hotel, Port Blair (Sri Vijaya Puram)',
     galleryAlts: [
       'Premium Pool View Suite main bedroom and wooden finishes at Sea Hills Hotel Port Blair',
       'Premium Pool View Suite seating area and balcony doors at Sea Hills Hotel Port Blair',
@@ -345,7 +345,7 @@ export const portBlairRooms: PortBlairRoom[] = [
   },
   {
     slug: 'premium-sea-view-suites',
-    name: 'Premium Sea View Suites',
+    name: 'Premium Suite with Bathtub - Sea View',
     size: '323 – 366 sq. ft.',
     roomCount: '04 Suites',
     occupancy: 'Up to 4 Guests',
@@ -400,11 +400,11 @@ export const portBlairRooms: PortBlairRoom[] = [
     seoTitle: 'Premium Sea View Suites in Port Blair | Sea Hills Hotels',
     seoDescription:
       'Discover Premium Sea View Suites at Sea Hills Hotel, Port Blair—323–366 sq. ft. suites featuring a private sea-view balcony, bathtub, 32-inch flat TV, noiseless duct AC, and Wi-Fi.',
-    h1: 'Premium Sea View Suites at Sea Hills Hotel, Port Blair',
+    h1: 'Premium Suite with Bathtub - Sea View at Sea Hills Hotel, Port Blair',
     heroAlt:
-      'Premium Sea View Suite (323–366 sq. ft.) with sea-view balcony at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)',
+      'Premium Sea View Suite (323–366 sq. ft.) with sea-view balcony at Sea Hills Hotel, Port Blair (Sri Vijaya Puram)',
     galleryAlts: [
-      'Premium Sea View Suite bedroom interior at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)',
+      'Premium Sea View Suite bedroom interior at Sea Hills Hotel, Port Blair (Sri Vijaya Puram)',
       'Premium Sea View Suite private balcony facing the Andaman Sea at Sea Hills Hotel Port Blair',
       'Premium Sea View Suite seating corner and coastal light at Sea Hills Hotel Port Blair',
       'Premium Sea View Suite bathroom with freestanding bathtub at Sea Hills Hotel Port Blair',
@@ -433,7 +433,7 @@ export const portBlairRooms: PortBlairRoom[] = [
   },
   {
     slug: 'vip-lounge-room',
-    name: 'VIP Lounge Room',
+    name: 'VIP Lounge with Bathtub - Sea View',
     size: '452 sq. ft.',
     roomCount: '01 Suite',
     occupancy: 'Up to 4 Guests',
@@ -494,7 +494,7 @@ export const portBlairRooms: PortBlairRoom[] = [
       'Explore the 452 sq. ft. VIP Lounge Room at Sea Hills Hotel, Port Blair, featuring a separate lounge area, dining area, private sea-view balcony, bathtub, and in-room dining.',
     h1: 'VIP Lounge Room at Sea Hills Hotel, Port Blair',
     heroAlt:
-      'VIP Lounge Room (452 sq. ft.) with separate lounge area and sea-view balcony at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)',
+      'VIP Lounge Room (452 sq. ft.) with separate lounge area and sea-view balcony at Sea Hills Hotel, Port Blair (Sri Vijaya Puram)',
     galleryAlts: [
       'VIP Lounge Room 452 sq. ft. main sleeping and lounge interior at Sea Hills Hotel Port Blair',
       'VIP Lounge Room separate lounge with sofa and centre table at Sea Hills Hotel Port Blair',

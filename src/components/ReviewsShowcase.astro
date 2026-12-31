@@ -107,38 +107,52 @@ const googleReviews = {
   </div>
 
   <div class="relative z-10 max-w-[1320px] mx-auto">
-    <!-- Compact Header & Island Switcher -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
-      <div class="text-left space-y-1">
-        <h2 class="font-cormorant text-2xl sm:text-3xl lg:text-[2.15rem] text-[#233326] font-normal leading-tight">
-          Voices of Sea Hills
-        </h2>
-        <p class="text-xs sm:text-sm text-[#354839] font-medium">
-          Real experiences. Heartfelt moments. Shared memories
-        </p>
-      </div>
+    <!-- Centered Header (Matches The Sea Hills Experience, Gallery & Packages) -->
+    <header class="text-center max-w-3xl mx-auto mb-6 space-y-1.5">
+      <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-[#233326] leading-[1.08]">
+        Voices of <span class="italic text-[#354839] font-light">Sea Hills</span>
+      </h2>
+      <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#354839] font-semibold">
+        Real experiences. Heartfelt moments. Shared memories
+      </p>
+    </header>
 
-      <!-- Port Blair / Havelock Toggle Switcher -->
-      <div class="self-start md:self-auto inline-flex items-center rounded-full bg-[#D6CFC2] border border-[#C4BAA8] p-1 shadow-sm">
+    <!-- Centered Port Blair / Havelock Toggle Switcher (Matches Rooms, Experience & Gallery) -->
+    <div class="flex justify-center mb-6 sm:mb-8">
+      <div
+        role="tablist"
+        aria-label="Select Reviews Destination"
+        class="grid grid-cols-2 sm:inline-flex items-center w-full sm:w-auto p-1 rounded-full bg-[#FFFFFF] border border-[#C4BAA8] shadow-sm"
+      >
         <button
           type="button"
+          role="tab"
+          aria-selected="true"
           data-review-island="portblair"
-          class="review-island-tab inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-wide bg-[#1E261E] text-[#FFFFFF] transition-all"
+          class="review-island-tab inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer bg-[#1E261E] text-[#FFFFFF] shadow-sm"
         >
-          <svg class="w-3 h-3 text-[#354839]" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
             <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
           </svg>
-          <span>Port Blair (Sri Vijaya Puram)</span>
+          <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-center sm:text-left">
+            <span>Port Blair</span>
+            <span class="text-[9.5px] sm:text-sm font-medium opacity-90">(Sri Vijaya Puram)</span>
+          </span>
         </button>
         <button
           type="button"
+          role="tab"
+          aria-selected="false"
           data-review-island="havelock"
-          class="review-island-tab inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-wide bg-[#D6CFC2] text-[#1E261E] transition-all"
+          class="review-island-tab inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-[#1E261E] hover:text-[#354839]"
         >
-          <svg class="w-3 h-3 text-[#1E261E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2.483 0 4.345-1.5 6-1.5s3.517 1.5 6 1.5 3.517-1.5 6-1.5M3 19c2.483 0 4.345-1.5 6-1.5s3.517 1.5 6 1.5 3.517-1.5 6-1.5" />
+          <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
           </svg>
-          <span>Havelock (Swaraj Dweep)</span>
+          <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight text-center sm:text-left">
+            <span>Havelock</span>
+            <span class="text-[9.5px] sm:text-sm font-medium opacity-90">(Swaraj Dweep)</span>
+          </span>
         </button>
       </div>
     </div>
@@ -433,10 +447,12 @@ const googleReviews = {
 
       tabs.forEach((t) => {
         const isSelected = t === tab;
+        t.setAttribute('aria-selected', String(isSelected));
         t.classList.toggle('bg-[#1E261E]', isSelected);
         t.classList.toggle('text-[#FFFFFF]', isSelected);
-        t.classList.toggle('bg-[#D6CFC2]', !isSelected);
+        t.classList.toggle('shadow-sm', isSelected);
         t.classList.toggle('text-[#1E261E]', !isSelected);
+        t.classList.toggle('hover:text-[#354839]', !isSelected);
       });
 
       renderReviews();

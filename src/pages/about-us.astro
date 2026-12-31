@@ -38,7 +38,7 @@ const pillars = [
   {
     num: '04',
     title: 'Seamless Two-Island Stays',
-    desc: 'Combine our boutique city hotel in Sri Vijaya Puram (Port Blair) with our tropical resort in Swaraj Dweep (Havelock Island) in one connected itinerary.',
+    desc: 'Combine our boutique city hotel in Port Blair (Sri Vijaya Puram) with our tropical resort in Havelock Island (Swaraj Dweep) in one connected itinerary.',
   },
 ];
 
@@ -89,7 +89,7 @@ const aboutSchema = {
         url: aboutHeroImg,
       },
       description:
-        'Sea Hills Hotels & Resorts is an Andaman Islands hospitality brand operating Sea Hills Hotels in Sri Vijaya Puram (Port Blair) and Sea Hills Resort in Swaraj Dweep (Havelock Island), dedicated to sustainable luxury and personalized island hospitality.',
+        'Sea Hills Hotels & Resorts is an Andaman Islands hospitality brand operating Sea Hills Hotels in Port Blair (Sri Vijaya Puram) and Sea Hills Resort in Havelock Island (Swaraj Dweep), dedicated to sustainable luxury and personalized island hospitality.',
       email: 'reservation@seahillshotels.com',
       telephone: '+91-99332-80806',
       address: {
@@ -125,7 +125,7 @@ const aboutSchema = {
       location: [
         {
           '@type': 'Place',
-          name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+          name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)',
           url: `${PROD_ORIGIN}/sri-vijaya-puram-port-blair/`,
           address: {
             '@type': 'PostalAddress',
@@ -138,7 +138,7 @@ const aboutSchema = {
         },
         {
           '@type': 'Place',
-          name: 'Sea Hills Resort, Swaraj Dweep (Havelock Island)',
+          name: 'Sea Hills Resort, Havelock Island (Swaraj Dweep)',
           url: `${PROD_ORIGIN}/resort-swaraj-dweep/`,
           address: {
             '@type': 'PostalAddress',
@@ -189,7 +189,7 @@ const aboutSchema = {
 
 <Layout
   title="Sea Hills Hotels & Resorts | About Us – Andaman Islands"
-  description="Learn about Sea Hills Hotels & Resorts — boutique island hospitality across Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock), Andaman Islands."
+  description="Learn about Sea Hills Hotels & Resorts — boutique island hospitality across Port Blair (Sri Vijaya Puram) and Havelock (Swaraj Dweep), Andaman Islands."
   canonical={canonicalUrl}
   ogImage={aboutHeroImg}
   preloadHeroImage={aboutHeroImg}
@@ -373,8 +373,8 @@ const aboutSchema = {
         <!-- Our Hospitality Teams (Port Blair & Havelock) -->
         <div class="space-y-5 mt-8" data-about-reveal>
           <div class="text-center max-w-2xl mx-auto">
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-              The People Behind Sea Hills
+            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
+              The People Behind <br class="sm:hidden" /><span class="whitespace-nowrap">Sea Hills</span>
             </h2>
           </div>
 
@@ -383,7 +383,7 @@ const aboutSchema = {
             <div class="aspect-video bg-[#1E261E] overflow-hidden">
               <img
                 src={havelockTeamImg}
-                alt="Sea Hills Resort Hospitality Team at Swaraj Dweep (Havelock Island)"
+                alt="Sea Hills Resort Hospitality Team at Havelock Island (Swaraj Dweep)"
                 width="1024"
                 height="576"
                 loading="lazy"
@@ -401,7 +401,7 @@ const aboutSchema = {
             <div class="aspect-video bg-[#1E261E] overflow-hidden">
               <img
                 src={portBlairTeamImg}
-                alt="Sea Hills Hotel Hospitality Team by the Poolside in Sri Vijaya Puram (Port Blair)"
+                alt="Sea Hills Hotel Hospitality Team by the Poolside in Port Blair (Sri Vijaya Puram)"
                 width="960"
                 height="540"
                 loading="lazy"
@@ -426,7 +426,7 @@ const aboutSchema = {
       <div class="max-w-[1320px] mx-auto space-y-8">
         <div class="text-center max-w-2xl mx-auto" data-about-reveal>
           <h2 class="font-cormorant text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#1E261E]">
-            Two Islands. One Sea Hills
+            Two Islands, One Sea Hills
           </h2>
         </div>
 
@@ -438,7 +438,7 @@ const aboutSchema = {
           <div class="lg:col-span-5 min-h-[240px] sm:min-h-[290px] relative bg-[#D6CFC2] overflow-hidden">
             <img
               src={portBlairCardImg}
-              alt="Sea Hills Hotels entrance and facade in Subhash Nagar, Shadipur, Sri Vijaya Puram (Port Blair)"
+              alt="Sea Hills Hotels entrance and facade in Subhash Nagar, Shadipur, Port Blair (Sri Vijaya Puram)"
               width="800"
               height="600"
               loading="lazy"
@@ -449,7 +449,7 @@ const aboutSchema = {
           <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between gap-5">
             <div class="space-y-2.5">
               <h3 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-                Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
+                Sea Hills Hotels, Port Blair (Sri Vijaya Puram)
               </h3>
               <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
                 Minutes from Veer Savarkar International Airport and Phoenix Bay Jetty, featuring <a href="/sri-vijaya-puram-port-blair#pb-dining" class="text-[#354839] font-semibold hover:underline">Cleopatra Restaurant</a>, Anubis Rooftop Lounge Bar, an outdoor swimming pool, and quick access to <a href="/port-blair/nearby" class="text-[#354839] font-semibold hover:underline">Cellular Jail and Corbyn’s Cove Beach</a>.
@@ -481,7 +481,7 @@ const aboutSchema = {
           <div class="lg:col-span-5 lg:order-2 min-h-[240px] sm:min-h-[290px] relative bg-[#D6CFC2] overflow-hidden">
             <img
               src={havelockCardImg}
-              alt="Sea Hills Resort poolside and tropical surroundings in Shyam Nagar, Swaraj Dweep (Havelock Island)"
+              alt="Sea Hills Resort poolside and tropical surroundings in Shyam Nagar, Havelock Island (Swaraj Dweep)"
               width="800"
               height="600"
               loading="lazy"
@@ -492,7 +492,7 @@ const aboutSchema = {
           <div class="lg:col-span-7 lg:order-1 p-6 sm:p-9 flex flex-col justify-between gap-5">
             <div class="space-y-2.5">
               <h3 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-                Sea Hills Resort, Swaraj Dweep (Havelock Island)
+                Sea Hills Resort, Havelock Island (Swaraj Dweep)
               </h3>
               <p class="text-xs sm:text-sm text-[#333B32] leading-relaxed">
                 Set amidst lush tropical greenery near <a href="/havelock/nearby" class="text-[#354839] font-semibold hover:underline">Radhanagar Beach and Elephant Beach</a>, offering Bamboo Saa &amp; La Bougainvillea Bathtub Rooms, <a href="/havelock/dining" class="text-[#354839] font-semibold hover:underline">Kramuka Restaurant</a>, Zriya Banquet Hall, and an outdoor swimming pool.

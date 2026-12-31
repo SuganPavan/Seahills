@@ -603,8 +603,8 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     child2to5: '₹4,199',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg',
     hotels: [
-      { name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)', room: 'Premium Deluxe with Bathtub' },
-      { name: 'Sea Hills Resort, Swaraj Dweep (Havelock)', room: 'Bamboo Saa AC Room' },
+      { name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)', room: 'Premium Deluxe with Bathtub' },
+      { name: 'Sea Hills Resort, Havelock (Swaraj Dweep)', room: 'Bamboo Saa AC Room' },
     ],
     itinerary: [
       {
@@ -675,8 +675,8 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     child2to5: '₹3,999',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1796476522/sea-hills-andaman/port-blair/packages/andaman-family-tour-special.jpg',
     hotels: [
-      { name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)', room: 'Premium Deluxe with Bathtub' },
-      { name: 'Sea Hills Resort, Swaraj Dweep (Havelock)', room: 'Bamboo Saa AC Room' },
+      { name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)', room: 'Premium Deluxe with Bathtub' },
+      { name: 'Sea Hills Resort, Havelock (Swaraj Dweep)', room: 'Bamboo Saa AC Room' },
     ],
     itinerary: [
       {
@@ -757,8 +757,8 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     child2to5: '₹5,899',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1000,c_limit/v1795774719/sea-hills-andaman/images/Activity/Kayaking.webp',
     hotels: [
-      { name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)', room: 'Premium Deluxe with Bathtub' },
-      { name: 'Sea Hills Resort, Swaraj Dweep (Havelock)', room: 'Bamboo Saa AC Room' },
+      { name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)', room: 'Premium Deluxe with Bathtub' },
+      { name: 'Sea Hills Resort, Havelock (Swaraj Dweep)', room: 'Bamboo Saa AC Room' },
       { name: 'Summer Sand Beach Resort (Neil Island)', room: 'Casa Earth AC Room' },
     ],
     itinerary: [
@@ -840,8 +840,8 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     child2to5: '₹3,499',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1796476526/sea-hills-andaman/port-blair/packages/island-escapade-for-everyone.jpg',
     hotels: [
-      { name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)', room: 'Premium Deluxe with Bathtub' },
-      { name: 'Sea Hills Resort, Swaraj Dweep (Havelock)', room: 'Bamboo Saa AC Room' },
+      { name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)', room: 'Premium Deluxe with Bathtub' },
+      { name: 'Sea Hills Resort, Havelock (Swaraj Dweep)', room: 'Bamboo Saa AC Room' },
     ],
     itinerary: [
       {
@@ -931,8 +931,8 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     child2to5: '₹5,899',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1796476518/sea-hills-andaman/port-blair/packages/andaman-family-adventure.jpg',
     hotels: [
-      { name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)', room: 'Premium Deluxe with Bathtub' },
-      { name: 'Sea Hills Resort, Swaraj Dweep (Havelock)', room: 'Bamboo Saa AC Room' },
+      { name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)', room: 'Premium Deluxe with Bathtub' },
+      { name: 'Sea Hills Resort, Havelock (Swaraj Dweep)', room: 'Bamboo Saa AC Room' },
       { name: 'Summer Sand Beach Resort (Neil Island)', room: 'Casa Earth AC Room' },
     ],
     itinerary: [
@@ -1021,8 +1021,8 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     child2to5: '₹5,299',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774901/sea-hills-andaman/images/dining-scroll/03-pb-candle-02.png',
     hotels: [
-      { name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)', room: 'Premium Deluxe with Bathtub' },
-      { name: 'Sea Hills Resort, Swaraj Dweep (Havelock)', room: 'Bamboo Saa AC Room' },
+      { name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)', room: 'Premium Deluxe with Bathtub' },
+      { name: 'Sea Hills Resort, Havelock (Swaraj Dweep)', room: 'Bamboo Saa AC Room' },
       { name: 'Summer Sand Beach Resort (Neil Island)', room: 'Casa Earth AC Room' },
     ],
     itinerary: [
@@ -1120,8 +1120,8 @@ export const portBlairPackages: PortBlairHolidayPackage[] = [
     child2to5: '₹5,299',
     image: 'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1796476509/sea-hills-andaman/packages/pearl-of-the-andamans.jpg',
     hotels: [
-      { name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)', room: 'Premium Deluxe with Bathtub' },
-      { name: 'Sea Hills Resort, Swaraj Dweep (Havelock)', room: 'Bamboo Saa AC Room' },
+      { name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)', room: 'Premium Deluxe with Bathtub' },
+      { name: 'Sea Hills Resort, Havelock (Swaraj Dweep)', room: 'Bamboo Saa AC Room' },
       { name: 'Summer Sand Beach Resort (Neil Island)', room: 'Casa Earth AC Room' },
     ],
     itinerary: [

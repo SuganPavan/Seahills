@@ -13,22 +13,22 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   {
     question: 'What is Sea Hills Hotels & Resorts?',
     answer:
-      'Sea Hills Hotels & Resorts is an Andaman hospitality brand operating two island properties in the Andaman and Nicobar Islands: Sea Hills Hotel in Sri Vijaya Puram (Port Blair) and Sea Hills Resort in Swaraj Dweep (Havelock Island), offering 61 rooms and suites in total.',
+      'Sea Hills Hotels & Resorts is an Andaman hospitality brand operating two island properties in the Andaman and Nicobar Islands: Sea Hills Hotel in Port Blair (Sri Vijaya Puram) and Sea Hills Resort in Havelock Island (Swaraj Dweep), offering 61 rooms and suites in total.',
   },
   {
     question: 'Where are Sea Hills properties located?',
     answer:
-      'Sea Hills Hotel, Sri Vijaya Puram (Port Blair) is located at Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106. Sea Hills Resort, Swaraj Dweep (Havelock Island) is located at Shyam Nagar, Swaraj Dweep – 744211.',
+      'Sea Hills Hotel, Port Blair (Sri Vijaya Puram) is located at Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106. Sea Hills Resort, Havelock Island (Swaraj Dweep) is located at Shyam Nagar, Swaraj Dweep – 744211.',
   },
   {
     question: 'Does Sea Hills have a property in Port Blair?',
     answer:
-      'Yes. Sea Hills Hotel in Sri Vijaya Puram (Port Blair) offers 21 rooms and suites across five categories (Standard, Premium Deluxe, Premium Suite Pool View, Premium Suite Sea View, and VIP Lounge Sea View), Cleopatra Multi-Cuisine Restaurant (30–50 guests), Anubis Rooftop Lounge Bar, and an outdoor swimming pool with baby pool.',
+      'Yes. Sea Hills Hotel in Port Blair (Sri Vijaya Puram) offers 21 rooms and suites across five categories (Standard, Premium Deluxe, Premium Suite Pool View, Premium Suite Sea View, and VIP Lounge Sea View), Cleopatra Multi-Cuisine Restaurant (30–50 guests), Anubis Rooftop Lounge Bar, and an outdoor swimming pool with baby pool.',
   },
   {
     question: 'Does Sea Hills have a property in Havelock?',
     answer:
-      'Yes. Sea Hills Resort in Shyam Nagar, Swaraj Dweep (Havelock Island) features 40 rooms (Bamboo Saa Rooms and La Bougainvillea Rooms with Bathtub, 410 sq. ft.), Kramuka Restaurant, Zriya Banquet Hall, an outdoor swimming pool, and 24-hour front desk support.',
+      'Yes. Sea Hills Resort in Shyam Nagar, Havelock Island (Swaraj Dweep) features 40 rooms (Bamboo Saa Rooms and La Bougainvillea Rooms with Bathtub, 410 sq. ft.), Kramuka Restaurant, Zriya Banquet Hall, an outdoor swimming pool, and 24-hour front desk support.',
   },
   {
     question: 'How can guests contact or enquire with Sea Hills?',
@@ -92,7 +92,7 @@ export const HOMEPAGE_SCHEMA = {
       url: `${SITE_URL}/`,
       name: 'Sea Hills Havelock Resort and Port Blair Hotel',
       description:
-        'Sea Hills Havelock Resort and Port Blair Hotel. Explore our properties in Sri Vijaya Puram (Port Blair) and Swaraj Dweep (Havelock) and plan your island getaway.',
+        'Sea Hills Havelock Resort and Port Blair Hotel. Explore our properties in Port Blair (Sri Vijaya Puram) and Havelock (Swaraj Dweep) and plan your island getaway.',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: [
         { '@id': `${SITE_URL}/#organization` },
@@ -104,9 +104,9 @@ export const HOMEPAGE_SCHEMA = {
     {
       '@type': 'Hotel',
       '@id': `${SITE_URL}/sri-vijaya-puram-port-blair#hotel`,
-      name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+      name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)',
       description:
-        'Hotel in Subhash Nagar, Shadipur, Sri Vijaya Puram (Port Blair), Andaman and Nicobar Islands, featuring 21 rooms and suites, Cleopatra Multi-Cuisine Restaurant (30–50 guests), Anubis Rooftop Lounge Bar, outdoor swimming pool with baby pool, and 24x7 reception.',
+        'Hotel in Subhash Nagar, Shadipur, Port Blair (Sri Vijaya Puram), Andaman and Nicobar Islands, featuring 21 rooms and suites, Cleopatra Multi-Cuisine Restaurant (30–50 guests), Anubis Rooftop Lounge Bar, outdoor swimming pool with baby pool, and 24x7 reception.',
       url: `${SITE_URL}/sri-vijaya-puram-port-blair`,
       image: PORT_BLAIR_HERO_IMAGE,
       telephone: '+91-99332-80806',
@@ -135,9 +135,9 @@ export const HOMEPAGE_SCHEMA = {
     {
       '@type': 'Hotel',
       '@id': `${SITE_URL}/havelock#hotel`,
-      name: 'Sea Hills Resort, Swaraj Dweep (Havelock Island)',
+      name: 'Sea Hills Resort, Havelock Island (Swaraj Dweep)',
       description:
-        'Island resort in Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands, featuring 40 spacious 410 sq. ft. Bamboo Saa and La Bougainvillea Bathtub rooms, Kramuka Dining, Zriya Banquet Hall, and an outdoor swimming pool.',
+        'Island resort in Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands, featuring 40 spacious 410 sq. ft. Bamboo Saa and La Bougainvillea Bathtub rooms, Kramuka Dining, Zriya Banquet Hall, and an outdoor swimming pool.',
       url: `${SITE_URL}/havelock`,
       image:
         'https://res.cloudinary.com/dj3hvn4ja/image/upload/f_auto,q_auto:best,w_1600,c_limit/v1795774633/sea-hills-andaman/images/Havelock/hero-aerial.jpg',
@@ -150,7 +150,7 @@ export const HOMEPAGE_SCHEMA = {
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Shyam Nagar',
-        addressLocality: 'Swaraj Dweep (Havelock Island)',
+        addressLocality: 'Havelock Island (Swaraj Dweep)',
         addressRegion: 'Andaman and Nicobar Islands',
         postalCode: '744211',
         addressCountry: 'IN',
@@ -183,7 +183,7 @@ export const PORT_BLAIR_FAQS: FaqItem[] = [
   {
     question: 'Where is Sea Hills Hotel located in Port Blair?',
     answer:
-      'Sea Hills Hotels, Sri Vijaya Puram (Port Blair) is located at Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106, India—2 km from Aberdeen Bazaar and Water Sports Complex, 2.7 km from Cellular Jail, and 3.2 km from Phoenix Bay Jetty.',
+      'Sea Hills Hotels, Port Blair (Sri Vijaya Puram) is located at Subhash Nagar, Shadipur, Sri Vijaya Puram, Andaman and Nicobar Islands – 744106, India—2 km from Aberdeen Bazaar and Water Sports Complex, 2.7 km from Cellular Jail, and 3.2 km from Phoenix Bay Jetty.',
   },
   {
     question: 'How can I reach Sea Hills Hotel from Veer Savarkar International Airport?',
@@ -193,7 +193,7 @@ export const PORT_BLAIR_FAQS: FaqItem[] = [
   {
     question: 'How many rooms and suites are available?',
     answer:
-      'Sea Hills Hotel in Sri Vijaya Puram (Port Blair) offers 21 rooms and suites across five categories: 5 Standard Rooms, 5 Premium Deluxe Rooms, 6 Premium Suite Pool View rooms, 4 Premium Suite Sea View rooms, and 1 VIP Lounge Sea View suite.',
+      'Sea Hills Hotel in Port Blair (Sri Vijaya Puram) offers 21 rooms and suites across five categories: 5 Standard Rooms, 5 Premium Deluxe Rooms, 6 Premium Suite Pool View rooms, 4 Premium Suite Sea View rooms, and 1 VIP Lounge Sea View suite.',
   },
   {
     question: 'What room categories are available?',
@@ -253,17 +253,17 @@ export const PORT_BLAIR_SCHEMA = {
         '@type': 'ImageObject',
         '@id': `${SITE_URL}/sri-vijaya-puram-port-blair#primaryimage`,
         url: PORT_BLAIR_HERO_IMAGE,
-        caption: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair) Exterior & Entrance',
+        caption: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram) Exterior & Entrance',
       },
       inLanguage: 'en-IN',
     },
     {
       '@type': 'Hotel',
       '@id': `${SITE_URL}/sri-vijaya-puram-port-blair#hotel`,
-      name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+      name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)',
       alternateName: 'Sea Hills Hotel Port Blair',
       description:
-        'Sea Hills Hotels in Subhash Nagar, Shadipur, Sri Vijaya Puram (Port Blair), Andaman and Nicobar Islands offers 21 rooms and suites across five categories, Cleopatra Multi-Cuisine Restaurant (30–50 guests, convertible for conferences on request), Anubis Rooftop Lounge Bar, an outdoor swimming pool with baby pool, parking space, and 24x7 reception.',
+        'Sea Hills Hotels in Subhash Nagar, Shadipur, Port Blair (Sri Vijaya Puram), Andaman and Nicobar Islands offers 21 rooms and suites across five categories, Cleopatra Multi-Cuisine Restaurant (30–50 guests, convertible for conferences on request), Anubis Rooftop Lounge Bar, an outdoor swimming pool with baby pool, parking space, and 24x7 reception.',
       url: `${SITE_URL}/sri-vijaya-puram-port-blair`,
       sameAs: [`${SITE_URL}/sri-vijaya-puram-port-blair/`],
       hasMap:

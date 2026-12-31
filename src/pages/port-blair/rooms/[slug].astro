@@ -70,7 +70,7 @@ const roomSchema = {
       containedInPlace: {
         '@type': 'Hotel',
         '@id': `${SITE_URL}/sri-vijaya-puram-port-blair#hotel`,
-        name: 'Sea Hills Hotels, Sri Vijaya Puram (Port Blair)',
+        name: 'Sea Hills Hotels, Port Blair (Sri Vijaya Puram)',
         url: `${SITE_URL}/sri-vijaya-puram-port-blair`,
       },
     },
@@ -126,7 +126,7 @@ const keyAmenityIcons = [
 
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#C4BAA8] pb-4">
           <h1 class="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1E261E] leading-[1.08]">
-            {room.h1}
+            {room.name}
           </h1>
           <p class="font-cormorant italic text-lg sm:text-xl text-[#354839] flex-shrink-0">
             Sea Hills Port Blair (Sri Vijaya Puram)
@@ -442,7 +442,7 @@ const keyAmenityIcons = [
             </h2>
           </div>
           <p class="text-xs sm:text-sm text-[#4D554B] mt-1">
-            Verified details for {room.name} at Sea Hills Hotels, Sri Vijaya Puram (Port Blair)
+            Verified details for {room.name} at Sea Hills Hotels, Port Blair (Sri Vijaya Puram)
           </p>
         </div>
 
@@ -475,24 +475,16 @@ const keyAmenityIcons = [
          ===================================================================== -->
     <section class="py-12 px-4 sm:px-8 lg:px-10 bg-[#D6CFC2] border-t border-[#C4BAA8]" data-room-reveal>
       <div class="max-w-[1220px] mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
-          <div>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
-              More Rooms
-            </h2>
-          </div>
-          <div class="flex flex-wrap items-center gap-4">
-            <a
-              href="/port-blair/rooms"
-              class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] transition-colors no-underline"
-            >
-              All Port Blair Rooms →
-            </a>
+        <div class="text-center max-w-2xl mx-auto space-y-2 mb-8">
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E]">
+            All Port Blair Rooms
+          </h2>
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-1">
             <a
               href="/sri-vijaya-puram-port-blair"
-              class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E261E] hover:text-[#354839] transition-colors no-underline"
+              class="text-xs font-semibold uppercase tracking-[0.14em] text-[#354839] hover:text-[#1E261E] transition-colors no-underline"
             >
-              Back to Port Blair Overview →
+              Back to Port Blair Overview &rarr;
             </a>
           </div>
         </div>
@@ -516,9 +508,6 @@ const keyAmenityIcons = [
                     decoding="async"
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span class="absolute top-3 left-3 text-[10px] font-mono font-semibold text-[#FFFFFF] bg-[#1E261E]/85 px-2.5 py-0.5 rounded-full">
-                    {other.size}
-                  </span>
                 </div>
                 <div class="p-4">
                   <h3 class="font-cormorant text-xl font-semibold text-[#1E261E] leading-tight">
@@ -541,7 +530,7 @@ const keyAmenityIcons = [
 </Layout>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
+  const initPortBlairRoomPage = () => {
     const stagePhoto = document.getElementById('room-stage-photo') as HTMLImageElement | null;
     const prevBtn = document.getElementById('stage-prev-btn');
     const nextBtn = document.getElementById('stage-next-btn');
@@ -554,6 +543,8 @@ const keyAmenityIcons = [
       if (!stagePhoto || !srcs.length) return;
       activeIdx = (idx + srcs.length) % srcs.length;
       stagePhoto.src = srcs[activeIdx];
+      const thumbImg = thumbs[activeIdx]?.querySelector('img');
+      if (thumbImg?.alt) stagePhoto.alt = thumbImg.alt;
 
       thumbs.forEach((btn, i) => {
         const isActive = i === activeIdx;
@@ -571,18 +562,18 @@ const keyAmenityIcons = [
     prevBtn?.addEventListener('click', () => showPhotoAt(activeIdx - 1));
     nextBtn?.addEventListener('click', () => showPhotoAt(activeIdx + 1));
 
-    // Mobile-only horizontal hand-swipe on Room Photo Stage
+    // Mobile & iPad horizontal hand-swipe on Room Photo Stage
     const stageWrap = stagePhoto?.parentElement;
     if (stageWrap) {
       let sTouchX = 0;
       let sTouchY = 0;
       stageWrap.addEventListener('touchstart', (e) => {
-        if (window.innerWidth >= 768) return;
+        if (window.innerWidth >= 1024) return;
         sTouchX = e.touches[0].clientX;
         sTouchY = e.touches[0].clientY;
       }, { passive: true });
       stageWrap.addEventListener('touchend', (e) => {
-        if (window.innerWidth >= 768) return;
+        if (window.innerWidth >= 1024) return;
         const dx = e.changedTouches[0].clientX - sTouchX;
         const dy = e.changedTouches[0].clientY - sTouchY;
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
@@ -624,7 +615,13 @@ const keyAmenityIcons = [
     } else {
       revealSections.forEach(activateSection);
     }
-  });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPortBlairRoomPage, { once: true });
+  } else {
+    initPortBlairRoomPage();
+  }
 </script>
 
 <style>

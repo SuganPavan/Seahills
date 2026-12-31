@@ -37,7 +37,7 @@ const places: LocationPlace[] = [
     distance: 'Main Property',
     driveTime: 'Shyam Nagar, Swaraj Dweep',
     routeHint: 'Peacefully tucked in Shyam Nagar — 10–15 mins from Havelock Jetty & Radhanagar Beach',
-    address: 'Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211',
+    address: 'Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands – 744211',
     description:
       'Set amid lush tropical greenery in Shyam Nagar with easy road access to Havelock Jetty, Radhanagar Beach, Elephant Beach Trekking Point, and Govind Nagar Dive Centres.',
     image: HAVELOCK_HERO_IMAGE,
@@ -80,7 +80,7 @@ const places: LocationPlace[] = [
     distance: '2.9 Kms',
     driveTime: '8–10 mins by cab',
     routeHint: 'Via Shyam Nagar – Govind Nagar Main Road',
-    address: 'Govind Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211',
+    address: 'Govind Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands – 744211',
     description:
       'Government Primary Health Center on Swaraj Dweep for medical assistance and emergency care, located under 3 km from the resort.',
     image: HAVELOCK_HERO_IMAGE,
@@ -94,7 +94,7 @@ const places: LocationPlace[] = [
     distance: '6 Kms',
     driveTime: '10–15 mins drive',
     routeHint: 'Via Shyam Nagar – Radhanagar Forest Road toward West Coast',
-    address: 'Radhanagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211',
+    address: 'Radhanagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands – 744211',
     description:
       'World-renowned Blue Flag beach famed for its powdery white sand, turquoise waters, lush forest backdrop, and unforgettable sunsets.',
     image: resolveNearbyImage('Radhanagar Beach', HAVELOCK_HERO_IMAGE),
@@ -108,7 +108,7 @@ const places: LocationPlace[] = [
     distance: '7 Kms',
     driveTime: '10–15 mins drive',
     routeHint: 'Via Shyam Nagar – Vijayanagar – Kalapathar Coastal Road',
-    address: 'Kalapathar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211',
+    address: 'Kalapathar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands – 744211',
     description:
       'Scenic eastern shoreline framed by dramatic black basalt rocks and emerald waters — ideal for tranquil sunrises and coastal photography.',
     image: resolveNearbyImage('Kalapathar Beach', HAVELOCK_HERO_IMAGE),
@@ -220,7 +220,7 @@ const locationSchema = {
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="space-y-1.5">
             <p class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">
-              Shyam Nagar &middot; Swaraj Dweep (Havelock Island)
+              Shyam Nagar &middot; Havelock Island (Swaraj Dweep)
             </p>
             <h1 class="font-cormorant text-4xl sm:text-5xl font-semibold leading-[1.06]">
               Location &amp; Directions
@@ -523,7 +523,7 @@ const locationSchema = {
               Sea Hills Resort, Havelock Island (Swaraj Dweep)
             </p>
             <p class="text-sm text-[#E7E1D6]">
-              Shyam Nagar, Swaraj Dweep (Havelock Island), Andaman and Nicobar Islands – 744211
+              Shyam Nagar, Havelock Island (Swaraj Dweep), Andaman and Nicobar Islands – 744211
             </p>
             <p class="text-xs text-[#D6CFC2]">
               Phone: +91 99332 80806 &bull; +91 80729 34782 &bull; +91 98401 83047 &bull; reservation@seahillshotels.com
@@ -629,7 +629,7 @@ const locationSchema = {
         sumHint.textContent =
           isResortRoute && refPlace?.routeHint
             ? refPlace.routeHint
-            : `Direct island road route from ${originLabel} to ${destLabel} across Swaraj Dweep (Havelock Island).`;
+            : `Direct island road route from ${originLabel} to ${destLabel} across Havelock Island (Swaraj Dweep).`;
       }
 
       const gmapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originQuery}&destination=${destQuery}`;

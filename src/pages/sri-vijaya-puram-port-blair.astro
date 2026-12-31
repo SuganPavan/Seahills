@@ -18,13 +18,15 @@ const splitExperiences = [
   {
     id: 'pb-dining',
     eyebrow: 'Cleopatra Restaurant · 30–50 Pax · Multi-Cuisine',
-    title: 'Fine Island Dining',
+    title: 'Cleopatra Restaurant – A Taste of Egypt in Andaman',
     summary:
       'Immerse yourself in Egyptian-themed multi-cuisine dining at Cleopatra Restaurant (30–50 guests), adorned with ancient Egyptian friezes and sculpted reliefs. Available for Indian, Chinese, and multi-cuisine meals, and convertible into a conference hall on request.',
     highlights: [
-      'Egyptian-themed dining hall with panoramic hillside views',
-      'Convertible into a Conference Hall on request (AV & stationery support available)',
-      'Candlelight dinners by the pool or rooftop for special occasions',
+      'Multi-cuisine restaurant offering a variety of flavours',
+      'Seating capacity for 30–50 guests',
+      'A comfortable and welcoming dining ambience',
+      'Ideal for family dining and intimate gatherings',
+      'A delightful dining experience in Port Blair',
     ],
     ctaLabel: 'Reserve a Table',
     ctaHref: '/contact-us?type=dining&venue=Cleopatra%20Restaurant#enquiry-form',
@@ -54,13 +56,16 @@ const splitExperiences = [
   {
     id: 'pb-bar',
     eyebrow: 'Anubis Bar · 11:00 AM – 10:00 PM',
-    title: 'Rooftop & Balcony Bar',
+    title: 'Anubis – Rooftop Bar with Stunning Sea Views',
     summary:
       'Unwind at Anubis Bar (30-guest capacity)—our open-air Egyptian-themed rooftop & balcony bar with breathtaking Andaman Sea views, refreshing cocktails, and Indian & Chinese cuisine.',
     highlights: [
-      'Open-air seating overlooking the Andaman Sea',
-      'Handcrafted cocktails, chilled beverages & international spirits',
-      'Full Indian & Chinese dining menu available',
+      'Rooftop bar with stunning sea view',
+      'Relaxing open-air ambience',
+      'Perfect for sunset drinks and evening gatherings',
+      'A refreshing selection of beverages',
+      'An ideal setting to unwind and enjoy the island breeze',
+      'A memorable nightlife experience in Port Blair',
     ],
     ctaLabel: 'Explore Bar & Lounge',
     ctaHref: '/gallery?island=port-blair',
@@ -169,7 +174,7 @@ const offers = [
 
 <Layout
   title="Sea Hills Hotel Port Blair | Sri Vijaya Puram"
-  description="Stay at Sea Hills Hotel, Sri Vijaya Puram (Port Blair) — 21 rooms & suites, Cleopatra Restaurant, Anubis Rooftop Bar, 3.9 km from Veer Savarkar Airport."
+  description="Stay at Sea Hills Hotel, Port Blair (Sri Vijaya Puram) — 21 rooms & suites, Cleopatra Restaurant, Anubis Rooftop Bar, 3.9 km from Veer Savarkar Airport."
   ogImage={PORT_BLAIR_HERO_IMAGE}
   preloadHeroImage={PORT_BLAIR_HERO_IMAGE}
   schema={PORT_BLAIR_SCHEMA}
@@ -183,7 +188,7 @@ const offers = [
     <section class="relative w-full min-h-[540px] sm:min-h-[600px] flex items-end pt-36 sm:pt-32 pb-16 sm:pb-20 overflow-hidden bg-[#1E261E]">
       <img
         src={PORT_BLAIR_HERO_IMAGE}
-        alt="Sea Hills Hotels, Sri Vijaya Puram (Port Blair) exterior and entrance at Subhash Nagar, Shadipur"
+        alt="Sea Hills Hotels, Port Blair (Sri Vijaya Puram) exterior and entrance at Subhash Nagar, Shadipur"
         width="1600"
         height="900"
         fetchpriority="high"
@@ -224,11 +229,13 @@ const offers = [
       </div>
 
       <div class="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 lg:px-12">
-        <div class="max-w-2xl space-y-4">
+        <div class="max-w-2xl space-y-2.5">
           <h1 class="font-cormorant text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#FFFFFF] leading-[1.06] drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
-            Sea Hills Hotels, Port Blair
-            <span class="block font-normal text-[#D6C7B2]">(Sri Vijaya Puram)</span>
+            Sea Hills Hotel, Port Blair
           </h1>
+          <p class="text-sm sm:text-base uppercase tracking-[0.22em] text-[#D6C7B2] font-semibold drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+            Experience Island Comfort
+          </p>
         </div>
       </div>
 
@@ -279,16 +286,10 @@ const offers = [
     <section id="pb-rooms" class="scroll-mt-32 py-10 sm:py-12 px-4 sm:px-8 lg:px-12 bg-[#E7E1D6]" data-pb-reveal>
       <div class="max-w-[1320px] mx-auto">
         <!-- Compact Single-Line Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-none">
-              21 Coastal Rooms in Shadipur
-            </h2>
-          </div>
-
-          <p class="text-xs text-[#4D554B] max-w-xl md:text-right">
-            Free Wi-Fi, 32-inch Flat TV, Noiseless Duct AC, Tea &amp; Coffee Maker, Mini Fridge &amp; Daily Housekeeping
-          </p>
+        <div class="mb-6">
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-none">
+            21 Rooms Crafted for Comfort
+          </h2>
         </div>
 
         <!-- Luxury Expanding Horizontal Accordion (Desktop: 1 compact 410px row) -->
@@ -318,7 +319,7 @@ const offers = [
                 >
                   <img
                     src={room.heroImage}
-                    alt={`${room.name} (${room.size}) at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)`}
+                    alt={`${room.name} (${room.size}) at Sea Hills Hotel, Port Blair (Sri Vijaya Puram)`}
                     width="800"
                     height="600"
                     loading="lazy"
@@ -407,7 +408,7 @@ const offers = [
               <img
                 data-exp-stage-img
                 src={firstCard.image}
-                alt={`${firstCard.title} at Sea Hills Hotel, Sri Vijaya Puram (Port Blair)`}
+                alt={`${firstCard.title} at Sea Hills Hotel, Port Blair (Sri Vijaya Puram)`}
                 width="1200"
                 height="800"
                 loading="lazy"
@@ -495,20 +496,6 @@ const offers = [
                     </button>
                   ))}
                 </div>
-
-                <a
-                  href={sec.ctaHref}
-                  target={sec.ctaExternal ? '_blank' : undefined}
-                  rel={sec.ctaExternal ? 'noopener noreferrer' : undefined}
-                  class={`w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] transition-colors no-underline shadow-sm ${
-                    isDark
-                      ? 'bg-[#D6C7B2] hover:bg-[#D6CFC2] text-[#1E261E]'
-                      : 'bg-[#1E261E] hover:bg-[#354839] text-[#FFFFFF]'
-                  }`}
-                >
-                  <span>{sec.ctaLabel}</span>
-                  <span>→</span>
-                </a>
               </div>
             </div>
           </div>
@@ -517,36 +504,81 @@ const offers = [
     })}
 
     <!-- =====================================================================
-         5. HOTEL FACILITIES CIRCULAR ICON MEDALLION ROW
+         5. HOTEL FACILITIES — LUXURY ARCHITECTURAL CARD GRID
          ===================================================================== -->
-    <section class="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-[#FFFFFF] border-t border-[#C4BAA8]" data-pb-reveal>
-      <div class="max-w-[1200px] mx-auto text-center">
-        <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] mb-10">
-          Sea Hills Port Blair Amenities &amp; Services
-        </h2>
+    <section class="relative py-14 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#1E261E] text-[#FFFFFF] overflow-hidden" data-pb-reveal>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 opacity-20"
+        style="background: radial-gradient(circle at 80% 15%, rgba(214, 199, 178, 0.45) 0%, transparent 55%);"
+      ></div>
+      <div class="relative z-10 max-w-[1240px] mx-auto space-y-9">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <div class="flex items-center justify-center gap-3">
+            <span class="w-8 h-[1px] bg-[#D6C7B2]/70"></span>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-[#D6C7B2] font-semibold">
+              In-House Comforts &amp; Care
+            </span>
+            <span class="w-8 h-[1px] bg-[#D6C7B2]/70"></span>
+          </div>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#FFFFFF] leading-tight">
+            Awesome Facilities that Elevate Your Stay
+          </h2>
+        </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {[
-            { label: 'Restaurant', sub: 'Cleopatra · 30–50 Pax' },
-            { label: 'Rooftop Bar', sub: 'Anubis Lounge Bar' },
-            { label: 'Swimming Pool', sub: 'Outdoor Pool & Baby Pool' },
-            { label: '24x7 Reception', sub: 'Concierge & Security' },
-            { label: 'Car Parking', sub: 'On-Site Parking Space' },
-            { label: 'Lift & Backup', sub: 'Elevator, Wi-Fi & Power' },
+            { icon: 'dining', label: 'Restaurant', sub: 'Cleopatra · 30–50 Pax Multi-Cuisine' },
+            { icon: 'bar', label: 'Rooftop Bar', sub: 'Anubis · Open-Air Sea View Lounge' },
+            { icon: 'pool', label: 'Swimming Pool', sub: 'Outdoor Pool with Dedicated Baby Pool' },
+            { icon: 'reception', label: '24x7 Reception', sub: 'Round-the-Clock Concierge & Security' },
+            { icon: 'travel', label: 'Travel Assistance', sub: 'Airport Transfers & Island Sightseeing' },
+            { icon: 'power', label: 'Lift & Backup', sub: 'Elevator, Free Wi-Fi & 24/7 Power' },
           ].map((fac, idx) => (
             <div
               data-pb-stagger
               style={`--stagger-delay: ${idx * 65}ms;`}
-              class="pb-stagger-item flex flex-col items-center gap-2.5"
+              class="pb-stagger-item group relative rounded-2xl bg-[#FFFFFF]/[0.06] hover:bg-[#FFFFFF]/[0.1] border border-[#D6C7B2]/25 hover:border-[#D6C7B2]/60 p-5 flex items-center gap-4 text-left transition-all duration-300"
             >
-              <div class="w-14 h-14 rounded-full bg-[#1E261E] text-[#D6C7B2] flex items-center justify-center shadow-sm border border-[#D6C7B2]/40">
-                <svg class="w-6 h-6 text-[#D6C7B2]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
+              <span class="absolute top-3.5 right-4 font-mono text-[10px] tracking-widest text-[#D6C7B2]/45">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <div class="w-12 h-12 rounded-xl bg-[#D6C7B2]/15 border border-[#D6C7B2]/35 text-[#D6C7B2] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                {fac.icon === 'dining' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 3v7a3 3 0 003 3v8m0-8a3 3 0 003-3V3m7 0v18m0-12a3 3 0 003-3V3" />
+                  </svg>
+                )}
+                {fac.icon === 'bar' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 4h14l-7 8v7m-4 0h8" />
+                  </svg>
+                )}
+                {fac.icon === 'pool' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16c2 0 3.5-1.5 5.5-1.5S12 16 14 16s3.5-1.5 5.5-1.5M3 20c2 0 3.5-1.5 5.5-1.5S12 20 14 20s3.5-1.5 5.5-1.5M8 11V6a2 2 0 014 0v5m4 0V6a2 2 0 014 0" />
+                  </svg>
+                )}
+                {fac.icon === 'reception' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m-3 0h6M5 17a7 7 0 0114 0H5zm-2 3h18" />
+                  </svg>
+                )}
+                {fac.icon === 'travel' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-11a6 6 0 1112 0c0 5.314-6 11-6 11z" />
+                    <circle cx="12" cy="10" r="2.2" />
+                  </svg>
+                )}
+                {fac.icon === 'power' && (
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                  </svg>
+                )}
               </div>
-              <div>
-                <p class="text-xs font-semibold text-[#1E261E]">{fac.label}</p>
-                <p class="text-[11px] text-[#4D554B]">{fac.sub}</p>
+              <div class="min-w-0 pr-5">
+                <p class="font-cormorant text-xl font-semibold text-[#FFFFFF] leading-tight">{fac.label}</p>
+                <p class="text-xs text-[#D6CFC2] mt-0.5 leading-snug">{fac.sub}</p>
               </div>
             </div>
           ))}
@@ -561,15 +593,19 @@ const offers = [
       <div class="max-w-[1320px] mx-auto space-y-12">
         <!-- 6A. Nearby Places Summary -->
         <div data-pb-reveal class="space-y-7">
-          <div class="border-l-4 border-[#1E261E] pl-4 sm:pl-5 space-y-1">
-            <p class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.24em] text-[#354839] font-bold">
-              <svg class="w-3.5 h-3.5 text-[#1E261E]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-              </svg>
-              <span>Nearby Sightseeing &middot; 18 Places</span>
-            </p>
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <div class="flex items-center justify-center gap-3">
+              <span class="w-8 h-[1px] bg-[#354839]"></span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.24em] text-[#354839] font-bold">
+                <svg class="w-3.5 h-3.5 text-[#1E261E]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+                </svg>
+                <span>Nearby Sightseeing &middot; 18 Places</span>
+              </span>
+              <span class="w-8 h-[1px] bg-[#354839]"></span>
+            </div>
             <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1E261E] leading-tight">
-              Landmarks Around Sri Vijaya Puram (Port Blair)
+              Landmarks Around Port Blair (Sri Vijaya Puram)
             </h2>
           </div>
 
@@ -583,7 +619,7 @@ const offers = [
                 <div class="aspect-[16/10] w-full overflow-hidden bg-[#1E261E]">
                   <img
                     src={resolveNearbyImage(attr.title, attr.image)}
-                    alt={`${attr.title} near Sea Hills Hotel in Sri Vijaya Puram (Port Blair)`}
+                    alt={`${attr.title} near Sea Hills Hotel in Port Blair (Sri Vijaya Puram)`}
                     width="640"
                     height="400"
                     loading="lazy"
